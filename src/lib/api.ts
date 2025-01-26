@@ -5,7 +5,7 @@ async function getCurrentUser() {
   const res = await authClient.getSession();
 
   if (!res.data) {
-    throw new Error("server error");
+    throw new Error("Server error");
   }
 
   return res.data;

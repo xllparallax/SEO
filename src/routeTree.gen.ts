@@ -13,8 +13,10 @@
 import { Route as rootRoute } from './routes/__root'
 import { Route as LoginImport } from './routes/login'
 import { Route as AboutImport } from './routes/about'
+import { Route as LayoutImport } from './routes/_layout'
 import { Route as AuthenticatedImport } from './routes/_authenticated'
 import { Route as IndexImport } from './routes/index'
+import { Route as AuthenticatedCollectionsIndexImport } from './routes/_authenticated/collections/index'
 
 // Create/Update Routes
 
@@ -30,6 +32,11 @@ const AboutRoute = AboutImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
+const LayoutRoute = LayoutImport.update({
+  id: '/_layout',
+  getParentRoute: () => rootRoute,
+} as any)
+
 const AuthenticatedRoute = AuthenticatedImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRoute,
@@ -40,6 +47,13 @@ const IndexRoute = IndexImport.update({
   path: '/',
   getParentRoute: () => rootRoute,
 } as any)
+
+const AuthenticatedCollectionsIndexRoute =
+  AuthenticatedCollectionsIndexImport.update({
+    id: '/collections/',
+    path: '/collections/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 // Populate the FileRoutesByPath interface
 
@@ -59,6 +73,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedImport
       parentRoute: typeof rootRoute
     }
+    '/_layout': {
+      id: '/_layout'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof LayoutImport
+      parentRoute: typeof rootRoute
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -73,52 +94,84 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginImport
       parentRoute: typeof rootRoute
     }
+    '/_authenticated/collections/': {
+      id: '/_authenticated/collections/'
+      path: '/collections'
+      fullPath: '/collections'
+      preLoaderRoute: typeof AuthenticatedCollectionsIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
   }
 }
 
 // Create and export the route tree
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedCollectionsIndexRoute: typeof AuthenticatedCollectionsIndexRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedCollectionsIndexRoute: AuthenticatedCollectionsIndexRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '': typeof AuthenticatedRoute
+  '': typeof LayoutRoute
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
+  '/collections': typeof AuthenticatedCollectionsIndexRoute
 }
 
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '': typeof AuthenticatedRoute
+  '': typeof LayoutRoute
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
+  '/collections': typeof AuthenticatedCollectionsIndexRoute
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/_layout': typeof LayoutRoute
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
+  '/_authenticated/collections/': typeof AuthenticatedCollectionsIndexRoute
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '' | '/about' | '/login'
+  fullPaths: '/' | '' | '/about' | '/login' | '/collections'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '' | '/about' | '/login'
-  id: '__root__' | '/' | '/_authenticated' | '/about' | '/login'
+  to: '/' | '' | '/about' | '/login' | '/collections'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/_layout'
+    | '/about'
+    | '/login'
+    | '/_authenticated/collections/'
   fileRoutesById: FileRoutesById
 }
 
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRoute: typeof AuthenticatedRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  LayoutRoute: typeof LayoutRoute
   AboutRoute: typeof AboutRoute
   LoginRoute: typeof LoginRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRoute: AuthenticatedRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  LayoutRoute: LayoutRoute,
   AboutRoute: AboutRoute,
   LoginRoute: LoginRoute,
 }
@@ -135,6 +188,7 @@ export const routeTree = rootRoute
       "children": [
         "/",
         "/_authenticated",
+        "/_layout",
         "/about",
         "/login"
       ]
@@ -143,13 +197,23 @@ export const routeTree = rootRoute
       "filePath": "index.tsx"
     },
     "/_authenticated": {
-      "filePath": "_authenticated.tsx"
+      "filePath": "_authenticated.tsx",
+      "children": [
+        "/_authenticated/collections/"
+      ]
+    },
+    "/_layout": {
+      "filePath": "_layout.tsx"
     },
     "/about": {
       "filePath": "about.tsx"
     },
     "/login": {
       "filePath": "login.tsx"
+    },
+    "/_authenticated/collections/": {
+      "filePath": "_authenticated/collections/index.tsx",
+      "parent": "/_authenticated"
     }
   }
 }

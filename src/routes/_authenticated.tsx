@@ -12,7 +12,6 @@ export const Route = createFileRoute("/_authenticated")({
       throw redirect({
         to: "/login",
       });
-      // return { user: null };
     }
   },
 });

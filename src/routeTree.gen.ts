@@ -16,6 +16,7 @@ import { Route as AboutImport } from './routes/about'
 import { Route as LayoutImport } from './routes/_layout'
 import { Route as AuthenticatedImport } from './routes/_authenticated'
 import { Route as IndexImport } from './routes/index'
+import { Route as InvitationsAcceptIndexImport } from './routes/invitations/accept/index'
 import { Route as AuthenticatedCollectionsIndexImport } from './routes/_authenticated/collections/index'
 
 // Create/Update Routes
@@ -45,6 +46,12 @@ const AuthenticatedRoute = AuthenticatedImport.update({
 const IndexRoute = IndexImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const InvitationsAcceptIndexRoute = InvitationsAcceptIndexImport.update({
+  id: '/invitations/accept/',
+  path: '/invitations/accept/',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -101,6 +108,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCollectionsIndexImport
       parentRoute: typeof AuthenticatedImport
     }
+    '/invitations/accept/': {
+      id: '/invitations/accept/'
+      path: '/invitations/accept'
+      fullPath: '/invitations/accept'
+      preLoaderRoute: typeof InvitationsAcceptIndexImport
+      parentRoute: typeof rootRoute
+    }
   }
 }
 
@@ -124,6 +138,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
   '/collections': typeof AuthenticatedCollectionsIndexRoute
+  '/invitations/accept': typeof InvitationsAcceptIndexRoute
 }
 
 export interface FileRoutesByTo {
@@ -132,6 +147,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
   '/collections': typeof AuthenticatedCollectionsIndexRoute
+  '/invitations/accept': typeof InvitationsAcceptIndexRoute
 }
 
 export interface FileRoutesById {
@@ -142,13 +158,20 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
   '/_authenticated/collections/': typeof AuthenticatedCollectionsIndexRoute
+  '/invitations/accept/': typeof InvitationsAcceptIndexRoute
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '' | '/about' | '/login' | '/collections'
+  fullPaths:
+    | '/'
+    | ''
+    | '/about'
+    | '/login'
+    | '/collections'
+    | '/invitations/accept'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '' | '/about' | '/login' | '/collections'
+  to: '/' | '' | '/about' | '/login' | '/collections' | '/invitations/accept'
   id:
     | '__root__'
     | '/'
@@ -157,6 +180,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/login'
     | '/_authenticated/collections/'
+    | '/invitations/accept/'
   fileRoutesById: FileRoutesById
 }
 
@@ -166,6 +190,7 @@ export interface RootRouteChildren {
   LayoutRoute: typeof LayoutRoute
   AboutRoute: typeof AboutRoute
   LoginRoute: typeof LoginRoute
+  InvitationsAcceptIndexRoute: typeof InvitationsAcceptIndexRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
@@ -174,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   LayoutRoute: LayoutRoute,
   AboutRoute: AboutRoute,
   LoginRoute: LoginRoute,
+  InvitationsAcceptIndexRoute: InvitationsAcceptIndexRoute,
 }
 
 export const routeTree = rootRoute
@@ -190,7 +216,8 @@ export const routeTree = rootRoute
         "/_authenticated",
         "/_layout",
         "/about",
-        "/login"
+        "/login",
+        "/invitations/accept/"
       ]
     },
     "/": {
@@ -214,6 +241,9 @@ export const routeTree = rootRoute
     "/_authenticated/collections/": {
       "filePath": "_authenticated/collections/index.tsx",
       "parent": "/_authenticated"
+    },
+    "/invitations/accept/": {
+      "filePath": "invitations/accept/index.tsx"
     }
   }
 }

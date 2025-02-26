@@ -15,10 +15,13 @@
     "@tanstack/react-router": "^1.97.17",
     "axios": "^1.7.9",
     "better-auth": "^1.1.14",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "lucide-react": "^0.474.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "recharts": "^2.15.1",
+    "tailwind-merge": "^3.0.2",
     "tailwindcss": "^4.0.0"
   },
   "devDependencies": {

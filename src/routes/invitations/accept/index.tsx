@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { verifyInvitation } from "../../../../lib/invitation";
 import { useQuery } from "@tanstack/react-query";
 
@@ -24,10 +24,8 @@ function AcceptInvitation() {
     }
 
     try {
-      // Verificar la invitación primero
       await verifyInvitation(token);
 
-      // Aceptar la invitación en el backend
       const response = await fetch(
         `http://localhost:3000/invitations/accept?token=${token}`,
         {
@@ -46,7 +44,6 @@ function AcceptInvitation() {
     }
   };
 
-  // Uso de TanStack Query para ejecutar solo una vez la verificación
   const {
     data: message,
     isLoading,

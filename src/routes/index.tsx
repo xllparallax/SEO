@@ -1,9 +1,10 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { userQueryOptions } from "../lib/api";
 import { authClient } from "../../lib/auth-client";
-import { sendInvitation } from "../../lib/invitation";
-import { useEffect, useState } from "react";
+// import { sendInvitation } from "../../lib/invitation";
+import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { Button } from "../components/button";
 
 export const Route = createFileRoute("/")({
   component: RouteComponent,
@@ -22,9 +23,9 @@ export const Route = createFileRoute("/")({
 
 function RouteComponent() {
   return (
-    <div className="w-full flex justify-between items-center">
-      {/* <SendInvitation />
-      <Dashboard /> */}
+    <div className="w-full flex flex-col justify-between items-center">
+      <SendInvitation />
+      {/* <Dashboard />  */}
       <AutomationList />
       <button
         className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
@@ -164,51 +165,87 @@ export default function AutomationList() {
     </div>
   );
 }
+
+function Organizations({
+  selectedOrganization,
+  onSelectOrganization,
+}: {
+  selectedOrganization: string;
+  onSelectOrganization: (orgId: string) => void;
+}) {
+  const { data: organizations } = useQuery({
+    queryKey: ["organizations"],
+    queryFn: async () => {
+      const response = await fetch("http://localhost:3000/organizations");
+      if (!response.ok) throw new Error("Error al cargar las organizaciones");
+      return response.json();
+    },
+  });
+
+  return (
+    <>
+      <label className="block mb-2">Seleccionar Organización:</label>
+      <select
+        value={selectedOrganization}
+        onChange={(e) => onSelectOrganization(e.target.value)}
+        className="w-full border p-2 rounded mb-4"
+        required
+      >
+        <option value="">Selecciona una organización</option>
+        {organizations?.map((org) => (
+          <option key={org.id} value={org.id}>
+            {org.name}
+          </option>
+        ))}
+      </select>
+    </>
+  );
+}
+
 function SendInvitation() {
   const [email, setEmail] = useState("");
-  const [organizations, setOrganizations] = useState([]);
-  const [selectedOrganization, setSelectedOrganization] = useState("");
   const [role, setRole] = useState("collaborator");
+  const [organizationId, setOrganizationId] = useState("");
+
+  const { mutateAsync: inviteMember, isPending } = useMutation({
+    mutationFn: async (data: {
+      email: string;
+      role: string;
+      organizationId: string;
+    }) => {
+      return fetch("http://localhost:3000/invitations", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(data),
+      }).then(() => {
+        authClient.signIn.magicLink({
+          email: data.email,
+          callbackURL: "/",
+        });
+      });
+    },
+  });
   const [message, setMessage] = useState("");
-
-  useEffect(() => {
-    const fetchOrganizations = async () => {
-      try {
-        const response = await fetch("http://localhost:3000/organizations");
-        const data = await response.json();
-        setOrganizations(data);
-      } catch (error) {
-        console.error("Error al cargar organizaciones:", error);
-      }
-    };
-
-    fetchOrganizations();
-  }, []);
 
   const handleSendInvitation = async (e: any) => {
     e.preventDefault();
 
     try {
-      fetch("http://localhost:3000/invitations", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email,
-          organizationId: selectedOrganization,
-          role,
-        }),
-      }).then(() => {
-        sendInvitation(email);
-      });
+      await inviteMember({ email, role, organizationId });
     } catch (error) {
       setMessage("❌ Error de conexión.");
     }
   };
 
+  const handleSelectOrg = (orgId: string) => {
+    setOrganizationId(orgId);
+  };
+
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4">
+    <div className="flex flex-col items-center justify-center  p-4">
       <h1 className="text-2xl font-bold mb-4">Enviar Invitación</h1>
 
       <form
@@ -225,20 +262,10 @@ function SendInvitation() {
           required
         />
 
-        <label className="block mb-2">Seleccionar Organización:</label>
-        <select
-          value={selectedOrganization}
-          onChange={(e) => setSelectedOrganization(e.target.value)}
-          className="w-full border p-2 rounded mb-4"
-          required
-        >
-          <option value="">Selecciona una organización</option>
-          {organizations.map((org) => (
-            <option key={org.id} value={org.id}>
-              {org.name}
-            </option>
-          ))}
-        </select>
+        <Organizations
+          selectedOrganization={organizationId}
+          onSelectOrganization={handleSelectOrg}
+        />
 
         <label className="block mb-2">Asignar Rol:</label>
         <select
@@ -252,12 +279,13 @@ function SendInvitation() {
           <option value="viewer">Viewer</option>
         </select>
 
-        <button
+        <Button
+          isLoading={isPending}
           type="submit"
           className="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600"
         >
           Enviar Invitación
-        </button>
+        </Button>
 
         {message && <p className="mt-4 text-center text-gray-700">{message}</p>}
       </form>
@@ -265,105 +293,105 @@ function SendInvitation() {
   );
 }
 
-function Dashboard() {
-  const [organizations, setOrganizations] = useState([]);
-  const [selectedOrg, setSelectedOrg] = useState(null);
-  const [users, setUsers] = useState([]);
-  const [loadingUsers, setLoadingUsers] = useState(false);
+// function Dashboard() {
+//   const [organizations, setOrganizations] = useState([]);
+//   const [selectedOrg, setSelectedOrg] = useState(null);
+//   const [users, setUsers] = useState([]);
+//   const [loadingUsers, setLoadingUsers] = useState(false);
 
-  useEffect(() => {
-    // Cargar la lista de organizaciones
-    const fetchOrganizations = async () => {
-      try {
-        const response = await fetch("http://localhost:3000/organizations");
-        const data = await response.json();
-        setOrganizations(data);
-      } catch (error) {
-        console.error("Error al cargar organizaciones:", error);
-      }
-    };
+//   useEffect(() => {
+//     // Cargar la lista de organizaciones
+//     const fetchOrganizations = async () => {
+//       try {
+//         const response = await fetch("http://localhost:3000/organizations");
+//         const data = await response.json();
+//         setOrganizations(data);
+//       } catch (error) {
+//         console.error("Error al cargar organizaciones:", error);
+//       }
+//     };
 
-    fetchOrganizations();
-  }, []);
+//     fetchOrganizations();
+//   }, []);
 
-  // Cargar los usuarios de una organización cuando se selecciona
-  const fetchUsers = async (organizationId) => {
-    setLoadingUsers(true);
-    try {
-      const response = await fetch(
-        `http://localhost:3000/organizations/${organizationId}/users`
-      );
-      const data = await response.json();
-      setUsers(data);
-    } catch (error) {
-      console.error("Error al cargar usuarios:", error);
-    }
-    setLoadingUsers(false);
-  };
+//   // Cargar los usuarios de una organización cuando se selecciona
+//   const fetchUsers = async (organizationId) => {
+//     setLoadingUsers(true);
+//     try {
+//       const response = await fetch(
+//         `http://localhost:3000/organizations/${organizationId}/users`
+//       );
+//       const data = await response.json();
+//       setUsers(data);
+//     } catch (error) {
+//       console.error("Error al cargar usuarios:", error);
+//     }
+//     setLoadingUsers(false);
+//   };
 
-  const handleSelectOrg = (orgId) => {
-    setSelectedOrg(orgId);
-    fetchUsers(orgId);
-  };
+//   const handleSelectOrg = (orgId) => {
+//     setSelectedOrg(orgId);
+//     fetchUsers(orgId);
+//   };
 
-  return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-6">
-      <h1 className="text-3xl font-bold mb-6">Dashboard de Organizaciones</h1>
+//   return (
+//     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-6">
+//       <h1 className="text-3xl font-bold mb-6">Dashboard de Organizaciones</h1>
 
-      {/* Lista de Organizaciones */}
-      <div className="w-full max-w-4xl bg-white p-6 rounded-lg shadow-md">
-        <h2 className="text-xl font-semibold mb-4">Organizaciones</h2>
-        <ul>
-          {organizations?.map((org) => (
-            <li
-              key={org.id}
-              onClick={() => handleSelectOrg(org.id)}
-              className={`cursor-pointer p-2 mb-2 border rounded ${
-                selectedOrg === org.id ? "bg-blue-200" : "bg-gray-50"
-              }`}
-            >
-              {org.name}
-            </li>
-          ))}
-        </ul>
-      </div>
+//       {/* Lista de Organizaciones */}
+//       <div className="w-full max-w-4xl bg-white p-6 rounded-lg shadow-md">
+//         <h2 className="text-xl font-semibold mb-4">Organizaciones</h2>
+//         <ul>
+//           {organizations?.map((org) => (
+//             <li
+//               key={org.id}
+//               onClick={() => handleSelectOrg(org.id)}
+//               className={`cursor-pointer p-2 mb-2 border rounded ${
+//                 selectedOrg === org.id ? "bg-blue-200" : "bg-gray-50"
+//               }`}
+//             >
+//               {org.name}
+//             </li>
+//           ))}
+//         </ul>
+//       </div>
 
-      {/* Lista de Usuarios */}
-      {selectedOrg && (
-        <div className="w-full max-w-4xl bg-white p-6 rounded-lg shadow-md mt-6">
-          <h2 className="text-xl font-semibold mb-4">
-            Usuarios en {organizations.find((o) => o.id === selectedOrg)?.name}
-          </h2>
-          {loadingUsers ? (
-            <p>Cargando usuarios...</p>
-          ) : users.length === 0 ? (
-            <p>No hay usuarios en esta organización.</p>
-          ) : (
-            <ul>
-              {users?.map((user) => (
-                <li
-                  key={user.userId}
-                  className="p-2 border-b flex justify-between"
-                >
-                  <span>
-                    {user.name || user.email} -{" "}
-                    <span className="text-gray-600">{user.role}</span>
-                  </span>
-                  <span
-                    className={`px-2 py-1 text-sm font-semibold rounded ${
-                      user.isLoggedIn
-                        ? "bg-green-500 text-white"
-                        : "bg-red-500 text-white"
-                    }`}
-                  >
-                    {user.isLoggedIn ? "Online" : "Offline"}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
+//       {/* Lista de Usuarios */}
+//       {selectedOrg && (
+//         <div className="w-full max-w-4xl bg-white p-6 rounded-lg shadow-md mt-6">
+//           <h2 className="text-xl font-semibold mb-4">
+//             Usuarios en {organizations.find((o) => o.id === selectedOrg)?.name}
+//           </h2>
+//           {loadingUsers ? (
+//             <p>Cargando usuarios...</p>
+//           ) : users.length === 0 ? (
+//             <p>No hay usuarios en esta organización.</p>
+//           ) : (
+//             <ul>
+//               {users?.map((user) => (
+//                 <li
+//                   key={user.userId}
+//                   className="p-2 border-b flex justify-between"
+//                 >
+//                   <span>
+//                     {user.name || user.email} -{" "}
+//                     <span className="text-gray-600">{user.role}</span>
+//                   </span>
+//                   <span
+//                     className={`px-2 py-1 text-sm font-semibold rounded ${
+//                       user.isLoggedIn
+//                         ? "bg-green-500 text-white"
+//                         : "bg-red-500 text-white"
+//                     }`}
+//                   >
+//                     {user.isLoggedIn ? "Online" : "Offline"}
+//                   </span>
+//                 </li>
+//               ))}
+//             </ul>
+//           )}
+//         </div>
+//       )}
+//     </div>
+//   );
+// }

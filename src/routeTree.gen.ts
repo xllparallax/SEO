@@ -13,11 +13,15 @@
 import { Route as rootRoute } from './routes/__root'
 import { Route as LoginImport } from './routes/login'
 import { Route as AboutImport } from './routes/about'
-import { Route as LayoutImport } from './routes/_layout'
-import { Route as AuthenticatedImport } from './routes/_authenticated'
+import { Route as SeoImport } from './routes/_seo'
+import { Route as PricingImport } from './routes/_pricing'
+import { Route as AgentsImport } from './routes/_agents'
 import { Route as IndexImport } from './routes/index'
 import { Route as InvitationsAcceptIndexImport } from './routes/invitations/accept/index'
-import { Route as AuthenticatedCollectionsIndexImport } from './routes/_authenticated/collections/index'
+import { Route as SeoSeoIndexImport } from './routes/_seo/seo.index'
+import { Route as PricingPricingIndexImport } from './routes/_pricing/pricing.index'
+import { Route as AgentsAgentsIndexImport } from './routes/_agents/agents.index'
+import { Route as SeoSeoCollectionsImport } from './routes/_seo/seo.collections'
 
 // Create/Update Routes
 
@@ -33,13 +37,18 @@ const AboutRoute = AboutImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
-const LayoutRoute = LayoutImport.update({
-  id: '/_layout',
+const SeoRoute = SeoImport.update({
+  id: '/_seo',
   getParentRoute: () => rootRoute,
 } as any)
 
-const AuthenticatedRoute = AuthenticatedImport.update({
-  id: '/_authenticated',
+const PricingRoute = PricingImport.update({
+  id: '/_pricing',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const AgentsRoute = AgentsImport.update({
+  id: '/_agents',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -55,12 +64,29 @@ const InvitationsAcceptIndexRoute = InvitationsAcceptIndexImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
-const AuthenticatedCollectionsIndexRoute =
-  AuthenticatedCollectionsIndexImport.update({
-    id: '/collections/',
-    path: '/collections/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
+const SeoSeoIndexRoute = SeoSeoIndexImport.update({
+  id: '/seo/',
+  path: '/seo/',
+  getParentRoute: () => SeoRoute,
+} as any)
+
+const PricingPricingIndexRoute = PricingPricingIndexImport.update({
+  id: '/pricing/',
+  path: '/pricing/',
+  getParentRoute: () => PricingRoute,
+} as any)
+
+const AgentsAgentsIndexRoute = AgentsAgentsIndexImport.update({
+  id: '/agents/',
+  path: '/agents/',
+  getParentRoute: () => AgentsRoute,
+} as any)
+
+const SeoSeoCollectionsRoute = SeoSeoCollectionsImport.update({
+  id: '/seo/collections',
+  path: '/seo/collections',
+  getParentRoute: () => SeoRoute,
+} as any)
 
 // Populate the FileRoutesByPath interface
 
@@ -73,18 +99,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexImport
       parentRoute: typeof rootRoute
     }
-    '/_authenticated': {
-      id: '/_authenticated'
+    '/_agents': {
+      id: '/_agents'
       path: ''
       fullPath: ''
-      preLoaderRoute: typeof AuthenticatedImport
+      preLoaderRoute: typeof AgentsImport
       parentRoute: typeof rootRoute
     }
-    '/_layout': {
-      id: '/_layout'
+    '/_pricing': {
+      id: '/_pricing'
       path: ''
       fullPath: ''
-      preLoaderRoute: typeof LayoutImport
+      preLoaderRoute: typeof PricingImport
+      parentRoute: typeof rootRoute
+    }
+    '/_seo': {
+      id: '/_seo'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof SeoImport
       parentRoute: typeof rootRoute
     }
     '/about': {
@@ -101,12 +134,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginImport
       parentRoute: typeof rootRoute
     }
-    '/_authenticated/collections/': {
-      id: '/_authenticated/collections/'
-      path: '/collections'
-      fullPath: '/collections'
-      preLoaderRoute: typeof AuthenticatedCollectionsIndexImport
-      parentRoute: typeof AuthenticatedImport
+    '/_seo/seo/collections': {
+      id: '/_seo/seo/collections'
+      path: '/seo/collections'
+      fullPath: '/seo/collections'
+      preLoaderRoute: typeof SeoSeoCollectionsImport
+      parentRoute: typeof SeoImport
+    }
+    '/_agents/agents/': {
+      id: '/_agents/agents/'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof AgentsAgentsIndexImport
+      parentRoute: typeof AgentsImport
+    }
+    '/_pricing/pricing/': {
+      id: '/_pricing/pricing/'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingPricingIndexImport
+      parentRoute: typeof PricingImport
+    }
+    '/_seo/seo/': {
+      id: '/_seo/seo/'
+      path: '/seo'
+      fullPath: '/seo'
+      preLoaderRoute: typeof SeoSeoIndexImport
+      parentRoute: typeof SeoImport
     }
     '/invitations/accept/': {
       id: '/invitations/accept/'
@@ -120,44 +174,76 @@ declare module '@tanstack/react-router' {
 
 // Create and export the route tree
 
-interface AuthenticatedRouteChildren {
-  AuthenticatedCollectionsIndexRoute: typeof AuthenticatedCollectionsIndexRoute
+interface AgentsRouteChildren {
+  AgentsAgentsIndexRoute: typeof AgentsAgentsIndexRoute
 }
 
-const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
-  AuthenticatedCollectionsIndexRoute: AuthenticatedCollectionsIndexRoute,
+const AgentsRouteChildren: AgentsRouteChildren = {
+  AgentsAgentsIndexRoute: AgentsAgentsIndexRoute,
 }
 
-const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
-  AuthenticatedRouteChildren,
-)
+const AgentsRouteWithChildren =
+  AgentsRoute._addFileChildren(AgentsRouteChildren)
+
+interface PricingRouteChildren {
+  PricingPricingIndexRoute: typeof PricingPricingIndexRoute
+}
+
+const PricingRouteChildren: PricingRouteChildren = {
+  PricingPricingIndexRoute: PricingPricingIndexRoute,
+}
+
+const PricingRouteWithChildren =
+  PricingRoute._addFileChildren(PricingRouteChildren)
+
+interface SeoRouteChildren {
+  SeoSeoCollectionsRoute: typeof SeoSeoCollectionsRoute
+  SeoSeoIndexRoute: typeof SeoSeoIndexRoute
+}
+
+const SeoRouteChildren: SeoRouteChildren = {
+  SeoSeoCollectionsRoute: SeoSeoCollectionsRoute,
+  SeoSeoIndexRoute: SeoSeoIndexRoute,
+}
+
+const SeoRouteWithChildren = SeoRoute._addFileChildren(SeoRouteChildren)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '': typeof LayoutRoute
+  '': typeof SeoRouteWithChildren
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
-  '/collections': typeof AuthenticatedCollectionsIndexRoute
+  '/seo/collections': typeof SeoSeoCollectionsRoute
+  '/agents': typeof AgentsAgentsIndexRoute
+  '/pricing': typeof PricingPricingIndexRoute
+  '/seo': typeof SeoSeoIndexRoute
   '/invitations/accept': typeof InvitationsAcceptIndexRoute
 }
 
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '': typeof LayoutRoute
+  '': typeof SeoRouteWithChildren
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
-  '/collections': typeof AuthenticatedCollectionsIndexRoute
+  '/seo/collections': typeof SeoSeoCollectionsRoute
+  '/agents': typeof AgentsAgentsIndexRoute
+  '/pricing': typeof PricingPricingIndexRoute
+  '/seo': typeof SeoSeoIndexRoute
   '/invitations/accept': typeof InvitationsAcceptIndexRoute
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteWithChildren
-  '/_layout': typeof LayoutRoute
+  '/_agents': typeof AgentsRouteWithChildren
+  '/_pricing': typeof PricingRouteWithChildren
+  '/_seo': typeof SeoRouteWithChildren
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
-  '/_authenticated/collections/': typeof AuthenticatedCollectionsIndexRoute
+  '/_seo/seo/collections': typeof SeoSeoCollectionsRoute
+  '/_agents/agents/': typeof AgentsAgentsIndexRoute
+  '/_pricing/pricing/': typeof PricingPricingIndexRoute
+  '/_seo/seo/': typeof SeoSeoIndexRoute
   '/invitations/accept/': typeof InvitationsAcceptIndexRoute
 }
 
@@ -168,26 +254,43 @@ export interface FileRouteTypes {
     | ''
     | '/about'
     | '/login'
-    | '/collections'
+    | '/seo/collections'
+    | '/agents'
+    | '/pricing'
+    | '/seo'
     | '/invitations/accept'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '' | '/about' | '/login' | '/collections' | '/invitations/accept'
+  to:
+    | '/'
+    | ''
+    | '/about'
+    | '/login'
+    | '/seo/collections'
+    | '/agents'
+    | '/pricing'
+    | '/seo'
+    | '/invitations/accept'
   id:
     | '__root__'
     | '/'
-    | '/_authenticated'
-    | '/_layout'
+    | '/_agents'
+    | '/_pricing'
+    | '/_seo'
     | '/about'
     | '/login'
-    | '/_authenticated/collections/'
+    | '/_seo/seo/collections'
+    | '/_agents/agents/'
+    | '/_pricing/pricing/'
+    | '/_seo/seo/'
     | '/invitations/accept/'
   fileRoutesById: FileRoutesById
 }
 
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
-  LayoutRoute: typeof LayoutRoute
+  AgentsRoute: typeof AgentsRouteWithChildren
+  PricingRoute: typeof PricingRouteWithChildren
+  SeoRoute: typeof SeoRouteWithChildren
   AboutRoute: typeof AboutRoute
   LoginRoute: typeof LoginRoute
   InvitationsAcceptIndexRoute: typeof InvitationsAcceptIndexRoute
@@ -195,8 +298,9 @@ export interface RootRouteChildren {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRoute: AuthenticatedRouteWithChildren,
-  LayoutRoute: LayoutRoute,
+  AgentsRoute: AgentsRouteWithChildren,
+  PricingRoute: PricingRouteWithChildren,
+  SeoRoute: SeoRouteWithChildren,
   AboutRoute: AboutRoute,
   LoginRoute: LoginRoute,
   InvitationsAcceptIndexRoute: InvitationsAcceptIndexRoute,
@@ -213,8 +317,9 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
-        "/_authenticated",
-        "/_layout",
+        "/_agents",
+        "/_pricing",
+        "/_seo",
         "/about",
         "/login",
         "/invitations/accept/"
@@ -223,14 +328,24 @@ export const routeTree = rootRoute
     "/": {
       "filePath": "index.tsx"
     },
-    "/_authenticated": {
-      "filePath": "_authenticated.tsx",
+    "/_agents": {
+      "filePath": "_agents.tsx",
       "children": [
-        "/_authenticated/collections/"
+        "/_agents/agents/"
       ]
     },
-    "/_layout": {
-      "filePath": "_layout.tsx"
+    "/_pricing": {
+      "filePath": "_pricing.tsx",
+      "children": [
+        "/_pricing/pricing/"
+      ]
+    },
+    "/_seo": {
+      "filePath": "_seo.tsx",
+      "children": [
+        "/_seo/seo/collections",
+        "/_seo/seo/"
+      ]
     },
     "/about": {
       "filePath": "about.tsx"
@@ -238,9 +353,21 @@ export const routeTree = rootRoute
     "/login": {
       "filePath": "login.tsx"
     },
-    "/_authenticated/collections/": {
-      "filePath": "_authenticated/collections/index.tsx",
-      "parent": "/_authenticated"
+    "/_seo/seo/collections": {
+      "filePath": "_seo/seo.collections.tsx",
+      "parent": "/_seo"
+    },
+    "/_agents/agents/": {
+      "filePath": "_agents/agents.index.tsx",
+      "parent": "/_agents"
+    },
+    "/_pricing/pricing/": {
+      "filePath": "_pricing/pricing.index.tsx",
+      "parent": "/_pricing"
+    },
+    "/_seo/seo/": {
+      "filePath": "_seo/seo.index.tsx",
+      "parent": "/_seo"
     },
     "/invitations/accept/": {
       "filePath": "invitations/accept/index.tsx"

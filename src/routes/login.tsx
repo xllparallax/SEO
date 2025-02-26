@@ -70,8 +70,8 @@ function Login() {
       provider: "google",
       callbackURL: window.location.origin,
       fetchOptions: {
-        onError: (error) => {
-          console.error("Google Sign-In Error", error);
+        onError: () => {
+          window.history.pushState({}, "", "/login");
         },
       },
     });

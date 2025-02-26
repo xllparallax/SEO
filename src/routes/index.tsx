@@ -2,9 +2,10 @@ import React from "react";
 import BlurText from "../components/ui/blurText";
 import { Navbar } from "../components/navbar";
 import { useQuery } from "@tanstack/react-query";
-import { Bot, Search } from "lucide-react";
 import { userQueryOptions } from "../lib/api";
+import { Bot, Search, ChevronRight } from "lucide-react";
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import StarBorder from "../components/ui/startBorder";
 
 interface Service {
   id: string;
@@ -33,14 +34,25 @@ export const Route = createFileRoute("/")({
   },
 });
 
+const getServiceName = (name: string) => {
+  switch (name.toLowerCase()) {
+    case "seo":
+      return "S E O";
+    case "agents":
+      return "A G E N T E S";
+    default:
+      return "Servicio";
+  }
+};
+
 const getServiceIcon = (name: string) => {
   switch (name.toLowerCase()) {
     case "seo":
-      return <Search className="text-blue-500 text-3xl" />;
+      return <Search />;
     case "agents":
-      return <Bot className="text-green-500 text-3xl" />;
+      return <Bot />;
     default:
-      return <Search className="text-gray-500 text-3xl" />;
+      return <Search />;
   }
 };
 
@@ -57,14 +69,36 @@ const fetchServices = async () => {
   const response = await fetch("http://localhost:3000/services", {
     credentials: "include",
   });
+
   if (!response.ok) throw new Error("Error al cargar las automatizaciones");
   return response.json();
 };
 
 const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
-  // const letters = service.name.toUpperCase().split("");
-
-  return <div className="max-w-sm border-2"></div>;
+  return (
+    <StarBorder
+      as="button"
+      className="shadow-sm cursor-pointer transition transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-md"
+      color="orange"
+      speed="5s"
+    >
+      {/* <div className="relative flex flex-col justify-between h-52 w-sm rounded-3xl"> */}
+      <div className="flex items-center justify-between text-white rounded-full px-3 py-2 bg-gradient-to-r from-pink-500 to-orange-500">
+        <span>{getServiceIcon(service.name)}</span>
+        <ChevronRight />
+      </div>
+      <div className="flex flex-col items-start justify-center gap-3">
+        <p className="text-md font-bold text-gray-700">
+          {getServiceName(service.name)}
+        </p>
+        <span className="text-sm text-gray-400 line-clamp-2">
+          {service.description ||
+            "Sin descripción Sin descripción Sin descripción Sin descripción Sin descripción Sin descripción Sin descripción"}
+        </span>
+      </div>
+      {/* </div> */}
+    </StarBorder>
+  );
 };
 
 const Home: React.FC = () => {
@@ -79,7 +113,7 @@ const Home: React.FC = () => {
             animateBy="words"
             direction="top"
             textColors={{
-              main: "text-gray-600",
+              main: "text-gray-700",
               extraGradient: "bg-gradient-to-r from-pink-500 to-orange-500",
             }}
             className="text-6xl font-bold"
@@ -107,10 +141,11 @@ const ListServices: React.FC = () => {
 
   return (
     <div className="flex flex-col items-start justify-center w-full">
-      <p className="text-xl font-bold text-gray-600">Servicios:</p>
-      {data?.map((service) => (
-        <ServiceCard key={service.id} service={service} />
-      ))}
+      <div className="flex flex-row items-center justify-center gap-7 px-5">
+        {data?.map((service) => (
+          <ServiceCard key={service.id} service={service} />
+        ))}
+      </div>
     </div>
   );
 };

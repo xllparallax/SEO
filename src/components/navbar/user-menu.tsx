@@ -52,7 +52,7 @@ const UserMenu: React.FC = () => {
 
         <div className="flex items-center justify-center gap-2">
           {isPending ? (
-            <div className="hidden md:inline-block w-16 h-4 bg-gray-200 animate-pulse rounded" />
+            <div className="hidden md:inline-block w-20 h-4 bg-gray-200 animate-pulse rounded" />
           ) : (
             <span className="hidden  text-gray-700 md:inline-block text-sm">
               {session?.user?.name}

@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { createFileRoute } from "@tanstack/react-router";
-import { ComponentProps, PropsWithChildren, useState } from "react";
-import { Eye, EyeOff, Loader, Lock, Mail } from "lucide-react";
-import { authClient } from "../../lib/auth-client";
-import { userQueryOptions } from "../lib/api";
 import { redirect } from "@tanstack/react-router";
+import { authClient } from "../../lib/auth-client";
 import { useMutation } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
+import { userQueryOptions } from "../lib/api";
+import { Eye, EyeOff, Loader, Lock, Mail } from "lucide-react";
+import { ComponentProps, PropsWithChildren, useState } from "react";
 
 type Props = PropsWithChildren<ComponentProps<"button">> & {
   isLoading?: boolean;

@@ -1,0 +1,254 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { ArrowLeft, Search } from "lucide-react";
+import { useState } from "react";
+
+export const mockCollections = [
+  {
+    id: "1",
+    name: "Televisores LG",
+    searchIntent: "televisores lg",
+    status: "active",
+    views: 1245,
+    indexedPages: 18,
+    totalPages: 24,
+  },
+  {
+    id: "2",
+    name: "Laptops Gaming",
+    searchIntent: "laptops gaming",
+    status: "active",
+    views: 2356,
+    indexedPages: 32,
+    totalPages: 36,
+  },
+  {
+    id: "3",
+    name: "Smartphones Samsung",
+    searchIntent: "smartphones samsung",
+    status: "active",
+    views: 3421,
+    indexedPages: 28,
+    totalPages: 30,
+  },
+  {
+    id: "4",
+    name: "Auriculares Inalámbricos",
+    searchIntent: "auriculares inalambricos",
+    status: "draft",
+    views: 0,
+    indexedPages: 0,
+    totalPages: 18,
+  },
+  {
+    id: "5",
+    name: "Cámaras Digitales",
+    searchIntent: "camaras digitales",
+    status: "active",
+    views: 876,
+    indexedPages: 12,
+    totalPages: 15,
+  },
+  {
+    id: "6",
+    name: "Tablets Apple",
+    searchIntent: "tablets apple",
+    status: "active",
+    views: 1532,
+    indexedPages: 8,
+    totalPages: 10,
+  },
+];
+
+function CollectionEventPage() {
+  const [name, setName] = useState("");
+  const [keyword, setKeyword] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
+  const navigate = useNavigate();
+
+  const filteredCollections = mockCollections.filter(
+    (collection) =>
+      collection.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      collection.searchIntent.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const handleToggleCollection = (collectionId: string) => {
+    if (selectedCollections.includes(collectionId)) {
+      setSelectedCollections((prev) =>
+        prev.filter((id) => id !== collectionId)
+      );
+    } else {
+      setSelectedCollections((prev) => [...prev, collectionId]);
+    }
+  };
+
+  const handleSave = () => {
+    // Save logic would go here
+    alert("Evento guardado");
+  };
+
+  return (
+    <div className="w-full">
+      <div className="flex items-center mb-6 px-6 pt-4">
+        <button
+          className="mr-4 p-2 rounded-full hover:bg-gray-100 cursor-pointer"
+          onClick={() => {
+            navigate({ to: "/seo/collections/events" });
+          }}
+        >
+          <ArrowLeft size={20} />
+        </button>
+        <h1 className="text-2xl font-bold text-gray-900">Nuevo Evento</h1>
+      </div>
+      <div className="bg-white rounded-lg mb-6 p-6 pt-0">
+        <h2 className="text-lg font-medium text-gray-900 mb-4">
+          Seleccionar colecciones
+        </h2>
+        <p className="text-sm text-gray-500 mb-4">
+          Selecciona las colecciones que deseas incluir en este evento. Se
+          crearán versiones específicas para el evento basadas en estas
+          colecciones.
+        </p>
+
+        <div className="mb-4">
+          <div className="relative">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <Search size={20} className="text-gray-400" />
+            </div>
+            <input
+              type="text"
+              placeholder="Buscar colecciones..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+        </div>
+
+        <div className="rounded-md overflow-hidden">
+          <table className="min-w-full divide-y divide-gray-200">
+            <thead className="bg-gray-50">
+              <tr>
+                <th
+                  scope="col"
+                  className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                >
+                  <input
+                    type="checkbox"
+                    className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                    checked={
+                      selectedCollections.length ===
+                        filteredCollections.length &&
+                      filteredCollections.length > 0
+                    }
+                    onChange={() => {
+                      if (
+                        selectedCollections.length ===
+                        filteredCollections.length
+                      ) {
+                        setSelectedCollections([]);
+                      } else {
+                        setSelectedCollections(
+                          filteredCollections.map((c) => c.id)
+                        );
+                      }
+                    }}
+                  />
+                </th>
+                <th
+                  scope="col"
+                  className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                >
+                  Nombre
+                </th>
+                <th
+                  scope="col"
+                  className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                >
+                  Intención de búsqueda
+                </th>
+                <th
+                  scope="col"
+                  className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                >
+                  Estado
+                </th>
+              </tr>
+            </thead>
+            <tbody className="bg-white divide-y divide-gray-200">
+              {filteredCollections.map((collection) => (
+                <tr key={collection.id} className="hover:bg-gray-50">
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <input
+                      type="checkbox"
+                      className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                      checked={selectedCollections.includes(collection.id)}
+                      onChange={() => handleToggleCollection(collection.id)}
+                    />
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm font-medium text-gray-900">
+                      {collection.name}
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm text-gray-500">
+                      {collection.searchIntent}
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <span
+                      className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                        collection.status === "active"
+                          ? "bg-green-100 text-green-800"
+                          : "bg-yellow-100 text-yellow-800"
+                      }`}
+                    >
+                      {collection.status === "active" ? "Activa" : "Borrador"}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+
+              {filteredCollections.length === 0 && (
+                <tr>
+                  <td
+                    colSpan={4}
+                    className="px-6 py-8 text-center text-sm text-gray-500"
+                  >
+                    No se encontraron colecciones
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-4 text-sm text-gray-500">
+          {selectedCollections.length} colecciones seleccionadas
+        </div>
+      </div>
+
+      {/* <div className="px-6 flex gap-2 justify-end">
+        <Link
+          to="/seo/collections/events"
+          className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50"
+        >
+          Cancelar
+        </Link>
+        <button className="px-4 py-2 bg-indigo-600 rounded-lg text-sm font-medium text-white hover:bg-indigo-700 flex items-center cursor-pointer">
+          <Save size={16} className="mr-2" />
+          Guardar
+        </button>
+      </div> */}
+    </div>
+  );
+}
+
+export const Route = createFileRoute(
+  "/_seo/(collections)/seo/collections/event/$eventId"
+)({
+  component: CollectionEventPage,
+});

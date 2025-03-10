@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/_seo/seo/collections")({
+export const Route = createFileRoute("/_seo/(blogs)/seo/blogs")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  return <div>hello from collections</div>;
+  return <div>Hello "/_seo/(blogs)/seo/blogs"!</div>;
 }

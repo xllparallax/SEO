@@ -8,6 +8,8 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
+import { createFileRoute } from '@tanstack/react-router'
+
 // Import Routes
 
 import { Route as rootRoute } from './routes/__root'
@@ -21,7 +23,29 @@ import { Route as InvitationsAcceptIndexImport } from './routes/invitations/acce
 import { Route as SeoSeoIndexImport } from './routes/_seo/seo.index'
 import { Route as PricingPricingIndexImport } from './routes/_pricing/pricing.index'
 import { Route as AgentsAgentsIndexImport } from './routes/_agents/agents.index'
-import { Route as SeoSeoCollectionsImport } from './routes/_seo/seo.collections'
+import { Route as SeocollectionsCollectionsImport } from './routes/_seo/(collections)/_collections'
+import { Route as AgentsAgentsSettingsImport } from './routes/_agents/agents.settings'
+import { Route as AgentsAgentsReportsImport } from './routes/_agents/agents.reports'
+import { Route as AgentsAgentsMessagesImport } from './routes/_agents/agents.messages'
+import { Route as AgentsAgentsDashboardImport } from './routes/_agents/agents.dashboard'
+import { Route as AgentsAgentsAnalyticsImport } from './routes/_agents/agents.analytics'
+import { Route as SeoenrichedContentSeoEnrichedContentImport } from './routes/_seo/(enriched-content)/seo.enriched-content'
+import { Route as SeoblogsSeoBlogsImport } from './routes/_seo/(blogs)/seo.blogs'
+import { Route as SeorecipesSeoRecipesIndexImport } from './routes/_seo/(recipes)/seo.recipes.index'
+import { Route as SeoonPageSeoOnPageIndexImport } from './routes/_seo/(on-page)/seo.on-page.index'
+import { Route as SeorecipesSeoRecipesGenerateImport } from './routes/_seo/(recipes)/seo.recipes.generate'
+import { Route as SeocollectionsSeoCollectionsProgramImport } from './routes/_seo/(collections)/seo.collections.program'
+import { Route as SeocollectionsSeoCollectionsGenerateImport } from './routes/_seo/(collections)/seo.collections.generate'
+import { Route as SeocollectionsCollectionsSeoCollectionsIndexImport } from './routes/_seo/(collections)/_collections/seo.collections.index'
+import { Route as SeocollectionsSeoCollectionsEventsCreateImport } from './routes/_seo/(collections)/seo.collections.events.create'
+import { Route as SeocollectionsSeoCollectionsEventEventIdImport } from './routes/_seo/(collections)/seo.collections.event.$eventId'
+import { Route as SeocollectionsSeoCollectionsCollectionIdEditImport } from './routes/_seo/(collections)/seo.collections.$collectionId.edit'
+import { Route as SeocollectionsCollectionsSeoCollectionsBannersImport } from './routes/_seo/(collections)/_collections/seo.collections.banners'
+import { Route as SeocollectionsCollectionsSeoCollectionsEventsIndexImport } from './routes/_seo/(collections)/_collections/seo.collections.events.index'
+
+// Create Virtual Routes
+
+const SeocollectionsImport = createFileRoute('/_seo/(collections)')()
 
 // Create/Update Routes
 
@@ -58,6 +82,11 @@ const IndexRoute = IndexImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
+const SeocollectionsRoute = SeocollectionsImport.update({
+  id: '/(collections)',
+  getParentRoute: () => SeoRoute,
+} as any)
+
 const InvitationsAcceptIndexRoute = InvitationsAcceptIndexImport.update({
   id: '/invitations/accept/',
   path: '/invitations/accept/',
@@ -82,11 +111,128 @@ const AgentsAgentsIndexRoute = AgentsAgentsIndexImport.update({
   getParentRoute: () => AgentsRoute,
 } as any)
 
-const SeoSeoCollectionsRoute = SeoSeoCollectionsImport.update({
-  id: '/seo/collections',
-  path: '/seo/collections',
+const SeocollectionsCollectionsRoute = SeocollectionsCollectionsImport.update({
+  id: '/_collections',
+  getParentRoute: () => SeocollectionsRoute,
+} as any)
+
+const AgentsAgentsSettingsRoute = AgentsAgentsSettingsImport.update({
+  id: '/agents/settings',
+  path: '/agents/settings',
+  getParentRoute: () => AgentsRoute,
+} as any)
+
+const AgentsAgentsReportsRoute = AgentsAgentsReportsImport.update({
+  id: '/agents/reports',
+  path: '/agents/reports',
+  getParentRoute: () => AgentsRoute,
+} as any)
+
+const AgentsAgentsMessagesRoute = AgentsAgentsMessagesImport.update({
+  id: '/agents/messages',
+  path: '/agents/messages',
+  getParentRoute: () => AgentsRoute,
+} as any)
+
+const AgentsAgentsDashboardRoute = AgentsAgentsDashboardImport.update({
+  id: '/agents/dashboard',
+  path: '/agents/dashboard',
+  getParentRoute: () => AgentsRoute,
+} as any)
+
+const AgentsAgentsAnalyticsRoute = AgentsAgentsAnalyticsImport.update({
+  id: '/agents/analytics',
+  path: '/agents/analytics',
+  getParentRoute: () => AgentsRoute,
+} as any)
+
+const SeoenrichedContentSeoEnrichedContentRoute =
+  SeoenrichedContentSeoEnrichedContentImport.update({
+    id: '/(enriched-content)/seo/enriched-content',
+    path: '/seo/enriched-content',
+    getParentRoute: () => SeoRoute,
+  } as any)
+
+const SeoblogsSeoBlogsRoute = SeoblogsSeoBlogsImport.update({
+  id: '/(blogs)/seo/blogs',
+  path: '/seo/blogs',
   getParentRoute: () => SeoRoute,
 } as any)
+
+const SeorecipesSeoRecipesIndexRoute = SeorecipesSeoRecipesIndexImport.update({
+  id: '/(recipes)/seo/recipes/',
+  path: '/seo/recipes/',
+  getParentRoute: () => SeoRoute,
+} as any)
+
+const SeoonPageSeoOnPageIndexRoute = SeoonPageSeoOnPageIndexImport.update({
+  id: '/(on-page)/seo/on-page/',
+  path: '/seo/on-page/',
+  getParentRoute: () => SeoRoute,
+} as any)
+
+const SeorecipesSeoRecipesGenerateRoute =
+  SeorecipesSeoRecipesGenerateImport.update({
+    id: '/(recipes)/seo/recipes/generate',
+    path: '/seo/recipes/generate',
+    getParentRoute: () => SeoRoute,
+  } as any)
+
+const SeocollectionsSeoCollectionsProgramRoute =
+  SeocollectionsSeoCollectionsProgramImport.update({
+    id: '/seo/collections/program',
+    path: '/seo/collections/program',
+    getParentRoute: () => SeocollectionsRoute,
+  } as any)
+
+const SeocollectionsSeoCollectionsGenerateRoute =
+  SeocollectionsSeoCollectionsGenerateImport.update({
+    id: '/seo/collections/generate',
+    path: '/seo/collections/generate',
+    getParentRoute: () => SeocollectionsRoute,
+  } as any)
+
+const SeocollectionsCollectionsSeoCollectionsIndexRoute =
+  SeocollectionsCollectionsSeoCollectionsIndexImport.update({
+    id: '/seo/collections/',
+    path: '/seo/collections/',
+    getParentRoute: () => SeocollectionsCollectionsRoute,
+  } as any)
+
+const SeocollectionsSeoCollectionsEventsCreateRoute =
+  SeocollectionsSeoCollectionsEventsCreateImport.update({
+    id: '/seo/collections/events/create',
+    path: '/seo/collections/events/create',
+    getParentRoute: () => SeocollectionsRoute,
+  } as any)
+
+const SeocollectionsSeoCollectionsEventEventIdRoute =
+  SeocollectionsSeoCollectionsEventEventIdImport.update({
+    id: '/seo/collections/event/$eventId',
+    path: '/seo/collections/event/$eventId',
+    getParentRoute: () => SeocollectionsRoute,
+  } as any)
+
+const SeocollectionsSeoCollectionsCollectionIdEditRoute =
+  SeocollectionsSeoCollectionsCollectionIdEditImport.update({
+    id: '/seo/collections/$collectionId/edit',
+    path: '/seo/collections/$collectionId/edit',
+    getParentRoute: () => SeocollectionsRoute,
+  } as any)
+
+const SeocollectionsCollectionsSeoCollectionsBannersRoute =
+  SeocollectionsCollectionsSeoCollectionsBannersImport.update({
+    id: '/seo/collections/banners',
+    path: '/seo/collections/banners',
+    getParentRoute: () => SeocollectionsCollectionsRoute,
+  } as any)
+
+const SeocollectionsCollectionsSeoCollectionsEventsIndexRoute =
+  SeocollectionsCollectionsSeoCollectionsEventsIndexImport.update({
+    id: '/seo/collections/events/',
+    path: '/seo/collections/events/',
+    getParentRoute: () => SeocollectionsCollectionsRoute,
+  } as any)
 
 // Populate the FileRoutesByPath interface
 
@@ -134,12 +280,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginImport
       parentRoute: typeof rootRoute
     }
-    '/_seo/seo/collections': {
-      id: '/_seo/seo/collections'
-      path: '/seo/collections'
-      fullPath: '/seo/collections'
-      preLoaderRoute: typeof SeoSeoCollectionsImport
+    '/_agents/agents/analytics': {
+      id: '/_agents/agents/analytics'
+      path: '/agents/analytics'
+      fullPath: '/agents/analytics'
+      preLoaderRoute: typeof AgentsAgentsAnalyticsImport
+      parentRoute: typeof AgentsImport
+    }
+    '/_agents/agents/dashboard': {
+      id: '/_agents/agents/dashboard'
+      path: '/agents/dashboard'
+      fullPath: '/agents/dashboard'
+      preLoaderRoute: typeof AgentsAgentsDashboardImport
+      parentRoute: typeof AgentsImport
+    }
+    '/_agents/agents/messages': {
+      id: '/_agents/agents/messages'
+      path: '/agents/messages'
+      fullPath: '/agents/messages'
+      preLoaderRoute: typeof AgentsAgentsMessagesImport
+      parentRoute: typeof AgentsImport
+    }
+    '/_agents/agents/reports': {
+      id: '/_agents/agents/reports'
+      path: '/agents/reports'
+      fullPath: '/agents/reports'
+      preLoaderRoute: typeof AgentsAgentsReportsImport
+      parentRoute: typeof AgentsImport
+    }
+    '/_agents/agents/settings': {
+      id: '/_agents/agents/settings'
+      path: '/agents/settings'
+      fullPath: '/agents/settings'
+      preLoaderRoute: typeof AgentsAgentsSettingsImport
+      parentRoute: typeof AgentsImport
+    }
+    '/_seo/(collections)': {
+      id: '/_seo/(collections)'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof SeocollectionsImport
       parentRoute: typeof SeoImport
+    }
+    '/_seo/(collections)/_collections': {
+      id: '/_seo/(collections)/_collections'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof SeocollectionsCollectionsImport
+      parentRoute: typeof SeocollectionsRoute
     }
     '/_agents/agents/': {
       id: '/_agents/agents/'
@@ -169,16 +357,117 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InvitationsAcceptIndexImport
       parentRoute: typeof rootRoute
     }
+    '/_seo/(blogs)/seo/blogs': {
+      id: '/_seo/(blogs)/seo/blogs'
+      path: '/seo/blogs'
+      fullPath: '/seo/blogs'
+      preLoaderRoute: typeof SeoblogsSeoBlogsImport
+      parentRoute: typeof SeoImport
+    }
+    '/_seo/(enriched-content)/seo/enriched-content': {
+      id: '/_seo/(enriched-content)/seo/enriched-content'
+      path: '/seo/enriched-content'
+      fullPath: '/seo/enriched-content'
+      preLoaderRoute: typeof SeoenrichedContentSeoEnrichedContentImport
+      parentRoute: typeof SeoImport
+    }
+    '/_seo/(collections)/seo/collections/generate': {
+      id: '/_seo/(collections)/seo/collections/generate'
+      path: '/seo/collections/generate'
+      fullPath: '/seo/collections/generate'
+      preLoaderRoute: typeof SeocollectionsSeoCollectionsGenerateImport
+      parentRoute: typeof SeocollectionsImport
+    }
+    '/_seo/(collections)/seo/collections/program': {
+      id: '/_seo/(collections)/seo/collections/program'
+      path: '/seo/collections/program'
+      fullPath: '/seo/collections/program'
+      preLoaderRoute: typeof SeocollectionsSeoCollectionsProgramImport
+      parentRoute: typeof SeocollectionsImport
+    }
+    '/_seo/(recipes)/seo/recipes/generate': {
+      id: '/_seo/(recipes)/seo/recipes/generate'
+      path: '/seo/recipes/generate'
+      fullPath: '/seo/recipes/generate'
+      preLoaderRoute: typeof SeorecipesSeoRecipesGenerateImport
+      parentRoute: typeof SeoImport
+    }
+    '/_seo/(on-page)/seo/on-page/': {
+      id: '/_seo/(on-page)/seo/on-page/'
+      path: '/seo/on-page'
+      fullPath: '/seo/on-page'
+      preLoaderRoute: typeof SeoonPageSeoOnPageIndexImport
+      parentRoute: typeof SeoImport
+    }
+    '/_seo/(recipes)/seo/recipes/': {
+      id: '/_seo/(recipes)/seo/recipes/'
+      path: '/seo/recipes'
+      fullPath: '/seo/recipes'
+      preLoaderRoute: typeof SeorecipesSeoRecipesIndexImport
+      parentRoute: typeof SeoImport
+    }
+    '/_seo/(collections)/_collections/seo/collections/banners': {
+      id: '/_seo/(collections)/_collections/seo/collections/banners'
+      path: '/seo/collections/banners'
+      fullPath: '/seo/collections/banners'
+      preLoaderRoute: typeof SeocollectionsCollectionsSeoCollectionsBannersImport
+      parentRoute: typeof SeocollectionsCollectionsImport
+    }
+    '/_seo/(collections)/seo/collections/$collectionId/edit': {
+      id: '/_seo/(collections)/seo/collections/$collectionId/edit'
+      path: '/seo/collections/$collectionId/edit'
+      fullPath: '/seo/collections/$collectionId/edit'
+      preLoaderRoute: typeof SeocollectionsSeoCollectionsCollectionIdEditImport
+      parentRoute: typeof SeocollectionsImport
+    }
+    '/_seo/(collections)/seo/collections/event/$eventId': {
+      id: '/_seo/(collections)/seo/collections/event/$eventId'
+      path: '/seo/collections/event/$eventId'
+      fullPath: '/seo/collections/event/$eventId'
+      preLoaderRoute: typeof SeocollectionsSeoCollectionsEventEventIdImport
+      parentRoute: typeof SeocollectionsImport
+    }
+    '/_seo/(collections)/seo/collections/events/create': {
+      id: '/_seo/(collections)/seo/collections/events/create'
+      path: '/seo/collections/events/create'
+      fullPath: '/seo/collections/events/create'
+      preLoaderRoute: typeof SeocollectionsSeoCollectionsEventsCreateImport
+      parentRoute: typeof SeocollectionsImport
+    }
+    '/_seo/(collections)/_collections/seo/collections/': {
+      id: '/_seo/(collections)/_collections/seo/collections/'
+      path: '/seo/collections'
+      fullPath: '/seo/collections'
+      preLoaderRoute: typeof SeocollectionsCollectionsSeoCollectionsIndexImport
+      parentRoute: typeof SeocollectionsCollectionsImport
+    }
+    '/_seo/(collections)/_collections/seo/collections/events/': {
+      id: '/_seo/(collections)/_collections/seo/collections/events/'
+      path: '/seo/collections/events'
+      fullPath: '/seo/collections/events'
+      preLoaderRoute: typeof SeocollectionsCollectionsSeoCollectionsEventsIndexImport
+      parentRoute: typeof SeocollectionsCollectionsImport
+    }
   }
 }
 
 // Create and export the route tree
 
 interface AgentsRouteChildren {
+  AgentsAgentsAnalyticsRoute: typeof AgentsAgentsAnalyticsRoute
+  AgentsAgentsDashboardRoute: typeof AgentsAgentsDashboardRoute
+  AgentsAgentsMessagesRoute: typeof AgentsAgentsMessagesRoute
+  AgentsAgentsReportsRoute: typeof AgentsAgentsReportsRoute
+  AgentsAgentsSettingsRoute: typeof AgentsAgentsSettingsRoute
   AgentsAgentsIndexRoute: typeof AgentsAgentsIndexRoute
 }
 
 const AgentsRouteChildren: AgentsRouteChildren = {
+  AgentsAgentsAnalyticsRoute: AgentsAgentsAnalyticsRoute,
+  AgentsAgentsDashboardRoute: AgentsAgentsDashboardRoute,
+  AgentsAgentsMessagesRoute: AgentsAgentsMessagesRoute,
+  AgentsAgentsReportsRoute: AgentsAgentsReportsRoute,
+  AgentsAgentsSettingsRoute: AgentsAgentsSettingsRoute,
   AgentsAgentsIndexRoute: AgentsAgentsIndexRoute,
 }
 
@@ -196,40 +485,133 @@ const PricingRouteChildren: PricingRouteChildren = {
 const PricingRouteWithChildren =
   PricingRoute._addFileChildren(PricingRouteChildren)
 
+interface SeocollectionsCollectionsRouteChildren {
+  SeocollectionsCollectionsSeoCollectionsBannersRoute: typeof SeocollectionsCollectionsSeoCollectionsBannersRoute
+  SeocollectionsCollectionsSeoCollectionsIndexRoute: typeof SeocollectionsCollectionsSeoCollectionsIndexRoute
+  SeocollectionsCollectionsSeoCollectionsEventsIndexRoute: typeof SeocollectionsCollectionsSeoCollectionsEventsIndexRoute
+}
+
+const SeocollectionsCollectionsRouteChildren: SeocollectionsCollectionsRouteChildren =
+  {
+    SeocollectionsCollectionsSeoCollectionsBannersRoute:
+      SeocollectionsCollectionsSeoCollectionsBannersRoute,
+    SeocollectionsCollectionsSeoCollectionsIndexRoute:
+      SeocollectionsCollectionsSeoCollectionsIndexRoute,
+    SeocollectionsCollectionsSeoCollectionsEventsIndexRoute:
+      SeocollectionsCollectionsSeoCollectionsEventsIndexRoute,
+  }
+
+const SeocollectionsCollectionsRouteWithChildren =
+  SeocollectionsCollectionsRoute._addFileChildren(
+    SeocollectionsCollectionsRouteChildren,
+  )
+
+interface SeocollectionsRouteChildren {
+  SeocollectionsCollectionsRoute: typeof SeocollectionsCollectionsRouteWithChildren
+  SeocollectionsSeoCollectionsGenerateRoute: typeof SeocollectionsSeoCollectionsGenerateRoute
+  SeocollectionsSeoCollectionsProgramRoute: typeof SeocollectionsSeoCollectionsProgramRoute
+  SeocollectionsSeoCollectionsCollectionIdEditRoute: typeof SeocollectionsSeoCollectionsCollectionIdEditRoute
+  SeocollectionsSeoCollectionsEventEventIdRoute: typeof SeocollectionsSeoCollectionsEventEventIdRoute
+  SeocollectionsSeoCollectionsEventsCreateRoute: typeof SeocollectionsSeoCollectionsEventsCreateRoute
+}
+
+const SeocollectionsRouteChildren: SeocollectionsRouteChildren = {
+  SeocollectionsCollectionsRoute: SeocollectionsCollectionsRouteWithChildren,
+  SeocollectionsSeoCollectionsGenerateRoute:
+    SeocollectionsSeoCollectionsGenerateRoute,
+  SeocollectionsSeoCollectionsProgramRoute:
+    SeocollectionsSeoCollectionsProgramRoute,
+  SeocollectionsSeoCollectionsCollectionIdEditRoute:
+    SeocollectionsSeoCollectionsCollectionIdEditRoute,
+  SeocollectionsSeoCollectionsEventEventIdRoute:
+    SeocollectionsSeoCollectionsEventEventIdRoute,
+  SeocollectionsSeoCollectionsEventsCreateRoute:
+    SeocollectionsSeoCollectionsEventsCreateRoute,
+}
+
+const SeocollectionsRouteWithChildren = SeocollectionsRoute._addFileChildren(
+  SeocollectionsRouteChildren,
+)
+
 interface SeoRouteChildren {
-  SeoSeoCollectionsRoute: typeof SeoSeoCollectionsRoute
+  SeocollectionsRoute: typeof SeocollectionsRouteWithChildren
   SeoSeoIndexRoute: typeof SeoSeoIndexRoute
+  SeoblogsSeoBlogsRoute: typeof SeoblogsSeoBlogsRoute
+  SeoenrichedContentSeoEnrichedContentRoute: typeof SeoenrichedContentSeoEnrichedContentRoute
+  SeorecipesSeoRecipesGenerateRoute: typeof SeorecipesSeoRecipesGenerateRoute
+  SeoonPageSeoOnPageIndexRoute: typeof SeoonPageSeoOnPageIndexRoute
+  SeorecipesSeoRecipesIndexRoute: typeof SeorecipesSeoRecipesIndexRoute
 }
 
 const SeoRouteChildren: SeoRouteChildren = {
-  SeoSeoCollectionsRoute: SeoSeoCollectionsRoute,
+  SeocollectionsRoute: SeocollectionsRouteWithChildren,
   SeoSeoIndexRoute: SeoSeoIndexRoute,
+  SeoblogsSeoBlogsRoute: SeoblogsSeoBlogsRoute,
+  SeoenrichedContentSeoEnrichedContentRoute:
+    SeoenrichedContentSeoEnrichedContentRoute,
+  SeorecipesSeoRecipesGenerateRoute: SeorecipesSeoRecipesGenerateRoute,
+  SeoonPageSeoOnPageIndexRoute: SeoonPageSeoOnPageIndexRoute,
+  SeorecipesSeoRecipesIndexRoute: SeorecipesSeoRecipesIndexRoute,
 }
 
 const SeoRouteWithChildren = SeoRoute._addFileChildren(SeoRouteChildren)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof SeocollectionsCollectionsRouteWithChildren
   '': typeof SeoRouteWithChildren
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
-  '/seo/collections': typeof SeoSeoCollectionsRoute
+  '/agents/analytics': typeof AgentsAgentsAnalyticsRoute
+  '/agents/dashboard': typeof AgentsAgentsDashboardRoute
+  '/agents/messages': typeof AgentsAgentsMessagesRoute
+  '/agents/reports': typeof AgentsAgentsReportsRoute
+  '/agents/settings': typeof AgentsAgentsSettingsRoute
   '/agents': typeof AgentsAgentsIndexRoute
   '/pricing': typeof PricingPricingIndexRoute
   '/seo': typeof SeoSeoIndexRoute
   '/invitations/accept': typeof InvitationsAcceptIndexRoute
+  '/seo/blogs': typeof SeoblogsSeoBlogsRoute
+  '/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
+  '/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
+  '/seo/collections/program': typeof SeocollectionsSeoCollectionsProgramRoute
+  '/seo/recipes/generate': typeof SeorecipesSeoRecipesGenerateRoute
+  '/seo/on-page': typeof SeoonPageSeoOnPageIndexRoute
+  '/seo/recipes': typeof SeorecipesSeoRecipesIndexRoute
+  '/seo/collections/banners': typeof SeocollectionsCollectionsSeoCollectionsBannersRoute
+  '/seo/collections/$collectionId/edit': typeof SeocollectionsSeoCollectionsCollectionIdEditRoute
+  '/seo/collections/event/$eventId': typeof SeocollectionsSeoCollectionsEventEventIdRoute
+  '/seo/collections/events/create': typeof SeocollectionsSeoCollectionsEventsCreateRoute
+  '/seo/collections': typeof SeocollectionsCollectionsSeoCollectionsIndexRoute
+  '/seo/collections/events': typeof SeocollectionsCollectionsSeoCollectionsEventsIndexRoute
 }
 
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '': typeof SeoRouteWithChildren
+  '/': typeof SeocollectionsCollectionsRouteWithChildren
+  '': typeof PricingRouteWithChildren
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
-  '/seo/collections': typeof SeoSeoCollectionsRoute
+  '/agents/analytics': typeof AgentsAgentsAnalyticsRoute
+  '/agents/dashboard': typeof AgentsAgentsDashboardRoute
+  '/agents/messages': typeof AgentsAgentsMessagesRoute
+  '/agents/reports': typeof AgentsAgentsReportsRoute
+  '/agents/settings': typeof AgentsAgentsSettingsRoute
   '/agents': typeof AgentsAgentsIndexRoute
   '/pricing': typeof PricingPricingIndexRoute
   '/seo': typeof SeoSeoIndexRoute
   '/invitations/accept': typeof InvitationsAcceptIndexRoute
+  '/seo/blogs': typeof SeoblogsSeoBlogsRoute
+  '/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
+  '/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
+  '/seo/collections/program': typeof SeocollectionsSeoCollectionsProgramRoute
+  '/seo/recipes/generate': typeof SeorecipesSeoRecipesGenerateRoute
+  '/seo/on-page': typeof SeoonPageSeoOnPageIndexRoute
+  '/seo/recipes': typeof SeorecipesSeoRecipesIndexRoute
+  '/seo/collections/banners': typeof SeocollectionsCollectionsSeoCollectionsBannersRoute
+  '/seo/collections/$collectionId/edit': typeof SeocollectionsSeoCollectionsCollectionIdEditRoute
+  '/seo/collections/event/$eventId': typeof SeocollectionsSeoCollectionsEventEventIdRoute
+  '/seo/collections/events/create': typeof SeocollectionsSeoCollectionsEventsCreateRoute
+  '/seo/collections': typeof SeocollectionsCollectionsSeoCollectionsIndexRoute
+  '/seo/collections/events': typeof SeocollectionsCollectionsSeoCollectionsEventsIndexRoute
 }
 
 export interface FileRoutesById {
@@ -240,11 +622,30 @@ export interface FileRoutesById {
   '/_seo': typeof SeoRouteWithChildren
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
-  '/_seo/seo/collections': typeof SeoSeoCollectionsRoute
+  '/_agents/agents/analytics': typeof AgentsAgentsAnalyticsRoute
+  '/_agents/agents/dashboard': typeof AgentsAgentsDashboardRoute
+  '/_agents/agents/messages': typeof AgentsAgentsMessagesRoute
+  '/_agents/agents/reports': typeof AgentsAgentsReportsRoute
+  '/_agents/agents/settings': typeof AgentsAgentsSettingsRoute
+  '/_seo/(collections)': typeof SeocollectionsRouteWithChildren
+  '/_seo/(collections)/_collections': typeof SeocollectionsCollectionsRouteWithChildren
   '/_agents/agents/': typeof AgentsAgentsIndexRoute
   '/_pricing/pricing/': typeof PricingPricingIndexRoute
   '/_seo/seo/': typeof SeoSeoIndexRoute
   '/invitations/accept/': typeof InvitationsAcceptIndexRoute
+  '/_seo/(blogs)/seo/blogs': typeof SeoblogsSeoBlogsRoute
+  '/_seo/(enriched-content)/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
+  '/_seo/(collections)/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
+  '/_seo/(collections)/seo/collections/program': typeof SeocollectionsSeoCollectionsProgramRoute
+  '/_seo/(recipes)/seo/recipes/generate': typeof SeorecipesSeoRecipesGenerateRoute
+  '/_seo/(on-page)/seo/on-page/': typeof SeoonPageSeoOnPageIndexRoute
+  '/_seo/(recipes)/seo/recipes/': typeof SeorecipesSeoRecipesIndexRoute
+  '/_seo/(collections)/_collections/seo/collections/banners': typeof SeocollectionsCollectionsSeoCollectionsBannersRoute
+  '/_seo/(collections)/seo/collections/$collectionId/edit': typeof SeocollectionsSeoCollectionsCollectionIdEditRoute
+  '/_seo/(collections)/seo/collections/event/$eventId': typeof SeocollectionsSeoCollectionsEventEventIdRoute
+  '/_seo/(collections)/seo/collections/events/create': typeof SeocollectionsSeoCollectionsEventsCreateRoute
+  '/_seo/(collections)/_collections/seo/collections/': typeof SeocollectionsCollectionsSeoCollectionsIndexRoute
+  '/_seo/(collections)/_collections/seo/collections/events/': typeof SeocollectionsCollectionsSeoCollectionsEventsIndexRoute
 }
 
 export interface FileRouteTypes {
@@ -254,22 +655,56 @@ export interface FileRouteTypes {
     | ''
     | '/about'
     | '/login'
-    | '/seo/collections'
+    | '/agents/analytics'
+    | '/agents/dashboard'
+    | '/agents/messages'
+    | '/agents/reports'
+    | '/agents/settings'
     | '/agents'
     | '/pricing'
     | '/seo'
     | '/invitations/accept'
+    | '/seo/blogs'
+    | '/seo/enriched-content'
+    | '/seo/collections/generate'
+    | '/seo/collections/program'
+    | '/seo/recipes/generate'
+    | '/seo/on-page'
+    | '/seo/recipes'
+    | '/seo/collections/banners'
+    | '/seo/collections/$collectionId/edit'
+    | '/seo/collections/event/$eventId'
+    | '/seo/collections/events/create'
+    | '/seo/collections'
+    | '/seo/collections/events'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | ''
     | '/about'
     | '/login'
-    | '/seo/collections'
+    | '/agents/analytics'
+    | '/agents/dashboard'
+    | '/agents/messages'
+    | '/agents/reports'
+    | '/agents/settings'
     | '/agents'
     | '/pricing'
     | '/seo'
     | '/invitations/accept'
+    | '/seo/blogs'
+    | '/seo/enriched-content'
+    | '/seo/collections/generate'
+    | '/seo/collections/program'
+    | '/seo/recipes/generate'
+    | '/seo/on-page'
+    | '/seo/recipes'
+    | '/seo/collections/banners'
+    | '/seo/collections/$collectionId/edit'
+    | '/seo/collections/event/$eventId'
+    | '/seo/collections/events/create'
+    | '/seo/collections'
+    | '/seo/collections/events'
   id:
     | '__root__'
     | '/'
@@ -278,11 +713,30 @@ export interface FileRouteTypes {
     | '/_seo'
     | '/about'
     | '/login'
-    | '/_seo/seo/collections'
+    | '/_agents/agents/analytics'
+    | '/_agents/agents/dashboard'
+    | '/_agents/agents/messages'
+    | '/_agents/agents/reports'
+    | '/_agents/agents/settings'
+    | '/_seo/(collections)'
+    | '/_seo/(collections)/_collections'
     | '/_agents/agents/'
     | '/_pricing/pricing/'
     | '/_seo/seo/'
     | '/invitations/accept/'
+    | '/_seo/(blogs)/seo/blogs'
+    | '/_seo/(enriched-content)/seo/enriched-content'
+    | '/_seo/(collections)/seo/collections/generate'
+    | '/_seo/(collections)/seo/collections/program'
+    | '/_seo/(recipes)/seo/recipes/generate'
+    | '/_seo/(on-page)/seo/on-page/'
+    | '/_seo/(recipes)/seo/recipes/'
+    | '/_seo/(collections)/_collections/seo/collections/banners'
+    | '/_seo/(collections)/seo/collections/$collectionId/edit'
+    | '/_seo/(collections)/seo/collections/event/$eventId'
+    | '/_seo/(collections)/seo/collections/events/create'
+    | '/_seo/(collections)/_collections/seo/collections/'
+    | '/_seo/(collections)/_collections/seo/collections/events/'
   fileRoutesById: FileRoutesById
 }
 
@@ -331,6 +785,11 @@ export const routeTree = rootRoute
     "/_agents": {
       "filePath": "_agents.tsx",
       "children": [
+        "/_agents/agents/analytics",
+        "/_agents/agents/dashboard",
+        "/_agents/agents/messages",
+        "/_agents/agents/reports",
+        "/_agents/agents/settings",
         "/_agents/agents/"
       ]
     },
@@ -343,8 +802,13 @@ export const routeTree = rootRoute
     "/_seo": {
       "filePath": "_seo.tsx",
       "children": [
-        "/_seo/seo/collections",
-        "/_seo/seo/"
+        "/_seo/(collections)",
+        "/_seo/seo/",
+        "/_seo/(blogs)/seo/blogs",
+        "/_seo/(enriched-content)/seo/enriched-content",
+        "/_seo/(recipes)/seo/recipes/generate",
+        "/_seo/(on-page)/seo/on-page/",
+        "/_seo/(recipes)/seo/recipes/"
       ]
     },
     "/about": {
@@ -353,9 +817,46 @@ export const routeTree = rootRoute
     "/login": {
       "filePath": "login.tsx"
     },
-    "/_seo/seo/collections": {
-      "filePath": "_seo/seo.collections.tsx",
-      "parent": "/_seo"
+    "/_agents/agents/analytics": {
+      "filePath": "_agents/agents.analytics.tsx",
+      "parent": "/_agents"
+    },
+    "/_agents/agents/dashboard": {
+      "filePath": "_agents/agents.dashboard.tsx",
+      "parent": "/_agents"
+    },
+    "/_agents/agents/messages": {
+      "filePath": "_agents/agents.messages.tsx",
+      "parent": "/_agents"
+    },
+    "/_agents/agents/reports": {
+      "filePath": "_agents/agents.reports.tsx",
+      "parent": "/_agents"
+    },
+    "/_agents/agents/settings": {
+      "filePath": "_agents/agents.settings.tsx",
+      "parent": "/_agents"
+    },
+    "/_seo/(collections)": {
+      "filePath": "_seo/(collections)",
+      "parent": "/_seo",
+      "children": [
+        "/_seo/(collections)/_collections",
+        "/_seo/(collections)/seo/collections/generate",
+        "/_seo/(collections)/seo/collections/program",
+        "/_seo/(collections)/seo/collections/$collectionId/edit",
+        "/_seo/(collections)/seo/collections/event/$eventId",
+        "/_seo/(collections)/seo/collections/events/create"
+      ]
+    },
+    "/_seo/(collections)/_collections": {
+      "filePath": "_seo/(collections)/_collections.tsx",
+      "parent": "/_seo/(collections)",
+      "children": [
+        "/_seo/(collections)/_collections/seo/collections/banners",
+        "/_seo/(collections)/_collections/seo/collections/",
+        "/_seo/(collections)/_collections/seo/collections/events/"
+      ]
     },
     "/_agents/agents/": {
       "filePath": "_agents/agents.index.tsx",
@@ -371,6 +872,58 @@ export const routeTree = rootRoute
     },
     "/invitations/accept/": {
       "filePath": "invitations/accept/index.tsx"
+    },
+    "/_seo/(blogs)/seo/blogs": {
+      "filePath": "_seo/(blogs)/seo.blogs.tsx",
+      "parent": "/_seo"
+    },
+    "/_seo/(enriched-content)/seo/enriched-content": {
+      "filePath": "_seo/(enriched-content)/seo.enriched-content.tsx",
+      "parent": "/_seo"
+    },
+    "/_seo/(collections)/seo/collections/generate": {
+      "filePath": "_seo/(collections)/seo.collections.generate.tsx",
+      "parent": "/_seo/(collections)"
+    },
+    "/_seo/(collections)/seo/collections/program": {
+      "filePath": "_seo/(collections)/seo.collections.program.tsx",
+      "parent": "/_seo/(collections)"
+    },
+    "/_seo/(recipes)/seo/recipes/generate": {
+      "filePath": "_seo/(recipes)/seo.recipes.generate.tsx",
+      "parent": "/_seo"
+    },
+    "/_seo/(on-page)/seo/on-page/": {
+      "filePath": "_seo/(on-page)/seo.on-page.index.tsx",
+      "parent": "/_seo"
+    },
+    "/_seo/(recipes)/seo/recipes/": {
+      "filePath": "_seo/(recipes)/seo.recipes.index.tsx",
+      "parent": "/_seo"
+    },
+    "/_seo/(collections)/_collections/seo/collections/banners": {
+      "filePath": "_seo/(collections)/_collections/seo.collections.banners.tsx",
+      "parent": "/_seo/(collections)/_collections"
+    },
+    "/_seo/(collections)/seo/collections/$collectionId/edit": {
+      "filePath": "_seo/(collections)/seo.collections.$collectionId.edit.tsx",
+      "parent": "/_seo/(collections)"
+    },
+    "/_seo/(collections)/seo/collections/event/$eventId": {
+      "filePath": "_seo/(collections)/seo.collections.event.$eventId.tsx",
+      "parent": "/_seo/(collections)"
+    },
+    "/_seo/(collections)/seo/collections/events/create": {
+      "filePath": "_seo/(collections)/seo.collections.events.create.tsx",
+      "parent": "/_seo/(collections)"
+    },
+    "/_seo/(collections)/_collections/seo/collections/": {
+      "filePath": "_seo/(collections)/_collections/seo.collections.index.tsx",
+      "parent": "/_seo/(collections)/_collections"
+    },
+    "/_seo/(collections)/_collections/seo/collections/events/": {
+      "filePath": "_seo/(collections)/_collections/seo.collections.events.index.tsx",
+      "parent": "/_seo/(collections)/_collections"
     }
   }
 }

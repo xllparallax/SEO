@@ -1,142 +1,212 @@
-import { Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
-import { MdMenu, MdClose } from "react-icons/md";
+import React from "react"
+
+import { Link, useNavigate, useLocation } from "@tanstack/react-router"
+import { useState } from "react"
+import { MdMenu, MdClose, MdLogout } from "react-icons/md"
 
 export interface NavItem {
-  path: string;
-  label: string;
-  icon: React.ReactNode;
+  path: string
+  label: string
+  icon: React.ReactNode
+  to?: string
 }
 
 interface OrganizationInfo {
-  name: string;
-  description?: string;
-  logoUrl?: string;
+  name: string
+  description?: string
+  logoUrl?: string
 }
 
 interface SidebarProps {
-  navItems: NavItem[];
-  organization: OrganizationInfo;
+  navItems: NavItem[]
+  organization: OrganizationInfo
   user?: {
-    name: string;
-    role: string;
-    avatarUrl?: string;
-  };
+    name: string
+    role: string
+    avatarUrl?: string
+  }
+  onLogout?: () => void
 }
 
-export function Sidebar({ navItems, organization, user }: SidebarProps) {
-  const [isOpen, setIsOpen] = useState(false);
+
+
+export function Sidebar({ navItems, organization, user, onLogout }: SidebarProps) {
+  const [isOpen, setIsOpen] = useState(false)
+  const [collapsed, setCollapsed] = useState(false)
 
   return (
     <>
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="lg:hidden fixed top-4 left-4 z-50 text-white p-2 rounded-md bg-[#222730]"
-      >
-        {isOpen ? (
-          <MdClose className="w-6 h-6" />
-        ) : (
-          <MdMenu className="w-6 h-6" />
-        )}
-      </button>
+      {/* Botón hamburguesa en móviles */}
+      {!isOpen && (
+        <button
+          onClick={() => setIsOpen(true)}
+          className="lg:hidden fixed top-4 left-4 z-50 bg-white p-2 rounded-md shadow-md"
+        >
+          <MdMenu className="w-5 h-5" />
+        </button>
+      )}
 
-      {/* Sidebar en escritorio */}
-      <aside className="hidden lg:block left-0 w-64 h-screen bg-gray-900 text-white p-6">
-        <SidebarContent
-          navItems={navItems}
-          organization={organization}
-          user={user}
-        />
-      </aside>
-
+      {/* Overlay en móvil (para cerrar el sidebar) */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
+          className="fixed inset-0 z-40 lg:hidden bg-black/30"
           onClick={() => setIsOpen(false)}
         />
       )}
 
+      {/* Sidebar en escritorio con colapsado */}
       <aside
-        className={`fixed top-0 left-0 w-64 h-screen bg-gray-900 text-white p-6 z-50 transform transition-transform ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
-        } lg:hidden`}
+        className={`hidden lg:flex flex-col h-screen bg-white border-r border-gray-200 transition-all duration-300 ${
+          collapsed ? "w-16" : "w-60"
+        }`}
       >
         <SidebarContent
           navItems={navItems}
           organization={organization}
           user={user}
+          collapsed={collapsed}
+          setCollapsed={setCollapsed}
+          onLogout={onLogout}
+          isOpen={isOpen}  // Pasamos el estado
+          setIsOpen={setIsOpen} // Pasamos la función de cambio de estado
+        />
+      </aside>
+
+      {/* Sidebar en móvil */}
+      <aside
+        className={`fixed top-0 left-0 w-60 h-screen bg-white border-r border-gray-200 shadow-md z-50 transition-transform duration-300 
+            ${isOpen ? "translate-x-0" : "-translate-x-full"} lg:hidden`}
+      >
+        <SidebarContent
+          navItems={navItems}
+          organization={organization}
+          user={user}
+          setCollapsed={() => {}}
+          onLogout={onLogout}
+          isOpen={isOpen}  
+          setIsOpen={setIsOpen}
         />
       </aside>
     </>
-  );
+  )
 }
 
-function SidebarContent({ navItems, organization, user }: SidebarProps) {
-  const navigate = useNavigate();
 
-  const goToHome = () => {
-    navigate({ to: "/" });
-  };
+function SidebarContent({
+  navItems,
+  organization,
+  user,
+  collapsed = false,
+  setCollapsed,
+  onLogout,
+  isOpen,
+  setIsOpen, // Recibe setIsOpen
+}: SidebarProps & {
+  collapsed?: boolean
+  setCollapsed: React.Dispatch<React.SetStateAction<boolean>>
+  onLogout?: () => void
+  isOpen: boolean
+  setIsOpen: React.Dispatch<React.SetStateAction<boolean>> // Definimos setIsOpen
+}) {
+  const navigate = useNavigate()
+  
+  const handleLogout = () => {
+    if (onLogout) {
+      onLogout()
+    } else {
+      console.log("Logout clicked")
+    }
+  }
 
   return (
-    <>
-      <button
-        className="flex items-center gap-2 mb-8 cursor-pointer"
-        type="button"
-        onClick={goToHome}
-      >
-        {organization.logoUrl ? (
-          <img
-            src={organization.logoUrl}
-            alt={organization.name}
-            className="w-8 h-8 rounded-lg"
-          />
-        ) : (
-          <div className="w-8 h-8 bg-gradient-to-r from-teal-400 to-teal-600 rounded-lg" />
+    <div className="flex flex-col h-full">
+      <div className="flex items-center justify-between p-3 border-b border-gray-200">
+        {!collapsed && (
+          <button className="flex items-center gap-2" onClick={() => navigate({ to: "/agents/dashboard" })}>
+            {organization.logoUrl ? (
+              <img
+                src={organization.logoUrl || "/placeholder.svg"}
+                alt={organization.name}
+                className="w-7 h-7 rounded-lg"
+              />
+            ) : (
+              <div className="w-7 h-7 bg-gradient-to-br from-teal-400 to-teal-600 rounded-lg" />
+            )}
+            <span className="text-base font-semibold text-gray-700">{organization.name}</span>
+          </button>
         )}
-        <div>
-          <h1 className="text-xl font-bold">{organization.name}</h1>
-          {organization.description && (
-            <p className="text-xs text-gray-400">{organization.description}</p>
-          )}
-        </div>
-      </button>
 
-      <nav className="space-y-2">
+        {/* Mostrar MdClose en celulares y MdMenu en escritorio */}
+        <button
+          onClick={() => {
+            if (window.innerWidth < 1024) {
+              setIsOpen(false); // Cierra el menú en móviles
+            } else {
+              setCollapsed(!collapsed); // Colapsa en escritorio
+            }
+          }}
+          className="p-1.5 rounded-md hover:bg-gray-100"
+        >
+          {window.innerWidth < 1024 ? <MdClose size={18} /> : <MdMenu size={18} />}
+        </button>
+      </div>
+
+      {/* Ítems de navegación */}
+      <nav className="mt-3 px-2 space-y-0.5 flex-1">
         {navItems.map((item) => (
-          <Link
-            key={item.path}
-            to={item.path}
-            className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
-              location.pathname === item.path
-                ? "bg-gray-800 text-white"
-                : "text-gray-400 hover:bg-gray-800 hover:text-white"
-            }`}
-          >
-            {item.icon}
-            <span>{item.label}</span>
-          </Link>
+          <NavLink key={item.path} to={item.path} icon={item.icon} label={item.label} collapsed={collapsed} />
         ))}
       </nav>
 
-      {user && (
-        <div className="absolute bottom-8 left-6 right-6">
-          <div className="flex items-center gap-3 px-4 py-3">
+      {/* Usuario en la parte inferior */}
+      <div className="border-t border-gray-200 mt-auto">
+        {user && (
+          <div className="flex items-center gap-2 px-3 py-2">
             <img
-              src={
-                user.avatarUrl ||
-                "https://v0.dev/placeholder.svg?height=40&width=40"
-              }
+              src={user.avatarUrl || "https://v0.dev/placeholder.svg?height=32&width=32"}
               alt="Profile"
-              className="w-10 h-10 rounded-lg"
+              className="w-8 h-8 rounded-lg"
             />
-            <div>
-              <p className="font-medium">{user.name}</p>
-              <p className="text-sm text-gray-400">{user.role}</p>
-            </div>
+            {!collapsed && (
+              <div className="flex-1 min-w-0">
+                <p className="font-medium text-sm truncate">{user.name}</p>
+                <p className="text-xs text-gray-400 truncate">{user.role}</p>
+              </div>
+            )}
+            {!collapsed && (
+              <button
+                onClick={handleLogout}
+                className="p-1.5 rounded-md text-gray-400 hover:bg-gray-100 hover:text-red-500"
+                title="Cerrar sesión"
+              >
+                <MdLogout size={18} />
+              </button>
+            )}
           </div>
-        </div>
-      )}
-    </>
-  );
+        )}
+      </div>
+    </div>
+  )
 }
+
+function NavLink({
+  to,
+  icon,
+  label,
+  collapsed,
+}: { to: string; icon: React.ReactNode; label: string; collapsed: boolean }) {
+  const location = useLocation()
+  const isActive = location.pathname === to
+
+  return (
+    <Link
+      to={to}
+      className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${isActive ? "bg-indigo-50 text-indigo-700" : "text-gray-400 hover:bg-gray-100 hover:text-indigo-700"
+        }`}
+    >
+      {React.isValidElement(icon) ? React.cloneElement(icon as React.ReactElement, { size: 18 }) : icon}
+      {!collapsed && <span className="text-sm">{label}</span>}
+    </Link>
+  )
+}
+

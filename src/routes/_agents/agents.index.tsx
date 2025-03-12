@@ -1,9 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Navigate } from '@tanstack/react-router'
 
-export const Route = createFileRoute("/_agents/agents/")({
-  component: RouteComponent,
-});
+// Ruta de índice que redirige al dashboard
+export const Route = createFileRoute('/_agents/agents/')({
+  component: IndexRouteComponent,
+})
 
-function RouteComponent() {
-  return <div>Hello "/_authenticated/agents/"!</div>;
+function IndexRouteComponent() {
+  return <Navigate to="/agents/dashboard" />
 }

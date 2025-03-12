@@ -1,95 +1,78 @@
 import { useState } from "react";
-import { ArrowLeft, Edit, BarChart2, Users, Clock } from "lucide-react";
+import {
+  ArrowLeft,
+  BarChart2,
+  Users,
+  Clock,
+  CheckCircle,
+  Globe,
+} from "lucide-react";
 import {
   createFileRoute,
-  useNavigate,
+  useLoaderData,
   useRouter,
 } from "@tanstack/react-router";
-import {
-  Content,
-  FAQSection,
-  MetricsCard,
-} from "../../../components/collections";
+import { SEOFields, MetricsCard } from "../../../components/collections";
+import { Button } from "../../../components/button";
 
-const mockCollections = [
-  {
-    id: "1",
-    name: "Televisores LG",
-    searchIntent: "televisores lg",
-    status: "active",
-    views: 1245,
-    indexedPages: 18,
-    totalPages: 24,
-  },
-  {
-    id: "2",
-    name: "Laptops Gaming",
-    searchIntent: "laptops gaming",
-    status: "active",
-    views: 2356,
-    indexedPages: 32,
-    totalPages: 36,
-  },
-  {
-    id: "3",
-    name: "Smartphones Samsung",
-    searchIntent: "smartphones samsung",
-    status: "active",
-    views: 3421,
-    indexedPages: 28,
-    totalPages: 30,
-  },
-  {
-    id: "4",
-    name: "Auriculares Inalámbricos",
-    searchIntent: "auriculares inalambricos",
-    status: "draft",
-    views: 0,
-    indexedPages: 0,
-    totalPages: 18,
-  },
-  {
-    id: "5",
-    name: "Cámaras Digitales",
-    searchIntent: "camaras digitales",
-    status: "active",
-    views: 876,
-    indexedPages: 12,
-    totalPages: 15,
-  },
-  {
-    id: "6",
-    name: "Tablets Apple",
-    searchIntent: "tablets apple",
-    status: "active",
-    views: 1532,
-    indexedPages: 8,
-    totalPages: 10,
-  },
-];
+function formatDate(fechaISO: string) {
+  const fecha = new Date(fechaISO);
 
-// const faqs = [
-//   {
-//     question: `¿Cuáles son los mejores ${collection.searchIntent} en 2025?`,
-//     answer: `Los mejores ${collection.searchIntent} en 2025 incluyen modelos con tecnología OLED, resolución 8K y funciones de inteligencia artificial avanzadas. Las marcas líderes ofrecen opciones con excelente calidad de imagen y sonido.`,
-//   },
-//   {
-//     question: `¿Qué características debo buscar al comprar ${collection.searchIntent}?`,
-//     answer: `Al comprar ${collection.searchIntent}, es importante considerar la resolución de pantalla, tecnología de panel, tasa de refresco, conectividad, sistema operativo y funciones inteligentes. También debes evaluar el tamaño adecuado para tu espacio.`,
-//   },
-//   {
-//     question: `¿Cuál es el precio promedio de ${collection.searchIntent}?`,
-//     answer: `El precio promedio de ${collection.searchIntent} varía según el tamaño y las características. Los modelos básicos comienzan alrededor de $500, mientras que los premium con tecnología avanzada pueden costar entre $1,500 y $3,000 o más.`,
-//   },
-// ];
+  return fecha.toLocaleDateString("es-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+type Category = {
+  id: string;
+  name: string;
+  subcategories: Category[];
+};
+
+const flattenCategories = (categories: Category[]): string[] => {
+  const result: string[] = [];
+
+  const traverse = (cats: Category[]) => {
+    cats?.forEach((cat) => {
+      result?.push(cat.name);
+      if (cat.subcategories.length > 0) {
+        traverse(cat.subcategories);
+      }
+    });
+  };
+
+  traverse(categories);
+
+  return result;
+};
+
+function CategoryTags({ categories }: { categories: Category[] }) {
+  const tags = flattenCategories(categories);
+
+  return (
+    <div className="flex flex-wrap gap-1">
+      {tags?.map((tag) => (
+        <span
+          key={tag}
+          className="px-2 py-1 bg-gray-200 rounded-full text-xs cursor-pointer hover:bg-gray-300"
+        >
+          {tag}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export function CollectionDetailsPage() {
   const [activeTab, setActiveTab] = useState<"overview" | "analytics">(
     "overview"
   );
   const router = useRouter();
-
-  const collection = mockCollections.find((c) => c.id === "1");
+  const { collection } = useLoaderData({
+    from: "/_seo/(collections)/seo/collections/$collectionId/edit",
+  });
 
   const goBack = () => router.history.back();
 
@@ -190,17 +173,30 @@ export function CollectionDetailsPage() {
                           Estado
                         </dt>
                         <dd className="mt-1 text-sm text-gray-900">
-                          <span
-                            className={`px-2 py-1 text-xs rounded-full ${
-                              collection.status === "active"
-                                ? "bg-green-100 text-green-800"
-                                : "bg-yellow-100 text-yellow-800"
-                            }`}
-                          >
-                            {collection.status === "active"
-                              ? "Activa"
-                              : "Borrador"}
-                          </span>
+                          <Button className="cursor-pointer p-0">
+                            <span
+                              className={`px-2 inline-flex gap-2 text-xs leading-5 items-center font-semibold rounded-full ${
+                                collection.statu === "published"
+                                  ? "bg-green-100 text-green-800"
+                                  : collection.status === "pending"
+                                    ? "bg-yellow-100 text-yellow-800"
+                                    : "bg-[#4285F4] text-[#FFFFFF]"
+                              }`}
+                            >
+                              {collection.statu === "published" ? (
+                                <CheckCircle className="w-3.5 h-3.5" />
+                              ) : collection.statu === "pending" ? (
+                                <Clock className="w-3.5 h-3.5" />
+                              ) : (
+                                <Globe className="w-3.5 h-3.5" />
+                              )}
+                              {collection.statu === "published"
+                                ? "Publicada"
+                                : collection.statu === "pending"
+                                  ? "Pendiente"
+                                  : "Indexada"}
+                            </span>
+                          </Button>
                         </dd>
                       </div>
                       <div>
@@ -208,7 +204,7 @@ export function CollectionDetailsPage() {
                           Fecha de creación
                         </dt>
                         <dd className="mt-1 text-sm text-gray-900">
-                          15 de mayo, 2025
+                          {collection.createdAt}
                         </dd>
                       </div>
                       <div>
@@ -216,7 +212,7 @@ export function CollectionDetailsPage() {
                           Última actualización
                         </dt>
                         <dd className="mt-1 text-sm text-gray-900">
-                          2 de junio, 2025
+                          {collection.updatedAt}
                         </dd>
                       </div>
                       <div>
@@ -229,28 +225,16 @@ export function CollectionDetailsPage() {
                             className="text-indigo-600 hover:underline"
                           >
                             /colecciones/
-                            {collection.searchIntent
-                              .toLowerCase()
-                              .replace(/\s+/g, "-")}
+                            {collection.url}
                           </a>
                         </dd>
                       </div>
                       <div>
                         <dt className="text-sm font-medium text-gray-500">
-                          Categorías
+                          Categor
                         </dt>
                         <dd className="mt-1 text-sm text-gray-900">
-                          <div className="flex flex-wrap gap-1">
-                            <span className="px-2 py-1 bg-gray-200 rounded-full text-xs cursor-pointer hover:bg-gray-300">
-                              Electrónicos
-                            </span>
-                            <span className="px-2 py-1 bg-gray-200 rounded-full text-xs cursor-pointer hover:bg-gray-300">
-                              Televisores
-                            </span>
-                            <span className="px-2 py-1 bg-gray-200 rounded-full text-xs cursor-pointer hover:bg-gray-300">
-                              Smart TV
-                            </span>
-                          </div>
+                          <CategoryTags categories={collection.categories} />
                         </dd>
                       </div>
                       <div>
@@ -271,20 +255,20 @@ export function CollectionDetailsPage() {
                           </div>
                         </dd>
                       </div>
-                      <div>
+                      {/* <div>
                         <dt className="text-sm font-medium text-gray-500">
                           Productos
                         </dt>
                         <dd className="mt-1 text-sm text-gray-900">
                           12 productos
                         </dd>
-                      </div>
+                      </div> */}
                     </dl>
                   </div>
                 </div>
               </div>
 
-              <Content />
+              <SEOFields collection={collection} />
             </div>
           )}
 
@@ -345,4 +329,22 @@ export const Route = createFileRoute(
   "/_seo/(collections)/seo/collections/$collectionId/edit"
 )({
   component: CollectionDetailsPage,
+  loader: async ({ params }) => {
+    const collectionId = params.collectionId;
+    const response = await fetch(
+      `http://localhost:3000/collections/single/${collectionId}`
+    );
+
+    if (!response.ok) throw Error();
+
+    const data = await response.json();
+
+    return {
+      collection: {
+        ...data,
+        createdAt: formatDate(data.createdAt),
+        updatedAt: formatDate(data.updatedAt),
+      },
+    };
+  },
 });

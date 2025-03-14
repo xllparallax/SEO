@@ -2,6 +2,8 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 
 import { useState } from "react";
 import { ArrowLeft, Hash, Plus, Save, Search, X } from "lucide-react";
+import { InputText } from "../../../components/ui/input";
+import { KeywordInput } from "../../../components/ui/keyword";
 
 export const mockCollections = [
   {
@@ -125,81 +127,30 @@ function CreateEventPage() {
           <div className="bg-white rounded-lg p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-gray-700 mb-1"
-                >
-                  URL
-                </label>
-                <input
+                <InputText
+                  label="URL"
                   type="text"
                   id="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-                  placeholder="Ej. black-friday-2025"
                 />
               </div>
-
               <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-gray-700 mb-1"
-                >
-                  Nombre del evento
-                </label>
-                <input
+                <InputText
+                  label="Nombre del evento"
                   type="text"
                   id="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-                  placeholder="Ej. Black Friday 2025"
                 />
               </div>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Keywords
-                </label>
-                <div className="space-y-3">
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={customMetaKeyword}
-                      onChange={(e) => setCustomMetaKeyword(e.target.value)}
-                      onKeyDown={(e) =>
-                        e.key === "Enter" && handleAddKeyword("meta")
-                      }
-                      placeholder="Agregar meta keyword"
-                      className="flex-1 px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-indigo-500/20"
-                    />
-                    <button
-                      onClick={() => handleAddKeyword("meta")}
-                      className="px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 cursor-pointer"
-                    >
-                      <Plus className="w-5 h-5 text-gray-600" />
-                    </button>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {metaKeywords.map((keyword, index) => (
-                      <span
-                        key={index}
-                        className="inline-flex items-center gap-1 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-sm"
-                      >
-                        <Hash className="w-4 h-4" />
-                        {keyword}
-                        <button
-                          onClick={() => handleRemoveKeyword(keyword, "meta")}
-                          className="ml-1 text-indigo-400 hover:text-indigo-600 cursor-pointer"
-                        >
-                          <X className="w-4 h-4" />
-                        </button>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+              <KeywordInput
+                keywords={metaKeywords}
+                onAddKeyword={{}}
+                onRemoveKeyword={{}}
+                placeholder="Agregar meta keyword"
+              />
             </div>
           </div>
         </div>

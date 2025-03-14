@@ -1,69 +1,66 @@
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
-import { userQueryOptions } from '../lib/api'
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { userQueryOptions } from "../lib/api";
 import {
   LuLayoutDashboard,
-  LuFileChartColumn,
-  LuChartPie,
-  LuSettings,
   LuMessagesSquare,
   LuStore,
   LuWorkflow,
   LuDatabase,
   LuBell,
   LuChartColumn,
-} from 'react-icons/lu'
-import { RiRobot3Line } from 'react-icons/ri'
-import { NavItem, Sidebar } from '../components/sidebar'
-import logoNebula from '../../public/logo-ligth.webp'
+} from "react-icons/lu";
+import { RiRobot3Line } from "react-icons/ri";
+import { NavItem, Sidebar } from "../components/sidebar";
+import logoNebula from "../../public/logo-ligth.webp";
 
 const navItems: NavItem[] = [
   {
-    path: '/agents/dashboard',
-    label: 'Dashboard',
+    path: "/agents/dashboard",
+    label: "Dashboard",
     icon: <LuLayoutDashboard size={16} />,
-    to: '/agents/dashboard',
+    to: "/agents/dashboard",
   },
   {
-    path: '/agents/restaurants',
-    label: 'Restaurants',
+    path: "/agents/restaurants",
+    label: "Restaurants",
     icon: <LuStore size={16} />,
-    to: '/agents/restaurants',
+    to: "/agents/restaurants",
   },
   {
-    path: '/agents/config',
-    label: 'Agents',
+    path: "/agents/config",
+    label: "Agents",
     icon: <RiRobot3Line size={16} />,
-    to: '/agents/config',
+    to: "/agents/config",
   },
   {
-    path: '/agents/messages',
-    label: 'Chat',
+    path: "/agents/messages",
+    label: "Chat",
     icon: <LuMessagesSquare size={16} />,
-    to: '/agents/messages',
+    to: "/agents/messages",
   },
   {
-    path: '/agents/n8n',
-    label: 'N8N flow',
+    path: "/agents/n8n",
+    label: "N8N flow",
     icon: <LuWorkflow size={16} />,
-    to: '/agents/n8n',
+    to: "/agents/n8n",
   },
   {
-    path: '/agents/apparta',
-    label: 'Appart',
+    path: "/agents/apparta",
+    label: "Appart",
     icon: <LuDatabase size={16} />,
-    to: '/agents/apparta',
+    to: "/agents/apparta",
   },
   {
-    path: '/agents/notifications',
-    label: 'Notifications',
+    path: "/agents/notifications",
+    label: "Notifications",
     icon: <LuBell size={16} />,
-    to: '/agents/notifications',
+    to: "/agents/notifications",
   },
   {
-    path: '/agents/metrics',
-    label: 'Metrics',
+    path: "/agents/metrics",
+    label: "Metrics",
     icon: <LuChartColumn size={16} />,
-    to: '/agents/metrics',
+    to: "/agents/metrics",
   },
   // {
   //   path: "/agents/analytics",
@@ -75,31 +72,31 @@ const navItems: NavItem[] = [
   //   label: "Settings",
   //   icon: <LuSettings size={16} />,
   // },
-]
+];
 
 const organization = {
-  name: 'Nebula ',
-  description: 'Purchase account management',
+  name: "Nebula ",
+  description: "Purchase account management",
   logoUrl: logoNebula,
-}
+};
 
 const user = {
-  name: 'Jack Sparrow',
-  role: 'Admin',
-  avatarUrl: 'https://v0.dev/placeholder.svg?height=40&width=40',
-}
+  name: "Jack Sparrow",
+  role: "Admin",
+  avatarUrl: "https://v0.dev/placeholder.svg?height=40&width=40",
+};
 
-export const Route = createFileRoute('/_agents')({
+export const Route = createFileRoute("/_agents")({
   beforeLoad: async ({ context }) => {
-    const queryClient = context.queryClient
+    const queryClient = context.queryClient;
 
     try {
-      await queryClient.fetchQuery(userQueryOptions)
+      await queryClient.fetchQuery(userQueryOptions);
     } catch (error) {
-      console.log('error', { error })
+      console.log("error", { error });
       throw redirect({
-        to: '/login',
-      })
+        to: "/login",
+      });
     }
   },
   component: () => {
@@ -110,6 +107,6 @@ export const Route = createFileRoute('/_agents')({
           <Outlet />
         </section>
       </main>
-    )
+    );
   },
-})
+});

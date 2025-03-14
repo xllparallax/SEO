@@ -1,1 +1,74 @@
 @import "tailwindcss";
+
+@theme {
+  /* 🎨 Color Base */
+  --color-main: oklch(0.511 0.262 276.966);
+
+  /* 🌈 Variantes */
+  --color-main-hover: oklch(0.511 0.262 266.966);
+  --color-main-light: oklch(0.6 0.2 276.966);
+  --color-main-dark: oklch(0.4 0.3 276.966);
+
+  /* 🎭 Estados */
+  --color-background: oklch(0.97 0 0);
+  --color-background-dark: oklch(0.12 0.02 276.966);
+  --color-outline: oklch(0.8 0.02 276.966);
+  --color-disabled: oklch(0.7 0.1 276.966);
+
+  /* 🚀 Feedback */
+  --color-success: oklch(0.6 0.2 150);
+  --color-success-light: oklch(0.8 0.1 150);
+  --color-success-dark: oklch(0.4 0.3 150);
+
+  --color-error: oklch(0.6 0.25 25);
+  --color-error-light: oklch(0.8 0.15 25);
+  --color-error-dark: oklch(0.4 0.3 25);
+
+  --color-warning: oklch(0.7 0.2 80);
+  --color-warning-light: oklch(0.85 0.15 80);
+  --color-warning-dark: oklch(0.5 0.3 80);
+
+  --color-info: oklch(0.6 0.2 220);
+  --color-info-light: oklch(0.8 0.1 220);
+  --color-info-dark: oklch(0.4 0.3 220);
+
+  /* 🌟 Estados de Botón */
+  --color-button-text: #ffffff;
+  --color-button-disabled: oklch(0.7 0.1 276.966);
+
+  /* 📌 Backgrounds */
+  --color-card-bg: oklch(0.98 0.02 276.966);
+  --color-modal-bg: oklch(1 0 0);
+  --color-tooltip-bg: oklch(0.15 0.1 276.966);
+
+  /* 🖋 Fuente Base */
+  --font-primary: "Inter", sans-serif;
+  /* --font-secondary: "Roboto", sans-serif; */
+  /* --font-monospace: "Fira Code", monospace; */
+
+  /* 🏗 Tamaños de Texto */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.25rem; /* 20px */
+  --text-2xl: 1.5rem; /* 24px */
+  --text-3xl: 1.875rem; /* 30px */
+  --text-4xl: 2.25rem; /* 36px */
+  --text-5xl: 3rem; /* 48px */
+
+  /* 📏 Line Heights */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-loose: 1.75;
+
+  /* 🏋️‍♂️ Pesos de Fuente */
+  --font-thin: 100;
+  --font-light: 300;
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+  --font-black: 900;
+}

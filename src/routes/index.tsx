@@ -1,5 +1,5 @@
 import React from "react";
-import BlurText from "../components/ui/blurText";
+import BlurText from "../components/ui/blur-text";
 import { Navbar } from "../components/navbar";
 import { useQuery } from "@tanstack/react-query";
 import { userQueryOptions } from "../lib/api";

@@ -9,10 +9,9 @@ type StarBorderProps<T extends React.ElementType> =
     speed?: React.CSSProperties["animationDuration"];
   };
 
-const StarBorder = <T extends React.ElementType = "button">({
+export const StarBorder = <T extends React.ElementType = "button">({
   as,
   className = "",
-  // Cambiado el color por defecto para light mode
   color = "black",
   speed = "6s",
   children,
@@ -69,5 +68,3 @@ const StarBorder = <T extends React.ElementType = "button">({
     </>
   );
 };
-
-export default StarBorder;

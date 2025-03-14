@@ -1,19 +1,18 @@
 import { useState } from "react";
-import {
-  ArrowLeft,
-  BarChart2,
-  Users,
-  Clock,
-  CheckCircle,
-  Globe,
-} from "lucide-react";
+import { BarChart2, Users, Clock } from "lucide-react";
 import {
   createFileRoute,
   useLoaderData,
   useRouter,
 } from "@tanstack/react-router";
 import { SEOFields, MetricsCard } from "../../../components/collections";
-import { Button } from "../../../components/button";
+import { Tab } from "../../../components/ui/tab";
+import { Title } from "../../../components/ui/title";
+import { Text } from "../../../components/ui/text";
+import { Statu } from "../../../components/ui/statu";
+import { GoBackButton } from "../../../components/ui/button-go-back";
+import { CategoryTags } from "../../../components/collections/categories";
+import { Span } from "../../../components/ui/span";
 
 function formatDate(fechaISO: string) {
   const fecha = new Date(fechaISO);
@@ -23,46 +22,6 @@ function formatDate(fechaISO: string) {
     month: "long",
     year: "numeric",
   });
-}
-
-type Category = {
-  id: string;
-  name: string;
-  subcategories: Category[];
-};
-
-const flattenCategories = (categories: Category[]): string[] => {
-  const result: string[] = [];
-
-  const traverse = (cats: Category[]) => {
-    cats?.forEach((cat) => {
-      result?.push(cat.name);
-      if (cat.subcategories.length > 0) {
-        traverse(cat.subcategories);
-      }
-    });
-  };
-
-  traverse(categories);
-
-  return result;
-};
-
-function CategoryTags({ categories }: { categories: Category[] }) {
-  const tags = flattenCategories(categories);
-
-  return (
-    <div className="flex flex-wrap gap-1">
-      {tags?.map((tag) => (
-        <span
-          key={tag}
-          className="px-2 py-1 bg-gray-200 rounded-full text-xs cursor-pointer hover:bg-gray-300"
-        >
-          {tag}
-        </span>
-      ))}
-    </div>
-  );
 }
 
 export function CollectionDetailsPage() {
@@ -79,9 +38,7 @@ export function CollectionDetailsPage() {
   if (!collection) {
     return (
       <div className="text-center py-12">
-        <h2 className="text-xl font-medium text-gray-900">
-          Colección no encontrada
-        </h2>
+        <Title level="h2">Colección no encontrada</Title>
         <button
           onClick={goBack}
           className="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
@@ -95,45 +52,28 @@ export function CollectionDetailsPage() {
   return (
     <div className="w-full px-6">
       <div className="flex items-center mb-6 pt-4">
-        <button
-          onClick={goBack}
-          className="mr-4 p-2 rounded-full hover:bg-gray-100 cursor-pointer"
-        >
-          <ArrowLeft size={20} />
-        </button>
+        <GoBackButton onClick={goBack} />
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
-            {collection.name}
-          </h1>
-          <p className="text-[#6B7280]">
-            Intención de búsqueda: {collection.searchIntent}
-          </p>
+          <Title level="h1">{collection.name}</Title>
+          <Text>Intención de búsqueda: {collection.searchIntent}</Text>
         </div>
       </div>
 
       <div className="bg-white mb-4 rounded-lg">
         <div className="border-b border-gray-200">
           <nav className="flex -mb-px">
-            <button
+            <Tab
               onClick={() => setActiveTab("overview")}
-              className={`py-4 px-6 border-b-2 font-medium text-sm cursor-pointer ${
-                activeTab === "overview"
-                  ? "border-indigo-500 text-indigo-600"
-                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-              }`}
+              active={activeTab === "overview"}
             >
               Resumen
-            </button>
-            <button
+            </Tab>
+            <Tab
               onClick={() => setActiveTab("analytics")}
-              className={`py-4 px-6 border-b-2 font-medium text-sm cursor-pointer ${
-                activeTab === "analytics"
-                  ? "border-indigo-500 text-indigo-600"
-                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-              }`}
+              active={activeTab === "analytics"}
             >
               Analíticas
-            </button>
+            </Tab>
           </nav>
         </div>
 
@@ -163,9 +103,7 @@ export function CollectionDetailsPage() {
                 </div>
 
                 <div className="mt-8">
-                  <h3 className="text-lg font-medium text-gray-900 mb-4">
-                    Información general
-                  </h3>
+                  <Title level="h3">Información general</Title>
                   <div className="bg-gray-50 p-4 rounded-md">
                     <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-6">
                       <div>
@@ -173,30 +111,7 @@ export function CollectionDetailsPage() {
                           Estado
                         </dt>
                         <dd className="mt-1 text-sm text-gray-900">
-                          <Button className="cursor-pointer p-0">
-                            <span
-                              className={`px-2 inline-flex gap-2 text-xs leading-5 items-center font-semibold rounded-full ${
-                                collection.statu === "published"
-                                  ? "bg-green-100 text-green-800"
-                                  : collection.status === "pending"
-                                    ? "bg-yellow-100 text-yellow-800"
-                                    : "bg-[#4285F4] text-[#FFFFFF]"
-                              }`}
-                            >
-                              {collection.statu === "published" ? (
-                                <CheckCircle className="w-3.5 h-3.5" />
-                              ) : collection.statu === "pending" ? (
-                                <Clock className="w-3.5 h-3.5" />
-                              ) : (
-                                <Globe className="w-3.5 h-3.5" />
-                              )}
-                              {collection.statu === "published"
-                                ? "Publicada"
-                                : collection.statu === "pending"
-                                  ? "Pendiente"
-                                  : "Indexada"}
-                            </span>
-                          </Button>
+                          <Statu value={collection.statu} />
                         </dd>
                       </div>
                       <div>
@@ -231,7 +146,7 @@ export function CollectionDetailsPage() {
                       </div>
                       <div>
                         <dt className="text-sm font-medium text-gray-500">
-                          Categor
+                          Categorias
                         </dt>
                         <dd className="mt-1 text-sm text-gray-900">
                           <CategoryTags categories={collection.categories} />
@@ -243,15 +158,9 @@ export function CollectionDetailsPage() {
                         </dt>
                         <dd className="mt-1 text-sm text-gray-900">
                           <div className="flex flex-wrap gap-1">
-                            <span className="px-2 py-1 bg-gray-200 rounded-full text-xs">
-                              Electrónicos
-                            </span>
-                            <span className="px-2 py-1 bg-gray-200 rounded-full text-xs">
-                              Televisores
-                            </span>
-                            <span className="px-2 py-1 bg-gray-200 rounded-full text-xs">
-                              Smart TV
-                            </span>
+                            <Span>Electrónicos</Span>
+                            <Span>Televisores</Span>
+                            <Span>Smart TV</Span>
                           </div>
                         </dd>
                       </div>
@@ -276,44 +185,26 @@ export function CollectionDetailsPage() {
             <div>
               <div className="bg-white p-6 rounded-md text-center">
                 <BarChart2 size={48} className="mx-auto text-gray-400 mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">
-                  Analíticas detalladas
-                </h3>
-                <p className="text-gray-500 mb-4">
+                <Title level="h3">Analíticas detalladas</Title>
+                <Text>
                   Aquí podrás ver estadísticas detalladas sobre el rendimiento
                   de esta colección.
-                </p>
+                </Text>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
                   <div className="bg-white p-4 rounded-md shadow-sm">
-                    <h4 className="text-sm font-medium text-gray-500 mb-1">
-                      Impresiones
-                    </h4>
-                    <p className="text-2xl font-semibold text-gray-900">
-                      2,456
-                    </p>
-                    <p className="text-xs text-green-600">
-                      +18% vs. mes anterior
-                    </p>
+                    <Title level="h4">Impresiones</Title>
+                    <Text>2,456</Text>
+                    <Text>+18% vs. mes anterior</Text>
                   </div>
                   <div className="bg-white p-4 rounded-md shadow-sm">
-                    <h4 className="text-sm font-medium text-gray-500 mb-1">
-                      Clicks
-                    </h4>
-                    <p className="text-2xl font-semibold text-gray-900">843</p>
-                    <p className="text-xs text-green-600">
-                      +12% vs. mes anterior
-                    </p>
+                    <Title level="h4">Clicks</Title>
+                    <Text>843</Text>
+                    <Text>+12% vs. mes anterior</Text>
                   </div>
                   <div className="bg-white p-4 rounded-md shadow-sm">
-                    <h4 className="text-sm font-medium text-gray-500 mb-1">
-                      CTR
-                    </h4>
-                    <p className="text-2xl font-semibold text-gray-900">
-                      34.3%
-                    </p>
-                    <p className="text-xs text-red-600">
-                      -2.1% vs. mes anterior
-                    </p>
+                    <Title level="h4">CTR</Title>
+                    <Text>34.3%</Text>
+                    <Text>-2.1% vs. mes anterior</Text>
                   </div>
                 </div>
               </div>

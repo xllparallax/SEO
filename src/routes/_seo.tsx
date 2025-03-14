@@ -17,8 +17,6 @@ import {
   LogOut,
   LogOutIcon,
   Search,
-  Settings,
-  User,
 } from "lucide-react";
 import { Logo } from "../components/logo";
 

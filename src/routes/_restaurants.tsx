@@ -18,52 +18,52 @@ import logoNebula from '../../public/logo-ligth.webp'
 
 const navItems: NavItem[] = [
   {
-    path: '/agents/dashboard',
+    path: '/restaurants/dashboard',
     label: 'Dashboard',
     icon: <LuLayoutDashboard size={16} />,
-    to: '/agents/dashboard',
+    to: '/restaurants/dashboard',
   },
   {
-    path: '/agents/restaurants',
+    path: '/restaurants/restaurants',
     label: 'Restaurants',
     icon: <LuStore size={16} />,
-    to: '/agents/restaurants',
+    to: '/restaurants/restaurants',
   },
   {
-    path: '/agents/config',
+    path: '/restaurants',
     label: 'Agents',
     icon: <RiRobot3Line size={16} />,
-    to: '/agents/config',
+    to: '/restaurants/config',
   },
+  // {
+  //   path: '/restaurants/messages',
+  //   label: 'Chat',
+  //   icon: <LuMessagesSquare size={16} />,
+  //   to: '/restaurants/messages',
+  // },
   {
-    path: '/agents/messages',
-    label: 'Chat',
-    icon: <LuMessagesSquare size={16} />,
-    to: '/agents/messages',
-  },
-  {
-    path: '/agents/n8n',
+    path: '/restaurants/n8n',
     label: 'N8N flow',
     icon: <LuWorkflow size={16} />,
-    to: '/agents/n8n',
+    to: '/restaurants/n8n',
   },
   {
-    path: '/agents/apparta',
+    path: '/restaurants/apparta',
     label: 'Appart',
     icon: <LuDatabase size={16} />,
-    to: '/agents/apparta',
+    to: '/restaurants/apparta',
   },
   {
-    path: '/agents/notifications',
+    path: '/restaurants/notifications',
     label: 'Notifications',
     icon: <LuBell size={16} />,
-    to: '/agents/notifications',
+    to: '/restaurants/notifications',
   },
   {
-    path: '/agents/metrics',
+    path: '/restaurants/metrics',
     label: 'Metrics',
     icon: <LuChartColumn size={16} />,
-    to: '/agents/metrics',
+    to: '/restaurants/metrics',
   },
   // {
   //   path: "/agents/analytics",
@@ -89,7 +89,7 @@ const user = {
   avatarUrl: 'https://v0.dev/placeholder.svg?height=40&width=40',
 }
 
-export const Route = createFileRoute('/_agents')({
+export const Route = createFileRoute('/_restaurants')({
   beforeLoad: async ({ context }) => {
     const queryClient = context.queryClient
 

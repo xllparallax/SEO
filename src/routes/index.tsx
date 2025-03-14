@@ -40,9 +40,9 @@ const getServiceData = (name: string) => {
         description:
           "Optimiza tu contenido y mejora el posicionamiento de tu negocio en los buscadores con inteligencia artificial.",
       };
-    case "agents":
+    case "restaurants":
       return {
-        title: "AGENTES",
+        title: "Restaurantes",
         icon: <Bot />,
         description:
           "Automatiza la interacción con clientes con asistentes virtuales que responden en tiempo real.",
@@ -54,6 +54,14 @@ const getServiceData = (name: string) => {
         description:
           "Descubre estrategias de precios inteligentes para maximizar tus ingresos y atraer más clientes.",
       };
+    default: {
+      return {
+        title: "PRICING",
+        icon: <ShoppingCart />,
+        description:
+          "Descubre estrategias de precios inteligentes para maximizar tus ingresos y atraer más clientes.",
+      };
+    }
   }
 };
 
@@ -76,7 +84,7 @@ const fetchServices = async () => {
 
 const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
   const navigate = useNavigate();
-  const { title, icon, description } = getServiceData(service.name);
+  const { title, description, icon } = getServiceData(service.name);
 
   return (
     <div

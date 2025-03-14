@@ -1,6 +1,10 @@
 export interface Restaurant {
+  agentId: string;
   id: string;
-  name: string;
+  nameOrganization: string;
+  name: string
+  provider: string
+  models: string[]
   logo?: string;
   address: string;
   timezone: string;
@@ -16,3 +20,12 @@ export interface Restaurant {
   resolutionRate: number;
 }
 
+export interface Agent {
+  agentId: string;
+  nameOrganization: string;
+  provider: string;
+  models: string;
+  logo?: string | null;
+  status?: string | null;
+  createdAt: string;
+}

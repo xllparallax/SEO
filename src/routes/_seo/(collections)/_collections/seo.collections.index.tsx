@@ -5,22 +5,28 @@ import {
   Trash2,
   Eye,
   ArrowUpRight,
-  SlidersHorizontal,
   X,
   Plus,
   CheckCircle,
   Clock,
   Globe,
   ChevronRight,
-  Activity,
   TrendingUp,
   Calendar,
 } from "lucide-react";
-import { useState, useEffect, Fragment } from "react";
+import { useState } from "react";
 import { MdCategory, MdPublish, MdVisibility } from "react-icons/md";
-import { Card, UserStatsModal } from "../../../../components/collections";
-import Avatar from "../../../../components/ui/avatar";
+import { Card, UserStats } from "../../../../components/collections";
+import { useQuery } from "@tanstack/react-query";
 import { authClient } from "../../../../../lib/auth-client";
+
+function formatDate(dateString: string) {
+  const date = new Date(dateString);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 
 export const Route = createFileRoute(
   "/_seo/(collections)/_collections/seo/collections/"
@@ -28,183 +34,167 @@ export const Route = createFileRoute(
   component: RouteComponent,
 });
 
-const CategoryLabel = ({ categoryPath }: { categoryPath: string }) => {
-  const categories = categoryPath.split(" > ");
+const CategoryLabel = ({ categories }: { categories: any }) => {
+  const getCategoryPath = (cats: any): string[] => {
+    const path: string[] = [];
+    let currentCategories = cats;
+
+    while (currentCategories.length > 0) {
+      const current = currentCategories[0];
+      path.push(current.name);
+      currentCategories = current.subcategories;
+    }
+
+    return path;
+  };
+
+  const categoryPath = getCategoryPath(categories);
 
   return (
-    <div className="flex items-center text-sm">
-      <div className="text-gray-500">{categories[0]}</div>
-      {categories.slice(1).map((cat, idx) => (
-        <Fragment key={idx}>
-          <ChevronRight size={12} className="mx-1 text-gray-400" />
+    <div className="flex items-center">
+      {categoryPath.map((category, idx) => (
+        <div key={category + idx} className="flex items-center">
+          {idx > 0 && <ChevronRight size={12} className="mx-1 text-gray-400" />}
           <div
             className={
-              idx === categories.length - 2
+              idx === categoryPath.length - 1
                 ? "text-gray-700 font-medium flex items-center"
                 : "text-gray-500"
             }
           >
-            {/* {idx === categories.length - 2 && getIcon(cat)} */}
-            <span className="ml-1">{cat}</span>
+            {category}
           </div>
-        </Fragment>
+        </div>
       ))}
     </div>
   );
 };
 
-export const collections = [
-  {
-    id: 1,
-    name: "Televisores LG",
-    category: "Electrónica > TV y Video > Televisores",
-    status: "published",
-    pages: 48,
-    indexed: 42,
-    traffic: "3.2K",
-    lastUpdated: "2023-09-15",
-  },
-  {
-    id: 2,
-    name: "Smartphones Samsung",
-    category: "Electrónica > Celulares > Smartphones",
-    status: "published",
-    pages: 36,
-    indexed: 36,
-    traffic: "5.7K",
-    lastUpdated: "2023-09-12",
-  },
-  {
-    id: 3,
-    name: "Laptops Gaming",
-    category: "Computación > Laptops > Gaming",
-    status: "pending",
-    pages: 24,
-    indexed: 18,
-    traffic: "1.8K",
-    lastUpdated: "2023-09-10",
-  },
-  {
-    id: 4,
-    name: "Cámaras DSLR",
-    category: "Electrónica > Fotografía > Cámaras",
-    status: "published",
-    pages: 32,
-    indexed: 28,
-    traffic: "2.1K",
-    lastUpdated: "2023-09-08",
-  },
-  {
-    id: 5,
-    name: "Auriculares Inalámbricos",
-    category: "Electrónica > Audio > Auriculares",
-    status: "indexed",
-    pages: 18,
-    indexed: 0,
-    traffic: "0",
-    lastUpdated: "2023-09-05",
-  },
-];
-
 function RouteComponent() {
   const [activeTab, setActiveTab] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [showFilters, setShowFilters] = useState(false);
-  const [appliedFilters, setAppliedFilters] = useState({
-    categories: [],
-    statuses: [],
-  });
-  const [filteredCollections, setFilteredCollections] = useState(collections);
-  const { data: session, isPending } = authClient.useSession();
-  const [isOpen, setIsOpen] = useState(false);
-
   const navigate = useNavigate();
+  const { data: session } = authClient.useSession();
+
+  const { data: collections } = useQuery({
+    queryKey: ["collections"],
+    queryFn: async () => {
+      const response = fetch("http://localhost:3000/collections", {
+        credentials: "include",
+      });
+
+      const collections = (await response).json();
+
+      return collections;
+    },
+  });
+
+  const { data: collectionsStats } = useQuery({
+    queryKey: ["collectins-stats"],
+    queryFn: async () => {
+      const response = fetch("http://localhost:3000/collections/stats", {
+        credentials: "include",
+      });
+      const collections = (await response).json();
+
+      return collections;
+    },
+  });
+
+  // const [showFilters, setShowFilters] = useState(false);
+  // const [appliedFilters, setAppliedFilters] = useState({
+  //   categories: [],
+  //   statuses: [],
+  // });
+  // const [filteredCollections, setFilteredCollections] = useState(collections);
+  // const { data: session, isPending } = authClient.useSession();
+  // const [isOpen, setIsOpen] = useState(false);
 
   // Extract unique categories and statuses for filter options
-  const allCategories = [
-    ...new Set(
-      collections.map((collection) => {
-        const parts = collection.category.split(" > ");
-        return parts[0]; // Get the main category
-      })
-    ),
-  ];
+  // const allCategories = [
+  //   ...new Set(
+  //     collections.map((collection) => {
+  //       const parts = collection.category.split(" > ");
+  //       return parts[0]; // Get the main category
+  //     })
+  //   ),
+  // ];
 
-  const handleOnClose = () => {
-    setIsOpen(false);
-  };
+  // const handleOnClose = () => {
+  //   setIsOpen(false);
+  // };
 
-  const allStatuses = [
-    ...new Set(collections.map((collection) => collection.status)),
-  ];
+  // const allStatuses = [
+  //   ...new Set(collections.map((collection) => collection.status)),
+  // ];
 
   // Apply filters when tab changes, filters change, or search query changes
-  useEffect(() => {
-    let filtered = collections;
+  // useEffect(() => {
+  //   let filtered = collections;
 
-    // Filter by tab
-    if (activeTab !== "all") {
-      filtered = filtered.filter(
-        (collection) => collection.status === activeTab
-      );
-    }
+  //   // Filter by tab
+  //   if (activeTab !== "all") {
+  //     filtered = filtered.filter(
+  //       (collection) => collection.status === activeTab
+  //     );
+  //   }
 
-    // Apply category filters if any are selected
-    if (appliedFilters.categories.length > 0) {
-      filtered = filtered.filter((collection) => {
-        const mainCategory = collection.category.split(" > ")[0];
-        return appliedFilters.categories.includes(mainCategory);
-      });
-    }
+  //   // Apply category filters if any are selected
+  //   if (appliedFilters.categories.length > 0) {
+  //     filtered = filtered.filter((collection) => {
+  //       const mainCategory = collection.category.split(" > ")[0];
+  //       return appliedFilters.categories.includes(mainCategory);
+  //     });
+  //   }
 
-    // Apply status filters if any are selected
-    if (appliedFilters.statuses.length > 0) {
-      filtered = filtered.filter((collection) =>
-        appliedFilters.statuses.includes(collection.status)
-      );
-    }
+  //   // Apply status filters if any are selected
+  //   if (appliedFilters.statuses.length > 0) {
+  //     filtered = filtered.filter((collection) =>
+  //       appliedFilters.statuses.includes(collection.status)
+  //     );
+  //   }
 
-    // Apply search query
-    if (searchQuery) {
-      const query = searchQuery.toLowerCase();
-      filtered = filtered.filter(
-        (collection) =>
-          collection.name.toLowerCase().includes(query) ||
-          collection.category.toLowerCase().includes(query)
-      );
-    }
+  //   // Apply search query
+  //   if (searchQuery) {
+  //     const query = searchQuery.toLowerCase();
+  //     filtered = filtered.filter(
+  //       (collection) =>
+  //         collection.name.toLowerCase().includes(query) ||
+  //         collection.category.toLowerCase().includes(query)
+  //     );
+  //   }
 
-    setFilteredCollections(filtered);
-  }, [activeTab, appliedFilters, searchQuery]);
+  //   setFilteredCollections(filtered);
+  // }, [activeTab, appliedFilters, searchQuery]);
 
-  // Toggle filter for category or status
-  const toggleFilter = (type, value) => {
-    setAppliedFilters((prev) => {
-      const current = [...prev[type]];
-      const index = current.indexOf(value);
+  // // Toggle filter for category or status
+  // const toggleFilter = (type, value) => {
+  //   setAppliedFilters((prev) => {
+  //     const current = [...prev[type]];
+  //     const index = current.indexOf(value);
 
-      if (index > -1) {
-        current.splice(index, 1);
-      } else {
-        current.push(value);
-      }
+  //     if (index > -1) {
+  //       current.splice(index, 1);
+  //     } else {
+  //       current.push(value);
+  //     }
 
-      return { ...prev, [type]: current };
-    });
-  };
+  //     return { ...prev, [type]: current };
+  //   });
+  // };
 
   // Clear all filters
-  const clearFilters = () => {
-    setAppliedFilters({
-      categories: [],
-      statuses: [],
-    });
-    setSearchQuery("");
-  };
+  // const clearFilters = () => {
+  //   setAppliedFilters({
+  //     categories: [],
+  //     statuses: [],
+  //   });
+  //   setSearchQuery("");
+  // };
 
   // Count applied filters
-  const filterCount =
-    appliedFilters.categories.length + appliedFilters.statuses.length;
+  // const filterCount =
+  //   appliedFilters.categories.length + appliedFilters.statuses.length;
 
   return (
     <div className="p-6 pt-4 flex-1">
@@ -239,7 +229,9 @@ function RouteComponent() {
               <p className="text-gray-500 text-sm uppercase font-medium">
                 Total Colecciones
               </p>
-              <h2 className="text-gray-900 font-bold text-3xl">24</h2>
+              <h2 className="text-gray-900 font-bold text-3xl">
+                {collectionsStats?.totalOfCollections}
+              </h2>
             </div>
             <MdCategory className="text-gray-500 text-3xl" />
           </div>
@@ -252,7 +244,7 @@ function RouteComponent() {
                 Publicadas
               </p>
               <h3 className="text-gray-900 font-bold text-3xl">
-                {COLLECTION_STATS.published}
+                {collectionsStats?.publishedCollections}
               </h3>
             </div>
             <MdPublish className="text-green-500 text-3xl" />
@@ -265,9 +257,7 @@ function RouteComponent() {
               <p className="text-gray-500 text-sm uppercase font-medium">
                 Impresiones
               </p>
-              <h3 className="text-gray-900 font-bold text-3xl">
-                {COLLECTION_STATS.impressions.toLocaleString()}
-              </h3>
+              <h3 className="text-gray-900 font-bold text-3xl">0</h3>
             </div>
             <MdVisibility className="text-blue-500 text-3xl" />
           </div>
@@ -331,7 +321,7 @@ function RouteComponent() {
                   </button>
                 )}
               </div>
-              <button
+              {/* <button
                 className={`p-2 border rounded-md hover:bg-gray-50 relative cursor-pointer ${
                   filterCount > 0
                     ? "border-indigo-500 text-indigo-600"
@@ -345,11 +335,11 @@ function RouteComponent() {
                     {filterCount}
                   </span>
                 )}
-              </button>
+              </button> */}
             </div>
           </div>
 
-          {showFilters && (
+          {/* {showFilters && (
             <div className="mt-4 pt-4 border-t border-gray-100">
               <div className="flex justify-between items-center mb-3">
                 <h3 className="font-medium text-gray-700">Filtros</h3>
@@ -456,7 +446,7 @@ function RouteComponent() {
                 </div>
               )}
             </div>
-          )}
+          )} */}
         </div>
 
         <div className="overflow-x-auto">
@@ -502,12 +492,12 @@ function RouteComponent() {
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
-              {filteredCollections.length > 0 ? (
-                filteredCollections.map((collection) => (
+              {collections?.length > 0 ? (
+                collections?.map((collection) => (
                   <tr key={collection.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
-                        <UserStatsModal />
+                        <UserStats user={{ image: session?.user.image }} />
                         <div className="ml-4">
                           <div className="text-sm font-medium text-gray-900">
                             {collection.name}
@@ -516,28 +506,28 @@ function RouteComponent() {
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <CategoryLabel categoryPath={collection.category} />
+                      <CategoryLabel categories={collection.categories} />
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span
                         className={`px-2 inline-flex gap-2 text-xs leading-5 items-center font-semibold rounded-full ${
-                          collection.status === "published"
+                          collection.statu === "published"
                             ? "bg-green-100 text-green-800"
                             : collection.status === "pending"
                               ? "bg-yellow-100 text-yellow-800"
                               : "bg-[#4285F4] text-[#FFFFFF]"
                         }`}
                       >
-                        {collection.status === "published" ? (
+                        {collection.statu === "published" ? (
                           <CheckCircle className="w-3.5 h-3.5" />
-                        ) : collection.status === "pending" ? (
+                        ) : collection.statu === "pending" ? (
                           <Clock className="w-3.5 h-3.5" />
                         ) : (
                           <Globe className="w-3.5 h-3.5" />
                         )}
-                        {collection.status === "published"
+                        {collection.statu === "published"
                           ? "Publicada"
-                          : collection.status === "pending"
+                          : collection.statu === "pending"
                             ? "Pendiente"
                             : "Indexada"}
                       </span>
@@ -553,7 +543,7 @@ function RouteComponent() {
                       <div className="flex items-center">
                         <Calendar className="h-4 w-4 text-gray-400 mr-2" />
                         <div className="text-sm text-gray-900">
-                          {collection.lastUpdated}
+                          {formatDate(collection.updatedAt)}
                         </div>
                       </div>
                     </td>
@@ -595,10 +585,8 @@ function RouteComponent() {
 
         <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
           <div className="text-sm text-gray-500">
-            Mostrando
-            <span className="font-medium">
-              {filteredCollections.length}
-            </span> de <span className="font-medium">24</span> colecciones
+            Mostrando <span className="font-medium">{collections?.length}</span>
+            {/* <span className="font-medium">24</span> colecciones */}
           </div>
           <div className="flex space-x-2">
             <button
@@ -623,25 +611,35 @@ function RouteComponent() {
           </button>
         </div>
         <div className="space-y-4">
-          {collections
-            .filter((collection) => collection.status === "published")
-            .slice(0, 3)
-            .map((collection) => (
-              <div
-                key={collection.id}
-                className="flex items-center justify-between p-3 border border-gray-100 rounded-lg hover:bg-gray-50"
-              >
-                <div>
-                  <h3 className="font-medium">{collection.name}</h3>
+          {collections?.filter(
+            (collection) => collection.status === "published"
+          )?.length > 0 ? (
+            collections
+              ?.filter((collection) => collection.status === "published")
+              ?.slice(0, 3)
+              ?.map((collection) => (
+                <div
+                  key={collection.id}
+                  className="flex items-center justify-between p-3 border border-gray-100 rounded-lg hover:bg-gray-50"
+                >
+                  <div>
+                    <h3 className="font-medium">{collection.name}</h3>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-medium text-indigo-600">
+                      {collection.traffic}
+                    </p>
+                    <p className="text-sm text-gray-500">visitas/mes</p>
+                  </div>
                 </div>
-                <div className="text-right">
-                  <p className="font-medium text-indigo-600">
-                    {collection.traffic}
-                  </p>
-                  <p className="text-sm text-gray-500">visitas/mes</p>
-                </div>
-              </div>
-            ))}
+              ))
+          ) : (
+            <div className="text-center text-gray-500 py-6">
+              <p className="text-sm">
+                No hay colecciones destacadas por el momento.
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>

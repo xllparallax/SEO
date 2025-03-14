@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 
 import { useState } from "react";
-import { ArrowLeft, Save, Search, X } from "lucide-react";
+import { ArrowLeft, Hash, Plus, Save, Search, X } from "lucide-react";
 
 export const mockCollections = [
   {
@@ -62,11 +62,13 @@ export const mockCollections = [
 
 function CreateEventPage() {
   const [name, setName] = useState("");
-  const [keyword, setKeyword] = useState("");
+  const [keywords, setKeywords] = useState<string[]>([]);
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
+  const [customMetaKeyword, setCustomMetaKeyword] = useState("");
+  const [metaKeywords, setMetaKeywords] = useState<string[]>([]);
   const navigate = useNavigate();
 
   const filteredCollections = mockCollections.filter(
@@ -83,6 +85,25 @@ function CreateEventPage() {
     } else {
       setSelectedCollections((prev) => [...prev, collectionId]);
     }
+  };
+
+  const handleAddKeyword = (type: "content" | "meta") => {
+    const keyword = type === "content" ? customKeyword : customMetaKeyword;
+    const currentKeywords = type === "content" ? keywords : metaKeywords;
+    const setKeywordsFn = type === "content" ? setKeywords : setMetaKeywords;
+    const setCustomKeywordFn =
+      type === "content" ? setCustomKeyword : setCustomMetaKeyword;
+
+    if (keyword.trim() && !currentKeywords.includes(keyword.trim())) {
+      setKeywordsFn([...currentKeywords, keyword.trim()]);
+      setCustomKeywordFn("");
+    }
+  };
+
+  const handleRemoveKeyword = (keyword: string, type: "content" | "meta") => {
+    const setKeywordsFn = type === "content" ? setKeywords : setMetaKeywords;
+    const currentKeywords = type === "content" ? keywords : metaKeywords;
+    setKeywordsFn(currentKeywords.filter((k) => k !== keyword));
   };
 
   return (
@@ -138,20 +159,46 @@ function CreateEventPage() {
               </div>
 
               <div>
-                <label
-                  htmlFor="keyword"
-                  className="block text-sm font-medium text-gray-700 mb-1"
-                >
-                  Palabra clave del evento
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Keywords
                 </label>
-                <input
-                  type="text"
-                  id="keyword"
-                  value={keyword}
-                  onChange={(e) => setKeyword(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-                  placeholder="Ej. black friday"
-                />
+                <div className="space-y-3">
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={customMetaKeyword}
+                      onChange={(e) => setCustomMetaKeyword(e.target.value)}
+                      onKeyDown={(e) =>
+                        e.key === "Enter" && handleAddKeyword("meta")
+                      }
+                      placeholder="Agregar meta keyword"
+                      className="flex-1 px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-indigo-500/20"
+                    />
+                    <button
+                      onClick={() => handleAddKeyword("meta")}
+                      className="px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 cursor-pointer"
+                    >
+                      <Plus className="w-5 h-5 text-gray-600" />
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {metaKeywords.map((keyword, index) => (
+                      <span
+                        key={index}
+                        className="inline-flex items-center gap-1 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-sm"
+                      >
+                        <Hash className="w-4 h-4" />
+                        {keyword}
+                        <button
+                          onClick={() => handleRemoveKeyword(keyword, "meta")}
+                          className="ml-1 text-indigo-400 hover:text-indigo-600 cursor-pointer"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>

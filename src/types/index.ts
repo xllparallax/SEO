@@ -29,3 +29,9 @@ export interface Agent {
   status?: string | null;
   createdAt: string;
 }
+
+export interface Provider {
+  id: string
+  provider: string
+  models: string
+}

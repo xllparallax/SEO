@@ -1,16 +1,22 @@
 export interface AgentConfig {
   id?: string;
-  name: string;
+  nameOrganization: string;
+  nameAgent: string;
   instructions: string;
-  model: string;
-  temperature: number;
+  provider: string;
+  faraweelMessage: string;
+  greetingMessage: string;
+  communicationStyle: string;
+  personality: string;
+  status: string;
+  temperature: string;
   maxResponseLength?: number;
   humanHandoffThreshold?: number;
-  created_at?: string;
-  updated_at?: string;
-  created_by?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  createdBy?: string;
   // Restaurant association
-  restaurant_id?: string;
+  organizationId?: string;
   // Database field mappings
   max_response_length?: number;
   human_handoff_threshold?: number;
@@ -19,6 +25,7 @@ export interface AgentConfig {
   frequency_penalty?: number;
   presence_penalty?: number;
   stop_sequences?: string[];
+  apiKey: string;
 }
 
 export interface AgentFunction {

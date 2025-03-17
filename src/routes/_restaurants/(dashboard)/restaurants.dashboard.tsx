@@ -9,7 +9,9 @@ import ActivityChart from '../../../components/chart/ActivityChart'
 import { restaurants } from '../../../data/mockData'
 import { LuMessageSquare, LuStore, LuUser, LuTrendingUp } from 'react-icons/lu'
 
-export const Route = createFileRoute('/_agents/(dashboard)/agents/dashboard')({
+export const Route = createFileRoute(
+  '/_restaurants/(dashboard)/restaurants/dashboard',
+)({
   component: RouteComponent,
 })
 

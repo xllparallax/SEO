@@ -15,63 +15,53 @@ import logoNebula from "../../public/logo-ligth.webp";
 
 const navItems: NavItem[] = [
   {
-    path: "/agents/dashboard",
+    path: "/restaurants/dashboard",
     label: "Dashboard",
     icon: <LuLayoutDashboard size={16} />,
-    to: "/agents/dashboard",
+    to: "/restaurants/dashboard",
   },
   {
-    path: "/agents/restaurants",
+    path: "/restaurants/restaurants",
     label: "Restaurants",
     icon: <LuStore size={16} />,
-    to: "/agents/restaurants",
+    to: "/restaurants/restaurants",
   },
   {
-    path: "/agents/config",
+    path: "/restaurants",
     label: "Agents",
     icon: <RiRobot3Line size={16} />,
-    to: "/agents/config",
+    to: "/restaurants/config",
   },
   {
-    path: "/agents/messages",
+    path: "/restaurants/messages",
     label: "Chat",
     icon: <LuMessagesSquare size={16} />,
-    to: "/agents/messages",
+    to: "/restaurants/messages",
   },
   {
-    path: "/agents/n8n",
+    path: "/restaurants/n8n",
     label: "N8N flow",
     icon: <LuWorkflow size={16} />,
-    to: "/agents/n8n",
+    to: "/restaurants/n8n",
   },
   {
-    path: "/agents/apparta",
+    path: "/restaurants/apparta",
     label: "Appart",
     icon: <LuDatabase size={16} />,
-    to: "/agents/apparta",
+    to: "/restaurants/apparta",
   },
   {
-    path: "/agents/notifications",
+    path: "/restaurants/notifications",
     label: "Notifications",
     icon: <LuBell size={16} />,
-    to: "/agents/notifications",
+    to: "/restaurants/notifications",
   },
   {
-    path: "/agents/metrics",
+    path: "/restaurants/metrics",
     label: "Metrics",
     icon: <LuChartColumn size={16} />,
-    to: "/agents/metrics",
+    to: "/restaurants/metrics",
   },
-  // {
-  //   path: "/agents/analytics",
-  //   label: "Analytics",
-  //   icon: <LuChartPie size={16} />,
-  // },
-  // {
-  //   path: "/agents/settings",
-  //   label: "Settings",
-  //   icon: <LuSettings size={16} />,
-  // },
 ];
 
 const organization = {
@@ -86,7 +76,7 @@ const user = {
   avatarUrl: "https://v0.dev/placeholder.svg?height=40&width=40",
 };
 
-export const Route = createFileRoute("/_agents")({
+export const Route = createFileRoute("/_restaurants")({
   beforeLoad: async ({ context }) => {
     const queryClient = context.queryClient;
 
@@ -103,7 +93,7 @@ export const Route = createFileRoute("/_agents")({
     return (
       <main className="flex h-screen">
         <Sidebar navItems={navItems} organization={organization} user={user} />
-        <section className="flex-1 overflow-y-auto p-6">
+        <section className="flex-1 overflow-y-auto">
           <Outlet />
         </section>
       </main>

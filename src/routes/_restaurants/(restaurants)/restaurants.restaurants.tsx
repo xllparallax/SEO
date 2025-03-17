@@ -1,5 +1,4 @@
 import { createFileRoute, Navigate } from "@tanstack/react-router";
-import { Button } from "../../../components/ui/button";
 import {
   LuPlus,
   LuSearch,
@@ -9,16 +8,17 @@ import {
 import { restaurants } from "../../../data/mockData";
 import RestaurantCard from "../../../components/restaurants/RestaurantCard";
 import { useState } from "react";
+import { Button } from "../../../components/ui/button";
 
 export const Route = createFileRoute(
-  "/_agents/(restaurants)/agents/restaurants"
+  "/_restaurants/(restaurants)/restaurants/restaurants"
 )({
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [searchTerm, setSearchTerm] = useState("");
 
   const filteredRestaurants = restaurants.filter((restaurant) => {
     const matchesSearch =
@@ -27,6 +27,7 @@ function RouteComponent() {
 
     const matchesStatus =
       statusFilter === "all" || restaurant.status === statusFilter;
+    restaurant.address.toLowerCase().includes(searchTerm.toLowerCase());
 
     return matchesSearch && matchesStatus;
   });

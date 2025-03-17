@@ -16,23 +16,23 @@ import { Route as rootRoute } from './routes/__root'
 import { Route as LoginImport } from './routes/login'
 import { Route as AboutImport } from './routes/about'
 import { Route as SeoImport } from './routes/_seo'
+import { Route as RestaurantsImport } from './routes/_restaurants'
 import { Route as PricingImport } from './routes/_pricing'
-import { Route as AgentsImport } from './routes/_agents'
 import { Route as IndexImport } from './routes/index'
 import { Route as InvitationsAcceptIndexImport } from './routes/invitations/accept/index'
 import { Route as SeoSeoIndexImport } from './routes/_seo/seo.index'
+import { Route as RestaurantsRestaurantsIndexImport } from './routes/_restaurants/restaurants.index'
 import { Route as PricingPricingIndexImport } from './routes/_pricing/pricing.index'
-import { Route as AgentsAgentsIndexImport } from './routes/_agents/agents.index'
 import { Route as SeocollectionsCollectionsImport } from './routes/_seo/(collections)/_collections'
 import { Route as SeoenrichedContentSeoEnrichedContentImport } from './routes/_seo/(enriched-content)/seo.enriched-content'
 import { Route as SeoblogsSeoBlogsImport } from './routes/_seo/(blogs)/seo.blogs'
-import { Route as AgentssettingsAgentsSettingsImport } from './routes/_agents/(settings)/agents.settings'
-import { Route as AgentsrestaurantsAgentsRestaurantsImport } from './routes/_agents/(restaurants)/agents.restaurants'
-import { Route as AgentsreportsAgentsReportsImport } from './routes/_agents/(reports)/agents.reports'
-import { Route as AgentsmessagesAgentsMessagesImport } from './routes/_agents/(messages)/agents.messages'
-import { Route as AgentsdashboardAgentsDashboardImport } from './routes/_agents/(dashboard)/agents.dashboard'
+import { Route as RestaurantssettingsRestaurantsSettingsImport } from './routes/_restaurants/(settings)/restaurants.settings'
+import { Route as RestaurantsrestaurantsRestaurantsRestaurantsImport } from './routes/_restaurants/(restaurants)/restaurants.restaurants'
+import { Route as RestaurantsreportsRestaurantsReportsImport } from './routes/_restaurants/(reports)/restaurants.reports'
+import { Route as RestaurantsmessagesRestaurantsMessagesImport } from './routes/_restaurants/(messages)/restaurants.messages'
+import { Route as RestaurantsdashboardRestaurantsDashboardImport } from './routes/_restaurants/(dashboard)/restaurants.dashboard'
+import { Route as RestaurantsanalyticsRestaurantsAnalyticsImport } from './routes/_restaurants/(analytics)/restaurants.analytics'
 import { Route as AgentsconfigAgentsConfigImport } from './routes/_agents/(config)/agents.config'
-import { Route as AgentsanalyticsAgentsAnalyticsImport } from './routes/_agents/(analytics)/agents.analytics'
 import { Route as SeorecipesSeoRecipesIndexImport } from './routes/_seo/(recipes)/seo.recipes.index'
 import { Route as SeoonPageSeoOnPageIndexImport } from './routes/_seo/(on-page)/seo.on-page.index'
 import { Route as SeoconnectionsSeoConnectionsIndexImport } from './routes/_seo/(connections)/seo.connections.index'
@@ -45,6 +45,7 @@ import { Route as SeocollectionsSeoCollectionsEventsCreateImport } from './route
 import { Route as SeocollectionsSeoCollectionsEventEventIdImport } from './routes/_seo/(collections)/seo.collections.event.$eventId'
 import { Route as SeocollectionsSeoCollectionsCollectionIdEditImport } from './routes/_seo/(collections)/seo.collections.$collectionId.edit'
 import { Route as SeocollectionsCollectionsSeoCollectionsBannersImport } from './routes/_seo/(collections)/_collections/seo.collections.banners'
+import { Route as RestaurantsagentsRestaurantsAgentsAgentIdConfigImport } from './routes/_restaurants/(agents)/restaurants.agents.$agentId.config'
 import { Route as SeocollectionsCollectionsSeoCollectionsEventsIndexImport } from './routes/_seo/(collections)/_collections/seo.collections.events.index'
 
 // Create Virtual Routes
@@ -70,13 +71,13 @@ const SeoRoute = SeoImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
-const PricingRoute = PricingImport.update({
-  id: '/_pricing',
+const RestaurantsRoute = RestaurantsImport.update({
+  id: '/_restaurants',
   getParentRoute: () => rootRoute,
 } as any)
 
-const AgentsRoute = AgentsImport.update({
-  id: '/_agents',
+const PricingRoute = PricingImport.update({
+  id: '/_pricing',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -103,16 +104,17 @@ const SeoSeoIndexRoute = SeoSeoIndexImport.update({
   getParentRoute: () => SeoRoute,
 } as any)
 
+const RestaurantsRestaurantsIndexRoute =
+  RestaurantsRestaurantsIndexImport.update({
+    id: '/restaurants/',
+    path: '/restaurants/',
+    getParentRoute: () => RestaurantsRoute,
+  } as any)
+
 const PricingPricingIndexRoute = PricingPricingIndexImport.update({
   id: '/pricing/',
   path: '/pricing/',
   getParentRoute: () => PricingRoute,
-} as any)
-
-const AgentsAgentsIndexRoute = AgentsAgentsIndexImport.update({
-  id: '/agents/',
-  path: '/agents/',
-  getParentRoute: () => AgentsRoute,
 } as any)
 
 const SeocollectionsCollectionsRoute = SeocollectionsCollectionsImport.update({
@@ -133,54 +135,53 @@ const SeoblogsSeoBlogsRoute = SeoblogsSeoBlogsImport.update({
   getParentRoute: () => SeoRoute,
 } as any)
 
-const AgentssettingsAgentsSettingsRoute =
-  AgentssettingsAgentsSettingsImport.update({
-    id: '/(settings)/agents/settings',
-    path: '/agents/settings',
-    getParentRoute: () => AgentsRoute,
+const RestaurantssettingsRestaurantsSettingsRoute =
+  RestaurantssettingsRestaurantsSettingsImport.update({
+    id: '/(settings)/restaurants/settings',
+    path: '/restaurants/settings',
+    getParentRoute: () => RestaurantsRoute,
   } as any)
 
-const AgentsrestaurantsAgentsRestaurantsRoute =
-  AgentsrestaurantsAgentsRestaurantsImport.update({
-    id: '/(restaurants)/agents/restaurants',
-    path: '/agents/restaurants',
-    getParentRoute: () => AgentsRoute,
+const RestaurantsrestaurantsRestaurantsRestaurantsRoute =
+  RestaurantsrestaurantsRestaurantsRestaurantsImport.update({
+    id: '/(restaurants)/restaurants/restaurants',
+    path: '/restaurants/restaurants',
+    getParentRoute: () => RestaurantsRoute,
   } as any)
 
-const AgentsreportsAgentsReportsRoute = AgentsreportsAgentsReportsImport.update(
-  {
-    id: '/(reports)/agents/reports',
-    path: '/agents/reports',
-    getParentRoute: () => AgentsRoute,
-  } as any,
-)
-
-const AgentsmessagesAgentsMessagesRoute =
-  AgentsmessagesAgentsMessagesImport.update({
-    id: '/(messages)/agents/messages',
-    path: '/agents/messages',
-    getParentRoute: () => AgentsRoute,
+const RestaurantsreportsRestaurantsReportsRoute =
+  RestaurantsreportsRestaurantsReportsImport.update({
+    id: '/(reports)/restaurants/reports',
+    path: '/restaurants/reports',
+    getParentRoute: () => RestaurantsRoute,
   } as any)
 
-const AgentsdashboardAgentsDashboardRoute =
-  AgentsdashboardAgentsDashboardImport.update({
-    id: '/(dashboard)/agents/dashboard',
-    path: '/agents/dashboard',
-    getParentRoute: () => AgentsRoute,
+const RestaurantsmessagesRestaurantsMessagesRoute =
+  RestaurantsmessagesRestaurantsMessagesImport.update({
+    id: '/(messages)/restaurants/messages',
+    path: '/restaurants/messages',
+    getParentRoute: () => RestaurantsRoute,
+  } as any)
+
+const RestaurantsdashboardRestaurantsDashboardRoute =
+  RestaurantsdashboardRestaurantsDashboardImport.update({
+    id: '/(dashboard)/restaurants/dashboard',
+    path: '/restaurants/dashboard',
+    getParentRoute: () => RestaurantsRoute,
+  } as any)
+
+const RestaurantsanalyticsRestaurantsAnalyticsRoute =
+  RestaurantsanalyticsRestaurantsAnalyticsImport.update({
+    id: '/(analytics)/restaurants/analytics',
+    path: '/restaurants/analytics',
+    getParentRoute: () => RestaurantsRoute,
   } as any)
 
 const AgentsconfigAgentsConfigRoute = AgentsconfigAgentsConfigImport.update({
-  id: '/(config)/agents/config',
+  id: '/_agents/(config)/agents/config',
   path: '/agents/config',
-  getParentRoute: () => AgentsRoute,
+  getParentRoute: () => rootRoute,
 } as any)
-
-const AgentsanalyticsAgentsAnalyticsRoute =
-  AgentsanalyticsAgentsAnalyticsImport.update({
-    id: '/(analytics)/agents/analytics',
-    path: '/agents/analytics',
-    getParentRoute: () => AgentsRoute,
-  } as any)
 
 const SeorecipesSeoRecipesIndexRoute = SeorecipesSeoRecipesIndexImport.update({
   id: '/(recipes)/seo/recipes/',
@@ -264,6 +265,13 @@ const SeocollectionsCollectionsSeoCollectionsBannersRoute =
     getParentRoute: () => SeocollectionsCollectionsRoute,
   } as any)
 
+const RestaurantsagentsRestaurantsAgentsAgentIdConfigRoute =
+  RestaurantsagentsRestaurantsAgentsAgentIdConfigImport.update({
+    id: '/(agents)/restaurants/agents/$agentId/config',
+    path: '/restaurants/agents/$agentId/config',
+    getParentRoute: () => RestaurantsRoute,
+  } as any)
+
 const SeocollectionsCollectionsSeoCollectionsEventsIndexRoute =
   SeocollectionsCollectionsSeoCollectionsEventsIndexImport.update({
     id: '/seo/collections/events/',
@@ -282,18 +290,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexImport
       parentRoute: typeof rootRoute
     }
-    '/_agents': {
-      id: '/_agents'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof AgentsImport
-      parentRoute: typeof rootRoute
-    }
     '/_pricing': {
       id: '/_pricing'
       path: ''
       fullPath: ''
       preLoaderRoute: typeof PricingImport
+      parentRoute: typeof rootRoute
+    }
+    '/_restaurants': {
+      id: '/_restaurants'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof RestaurantsImport
       parentRoute: typeof rootRoute
     }
     '/_seo': {
@@ -331,19 +339,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeocollectionsCollectionsImport
       parentRoute: typeof SeocollectionsRoute
     }
-    '/_agents/agents/': {
-      id: '/_agents/agents/'
-      path: '/agents'
-      fullPath: '/agents'
-      preLoaderRoute: typeof AgentsAgentsIndexImport
-      parentRoute: typeof AgentsImport
-    }
     '/_pricing/pricing/': {
       id: '/_pricing/pricing/'
       path: '/pricing'
       fullPath: '/pricing'
       preLoaderRoute: typeof PricingPricingIndexImport
       parentRoute: typeof PricingImport
+    }
+    '/_restaurants/restaurants/': {
+      id: '/_restaurants/restaurants/'
+      path: '/restaurants'
+      fullPath: '/restaurants'
+      preLoaderRoute: typeof RestaurantsRestaurantsIndexImport
+      parentRoute: typeof RestaurantsImport
     }
     '/_seo/seo/': {
       id: '/_seo/seo/'
@@ -359,54 +367,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InvitationsAcceptIndexImport
       parentRoute: typeof rootRoute
     }
-    '/_agents/(analytics)/agents/analytics': {
-      id: '/_agents/(analytics)/agents/analytics'
-      path: '/agents/analytics'
-      fullPath: '/agents/analytics'
-      preLoaderRoute: typeof AgentsanalyticsAgentsAnalyticsImport
-      parentRoute: typeof AgentsImport
-    }
     '/_agents/(config)/agents/config': {
       id: '/_agents/(config)/agents/config'
       path: '/agents/config'
       fullPath: '/agents/config'
       preLoaderRoute: typeof AgentsconfigAgentsConfigImport
-      parentRoute: typeof AgentsImport
+      parentRoute: typeof rootRoute
     }
-    '/_agents/(dashboard)/agents/dashboard': {
-      id: '/_agents/(dashboard)/agents/dashboard'
-      path: '/agents/dashboard'
-      fullPath: '/agents/dashboard'
-      preLoaderRoute: typeof AgentsdashboardAgentsDashboardImport
-      parentRoute: typeof AgentsImport
+    '/_restaurants/(analytics)/restaurants/analytics': {
+      id: '/_restaurants/(analytics)/restaurants/analytics'
+      path: '/restaurants/analytics'
+      fullPath: '/restaurants/analytics'
+      preLoaderRoute: typeof RestaurantsanalyticsRestaurantsAnalyticsImport
+      parentRoute: typeof RestaurantsImport
     }
-    '/_agents/(messages)/agents/messages': {
-      id: '/_agents/(messages)/agents/messages'
-      path: '/agents/messages'
-      fullPath: '/agents/messages'
-      preLoaderRoute: typeof AgentsmessagesAgentsMessagesImport
-      parentRoute: typeof AgentsImport
+    '/_restaurants/(dashboard)/restaurants/dashboard': {
+      id: '/_restaurants/(dashboard)/restaurants/dashboard'
+      path: '/restaurants/dashboard'
+      fullPath: '/restaurants/dashboard'
+      preLoaderRoute: typeof RestaurantsdashboardRestaurantsDashboardImport
+      parentRoute: typeof RestaurantsImport
     }
-    '/_agents/(reports)/agents/reports': {
-      id: '/_agents/(reports)/agents/reports'
-      path: '/agents/reports'
-      fullPath: '/agents/reports'
-      preLoaderRoute: typeof AgentsreportsAgentsReportsImport
-      parentRoute: typeof AgentsImport
+    '/_restaurants/(messages)/restaurants/messages': {
+      id: '/_restaurants/(messages)/restaurants/messages'
+      path: '/restaurants/messages'
+      fullPath: '/restaurants/messages'
+      preLoaderRoute: typeof RestaurantsmessagesRestaurantsMessagesImport
+      parentRoute: typeof RestaurantsImport
     }
-    '/_agents/(restaurants)/agents/restaurants': {
-      id: '/_agents/(restaurants)/agents/restaurants'
-      path: '/agents/restaurants'
-      fullPath: '/agents/restaurants'
-      preLoaderRoute: typeof AgentsrestaurantsAgentsRestaurantsImport
-      parentRoute: typeof AgentsImport
+    '/_restaurants/(reports)/restaurants/reports': {
+      id: '/_restaurants/(reports)/restaurants/reports'
+      path: '/restaurants/reports'
+      fullPath: '/restaurants/reports'
+      preLoaderRoute: typeof RestaurantsreportsRestaurantsReportsImport
+      parentRoute: typeof RestaurantsImport
     }
-    '/_agents/(settings)/agents/settings': {
-      id: '/_agents/(settings)/agents/settings'
-      path: '/agents/settings'
-      fullPath: '/agents/settings'
-      preLoaderRoute: typeof AgentssettingsAgentsSettingsImport
-      parentRoute: typeof AgentsImport
+    '/_restaurants/(restaurants)/restaurants/restaurants': {
+      id: '/_restaurants/(restaurants)/restaurants/restaurants'
+      path: '/restaurants/restaurants'
+      fullPath: '/restaurants/restaurants'
+      preLoaderRoute: typeof RestaurantsrestaurantsRestaurantsRestaurantsImport
+      parentRoute: typeof RestaurantsImport
+    }
+    '/_restaurants/(settings)/restaurants/settings': {
+      id: '/_restaurants/(settings)/restaurants/settings'
+      path: '/restaurants/settings'
+      fullPath: '/restaurants/settings'
+      preLoaderRoute: typeof RestaurantssettingsRestaurantsSettingsImport
+      parentRoute: typeof RestaurantsImport
     }
     '/_seo/(blogs)/seo/blogs': {
       id: '/_seo/(blogs)/seo/blogs'
@@ -471,6 +479,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeorecipesSeoRecipesIndexImport
       parentRoute: typeof SeoImport
     }
+    '/_restaurants/(agents)/restaurants/agents/$agentId/config': {
+      id: '/_restaurants/(agents)/restaurants/agents/$agentId/config'
+      path: '/restaurants/agents/$agentId/config'
+      fullPath: '/restaurants/agents/$agentId/config'
+      preLoaderRoute: typeof RestaurantsagentsRestaurantsAgentsAgentIdConfigImport
+      parentRoute: typeof RestaurantsImport
+    }
     '/_seo/(collections)/_collections/seo/collections/banners': {
       id: '/_seo/(collections)/_collections/seo/collections/banners'
       path: '/seo/collections/banners'
@@ -518,32 +533,6 @@ declare module '@tanstack/react-router' {
 
 // Create and export the route tree
 
-interface AgentsRouteChildren {
-  AgentsAgentsIndexRoute: typeof AgentsAgentsIndexRoute
-  AgentsanalyticsAgentsAnalyticsRoute: typeof AgentsanalyticsAgentsAnalyticsRoute
-  AgentsconfigAgentsConfigRoute: typeof AgentsconfigAgentsConfigRoute
-  AgentsdashboardAgentsDashboardRoute: typeof AgentsdashboardAgentsDashboardRoute
-  AgentsmessagesAgentsMessagesRoute: typeof AgentsmessagesAgentsMessagesRoute
-  AgentsreportsAgentsReportsRoute: typeof AgentsreportsAgentsReportsRoute
-  AgentsrestaurantsAgentsRestaurantsRoute: typeof AgentsrestaurantsAgentsRestaurantsRoute
-  AgentssettingsAgentsSettingsRoute: typeof AgentssettingsAgentsSettingsRoute
-}
-
-const AgentsRouteChildren: AgentsRouteChildren = {
-  AgentsAgentsIndexRoute: AgentsAgentsIndexRoute,
-  AgentsanalyticsAgentsAnalyticsRoute: AgentsanalyticsAgentsAnalyticsRoute,
-  AgentsconfigAgentsConfigRoute: AgentsconfigAgentsConfigRoute,
-  AgentsdashboardAgentsDashboardRoute: AgentsdashboardAgentsDashboardRoute,
-  AgentsmessagesAgentsMessagesRoute: AgentsmessagesAgentsMessagesRoute,
-  AgentsreportsAgentsReportsRoute: AgentsreportsAgentsReportsRoute,
-  AgentsrestaurantsAgentsRestaurantsRoute:
-    AgentsrestaurantsAgentsRestaurantsRoute,
-  AgentssettingsAgentsSettingsRoute: AgentssettingsAgentsSettingsRoute,
-}
-
-const AgentsRouteWithChildren =
-  AgentsRoute._addFileChildren(AgentsRouteChildren)
-
 interface PricingRouteChildren {
   PricingPricingIndexRoute: typeof PricingPricingIndexRoute
 }
@@ -554,6 +543,39 @@ const PricingRouteChildren: PricingRouteChildren = {
 
 const PricingRouteWithChildren =
   PricingRoute._addFileChildren(PricingRouteChildren)
+
+interface RestaurantsRouteChildren {
+  RestaurantsRestaurantsIndexRoute: typeof RestaurantsRestaurantsIndexRoute
+  RestaurantsanalyticsRestaurantsAnalyticsRoute: typeof RestaurantsanalyticsRestaurantsAnalyticsRoute
+  RestaurantsdashboardRestaurantsDashboardRoute: typeof RestaurantsdashboardRestaurantsDashboardRoute
+  RestaurantsmessagesRestaurantsMessagesRoute: typeof RestaurantsmessagesRestaurantsMessagesRoute
+  RestaurantsreportsRestaurantsReportsRoute: typeof RestaurantsreportsRestaurantsReportsRoute
+  RestaurantsrestaurantsRestaurantsRestaurantsRoute: typeof RestaurantsrestaurantsRestaurantsRestaurantsRoute
+  RestaurantssettingsRestaurantsSettingsRoute: typeof RestaurantssettingsRestaurantsSettingsRoute
+  RestaurantsagentsRestaurantsAgentsAgentIdConfigRoute: typeof RestaurantsagentsRestaurantsAgentsAgentIdConfigRoute
+}
+
+const RestaurantsRouteChildren: RestaurantsRouteChildren = {
+  RestaurantsRestaurantsIndexRoute: RestaurantsRestaurantsIndexRoute,
+  RestaurantsanalyticsRestaurantsAnalyticsRoute:
+    RestaurantsanalyticsRestaurantsAnalyticsRoute,
+  RestaurantsdashboardRestaurantsDashboardRoute:
+    RestaurantsdashboardRestaurantsDashboardRoute,
+  RestaurantsmessagesRestaurantsMessagesRoute:
+    RestaurantsmessagesRestaurantsMessagesRoute,
+  RestaurantsreportsRestaurantsReportsRoute:
+    RestaurantsreportsRestaurantsReportsRoute,
+  RestaurantsrestaurantsRestaurantsRestaurantsRoute:
+    RestaurantsrestaurantsRestaurantsRestaurantsRoute,
+  RestaurantssettingsRestaurantsSettingsRoute:
+    RestaurantssettingsRestaurantsSettingsRoute,
+  RestaurantsagentsRestaurantsAgentsAgentIdConfigRoute:
+    RestaurantsagentsRestaurantsAgentsAgentIdConfigRoute,
+}
+
+const RestaurantsRouteWithChildren = RestaurantsRoute._addFileChildren(
+  RestaurantsRouteChildren,
+)
 
 interface SeocollectionsCollectionsRouteChildren {
   SeocollectionsCollectionsSeoCollectionsBannersRoute: typeof SeocollectionsCollectionsSeoCollectionsBannersRoute
@@ -637,17 +659,17 @@ export interface FileRoutesByFullPath {
   '': typeof SeoRouteWithChildren
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
-  '/agents': typeof AgentsAgentsIndexRoute
   '/pricing': typeof PricingPricingIndexRoute
+  '/restaurants': typeof RestaurantsRestaurantsIndexRoute
   '/seo': typeof SeoSeoIndexRoute
   '/invitations/accept': typeof InvitationsAcceptIndexRoute
-  '/agents/analytics': typeof AgentsanalyticsAgentsAnalyticsRoute
   '/agents/config': typeof AgentsconfigAgentsConfigRoute
-  '/agents/dashboard': typeof AgentsdashboardAgentsDashboardRoute
-  '/agents/messages': typeof AgentsmessagesAgentsMessagesRoute
-  '/agents/reports': typeof AgentsreportsAgentsReportsRoute
-  '/agents/restaurants': typeof AgentsrestaurantsAgentsRestaurantsRoute
-  '/agents/settings': typeof AgentssettingsAgentsSettingsRoute
+  '/restaurants/analytics': typeof RestaurantsanalyticsRestaurantsAnalyticsRoute
+  '/restaurants/dashboard': typeof RestaurantsdashboardRestaurantsDashboardRoute
+  '/restaurants/messages': typeof RestaurantsmessagesRestaurantsMessagesRoute
+  '/restaurants/reports': typeof RestaurantsreportsRestaurantsReportsRoute
+  '/restaurants/restaurants': typeof RestaurantsrestaurantsRestaurantsRestaurantsRoute
+  '/restaurants/settings': typeof RestaurantssettingsRestaurantsSettingsRoute
   '/seo/blogs': typeof SeoblogsSeoBlogsRoute
   '/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
   '/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
@@ -657,6 +679,7 @@ export interface FileRoutesByFullPath {
   '/seo/connections': typeof SeoconnectionsSeoConnectionsIndexRoute
   '/seo/on-page': typeof SeoonPageSeoOnPageIndexRoute
   '/seo/recipes': typeof SeorecipesSeoRecipesIndexRoute
+  '/restaurants/agents/$agentId/config': typeof RestaurantsagentsRestaurantsAgentsAgentIdConfigRoute
   '/seo/collections/banners': typeof SeocollectionsCollectionsSeoCollectionsBannersRoute
   '/seo/collections/$collectionId/edit': typeof SeocollectionsSeoCollectionsCollectionIdEditRoute
   '/seo/collections/event/$eventId': typeof SeocollectionsSeoCollectionsEventEventIdRoute
@@ -667,20 +690,20 @@ export interface FileRoutesByFullPath {
 
 export interface FileRoutesByTo {
   '/': typeof SeocollectionsCollectionsRouteWithChildren
-  '': typeof PricingRouteWithChildren
+  '': typeof RestaurantsRouteWithChildren
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
-  '/agents': typeof AgentsAgentsIndexRoute
   '/pricing': typeof PricingPricingIndexRoute
+  '/restaurants': typeof RestaurantsRestaurantsIndexRoute
   '/seo': typeof SeoSeoIndexRoute
   '/invitations/accept': typeof InvitationsAcceptIndexRoute
-  '/agents/analytics': typeof AgentsanalyticsAgentsAnalyticsRoute
   '/agents/config': typeof AgentsconfigAgentsConfigRoute
-  '/agents/dashboard': typeof AgentsdashboardAgentsDashboardRoute
-  '/agents/messages': typeof AgentsmessagesAgentsMessagesRoute
-  '/agents/reports': typeof AgentsreportsAgentsReportsRoute
-  '/agents/restaurants': typeof AgentsrestaurantsAgentsRestaurantsRoute
-  '/agents/settings': typeof AgentssettingsAgentsSettingsRoute
+  '/restaurants/analytics': typeof RestaurantsanalyticsRestaurantsAnalyticsRoute
+  '/restaurants/dashboard': typeof RestaurantsdashboardRestaurantsDashboardRoute
+  '/restaurants/messages': typeof RestaurantsmessagesRestaurantsMessagesRoute
+  '/restaurants/reports': typeof RestaurantsreportsRestaurantsReportsRoute
+  '/restaurants/restaurants': typeof RestaurantsrestaurantsRestaurantsRestaurantsRoute
+  '/restaurants/settings': typeof RestaurantssettingsRestaurantsSettingsRoute
   '/seo/blogs': typeof SeoblogsSeoBlogsRoute
   '/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
   '/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
@@ -690,6 +713,7 @@ export interface FileRoutesByTo {
   '/seo/connections': typeof SeoconnectionsSeoConnectionsIndexRoute
   '/seo/on-page': typeof SeoonPageSeoOnPageIndexRoute
   '/seo/recipes': typeof SeorecipesSeoRecipesIndexRoute
+  '/restaurants/agents/$agentId/config': typeof RestaurantsagentsRestaurantsAgentsAgentIdConfigRoute
   '/seo/collections/banners': typeof SeocollectionsCollectionsSeoCollectionsBannersRoute
   '/seo/collections/$collectionId/edit': typeof SeocollectionsSeoCollectionsCollectionIdEditRoute
   '/seo/collections/event/$eventId': typeof SeocollectionsSeoCollectionsEventEventIdRoute
@@ -701,24 +725,24 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexRoute
-  '/_agents': typeof AgentsRouteWithChildren
   '/_pricing': typeof PricingRouteWithChildren
+  '/_restaurants': typeof RestaurantsRouteWithChildren
   '/_seo': typeof SeoRouteWithChildren
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
   '/_seo/(collections)': typeof SeocollectionsRouteWithChildren
   '/_seo/(collections)/_collections': typeof SeocollectionsCollectionsRouteWithChildren
-  '/_agents/agents/': typeof AgentsAgentsIndexRoute
   '/_pricing/pricing/': typeof PricingPricingIndexRoute
+  '/_restaurants/restaurants/': typeof RestaurantsRestaurantsIndexRoute
   '/_seo/seo/': typeof SeoSeoIndexRoute
   '/invitations/accept/': typeof InvitationsAcceptIndexRoute
-  '/_agents/(analytics)/agents/analytics': typeof AgentsanalyticsAgentsAnalyticsRoute
   '/_agents/(config)/agents/config': typeof AgentsconfigAgentsConfigRoute
-  '/_agents/(dashboard)/agents/dashboard': typeof AgentsdashboardAgentsDashboardRoute
-  '/_agents/(messages)/agents/messages': typeof AgentsmessagesAgentsMessagesRoute
-  '/_agents/(reports)/agents/reports': typeof AgentsreportsAgentsReportsRoute
-  '/_agents/(restaurants)/agents/restaurants': typeof AgentsrestaurantsAgentsRestaurantsRoute
-  '/_agents/(settings)/agents/settings': typeof AgentssettingsAgentsSettingsRoute
+  '/_restaurants/(analytics)/restaurants/analytics': typeof RestaurantsanalyticsRestaurantsAnalyticsRoute
+  '/_restaurants/(dashboard)/restaurants/dashboard': typeof RestaurantsdashboardRestaurantsDashboardRoute
+  '/_restaurants/(messages)/restaurants/messages': typeof RestaurantsmessagesRestaurantsMessagesRoute
+  '/_restaurants/(reports)/restaurants/reports': typeof RestaurantsreportsRestaurantsReportsRoute
+  '/_restaurants/(restaurants)/restaurants/restaurants': typeof RestaurantsrestaurantsRestaurantsRestaurantsRoute
+  '/_restaurants/(settings)/restaurants/settings': typeof RestaurantssettingsRestaurantsSettingsRoute
   '/_seo/(blogs)/seo/blogs': typeof SeoblogsSeoBlogsRoute
   '/_seo/(enriched-content)/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
   '/_seo/(collections)/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
@@ -728,6 +752,7 @@ export interface FileRoutesById {
   '/_seo/(connections)/seo/connections/': typeof SeoconnectionsSeoConnectionsIndexRoute
   '/_seo/(on-page)/seo/on-page/': typeof SeoonPageSeoOnPageIndexRoute
   '/_seo/(recipes)/seo/recipes/': typeof SeorecipesSeoRecipesIndexRoute
+  '/_restaurants/(agents)/restaurants/agents/$agentId/config': typeof RestaurantsagentsRestaurantsAgentsAgentIdConfigRoute
   '/_seo/(collections)/_collections/seo/collections/banners': typeof SeocollectionsCollectionsSeoCollectionsBannersRoute
   '/_seo/(collections)/seo/collections/$collectionId/edit': typeof SeocollectionsSeoCollectionsCollectionIdEditRoute
   '/_seo/(collections)/seo/collections/event/$eventId': typeof SeocollectionsSeoCollectionsEventEventIdRoute
@@ -743,17 +768,17 @@ export interface FileRouteTypes {
     | ''
     | '/about'
     | '/login'
-    | '/agents'
     | '/pricing'
+    | '/restaurants'
     | '/seo'
     | '/invitations/accept'
-    | '/agents/analytics'
     | '/agents/config'
-    | '/agents/dashboard'
-    | '/agents/messages'
-    | '/agents/reports'
-    | '/agents/restaurants'
-    | '/agents/settings'
+    | '/restaurants/analytics'
+    | '/restaurants/dashboard'
+    | '/restaurants/messages'
+    | '/restaurants/reports'
+    | '/restaurants/restaurants'
+    | '/restaurants/settings'
     | '/seo/blogs'
     | '/seo/enriched-content'
     | '/seo/collections/generate'
@@ -763,6 +788,7 @@ export interface FileRouteTypes {
     | '/seo/connections'
     | '/seo/on-page'
     | '/seo/recipes'
+    | '/restaurants/agents/$agentId/config'
     | '/seo/collections/banners'
     | '/seo/collections/$collectionId/edit'
     | '/seo/collections/event/$eventId'
@@ -775,17 +801,17 @@ export interface FileRouteTypes {
     | ''
     | '/about'
     | '/login'
-    | '/agents'
     | '/pricing'
+    | '/restaurants'
     | '/seo'
     | '/invitations/accept'
-    | '/agents/analytics'
     | '/agents/config'
-    | '/agents/dashboard'
-    | '/agents/messages'
-    | '/agents/reports'
-    | '/agents/restaurants'
-    | '/agents/settings'
+    | '/restaurants/analytics'
+    | '/restaurants/dashboard'
+    | '/restaurants/messages'
+    | '/restaurants/reports'
+    | '/restaurants/restaurants'
+    | '/restaurants/settings'
     | '/seo/blogs'
     | '/seo/enriched-content'
     | '/seo/collections/generate'
@@ -795,6 +821,7 @@ export interface FileRouteTypes {
     | '/seo/connections'
     | '/seo/on-page'
     | '/seo/recipes'
+    | '/restaurants/agents/$agentId/config'
     | '/seo/collections/banners'
     | '/seo/collections/$collectionId/edit'
     | '/seo/collections/event/$eventId'
@@ -804,24 +831,24 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/_agents'
     | '/_pricing'
+    | '/_restaurants'
     | '/_seo'
     | '/about'
     | '/login'
     | '/_seo/(collections)'
     | '/_seo/(collections)/_collections'
-    | '/_agents/agents/'
     | '/_pricing/pricing/'
+    | '/_restaurants/restaurants/'
     | '/_seo/seo/'
     | '/invitations/accept/'
-    | '/_agents/(analytics)/agents/analytics'
     | '/_agents/(config)/agents/config'
-    | '/_agents/(dashboard)/agents/dashboard'
-    | '/_agents/(messages)/agents/messages'
-    | '/_agents/(reports)/agents/reports'
-    | '/_agents/(restaurants)/agents/restaurants'
-    | '/_agents/(settings)/agents/settings'
+    | '/_restaurants/(analytics)/restaurants/analytics'
+    | '/_restaurants/(dashboard)/restaurants/dashboard'
+    | '/_restaurants/(messages)/restaurants/messages'
+    | '/_restaurants/(reports)/restaurants/reports'
+    | '/_restaurants/(restaurants)/restaurants/restaurants'
+    | '/_restaurants/(settings)/restaurants/settings'
     | '/_seo/(blogs)/seo/blogs'
     | '/_seo/(enriched-content)/seo/enriched-content'
     | '/_seo/(collections)/seo/collections/generate'
@@ -831,6 +858,7 @@ export interface FileRouteTypes {
     | '/_seo/(connections)/seo/connections/'
     | '/_seo/(on-page)/seo/on-page/'
     | '/_seo/(recipes)/seo/recipes/'
+    | '/_restaurants/(agents)/restaurants/agents/$agentId/config'
     | '/_seo/(collections)/_collections/seo/collections/banners'
     | '/_seo/(collections)/seo/collections/$collectionId/edit'
     | '/_seo/(collections)/seo/collections/event/$eventId'
@@ -842,22 +870,24 @@ export interface FileRouteTypes {
 
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AgentsRoute: typeof AgentsRouteWithChildren
   PricingRoute: typeof PricingRouteWithChildren
+  RestaurantsRoute: typeof RestaurantsRouteWithChildren
   SeoRoute: typeof SeoRouteWithChildren
   AboutRoute: typeof AboutRoute
   LoginRoute: typeof LoginRoute
   InvitationsAcceptIndexRoute: typeof InvitationsAcceptIndexRoute
+  AgentsconfigAgentsConfigRoute: typeof AgentsconfigAgentsConfigRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AgentsRoute: AgentsRouteWithChildren,
   PricingRoute: PricingRouteWithChildren,
+  RestaurantsRoute: RestaurantsRouteWithChildren,
   SeoRoute: SeoRouteWithChildren,
   AboutRoute: AboutRoute,
   LoginRoute: LoginRoute,
   InvitationsAcceptIndexRoute: InvitationsAcceptIndexRoute,
+  AgentsconfigAgentsConfigRoute: AgentsconfigAgentsConfigRoute,
 }
 
 export const routeTree = rootRoute
@@ -871,34 +901,35 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
-        "/_agents",
         "/_pricing",
+        "/_restaurants",
         "/_seo",
         "/about",
         "/login",
-        "/invitations/accept/"
+        "/invitations/accept/",
+        "/_agents/(config)/agents/config"
       ]
     },
     "/": {
       "filePath": "index.tsx"
     },
-    "/_agents": {
-      "filePath": "_agents.tsx",
-      "children": [
-        "/_agents/agents/",
-        "/_agents/(analytics)/agents/analytics",
-        "/_agents/(config)/agents/config",
-        "/_agents/(dashboard)/agents/dashboard",
-        "/_agents/(messages)/agents/messages",
-        "/_agents/(reports)/agents/reports",
-        "/_agents/(restaurants)/agents/restaurants",
-        "/_agents/(settings)/agents/settings"
-      ]
-    },
     "/_pricing": {
       "filePath": "_pricing.tsx",
       "children": [
         "/_pricing/pricing/"
+      ]
+    },
+    "/_restaurants": {
+      "filePath": "_restaurants.tsx",
+      "children": [
+        "/_restaurants/restaurants/",
+        "/_restaurants/(analytics)/restaurants/analytics",
+        "/_restaurants/(dashboard)/restaurants/dashboard",
+        "/_restaurants/(messages)/restaurants/messages",
+        "/_restaurants/(reports)/restaurants/reports",
+        "/_restaurants/(restaurants)/restaurants/restaurants",
+        "/_restaurants/(settings)/restaurants/settings",
+        "/_restaurants/(agents)/restaurants/agents/$agentId/config"
       ]
     },
     "/_seo": {
@@ -942,13 +973,13 @@ export const routeTree = rootRoute
         "/_seo/(collections)/_collections/seo/collections/events/"
       ]
     },
-    "/_agents/agents/": {
-      "filePath": "_agents/agents.index.tsx",
-      "parent": "/_agents"
-    },
     "/_pricing/pricing/": {
       "filePath": "_pricing/pricing.index.tsx",
       "parent": "/_pricing"
+    },
+    "/_restaurants/restaurants/": {
+      "filePath": "_restaurants/restaurants.index.tsx",
+      "parent": "/_restaurants"
     },
     "/_seo/seo/": {
       "filePath": "_seo/seo.index.tsx",
@@ -957,33 +988,32 @@ export const routeTree = rootRoute
     "/invitations/accept/": {
       "filePath": "invitations/accept/index.tsx"
     },
-    "/_agents/(analytics)/agents/analytics": {
-      "filePath": "_agents/(analytics)/agents.analytics.tsx",
-      "parent": "/_agents"
-    },
     "/_agents/(config)/agents/config": {
-      "filePath": "_agents/(config)/agents.config.tsx",
-      "parent": "/_agents"
+      "filePath": "_agents/(config)/agents.config.tsx"
     },
-    "/_agents/(dashboard)/agents/dashboard": {
-      "filePath": "_agents/(dashboard)/agents.dashboard.tsx",
-      "parent": "/_agents"
+    "/_restaurants/(analytics)/restaurants/analytics": {
+      "filePath": "_restaurants/(analytics)/restaurants.analytics.tsx",
+      "parent": "/_restaurants"
     },
-    "/_agents/(messages)/agents/messages": {
-      "filePath": "_agents/(messages)/agents.messages.tsx",
-      "parent": "/_agents"
+    "/_restaurants/(dashboard)/restaurants/dashboard": {
+      "filePath": "_restaurants/(dashboard)/restaurants.dashboard.tsx",
+      "parent": "/_restaurants"
     },
-    "/_agents/(reports)/agents/reports": {
-      "filePath": "_agents/(reports)/agents.reports.tsx",
-      "parent": "/_agents"
+    "/_restaurants/(messages)/restaurants/messages": {
+      "filePath": "_restaurants/(messages)/restaurants.messages.tsx",
+      "parent": "/_restaurants"
     },
-    "/_agents/(restaurants)/agents/restaurants": {
-      "filePath": "_agents/(restaurants)/agents.restaurants.tsx",
-      "parent": "/_agents"
+    "/_restaurants/(reports)/restaurants/reports": {
+      "filePath": "_restaurants/(reports)/restaurants.reports.tsx",
+      "parent": "/_restaurants"
     },
-    "/_agents/(settings)/agents/settings": {
-      "filePath": "_agents/(settings)/agents.settings.tsx",
-      "parent": "/_agents"
+    "/_restaurants/(restaurants)/restaurants/restaurants": {
+      "filePath": "_restaurants/(restaurants)/restaurants.restaurants.tsx",
+      "parent": "/_restaurants"
+    },
+    "/_restaurants/(settings)/restaurants/settings": {
+      "filePath": "_restaurants/(settings)/restaurants.settings.tsx",
+      "parent": "/_restaurants"
     },
     "/_seo/(blogs)/seo/blogs": {
       "filePath": "_seo/(blogs)/seo.blogs.tsx",
@@ -1020,6 +1050,10 @@ export const routeTree = rootRoute
     "/_seo/(recipes)/seo/recipes/": {
       "filePath": "_seo/(recipes)/seo.recipes.index.tsx",
       "parent": "/_seo"
+    },
+    "/_restaurants/(agents)/restaurants/agents/$agentId/config": {
+      "filePath": "_restaurants/(agents)/restaurants.agents.$agentId.config.tsx",
+      "parent": "/_restaurants"
     },
     "/_seo/(collections)/_collections/seo/collections/banners": {
       "filePath": "_seo/(collections)/_collections/seo.collections.banners.tsx",

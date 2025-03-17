@@ -3,15 +3,10 @@ import BlurText from "../components/ui/blur-text";
 import { Navbar } from "../components/navbar";
 import { useQuery } from "@tanstack/react-query";
 import { userQueryOptions } from "../lib/api";
-import {
-  Bot,
-  Search,
-  ChevronRight,
-  ShoppingCart,
-  CheckCircle,
-  PlayCircle,
-} from "lucide-react";
+import { Bot, Search, ChevronRight, ShoppingCart } from "lucide-react";
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import { Title } from "../components/ui/title";
+import { Text } from "../components/ui/text";
 
 interface Service {
   id: string;
@@ -54,6 +49,13 @@ const getServiceData = (name: string) => {
         description:
           "Descubre estrategias de precios inteligentes para maximizar tus ingresos y atraer más clientes.",
       };
+    default:
+      return {
+        title: "PRICING",
+        icon: <ShoppingCart />,
+        description:
+          "Descubre estrategias de precios inteligentes para maximizar tus ingresos y atraer más clientes.",
+      };
   }
 };
 
@@ -84,8 +86,8 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
       className="relative w-80 p-6 bg-white/80 backdrop-blur-lg border border-gray-200 shadow-lg rounded-2xl cursor-pointer transition transform duration-300 hover:scale-105 hover:shadow-xl hover:border-pink-400"
     >
       <div className="absolute top-3 right-3 text-gray-600">{icon}</div>
-      <h3 className="text-xl font-bold text-gray-800">{title}</h3>
-      <p className="text-sm text-gray-600 mt-2">{description}</p>
+      <Title level="h3">{title}</Title>
+      <Text>{description}</Text>
       <div className="flex justify-end mt-4">
         <button className="flex items-center text-pink-600 font-semibold">
           Explorar <ChevronRight className="ml-2" />
@@ -118,41 +120,6 @@ const Home: React.FC = () => {
   );
 };
 
-// ✅ Onboarding para nuevos usuarios
-const OnboardingSteps = () => (
-  <div className="w-full max-w-4xl p-6 bg-white shadow-md rounded-xl border border-gray-200 text-center">
-    <h3 className="text-xl font-bold text-gray-800">
-      🚀 ¡Empieza con Nebula IA en 3 pasos!
-    </h3>
-    <div className="flex flex-col md:flex-row justify-around items-center mt-4 gap-4">
-      <Step
-        icon={<CheckCircle className="text-green-500 w-8 h-8" />}
-        title="Completa tu perfil"
-      />
-      <Step
-        icon={<PlayCircle className="text-blue-500 w-8 h-8" />}
-        title="Explora nuestros servicios"
-      />
-      <Step
-        icon={<Search className="text-purple-500 w-8 h-8" />}
-        title="Activa tu primera automatización"
-      />
-    </div>
-  </div>
-);
-
-// ✅ Componente de paso en el onboarding
-const Step: React.FC<{ icon: JSX.Element; title: string }> = ({
-  icon,
-  title,
-}) => (
-  <div className="flex items-center gap-3">
-    {icon}
-    <p className="text-sm text-gray-700">{title}</p>
-  </div>
-);
-
-// ✅ Lista de Servicios Mejorada
 const ListServices: React.FC = () => {
   const { data, error, isLoading } = useQuery<Service[]>({
     queryKey: ["services"],

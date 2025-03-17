@@ -75,6 +75,7 @@ import { Text } from "../ui/text";
 import { Span } from "../ui/span";
 import { InputText, Label } from "../ui/input";
 import { Textarea } from "../ui/text-area";
+import { SaveButton } from "../ui/save-button";
 
 type Collection = {
   metaTitle: string;
@@ -451,7 +452,7 @@ export function SEOFields({ collection }: { collection: Collection }) {
         )}
 
         <div className="flex justify-end">
-          <Button onClick={saveChanges}>Guardar cambios</Button>
+          <SaveButton />
         </div>
       </div>
 

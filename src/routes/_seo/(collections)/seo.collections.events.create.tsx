@@ -4,6 +4,9 @@ import { useState } from "react";
 import { ArrowLeft, Hash, Plus, Save, Search, X } from "lucide-react";
 import { InputText } from "../../../components/ui/input";
 import { KeywordInput } from "../../../components/ui/keyword";
+import { SaveButton } from "../../../components/ui/save-button";
+import { Title } from "../../../components/ui/title";
+import { GoBackButton } from "../../../components/ui/button-go-back";
 
 export const mockCollections = [
   {
@@ -110,16 +113,13 @@ function CreateEventPage() {
 
   return (
     <div className="w-full pb-6">
-      <div className="flex items-center mb-6 px-6 pt-4">
-        <button
-          className="mr-4 p-2 rounded-full hover:bg-gray-100 cursor-pointer"
+      <div className="flex items-center gap-2 mb-6 px-6 pt-4">
+        <GoBackButton
           onClick={() => {
             navigate({ to: "/seo/collections/events" });
           }}
-        >
-          <ArrowLeft size={20} />
-        </button>
-        <h1 className="text-2xl font-bold text-gray-900">Nuevo Evento</h1>
+        />
+        <Title level="h1">Nuevo Evento</Title>
       </div>
 
       <div className="flex flex-col gap-6">
@@ -303,10 +303,7 @@ function CreateEventPage() {
             >
               Cancelar
             </Link>
-            <button className="px-4 py-2 bg-indigo-600 rounded-lg text-sm font-medium text-white hover:bg-indigo-700 flex items-center cursor-pointer">
-              <Save size={16} className="mr-2" />
-              Guardar
-            </button>
+            <SaveButton />
           </div>
         </div>
       </div>

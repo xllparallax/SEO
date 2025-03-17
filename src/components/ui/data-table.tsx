@@ -31,10 +31,13 @@ export const DataTable = <T,>({
 }: DataTableProps<T>) => {
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-100 mb-6">
-      <div className="p-4 border-b border-gray-100 flex justify-between items-center">
-        {tabs && tabs}
-        {search && <div className="flex flex-1 justify-end">{search}</div>}
-      </div>
+      {tabs ||
+        (search && (
+          <div className="p-4 border-b border-gray-100 flex justify-between items-center">
+            {tabs && tabs}
+            {search && <div className="flex flex-1 justify-end">{search}</div>}
+          </div>
+        ))}
 
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-200">

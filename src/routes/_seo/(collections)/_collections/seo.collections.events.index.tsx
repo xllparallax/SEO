@@ -7,11 +7,7 @@ import { Text } from "../../../../components/ui/text";
 import { Button } from "../../../../components/ui/button";
 import { DataTable } from "../../../../components/ui/data-table";
 import { InputSearch } from "../../../../components/ui/input-search";
-import {
-  DeleteButton,
-  EditButton,
-  ViewButton,
-} from "../../../../components/ui/actions";
+import { DeleteButton, ViewButton } from "../../../../components/ui/actions";
 import {
   NextButton,
   PreviousButton,
@@ -64,7 +60,7 @@ function EventsPage() {
     <div className="p-6 pt-4 flex-1">
       <div className="flex justify-between items-center mb-6">
         <div>
-          <Title level="h1">Eventos</Title>
+          <Title>Eventos</Title>
           <Text>
             Duplica y adapta tus colecciones para eventos especiales,
             optimizando su contenido para SEO.
@@ -145,7 +141,6 @@ function EventsPage() {
           <div className="flex justify-end space-x-2">
             <div className="flex justify-end space-x-2">
               <ViewButton onClick={() => console.log("Ver")} />
-              <EditButton />
               <DeleteButton onClick={() => console.log("Eliminar")} />
             </div>
           </div>

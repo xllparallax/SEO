@@ -4,9 +4,9 @@ export function GoBackButton({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      className="mr-4 p-2 rounded-full hover:bg-gray-100 cursor-pointer"
+      className="p-2 hover:bg-gray-200 rounded-full transition-colors cursor-pointer"
     >
-      <ArrowLeft size={20} />
+      <ArrowLeft className="w-5 h-5 text-gray-600" />
     </button>
   );
 }

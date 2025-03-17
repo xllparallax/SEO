@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Plus, Hash, X } from "lucide-react";
-import { InputText } from "./input";
+import { InputText, Label } from "./input";
 
 interface KeywordInputProps {
+  label?: string;
   keywords: string[];
   onAddKeyword: (keyword: string) => void;
   onRemoveKeyword: (keyword: string) => void;
@@ -14,6 +15,7 @@ export function KeywordInput({
   onAddKeyword,
   onRemoveKeyword,
   placeholder = "Agregar keyword",
+  label,
 }: KeywordInputProps) {
   const [customKeyword, setCustomKeyword] = useState<string>("");
 
@@ -32,11 +34,11 @@ export function KeywordInput({
     }
   };
 
+  console.log({ keywords });
+
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 mb-2">
-        Keywords
-      </label>
+      <Label>{label ?? "Keywords"}</Label>
       <div className="space-y-3">
         <div className="flex gap-2">
           <div className="flex-1">

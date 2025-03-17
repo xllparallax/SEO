@@ -1,5 +1,4 @@
-import React, { ReactNode, useState, Fragment } from "react";
-import { Dialog, Transition } from "@headlessui/react";
+import React, { ReactNode, useState } from "react";
 import {
   Settings,
   Building2,
@@ -8,21 +7,37 @@ import {
   Trash2,
   AlertCircle,
   Search,
-  Hash,
-  X,
   Star,
   Type,
   Wand2,
   FileText,
   Eye,
   CheckCircle2,
-  Image as ImageIcon,
-  ArrowLeft,
-  ShoppingBag,
-  Filter,
-  ChevronDown,
 } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
+import { GoBackButton } from "../ui/button-go-back";
+import { Title } from "../ui/title";
+import { Button } from "../ui/button";
+import { InputText, Label } from "../ui/input";
+import { Textarea } from "../ui/text-area";
+import { KeywordInput } from "../ui/keyword";
+import { z } from "zod";
+
+const CollectionSchema = z.object({
+  searchQuery: z.string(),
+  keywords: z.array(z.string()),
+  metaKeywords: z.array(z.string()),
+  referenceText: z.string(),
+  url: z
+    .string()
+    .regex(
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+      "La URL debe estar en formato slug, ejemplo: televisores-samsung"
+    )
+    .or(z.literal("")),
+});
+
+export type Collection = z.infer<typeof CollectionSchema>;
 
 export interface BrandConfig {
   name: string;
@@ -452,79 +467,82 @@ const mockProducts = [
 ];
 
 export function Generator() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [isListening, setIsListening] = useState(false);
+  const [collection, setCollection] = useState({
+    searchQuery: "",
+    keywords: [""],
+    metaKeywords: [""],
+    referenceText: "",
+    url: "",
+  });
   const [selectedContentTypes, setSelectedContentTypes] = useState<string[]>([
     "meta",
     "content",
     "snippet",
   ]);
-  const [keywords, setKeywords] = useState<string[]>([]);
-  const [metaKeywords, setMetaKeywords] = useState<string[]>([]);
-  const [customKeyword, setCustomKeyword] = useState("");
-  const [customMetaKeyword, setCustomMetaKeyword] = useState("");
   const [referenceText, setReferenceText] = useState("");
-  const [showCustomization, setShowCustomization] = useState(false);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [previewOpen, setPreviewOpen] = useState(false);
   const [configOpen, setConfigOpen] = useState(false);
-  const [selectedProducts, setSelectedProducts] = useState<any[]>([]);
-  const [showProductSearch, setShowProductSearch] = useState(false);
-  const [productSearchTerm, setProductSearchTerm] = useState("");
-  //   const [banner, setBanner] = useState<Banner | null>(null);
+  const [previewOpen, setPreviewOpen] = useState(false);
   const navigate = useNavigate();
 
-  const handleAddKeyword = (type: "content" | "meta") => {
-    const keyword = type === "content" ? customKeyword : customMetaKeyword;
-    const currentKeywords = type === "content" ? keywords : metaKeywords;
-    const setKeywordsFn = type === "content" ? setKeywords : setMetaKeywords;
-    const setCustomKeywordFn =
-      type === "content" ? setCustomKeyword : setCustomMetaKeyword;
-
-    if (keyword.trim() && !currentKeywords.includes(keyword.trim())) {
-      setKeywordsFn([...currentKeywords, keyword.trim()]);
-      setCustomKeywordFn("");
-    }
+  const handleAddContentKeyword = (keyword: string) => {
+    setCollection((prev) => ({
+      ...prev,
+      keywords: [...prev.keywords, keyword],
+    }));
   };
 
-  const handleRemoveKeyword = (keyword: string, type: "content" | "meta") => {
-    const setKeywordsFn = type === "content" ? setKeywords : setMetaKeywords;
-    const currentKeywords = type === "content" ? keywords : metaKeywords;
-    setKeywordsFn(currentKeywords.filter((k) => k !== keyword));
+  const handleAddMetaKeyword = (keyword: string) => {
+    setCollection((prev) => ({
+      ...prev,
+      metaKeywords: [...prev.metaKeywords, keyword],
+    }));
   };
 
-  const handleContentTypeToggle = (typeId: string) => {
-    setSelectedContentTypes((prev) =>
-      prev.includes(typeId)
-        ? prev.filter((id) => id !== typeId)
-        : [...prev, typeId]
-    );
+  const handleRemoveContentKeyword = (keyword: string) => {
+    setCollection((prev) => ({
+      ...prev,
+      keywords: prev.keywords.filter((k) => k !== keyword),
+    }));
   };
 
-  const handleSelectProduct = (product: Product) => {
-    if (!selectedProducts.find((p) => p.id === product.id)) {
-      setSelectedProducts([...selectedProducts, product]);
-    }
-    setShowProductSearch(false);
-    setProductSearchTerm("");
+  const handleRemoveMetaKeyword = (keyword: string) => {
+    setCollection((prev) => ({
+      ...prev,
+      metaKeywords: prev.metaKeywords.filter((k) => k !== keyword),
+    }));
   };
+
+  const slugify = (text: string) =>
+    text
+      .toLowerCase()
+      .trim()
+      .replace(/[^\w\s-]/g, "")
+      .replace(/\s+/g, "-");
 
   const handleGenerate = async () => {
-    setIsGenerating(true);
-    setPreviewOpen(true);
-
-    // Simulación de generación
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    setIsGenerating(false);
+    const validationResult = CollectionSchema.safeParse(collection);
+    if (!validationResult.success) {
+      console.error(validationResult.error.format());
+      return false;
+    }
   };
 
-  const handleRemoveProduct = (productId: string) => {
-    setSelectedProducts(selectedProducts.filter((p) => p.id !== productId));
-  };
+  const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
 
-  const filteredProducts = mockProducts.filter((product) =>
-    product.name.toLowerCase().includes(productSearchTerm.toLowerCase())
-  );
+    if (name === "searchQuery") {
+      setCollection((prev) => ({
+        ...prev,
+        searchQuery: value,
+        url: slugify(value),
+      }));
+    } else {
+      setCollection((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    }
+  };
 
   const goBack = () => {
     navigate({ to: "/seo/collections" });
@@ -532,64 +550,56 @@ export function Generator() {
 
   return (
     <div className="w-full flex flex-col">
-      <div className="flex items-center mb-6 px-6 pt-4">
-        <button
-          className="mr-4 p-2 rounded-full hover:bg-gray-100 cursor-pointer"
+      <div className="flex items-center gap-2 mb-6 px-6 pt-4">
+        <GoBackButton
           onClick={() => {
             goBack();
           }}
-        >
-          <ArrowLeft size={20} />
-        </button>
-        <h1 className="text-2xl font-bold text-gray-900">
-          Generador de Contenido
-        </h1>
+        />
+        <Title level="h1">Generador de Contenido</Title>
       </div>
 
       <div className="w-full flex justify-center gap-6 px-6 pb-6">
         <div className="flex-1">
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
             <div className="flex items-center justify-end mb-6">
-              <button
+              <Button
+                variant="outline"
+                icon={<Settings size={16} />}
                 onClick={() => setConfigOpen(true)}
-                className="px-4 py-2 bg-transparent border gap-2 border-indigo-700 text-indigo-700 rounded-lg text-sm font-medium flex items-center cursor-pointer"
-                // className="flex cursor-pointer items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg border border-gray-200"
               >
-                <Settings className="w-5 h-5" />
                 Configuración
-              </button>
+              </Button>
             </div>
 
             <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Intención de Búsqueda
-              </label>
+              <Label>Intención de Búsqueda</Label>
               <div className="relative flex gap-2">
                 <div className="relative flex-1">
-                  <input
-                    type="text"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                  <InputText
+                    value={collection.searchQuery}
+                    name="searchQuery"
+                    onChange={handleOnChange}
+                    className="pl-10"
                     placeholder="¿Qué están buscando tus usuarios?"
-                    className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-indigo-500/20"
                   />
+
                   <Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 </div>
               </div>
             </div>
             <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                URL
-              </label>
+              <Label>URL</Label>
               <div className="relative flex gap-2">
                 <div className="relative flex-1">
-                  <input
-                    type="text"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                  <InputText
+                    value={collection.url}
+                    name="url"
+                    onChange={handleOnChange}
+                    className="pl-10"
                     placeholder="¿Qué están buscando tus usuarios?"
-                    className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-indigo-500/20"
                   />
+
                   <Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 </div>
               </div>
@@ -598,97 +608,22 @@ export function Generator() {
             {/* <BannerUploader banner={banner} onChange={setBanner} /> */}
 
             <div className="grid grid-cols-2 gap-6 mb-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Keywords para Contenido
-                </label>
-                <div className="space-y-3">
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={customKeyword}
-                      onChange={(e) => setCustomKeyword(e.target.value)}
-                      onKeyDown={(e) =>
-                        e.key === "Enter" && handleAddKeyword("content")
-                      }
-                      placeholder="Agregar keyword"
-                      className="flex-1 px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-indigo-500/20"
-                    />
-                    <button
-                      onClick={() => handleAddKeyword("content")}
-                      className="px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 cursor-pointer"
-                    >
-                      <Plus className="w-5 h-5 text-gray-600" />
-                    </button>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {keywords.map((keyword, index) => (
-                      <span
-                        key={index}
-                        className="inline-flex items-center gap-1 px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm"
-                      >
-                        <Hash className="w-4 h-4" />
-                        {keyword}
-                        <button
-                          onClick={() =>
-                            handleRemoveKeyword(keyword, "content")
-                          }
-                          className="ml-1 text-gray-400 hover:text-gray-600 cursor-pointer"
-                        >
-                          <X className="w-4 h-4" />
-                        </button>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Keywords para Meta Contenido
-                </label>
-                <div className="space-y-3">
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={customMetaKeyword}
-                      onChange={(e) => setCustomMetaKeyword(e.target.value)}
-                      onKeyDown={(e) =>
-                        e.key === "Enter" && handleAddKeyword("meta")
-                      }
-                      placeholder="Agregar meta keyword"
-                      className="flex-1 px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-indigo-500/20"
-                    />
-                    <button
-                      onClick={() => handleAddKeyword("meta")}
-                      className="px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 cursor-pointer"
-                    >
-                      <Plus className="w-5 h-5 text-gray-600" />
-                    </button>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {metaKeywords.map((keyword, index) => (
-                      <span
-                        key={index}
-                        className="inline-flex items-center gap-1 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-sm"
-                      >
-                        <Hash className="w-4 h-4" />
-                        {keyword}
-                        <button
-                          onClick={() => handleRemoveKeyword(keyword, "meta")}
-                          className="ml-1 text-indigo-400 hover:text-indigo-600 cursor-pointer"
-                        >
-                          <X className="w-4 h-4" />
-                        </button>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+              <KeywordInput
+                onAddKeyword={handleAddContentKeyword}
+                onRemoveKeyword={handleRemoveContentKeyword}
+                keywords={collection.keywords}
+                label="Keywords para Contenido"
+              />
+              <KeywordInput
+                onAddKeyword={handleAddMetaKeyword}
+                onRemoveKeyword={handleRemoveMetaKeyword}
+                keywords={collection.metaKeywords}
+                label=" Keywords para Meta Contenido"
+              />
             </div>
 
             {/* Products Section */}
-            <div className="mb-6">
+            {/* <div className="mb-6">
               <div className="flex items-center justify-between mb-2">
                 <label className="block text-sm font-medium text-gray-700">
                   Productos Relacionados
@@ -751,20 +686,14 @@ export function Generator() {
                   </button>
                 </div>
               )}
-            </div>
+            </div> */}
 
             {/* Reference Text */}
             <div className="mb-6">
-              <div className="flex items-center gap-2 mb-2">
-                <label className="block text-sm font-medium text-gray-700">
-                  Texto de Referencia (Opcional)
-                </label>
-              </div>
-              <textarea
+              <Textarea
                 value={referenceText}
                 onChange={(e) => setReferenceText(e.target.value)}
-                placeholder="Agrega información relevante que ayude a generar contenido más preciso..."
-                className="w-full px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-indigo-500/20 min-h-[80px] resize-none"
+                label="Texto de Referencia (Opcional)"
               />
             </div>
 
@@ -778,7 +707,7 @@ export function Generator() {
               </button>
               <button
                 onClick={handleGenerate}
-                disabled={!searchTerm}
+                disabled={!collection.searchQuery}
                 className="px-4 py-2 text-sm bg-gradient-to-r from-indigo-500 to-blue-500 text-white rounded-xl hover:shadow-lg transition-all flex items-center justify-center gap-2 font-medium disabled:opacity-50 disabled:cursor-not-allowed "
               >
                 <Wand2 className="w-5 h-5" />
@@ -788,7 +717,6 @@ export function Generator() {
           </div>
         </div>
 
-        {/* Right Sidebar */}
         <div className="col-span-4">
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
             <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
@@ -814,7 +742,7 @@ export function Generator() {
                       {type.name}
                     </h3>
                     <button
-                      onClick={() => handleContentTypeToggle(type.id)}
+                      // onClick={() => handleContentTypeToggle(type.id)}
                       className={`w-5 h-5 rounded-full border flex items-center cursor-pointer justify-center ${
                         selectedContentTypes.includes(type.id)
                           ? "bg-indigo-500 border-indigo-500 text-white"
@@ -833,7 +761,7 @@ export function Generator() {
           </div>
         </div>
 
-        <Transition appear show={showProductSearch} as={Fragment}>
+        {/* <Transition appear show={showProductSearch} as={Fragment}>
           <Dialog
             as="div"
             className="relative z-50"
@@ -941,7 +869,7 @@ export function Generator() {
               </div>
             </div>
           </Dialog>
-        </Transition>
+        </Transition> */}
 
         {/* Modals */}
         {/* <PreviewModal

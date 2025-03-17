@@ -35,7 +35,9 @@ import { Route as AgentsconfigAgentsConfigImport } from './routes/_agents/(confi
 import { Route as AgentsanalyticsAgentsAnalyticsImport } from './routes/_agents/(analytics)/agents.analytics'
 import { Route as SeorecipesSeoRecipesIndexImport } from './routes/_seo/(recipes)/seo.recipes.index'
 import { Route as SeoonPageSeoOnPageIndexImport } from './routes/_seo/(on-page)/seo.on-page.index'
+import { Route as SeoconnectionsSeoConnectionsIndexImport } from './routes/_seo/(connections)/seo.connections.index'
 import { Route as SeorecipesSeoRecipesGenerateImport } from './routes/_seo/(recipes)/seo.recipes.generate'
+import { Route as SeoconnectionsSeoConnectionsConnectImport } from './routes/_seo/(connections)/seo.connections.connect'
 import { Route as SeocollectionsSeoCollectionsProgramImport } from './routes/_seo/(collections)/seo.collections.program'
 import { Route as SeocollectionsSeoCollectionsGenerateImport } from './routes/_seo/(collections)/seo.collections.generate'
 import { Route as SeocollectionsCollectionsSeoCollectionsIndexImport } from './routes/_seo/(collections)/_collections/seo.collections.index'
@@ -192,10 +194,24 @@ const SeoonPageSeoOnPageIndexRoute = SeoonPageSeoOnPageIndexImport.update({
   getParentRoute: () => SeoRoute,
 } as any)
 
+const SeoconnectionsSeoConnectionsIndexRoute =
+  SeoconnectionsSeoConnectionsIndexImport.update({
+    id: '/(connections)/seo/connections/',
+    path: '/seo/connections/',
+    getParentRoute: () => SeoRoute,
+  } as any)
+
 const SeorecipesSeoRecipesGenerateRoute =
   SeorecipesSeoRecipesGenerateImport.update({
     id: '/(recipes)/seo/recipes/generate',
     path: '/seo/recipes/generate',
+    getParentRoute: () => SeoRoute,
+  } as any)
+
+const SeoconnectionsSeoConnectionsConnectRoute =
+  SeoconnectionsSeoConnectionsConnectImport.update({
+    id: '/(connections)/seo/connections/connect',
+    path: '/seo/connections/connect',
     getParentRoute: () => SeoRoute,
   } as any)
 
@@ -420,11 +436,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeocollectionsSeoCollectionsProgramImport
       parentRoute: typeof SeocollectionsImport
     }
+    '/_seo/(connections)/seo/connections/connect': {
+      id: '/_seo/(connections)/seo/connections/connect'
+      path: '/seo/connections/connect'
+      fullPath: '/seo/connections/connect'
+      preLoaderRoute: typeof SeoconnectionsSeoConnectionsConnectImport
+      parentRoute: typeof SeoImport
+    }
     '/_seo/(recipes)/seo/recipes/generate': {
       id: '/_seo/(recipes)/seo/recipes/generate'
       path: '/seo/recipes/generate'
       fullPath: '/seo/recipes/generate'
       preLoaderRoute: typeof SeorecipesSeoRecipesGenerateImport
+      parentRoute: typeof SeoImport
+    }
+    '/_seo/(connections)/seo/connections/': {
+      id: '/_seo/(connections)/seo/connections/'
+      path: '/seo/connections'
+      fullPath: '/seo/connections'
+      preLoaderRoute: typeof SeoconnectionsSeoConnectionsIndexImport
       parentRoute: typeof SeoImport
     }
     '/_seo/(on-page)/seo/on-page/': {
@@ -578,7 +608,9 @@ interface SeoRouteChildren {
   SeoSeoIndexRoute: typeof SeoSeoIndexRoute
   SeoblogsSeoBlogsRoute: typeof SeoblogsSeoBlogsRoute
   SeoenrichedContentSeoEnrichedContentRoute: typeof SeoenrichedContentSeoEnrichedContentRoute
+  SeoconnectionsSeoConnectionsConnectRoute: typeof SeoconnectionsSeoConnectionsConnectRoute
   SeorecipesSeoRecipesGenerateRoute: typeof SeorecipesSeoRecipesGenerateRoute
+  SeoconnectionsSeoConnectionsIndexRoute: typeof SeoconnectionsSeoConnectionsIndexRoute
   SeoonPageSeoOnPageIndexRoute: typeof SeoonPageSeoOnPageIndexRoute
   SeorecipesSeoRecipesIndexRoute: typeof SeorecipesSeoRecipesIndexRoute
 }
@@ -589,7 +621,11 @@ const SeoRouteChildren: SeoRouteChildren = {
   SeoblogsSeoBlogsRoute: SeoblogsSeoBlogsRoute,
   SeoenrichedContentSeoEnrichedContentRoute:
     SeoenrichedContentSeoEnrichedContentRoute,
+  SeoconnectionsSeoConnectionsConnectRoute:
+    SeoconnectionsSeoConnectionsConnectRoute,
   SeorecipesSeoRecipesGenerateRoute: SeorecipesSeoRecipesGenerateRoute,
+  SeoconnectionsSeoConnectionsIndexRoute:
+    SeoconnectionsSeoConnectionsIndexRoute,
   SeoonPageSeoOnPageIndexRoute: SeoonPageSeoOnPageIndexRoute,
   SeorecipesSeoRecipesIndexRoute: SeorecipesSeoRecipesIndexRoute,
 }
@@ -616,7 +652,9 @@ export interface FileRoutesByFullPath {
   '/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
   '/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
   '/seo/collections/program': typeof SeocollectionsSeoCollectionsProgramRoute
+  '/seo/connections/connect': typeof SeoconnectionsSeoConnectionsConnectRoute
   '/seo/recipes/generate': typeof SeorecipesSeoRecipesGenerateRoute
+  '/seo/connections': typeof SeoconnectionsSeoConnectionsIndexRoute
   '/seo/on-page': typeof SeoonPageSeoOnPageIndexRoute
   '/seo/recipes': typeof SeorecipesSeoRecipesIndexRoute
   '/seo/collections/banners': typeof SeocollectionsCollectionsSeoCollectionsBannersRoute
@@ -647,7 +685,9 @@ export interface FileRoutesByTo {
   '/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
   '/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
   '/seo/collections/program': typeof SeocollectionsSeoCollectionsProgramRoute
+  '/seo/connections/connect': typeof SeoconnectionsSeoConnectionsConnectRoute
   '/seo/recipes/generate': typeof SeorecipesSeoRecipesGenerateRoute
+  '/seo/connections': typeof SeoconnectionsSeoConnectionsIndexRoute
   '/seo/on-page': typeof SeoonPageSeoOnPageIndexRoute
   '/seo/recipes': typeof SeorecipesSeoRecipesIndexRoute
   '/seo/collections/banners': typeof SeocollectionsCollectionsSeoCollectionsBannersRoute
@@ -683,7 +723,9 @@ export interface FileRoutesById {
   '/_seo/(enriched-content)/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
   '/_seo/(collections)/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
   '/_seo/(collections)/seo/collections/program': typeof SeocollectionsSeoCollectionsProgramRoute
+  '/_seo/(connections)/seo/connections/connect': typeof SeoconnectionsSeoConnectionsConnectRoute
   '/_seo/(recipes)/seo/recipes/generate': typeof SeorecipesSeoRecipesGenerateRoute
+  '/_seo/(connections)/seo/connections/': typeof SeoconnectionsSeoConnectionsIndexRoute
   '/_seo/(on-page)/seo/on-page/': typeof SeoonPageSeoOnPageIndexRoute
   '/_seo/(recipes)/seo/recipes/': typeof SeorecipesSeoRecipesIndexRoute
   '/_seo/(collections)/_collections/seo/collections/banners': typeof SeocollectionsCollectionsSeoCollectionsBannersRoute
@@ -716,7 +758,9 @@ export interface FileRouteTypes {
     | '/seo/enriched-content'
     | '/seo/collections/generate'
     | '/seo/collections/program'
+    | '/seo/connections/connect'
     | '/seo/recipes/generate'
+    | '/seo/connections'
     | '/seo/on-page'
     | '/seo/recipes'
     | '/seo/collections/banners'
@@ -746,7 +790,9 @@ export interface FileRouteTypes {
     | '/seo/enriched-content'
     | '/seo/collections/generate'
     | '/seo/collections/program'
+    | '/seo/connections/connect'
     | '/seo/recipes/generate'
+    | '/seo/connections'
     | '/seo/on-page'
     | '/seo/recipes'
     | '/seo/collections/banners'
@@ -780,7 +826,9 @@ export interface FileRouteTypes {
     | '/_seo/(enriched-content)/seo/enriched-content'
     | '/_seo/(collections)/seo/collections/generate'
     | '/_seo/(collections)/seo/collections/program'
+    | '/_seo/(connections)/seo/connections/connect'
     | '/_seo/(recipes)/seo/recipes/generate'
+    | '/_seo/(connections)/seo/connections/'
     | '/_seo/(on-page)/seo/on-page/'
     | '/_seo/(recipes)/seo/recipes/'
     | '/_seo/(collections)/_collections/seo/collections/banners'
@@ -860,7 +908,9 @@ export const routeTree = rootRoute
         "/_seo/seo/",
         "/_seo/(blogs)/seo/blogs",
         "/_seo/(enriched-content)/seo/enriched-content",
+        "/_seo/(connections)/seo/connections/connect",
         "/_seo/(recipes)/seo/recipes/generate",
+        "/_seo/(connections)/seo/connections/",
         "/_seo/(on-page)/seo/on-page/",
         "/_seo/(recipes)/seo/recipes/"
       ]
@@ -951,8 +1001,16 @@ export const routeTree = rootRoute
       "filePath": "_seo/(collections)/seo.collections.program.tsx",
       "parent": "/_seo/(collections)"
     },
+    "/_seo/(connections)/seo/connections/connect": {
+      "filePath": "_seo/(connections)/seo.connections.connect.tsx",
+      "parent": "/_seo"
+    },
     "/_seo/(recipes)/seo/recipes/generate": {
       "filePath": "_seo/(recipes)/seo.recipes.generate.tsx",
+      "parent": "/_seo"
+    },
+    "/_seo/(connections)/seo/connections/": {
+      "filePath": "_seo/(connections)/seo.connections.index.tsx",
       "parent": "/_seo"
     },
     "/_seo/(on-page)/seo/on-page/": {

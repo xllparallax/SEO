@@ -4,19 +4,17 @@ import {
   Outlet,
   redirect,
   useLocation,
-  useNavigate,
 } from "@tanstack/react-router";
 import { userQueryOptions } from "../lib/api";
 import {
   BookOpen,
-  ChevronDown,
   Code,
   FileText,
   Layers,
   LayoutDashboard,
-  LogOut,
   LogOutIcon,
   Search,
+  Settings2,
 } from "lucide-react";
 import { Logo } from "../components/logo";
 
@@ -96,6 +94,12 @@ const menuItems = [
     label: "Blogs",
     icon: <FileText size={20} />,
     to: "/seo/blogs",
+  },
+  {
+    id: "connections",
+    label: "Conexiones",
+    icon: <Settings2 size={20} />,
+    to: "/seo/connections",
   },
 ];
 

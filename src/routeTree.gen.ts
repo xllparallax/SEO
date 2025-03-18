@@ -32,6 +32,9 @@ import { Route as RestaurantsreportsRestaurantsReportsImport } from './routes/_r
 import { Route as RestaurantsmessagesRestaurantsMessagesImport } from './routes/_restaurants/(messages)/restaurants.messages'
 import { Route as RestaurantsdashboardRestaurantsDashboardImport } from './routes/_restaurants/(dashboard)/restaurants.dashboard'
 import { Route as RestaurantsanalyticsRestaurantsAnalyticsImport } from './routes/_restaurants/(analytics)/restaurants.analytics'
+import { Route as PricingsellersPricingSellersImport } from './routes/_pricing/(sellers)/pricing.sellers'
+import { Route as PricinghistoryPricingHistoryImport } from './routes/_pricing/(history)/pricing.history'
+import { Route as PricingcomparisonPricingComparisonImport } from './routes/_pricing/(comparison)/pricing.comparison'
 import { Route as AgentsconfigAgentsConfigImport } from './routes/_agents/(config)/agents.config'
 import { Route as SeorecipesSeoRecipesIndexImport } from './routes/_seo/(recipes)/seo.recipes.index'
 import { Route as SeoonPageSeoOnPageIndexImport } from './routes/_seo/(on-page)/seo.on-page.index'
@@ -175,6 +178,27 @@ const RestaurantsanalyticsRestaurantsAnalyticsRoute =
     id: '/(analytics)/restaurants/analytics',
     path: '/restaurants/analytics',
     getParentRoute: () => RestaurantsRoute,
+  } as any)
+
+const PricingsellersPricingSellersRoute =
+  PricingsellersPricingSellersImport.update({
+    id: '/(sellers)/pricing/sellers',
+    path: '/pricing/sellers',
+    getParentRoute: () => PricingRoute,
+  } as any)
+
+const PricinghistoryPricingHistoryRoute =
+  PricinghistoryPricingHistoryImport.update({
+    id: '/(history)/pricing/history',
+    path: '/pricing/history',
+    getParentRoute: () => PricingRoute,
+  } as any)
+
+const PricingcomparisonPricingComparisonRoute =
+  PricingcomparisonPricingComparisonImport.update({
+    id: '/(comparison)/pricing/comparison',
+    path: '/pricing/comparison',
+    getParentRoute: () => PricingRoute,
   } as any)
 
 const AgentsconfigAgentsConfigRoute = AgentsconfigAgentsConfigImport.update({
@@ -374,6 +398,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AgentsconfigAgentsConfigImport
       parentRoute: typeof rootRoute
     }
+    '/_pricing/(comparison)/pricing/comparison': {
+      id: '/_pricing/(comparison)/pricing/comparison'
+      path: '/pricing/comparison'
+      fullPath: '/pricing/comparison'
+      preLoaderRoute: typeof PricingcomparisonPricingComparisonImport
+      parentRoute: typeof PricingImport
+    }
+    '/_pricing/(history)/pricing/history': {
+      id: '/_pricing/(history)/pricing/history'
+      path: '/pricing/history'
+      fullPath: '/pricing/history'
+      preLoaderRoute: typeof PricinghistoryPricingHistoryImport
+      parentRoute: typeof PricingImport
+    }
+    '/_pricing/(sellers)/pricing/sellers': {
+      id: '/_pricing/(sellers)/pricing/sellers'
+      path: '/pricing/sellers'
+      fullPath: '/pricing/sellers'
+      preLoaderRoute: typeof PricingsellersPricingSellersImport
+      parentRoute: typeof PricingImport
+    }
     '/_restaurants/(analytics)/restaurants/analytics': {
       id: '/_restaurants/(analytics)/restaurants/analytics'
       path: '/restaurants/analytics'
@@ -535,10 +580,17 @@ declare module '@tanstack/react-router' {
 
 interface PricingRouteChildren {
   PricingPricingIndexRoute: typeof PricingPricingIndexRoute
+  PricingcomparisonPricingComparisonRoute: typeof PricingcomparisonPricingComparisonRoute
+  PricinghistoryPricingHistoryRoute: typeof PricinghistoryPricingHistoryRoute
+  PricingsellersPricingSellersRoute: typeof PricingsellersPricingSellersRoute
 }
 
 const PricingRouteChildren: PricingRouteChildren = {
   PricingPricingIndexRoute: PricingPricingIndexRoute,
+  PricingcomparisonPricingComparisonRoute:
+    PricingcomparisonPricingComparisonRoute,
+  PricinghistoryPricingHistoryRoute: PricinghistoryPricingHistoryRoute,
+  PricingsellersPricingSellersRoute: PricingsellersPricingSellersRoute,
 }
 
 const PricingRouteWithChildren =
@@ -664,6 +716,9 @@ export interface FileRoutesByFullPath {
   '/seo': typeof SeoSeoIndexRoute
   '/invitations/accept': typeof InvitationsAcceptIndexRoute
   '/agents/config': typeof AgentsconfigAgentsConfigRoute
+  '/pricing/comparison': typeof PricingcomparisonPricingComparisonRoute
+  '/pricing/history': typeof PricinghistoryPricingHistoryRoute
+  '/pricing/sellers': typeof PricingsellersPricingSellersRoute
   '/restaurants/analytics': typeof RestaurantsanalyticsRestaurantsAnalyticsRoute
   '/restaurants/dashboard': typeof RestaurantsdashboardRestaurantsDashboardRoute
   '/restaurants/messages': typeof RestaurantsmessagesRestaurantsMessagesRoute
@@ -698,6 +753,9 @@ export interface FileRoutesByTo {
   '/seo': typeof SeoSeoIndexRoute
   '/invitations/accept': typeof InvitationsAcceptIndexRoute
   '/agents/config': typeof AgentsconfigAgentsConfigRoute
+  '/pricing/comparison': typeof PricingcomparisonPricingComparisonRoute
+  '/pricing/history': typeof PricinghistoryPricingHistoryRoute
+  '/pricing/sellers': typeof PricingsellersPricingSellersRoute
   '/restaurants/analytics': typeof RestaurantsanalyticsRestaurantsAnalyticsRoute
   '/restaurants/dashboard': typeof RestaurantsdashboardRestaurantsDashboardRoute
   '/restaurants/messages': typeof RestaurantsmessagesRestaurantsMessagesRoute
@@ -737,6 +795,9 @@ export interface FileRoutesById {
   '/_seo/seo/': typeof SeoSeoIndexRoute
   '/invitations/accept/': typeof InvitationsAcceptIndexRoute
   '/_agents/(config)/agents/config': typeof AgentsconfigAgentsConfigRoute
+  '/_pricing/(comparison)/pricing/comparison': typeof PricingcomparisonPricingComparisonRoute
+  '/_pricing/(history)/pricing/history': typeof PricinghistoryPricingHistoryRoute
+  '/_pricing/(sellers)/pricing/sellers': typeof PricingsellersPricingSellersRoute
   '/_restaurants/(analytics)/restaurants/analytics': typeof RestaurantsanalyticsRestaurantsAnalyticsRoute
   '/_restaurants/(dashboard)/restaurants/dashboard': typeof RestaurantsdashboardRestaurantsDashboardRoute
   '/_restaurants/(messages)/restaurants/messages': typeof RestaurantsmessagesRestaurantsMessagesRoute
@@ -773,6 +834,9 @@ export interface FileRouteTypes {
     | '/seo'
     | '/invitations/accept'
     | '/agents/config'
+    | '/pricing/comparison'
+    | '/pricing/history'
+    | '/pricing/sellers'
     | '/restaurants/analytics'
     | '/restaurants/dashboard'
     | '/restaurants/messages'
@@ -806,6 +870,9 @@ export interface FileRouteTypes {
     | '/seo'
     | '/invitations/accept'
     | '/agents/config'
+    | '/pricing/comparison'
+    | '/pricing/history'
+    | '/pricing/sellers'
     | '/restaurants/analytics'
     | '/restaurants/dashboard'
     | '/restaurants/messages'
@@ -843,6 +910,9 @@ export interface FileRouteTypes {
     | '/_seo/seo/'
     | '/invitations/accept/'
     | '/_agents/(config)/agents/config'
+    | '/_pricing/(comparison)/pricing/comparison'
+    | '/_pricing/(history)/pricing/history'
+    | '/_pricing/(sellers)/pricing/sellers'
     | '/_restaurants/(analytics)/restaurants/analytics'
     | '/_restaurants/(dashboard)/restaurants/dashboard'
     | '/_restaurants/(messages)/restaurants/messages'
@@ -916,7 +986,10 @@ export const routeTree = rootRoute
     "/_pricing": {
       "filePath": "_pricing.tsx",
       "children": [
-        "/_pricing/pricing/"
+        "/_pricing/pricing/",
+        "/_pricing/(comparison)/pricing/comparison",
+        "/_pricing/(history)/pricing/history",
+        "/_pricing/(sellers)/pricing/sellers"
       ]
     },
     "/_restaurants": {
@@ -990,6 +1063,18 @@ export const routeTree = rootRoute
     },
     "/_agents/(config)/agents/config": {
       "filePath": "_agents/(config)/agents.config.tsx"
+    },
+    "/_pricing/(comparison)/pricing/comparison": {
+      "filePath": "_pricing/(comparison)/pricing.comparison.tsx",
+      "parent": "/_pricing"
+    },
+    "/_pricing/(history)/pricing/history": {
+      "filePath": "_pricing/(history)/pricing.history.tsx",
+      "parent": "/_pricing"
+    },
+    "/_pricing/(sellers)/pricing/sellers": {
+      "filePath": "_pricing/(sellers)/pricing.sellers.tsx",
+      "parent": "/_pricing"
     },
     "/_restaurants/(analytics)/restaurants/analytics": {
       "filePath": "_restaurants/(analytics)/restaurants.analytics.tsx",

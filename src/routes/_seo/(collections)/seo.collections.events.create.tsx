@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 
 import { useState } from "react";
-import { ArrowLeft, Hash, Plus, Save, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { InputText } from "../../../components/ui/input";
 import { KeywordInput } from "../../../components/ui/keyword";
 import { SaveButton } from "../../../components/ui/save-button";

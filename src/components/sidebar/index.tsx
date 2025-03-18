@@ -122,7 +122,7 @@ function SidebarContent({
         {!collapsed && (
           <button
             className="flex items-center gap-2"
-            onClick={() => navigate({ to: "/agents/dashboard" })}
+            onClick={() => navigate({ to: "/" })}
           >
             {organization.logoUrl ? (
               <img

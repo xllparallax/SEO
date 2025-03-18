@@ -1,5 +1,5 @@
-import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
 import { Tab } from "../../../components/ui/tab";
+import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_seo/(collections)/_collections")({
   component: RouteComponent,
@@ -11,7 +11,7 @@ function RouteComponent() {
   return (
     <div className="w-full">
       <div className="border-b border-gray-200">
-        <nav className="flex h-16 bg-white">
+        <nav className="flex h-14 bg-white">
           <Tab
             as="link"
             to="/seo/collections"

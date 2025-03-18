@@ -1,8 +1,9 @@
 import React from "react";
 
-import { Link, useNavigate, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
 import { MdMenu, MdClose, MdLogout } from "react-icons/md";
+import { Link, useNavigate, useLocation } from "@tanstack/react-router";
+import { ChevronRight } from "lucide-react";
 
 export interface NavItem {
   path: string;
@@ -98,7 +99,7 @@ function SidebarContent({
   setCollapsed,
   onLogout,
   isOpen,
-  setIsOpen, // Recibe setIsOpen
+  setIsOpen,
 }: SidebarProps & {
   collapsed?: boolean;
   setCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
@@ -118,10 +119,10 @@ function SidebarContent({
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between p-3 border-b border-gray-200">
+      <div className="flex items-center justify-between p-4 border-gray-200 gap-3">
         {!collapsed && (
           <button
-            className="flex items-center gap-2"
+            className="flex items-center gap-3 cursor-pointer w-full"
             onClick={() => navigate({ to: "/agents/dashboard" })}
           >
             {organization.logoUrl ? (
@@ -133,13 +134,18 @@ function SidebarContent({
             ) : (
               <div className="w-7 h-7 bg-gradient-to-br from-teal-400 to-teal-600 rounded-lg" />
             )}
-            <span className="text-base font-semibold text-gray-700">
+            <span className="text-sm line-clamp-1 font-semibold text-gray-700 font-secondary">
               {organization.name}
             </span>
           </button>
         )}
 
         {/* Mostrar MdClose en celulares y MdMenu en escritorio */}
+
+        {/* <button className="hidden lg:flex">
+          <ChevronRight size={15} />
+        </button> */}
+
         <button
           onClick={() => {
             if (window.innerWidth < 1024) {
@@ -159,7 +165,7 @@ function SidebarContent({
       </div>
 
       {/* Ítems de navegación */}
-      <nav className="mt-3 px-2 space-y-0.5 flex-1">
+      <nav className="mt-5 px-4 space-y-1 flex-1">
         {navItems.map((item) => (
           <NavLink
             key={item.path}
@@ -172,9 +178,9 @@ function SidebarContent({
       </nav>
 
       {/* Usuario en la parte inferior */}
-      <div className="border-t border-gray-200 mt-auto">
+      <div className="border-t border-gray-200 mt-auto p-4">
         {user && (
-          <div className="flex items-center gap-2 px-3 py-2">
+          <div className="flex items-center gap-2">
             <img
               src={
                 user.avatarUrl ||
@@ -222,16 +228,24 @@ function NavLink({
   return (
     <Link
       to={to}
-      className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
+      className={`flex items-center gap-3 ${!collapsed ? "px-3 py-2.5" : "w-8 h-9 justify-center"} rounded-lg transition-colors ${
         isActive
-          ? "bg-indigo-50 text-indigo-700"
-          : "text-gray-400 hover:bg-gray-100 hover:text-indigo-700"
+          ? "bg-indigo-500 text-white font-bold"
+          : "text-gray-500 hover:bg-gray-100 hover:text-indigo-700"
       }`}
     >
       {React.isValidElement(icon)
-        ? React.cloneElement(icon as React.ReactElement, { size: 18 })
+        ? React.cloneElement(icon as React.ReactElement, { size: 15 })
         : icon}
-      {!collapsed && <span className="text-sm">{label}</span>}
+      {!collapsed && (
+        <span
+          className={`text-xs transition-all duration-300 overflow-hidden font-se whitespace-nowrap ${
+            collapsed ? "opacity-0 max-w-0" : "opacity-100 max-w-xs"
+          }`}
+        >
+          {label}
+        </span>
+      )}
     </Link>
   );
 }

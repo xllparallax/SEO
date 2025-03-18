@@ -639,7 +639,7 @@ export const Card: React.FC<CardProps> = ({
 
   return (
     <div
-      className={`shadow rounded-2xl card rounded-card shadow-card ${paddingClasses[padding]} ${gradientClasses[gradient]} ${hoverClass} ${borderClass} ${className}`}
+      className={`rounded-2xl card rounded-card ${paddingClasses[padding]} ${gradientClasses[gradient]} ${hoverClass} ${borderClass} ${className}`}
       {...props}
     >
       {children}

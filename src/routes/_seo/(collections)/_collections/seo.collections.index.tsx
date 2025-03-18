@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowUpRight, Plus, Calendar } from "lucide-react";
+import { ArrowUpRight, Plus, Calendar, Layers } from "lucide-react";
 import { useState } from "react";
 import { MdCategory, MdPublish, MdVisibility } from "react-icons/md";
 import { Card } from "../../../../components/collections";
@@ -87,147 +87,177 @@ function RouteComponent() {
   });
 
   return (
-    <div className="p-6 pt-4 flex-1">
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <Title>Colecciones</Title>
-          <Text>
-            Administra y optimiza tus colecciones de productos para SEO.
-          </Text>
-        </div>
-        <div className="flex gap-2">
-          <Button
-            icon={<Plus size={16} />}
-            as="link"
-            to="/seo/collections/generate"
-          >
-            Generar
-          </Button>
-          <Button
-            as="link"
-            icon={<Calendar size={16} />}
-            variant="outline"
-            to="/seo/collections/program"
-          >
-            Programar
-          </Button>
-        </div>
+    <section className="flex flex-col">
+      <div className="relative overflow-hidden h-44 bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
+        <p className="text-3xl font-bold text-white">Colecciones</p>
+        <span className="text-sm text-white font-semibold tracking-wide">
+          Gestiona y optimiza tus colecciones de productos para un mejor SEO.
+        </span>
+        <Layers className="absolute -right-7 text-indigo-500" size={170} />
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-        <Card className="bg-white border border-gray-200 rounded-lg p-5 shadow-sm hover:shadow-md transition-shadow duration-300">
-          <div className="flex justify-between items-center">
-            <div>
-              <Text>Total Colecciones</Text>
-              <Title>{collectionsStats?.totalOfCollections}</Title>
-            </div>
-            <MdCategory className="text-gray-500 text-3xl" />
+      <div className="p-6 pt-4 flex-1">
+        <div className="flex w-full justify-end items-center mb-6">
+          <div className="flex gap-2">
+            <Button
+              icon={<Plus size={16} />}
+              as="link"
+              size={"sm"}
+              to="/seo/collections/generate"
+            >
+              Generar
+            </Button>
+            <Button
+              as="link"
+              icon={<Calendar size={16} />}
+              variant="outline"
+              size={"sm"}
+              to="/seo/collections/program"
+            >
+              Programar
+            </Button>
           </div>
-        </Card>
-
-        <Card className="bg-white border border-gray-200 rounded-lg p-5 shadow-sm hover:shadow-md transition-shadow duration-300">
-          <div className="flex justify-between items-center">
-            <div>
-              <Text>Publicadas</Text>
-              <Title level="h3">{collectionsStats?.publishedCollections}</Title>
-            </div>
-            <MdPublish className="text-green-500 text-3xl" />
-          </div>
-        </Card>
-
-        <Card className="bg-white border border-gray-200 rounded-lg p-5 shadow-sm hover:shadow-md transition-shadow duration-300">
-          <div className="flex justify-between items-center">
-            <div>
-              <Text>Impresiones</Text>
-              <Title level="h3">0</Title>
-            </div>
-            <MdVisibility className="text-blue-500 text-3xl" />
-          </div>
-        </Card>
-      </div>
-
-      {collections && (
-        <DataTable
-          data={collections}
-          columns={[
-            {
-              key: "name",
-              header: "Nombre",
-              render: (item) => (
-                <span className="font-medium">{item.name}</span>
-              ),
-            },
-            {
-              key: "categories",
-              header: "Categoría",
-              render: (item) => <CategoryLabel categories={item.categories} />,
-            },
-            {
-              key: "statu",
-              header: "Estado",
-              render: (item) => <Statu value={item.statu} />,
-            },
-            {
-              key: "updatedAt",
-              header: "Última Actualización",
-              render: (item) => (
-                <div className="flex items-center">
-                  <Calendar className="h-4 w-4 text-gray-400 mr-2" />
-                  {item.updatedAt}
-                </div>
-              ),
-            },
-          ]}
-          actions={(item) => (
-            <div className="flex justify-end space-x-2">
-              <ViewButton onClick={() => console.log("Ver", item)} />
-              <EditButton
-                onClick={() =>
-                  navigate({ to: `/seo/collections/${item.id}/edit` })
-                }
-              />
-              <DeleteButton onClick={() => console.log("Eliminar", item)} />
-            </div>
-          )}
-          tabs={
-            <div className="flex space-x-4">
-              <Tab variant="filled">Todas</Tab>
-              <Tab variant="filled">Publicadas</Tab>
-              <Tab variant="filled">Pendientes</Tab>
-            </div>
-          }
-          search={
-            <InputSearch
-              placeholder="Busca tus colecciones..."
-              searchQuery={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onClear={() => setSearchQuery("")}
-            />
-          }
-          pagination={
-            <div className="flex space-x-2">
-              <PreviousButton
-                onClick={() => console.log("Página anterior")}
-                disabled={false}
-              />
-              <NextButton
-                onClick={() => console.log("Página siguiente")}
-                disabled={false}
-              />
-            </div>
-          }
-        />
-      )}
-
-      <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-        <div className="flex justify-between items-center mb-4">
-          <Title>Colecciones Destacadas</Title>
-          <button className="text-sm text-indigo-600 hover:text-indigo-800 flex items-center">
-            Ver todas
-            <ArrowUpRight size={14} className="ml-1" />
-          </button>
         </div>
-        <div className="space-y-4">
-          {/* {collections?.filter(
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <Card className="bg-white border border-gray-200 rounded-lg p-5">
+            <div className="flex justify-between items-center">
+              <div className="flex flex-col gap-3">
+                <Text size="sm">Total Colecciones</Text>
+                <Title level="h3">{collectionsStats?.totalOfCollections}</Title>
+              </div>
+              <MdCategory
+                size={32}
+                className="text-gray-500 p-1.5 rounded-lg bg-gray-200"
+              />
+            </div>
+          </Card>
+
+          <Card className="bg-white border border-gray-200 rounded-lg p-5">
+            <div className="flex justify-between items-center">
+              <div className="flex flex-col gap-3">
+                <Text size="sm">Publicadas</Text>
+                <Title level="h3">
+                  {collectionsStats?.publishedCollections}
+                </Title>
+              </div>
+              <MdPublish
+                size={32}
+                className="text-green-500 p-1.5 rounded-lg bg-green-200"
+              />
+            </div>
+          </Card>
+
+          <Card className="bg-white border border-gray-200 rounded-lg p-5">
+            <div className="flex justify-between items-center">
+              <div className="flex flex-col gap-3">
+                <Text size="sm">Publicadas</Text>
+                <Title level="h3">
+                  {collectionsStats?.publishedCollections}
+                </Title>
+              </div>
+              <MdPublish
+                size={32}
+                className="text-green-500 p-1.5 rounded-lg bg-green-200"
+              />
+            </div>
+          </Card>
+
+          <Card className="bg-white border border-gray-200 rounded-lg p-5">
+            <div className="flex justify-between items-center">
+              <div className="flex flex-col gap-3">
+                <Text size="sm">Impresiones</Text>
+                <Title level="h3">0</Title>
+              </div>
+              <MdVisibility
+                size={32}
+                className="text-blue-500 p-1.5 rounded-lg bg-blue-200"
+              />
+            </div>
+          </Card>
+        </div>
+
+        {collections && (
+          <DataTable
+            data={collections}
+            columns={[
+              {
+                key: "name",
+                header: "Nombre",
+                render: (item) => <span className="text-xs">{item.name}</span>,
+              },
+              {
+                key: "categories",
+                header: "Categoría",
+                render: (item) => (
+                  <CategoryLabel categories={item.categories} />
+                ),
+              },
+              {
+                key: "statu",
+                header: "Estado",
+                render: (item) => <Statu value={item.statu} />,
+              },
+              {
+                key: "updatedAt",
+                header: "Última Actualización",
+                render: (item) => (
+                  <div className="flex items-center text-xs">
+                    <Calendar className="h-4 w-4 text-gray-400 mr-2" />
+                    {item.updatedAt}
+                  </div>
+                ),
+              },
+            ]}
+            actions={(item) => (
+              <div className="flex justify-end space-x-2">
+                <ViewButton onClick={() => console.log("Ver", item)} />
+                <EditButton
+                  onClick={() =>
+                    navigate({ to: `/seo/collections/${item.id}/edit` })
+                  }
+                />
+                <DeleteButton onClick={() => console.log("Eliminar", item)} />
+              </div>
+            )}
+            tabs={
+              <div className="flex space-x-4 px-5 py-2">
+                <Tab variant="filled">Todas</Tab>
+                <Tab variant="filled">Publicadas</Tab>
+                <Tab variant="filled">Pendientes</Tab>
+              </div>
+            }
+            search={
+              <InputSearch
+                placeholder="Busca tus colecciones..."
+                searchQuery={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onClear={() => setSearchQuery("")}
+              />
+            }
+            pagination={
+              <div className="flex space-x-2">
+                <PreviousButton
+                  onClick={() => console.log("Página anterior")}
+                  disabled={false}
+                />
+                <NextButton
+                  onClick={() => console.log("Página siguiente")}
+                  disabled={false}
+                />
+              </div>
+            }
+          />
+        )}
+
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+          <div className="flex justify-between items-center mb-4">
+            <Title>Colecciones Destacadas</Title>
+            <button className="text-sm text-indigo-600 hover:text-indigo-800 flex items-center">
+              Ver todas
+              <ArrowUpRight size={14} className="ml-1" />
+            </button>
+          </div>
+          <div className="space-y-4">
+            {/* {collections?.filter(
             (collection) => collection.status === "published"
           )?.length > 0 ? (
             collections
@@ -256,8 +286,9 @@ function RouteComponent() {
               </p>
             </div>
           )} */}
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

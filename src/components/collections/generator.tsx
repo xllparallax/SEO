@@ -474,14 +474,22 @@ export function Generator() {
     referenceText: "",
     url: "",
   });
+
   const [selectedContentTypes, setSelectedContentTypes] = useState<string[]>([
     "meta",
     "content",
     "snippet",
   ]);
+
   const [referenceText, setReferenceText] = useState("");
   const [configOpen, setConfigOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
+
+  const [errors, setErrors] = useState({
+    searchQuery: [] as string[],
+    url: [] as string[],
+  });
+
   const navigate = useNavigate();
 
   const handleAddContentKeyword = (keyword: string) => {
@@ -519,6 +527,54 @@ export function Generator() {
       .replace(/[^\w\s-]/g, "")
       .replace(/\s+/g, "-");
 
+  const validateSearchQuery = (query: string): string[] => {
+    const errors: string[] = [];
+
+    if (!query.trim()) {
+      errors.push("El campo de búsqueda es obligatorio.");
+    }
+
+    if (query.trim().length < 5) {
+      errors.push("El campo de búsqueda debe tener al menos 5 caracteres.");
+    }
+
+    if (query.length > 100) {
+      errors.push("El campo de búsqueda no puede superar 100 caracteres.");
+    }
+
+    // Solo se permiten letras, números y espacios
+    if (!/^[a-zA-Z0-9\s]+$/.test(query)) {
+      errors.push(
+        "El campo de búsqueda contiene caracteres no permitidos. Solo se permiten letras, números y espacios."
+      );
+    }
+
+    const slug = slugify(query);
+    if (!slug) {
+      errors.push("La búsqueda no genera una URL válida.");
+    }
+
+    return errors;
+  };
+
+  const validateUrl = (url: string): string[] => {
+    const urlErrors: string[] = [];
+    if (!url.trim()) {
+      urlErrors.push("La URL es obligatoria.");
+    }
+    if (url !== url.toLowerCase()) {
+      urlErrors.push("La URL debe estar en minúsculas.");
+    }
+    if (/\s/.test(url)) {
+      urlErrors.push("La URL no debe contener espacios. Use '-' en su lugar.");
+    }
+
+    if (!/^[a-z0-9-]+$/.test(url)) {
+      urlErrors.push("La URL tiene un formato inválido.");
+    }
+    return urlErrors;
+  };
+
   const handleGenerate = async () => {
     const validationResult = CollectionSchema.safeParse(collection);
     if (!validationResult.success) {
@@ -531,16 +587,28 @@ export function Generator() {
     const { name, value } = e.target;
 
     if (name === "searchQuery") {
+      const newUrl = slugify(value);
       setCollection((prev) => ({
         ...prev,
         searchQuery: value,
-        url: slugify(value),
+        url: newUrl,
+      }));
+      // Actualizamos tanto los errores de URL como los de searchQuery
+      setErrors((prev) => ({
+        ...prev,
+        url: [],
+        searchQuery: validateSearchQuery(value),
       }));
     } else {
       setCollection((prev) => ({
         ...prev,
         [name]: value,
       }));
+
+      if (name === "url") {
+        const newErrors = validateUrl(value);
+        setErrors((prev) => ({ ...prev, url: newErrors }));
+      }
     }
   };
 
@@ -587,6 +655,20 @@ export function Generator() {
                   <Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 </div>
               </div>
+              {errors.searchQuery && errors.searchQuery.length > 0 && (
+                <div className="flex flex-wrap my-4 gap-3">
+                  {errors.searchQuery.map((errorMsg, index) => (
+                    <div className="py-1 px-3 rounded-md bg-red-100">
+                      <p
+                        className="text-xs font-semibold uppercase text-red-700"
+                        key={index}
+                      >
+                        {errorMsg}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="mb-6">
               <Label>URL</Label>
@@ -603,6 +685,20 @@ export function Generator() {
                   <Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 </div>
               </div>
+              {errors.url && errors.url.length > 0 && (
+                <div className="flex flex-wrap my-4 gap-3">
+                  {errors.url.map((errorMsg, index) => (
+                    <div className="py-1 px-3 rounded-md bg-red-100">
+                      <p
+                        className="text-xs font-semibold uppercase text-red-700"
+                        key={index}
+                      >
+                        {errorMsg}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* <BannerUploader banner={banner} onChange={setBanner} /> */}
@@ -707,7 +803,11 @@ export function Generator() {
               </button>
               <button
                 onClick={handleGenerate}
-                disabled={!collection.searchQuery}
+                disabled={
+                  !collection.searchQuery ||
+                  errors.searchQuery.length > 0 ||
+                  errors.url.length > 0
+                }
                 className="px-4 py-2 text-sm bg-gradient-to-r from-indigo-500 to-blue-500 text-white rounded-xl hover:shadow-lg transition-all flex items-center justify-center gap-2 font-medium disabled:opacity-50 disabled:cursor-not-allowed "
               >
                 <Wand2 className="w-5 h-5" />

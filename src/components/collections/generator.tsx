@@ -1,40 +1,83 @@
-import React, { ReactNode, useState } from "react";
 import {
-  Settings,
-  Building2,
+  Eye,
   Save,
   Plus,
-  Trash2,
-  AlertCircle,
-  Search,
   Star,
   Type,
   Wand2,
+  Trash2,
+  Search,
+  Settings,
   FileText,
-  Eye,
+  Building2,
+  AlertCircle,
   CheckCircle2,
+  Layers,
+  BrainCircuit,
+  CircleCheck,
+  Loader,
 } from "lucide-react";
-import { useNavigate } from "@tanstack/react-router";
-import { GoBackButton } from "../ui/button-go-back";
+import { z } from "zod";
 import { Title } from "../ui/title";
 import { Button } from "../ui/button";
-import { InputText, Label } from "../ui/input";
 import { Textarea } from "../ui/text-area";
+import { useMutation } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import { GoBackButton } from "../ui/button-go-back";
 import { KeywordInput } from "../ui/keyword";
-import { z } from "zod";
+import React, { useState } from "react";
+import { InputText, Label } from "../ui/input";
+import { GenerateIaButton } from "../ui/generate-ia-button";
+import { AlertNotification } from "../alerts";
+import ContentTypeButton from "../ui/content-type-button";
+import AlertDialog, {
+  AlertDialogTitle,
+  AlertDialogFooter,
+  AlertDialogDescription,
+  ExpandableDescription,
+} from "../ui/alert-dialog";
 
-const CollectionSchema = z.object({
-  searchQuery: z.string(),
-  keywords: z.array(z.string()),
-  metaKeywords: z.array(z.string()),
-  referenceText: z.string(),
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, "")
+    .replace(/\s+/g, "-");
+
+export const CollectionSchema = z.object({
+  searchQuery: z
+    .string()
+    .nonempty({ message: "El campo de búsqueda es obligatorio." })
+    .min(5, {
+      message: "El campo de búsqueda debe tener al menos 5 caracteres.",
+    })
+    .max(100, {
+      message: "El campo de búsqueda no puede superar 100 caracteres.",
+    })
+    .regex(/^[a-zA-Z0-9\s]+$/, {
+      message:
+        "El campo de búsqueda contiene caracteres no permitidos. Solo se permiten letras, números y espacios.",
+    })
+    .refine((value) => slugify(value).length > 0, {
+      message: "La búsqueda no genera una URL válida.",
+    }),
   url: z
     .string()
-    .regex(
-      /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
-      "La URL debe estar en formato slug, ejemplo: televisores-samsung"
-    )
-    .or(z.literal("")),
+    .nonempty({ message: "La URL es obligatoria." })
+    .regex(/^[a-z0-9-]+$/, { message: "La URL tiene un formato inválido." })
+    .refine((value) => value === value.toLowerCase(), {
+      message: "La URL debe estar en minúsculas.",
+    })
+    .refine((value) => !/\s/.test(value), {
+      message: "La URL no debe contener espacios. Use '-' en su lugar.",
+    }),
+  keywords: z
+    .array(z.string())
+    .min(1, { message: "Debe haber al menos una keyword para contenido." }),
+  metaKeywords: z.array(z.string()).min(1, {
+    message: "Debe haber al menos una keyword para meta contenido.",
+  }),
+  referenceText: z.string().optional(),
 });
 
 export type Collection = z.infer<typeof CollectionSchema>;
@@ -68,7 +111,8 @@ export interface PromptVariable {
 export interface ContentType {
   id: string;
   name: string;
-  icon: ReactNode;
+  // icon: ReactNode;
+  social: string;
   description: string;
 }
 
@@ -413,61 +457,65 @@ const contentTypes: ContentType[] = [
   {
     id: "meta",
     name: "Meta Contenido",
-    icon: <Type className="w-5 h-5" />,
+    // icon: <Type className="w-5 h-5" />,
+    social: "SEO",
     description: "Meta título y meta descripción optimizados para SEO",
   },
   {
     id: "content",
     name: "Contenido Principal",
-    icon: <FileText className="w-5 h-5" />,
+    // icon: <FileText className="w-5 h-5" />,
+    social: "Página",
     description: "Contenido principal de la página",
   },
   {
     id: "snippet",
     name: "Snippet (Posición 0)",
-    icon: <Star className="w-5 h-5" />,
+    // icon: <Star className="w-5 h-5" />,
+    social: "Google",
     description: "Contenido optimizado para la posición 0 de Google",
   },
 ];
 
-const mockProducts = [
-  {
-    id: "1",
-    name: "Banano Maduro",
-    brand: "Frutas Premium",
-    price: 2624,
-    rating: 4.8,
-    image:
-      "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=500&q=80",
-    sku: "750",
-    stock: 99999,
-  },
-  {
-    id: "2",
-    name: "Zanahoria Primera",
-    brand: "Verduras Select",
-    price: 4880,
-    rating: 4.9,
-    image:
-      "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=500&q=80",
-    sku: "625",
-    stock: 99999,
-  },
-  {
-    id: "3",
-    name: "Cebolla Cabezona Blanca",
-    brand: "Verduras Select",
-    price: 3800,
-    rating: 4.7,
-    image:
-      "https://images.unsplash.com/photo-1587049633312-d628ae50a8ae?w=500&q=80",
-    sku: "613",
-    stock: 99999,
-  },
-];
+// const mockProducts = [
+//   {
+//     id: "1",
+//     name: "Banano Maduro",
+//     brand: "Frutas Premium",
+//     price: 2624,
+//     rating: 4.8,
+//     image:
+//       "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=500&q=80",
+//     sku: "750",
+//     stock: 99999,
+//   },
+//   {
+//     id: "2",
+//     name: "Zanahoria Primera",
+//     brand: "Verduras Select",
+//     price: 4880,
+//     rating: 4.9,
+//     image:
+//       "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=500&q=80",
+//     sku: "625",
+//     stock: 99999,
+//   },
+//   {
+//     id: "3",
+//     name: "Cebolla Cabezona Blanca",
+//     brand: "Verduras Select",
+//     price: 3800,
+//     rating: 4.7,
+//     image:
+//       "https://images.unsplash.com/photo-1587049633312-d628ae50a8ae?w=500&q=80",
+//     sku: "613",
+//     stock: 99999,
+//   },
+// ];
 
 export function Generator() {
   const [collection, setCollection] = useState({
+    name: "",
     searchQuery: "",
     keywords: [""],
     metaKeywords: [""],
@@ -481,6 +529,85 @@ export function Generator() {
     "snippet",
   ]);
 
+  const metaMutation = useMutation({
+    mutationKey: ["generateMeta"],
+    mutationFn: async () => {
+      const metaTitleResponse = await fetch(
+        "http://localhost:3000/seo/generate",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "metaTitle",
+            searchQuery: collection.searchQuery,
+            keywords: collection.metaKeywords,
+          }),
+        }
+      );
+      const metaTitleData = await metaTitleResponse.json();
+
+      // Segundo fetch: genera metaDescription usando el metaTitle obtenido
+      const metaDescriptionResponse = await fetch(
+        "http://localhost:3000/seo/generate",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "metaDescription",
+            metaTitle: metaTitleData.metaTitle,
+            searchQuery: collection.searchQuery,
+          }),
+        }
+      );
+      const metaDescriptionData = await metaDescriptionResponse.json();
+
+      return {
+        metaTitle: metaTitleData.metaTitle as string,
+        metaDescription: metaDescriptionData.metaDescription as string,
+      };
+    },
+  });
+
+  const snippetMutation = useMutation({
+    mutationKey: ["generateSnippet"],
+    mutationFn: async () => {
+      const snippetTitleResponse = await fetch(
+        "http://localhost:3000/seo/generate",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "snippetTitle",
+            searchQuery: collection.searchQuery,
+            keywords: collection.keywords,
+          }),
+        }
+      );
+      const snippetTitleData = await snippetTitleResponse.json();
+
+      const snippetDescriptionResponse = await fetch(
+        "http://localhost:3000/seo/generate",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "snippet",
+            searchQuery: collection.searchQuery,
+            keywords: collection.keywords,
+            snippetTitle: snippetTitleData.snippetTitle,
+            referenceText: collection.referenceText,
+          }),
+        }
+      );
+      const snippetDescriptionData = await snippetDescriptionResponse.json();
+
+      return {
+        snippetTitle: snippetTitleData.snippetTitle as string,
+        snippetDescription: snippetDescriptionData.content as string,
+      };
+    },
+  });
+
   const [referenceText, setReferenceText] = useState("");
   const [configOpen, setConfigOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -491,6 +618,14 @@ export function Generator() {
   });
 
   const navigate = useNavigate();
+
+  const handleContentTypeToggle = (contentType: string) => {
+    setSelectedContentTypes((prev) =>
+      prev.includes(contentType)
+        ? prev.filter((c) => c !== contentType)
+        : [...prev, contentType]
+    );
+  };
 
   const handleAddContentKeyword = (keyword: string) => {
     setCollection((prev) => ({
@@ -520,95 +655,75 @@ export function Generator() {
     }));
   };
 
-  const slugify = (text: string) =>
-    text
-      .toLowerCase()
-      .trim()
-      .replace(/[^\w\s-]/g, "")
-      .replace(/\s+/g, "-");
-
-  const validateSearchQuery = (query: string): string[] => {
-    const errors: string[] = [];
-
-    if (!query.trim()) {
-      errors.push("El campo de búsqueda es obligatorio.");
-    }
-
-    if (query.trim().length < 5) {
-      errors.push("El campo de búsqueda debe tener al menos 5 caracteres.");
-    }
-
-    if (query.length > 100) {
-      errors.push("El campo de búsqueda no puede superar 100 caracteres.");
-    }
-
-    // Solo se permiten letras, números y espacios
-    if (!/^[a-zA-Z0-9\s]+$/.test(query)) {
-      errors.push(
-        "El campo de búsqueda contiene caracteres no permitidos. Solo se permiten letras, números y espacios."
-      );
-    }
-
-    const slug = slugify(query);
-    if (!slug) {
-      errors.push("La búsqueda no genera una URL válida.");
-    }
-
-    return errors;
-  };
-
-  const validateUrl = (url: string): string[] => {
-    const urlErrors: string[] = [];
-    if (!url.trim()) {
-      urlErrors.push("La URL es obligatoria.");
-    }
-    if (url !== url.toLowerCase()) {
-      urlErrors.push("La URL debe estar en minúsculas.");
-    }
-    if (/\s/.test(url)) {
-      urlErrors.push("La URL no debe contener espacios. Use '-' en su lugar.");
-    }
-
-    if (!/^[a-z0-9-]+$/.test(url)) {
-      urlErrors.push("La URL tiene un formato inválido.");
-    }
-    return urlErrors;
-  };
-
   const handleGenerate = async () => {
     const validationResult = CollectionSchema.safeParse(collection);
+
     if (!validationResult.success) {
-      console.error(validationResult.error.format());
-      return false;
+      const { fieldErrors } = validationResult.error.flatten();
+
+      const errorMessages = Object.entries(fieldErrors)
+        .map(([field, messages]) => messages[0])
+        .filter(Boolean);
+
+      errorMessages.forEach((message) => {
+        AlertNotification(message);
+      });
+
+      return;
+    }
+
+    try {
+      if (selectedContentTypes.includes("meta")) {
+        metaMutation.mutate();
+      }
+
+      // if (selectedContentTypes.includes("content")) {
+      //   const contentResponse = await fetch(
+      //     "http://localhost:3000/seo/generate",
+      //     {
+      //       method: "POST",
+      //       headers: { "Content-Type": "application/json" },
+      //       body: JSON.stringify({
+      //         type: "voiceSearch",
+
+      //       })
+      //     }
+      //   );
+      // }
+
+      if (selectedContentTypes.includes("snippet")) {
+        snippetMutation.mutate();
+      }
+    } catch (error) {
+      console.error("Error al generar contenido:", error);
     }
   };
 
   const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
 
-    if (name === "searchQuery") {
+    if (name === "name") {
       const newUrl = slugify(value);
       setCollection((prev) => ({
         ...prev,
-        searchQuery: value,
+        name: value,
         url: newUrl,
       }));
-      // Actualizamos tanto los errores de URL como los de searchQuery
-      setErrors((prev) => ({
-        ...prev,
-        url: [],
-        searchQuery: validateSearchQuery(value),
-      }));
+      // setErrors((prev) => ({
+      //   ...prev,
+      //   url: [],
+      //   searchQuery: validateSearchQuery(value),
+      // }));
     } else {
       setCollection((prev) => ({
         ...prev,
         [name]: value,
       }));
 
-      if (name === "url") {
-        const newErrors = validateUrl(value);
-        setErrors((prev) => ({ ...prev, url: newErrors }));
-      }
+      // if (name === "url") {
+      //   const newErrors = validateUrl(value);
+      //   setErrors((prev) => ({ ...prev, url: newErrors }));
+      // }
     }
   };
 
@@ -616,94 +731,149 @@ export function Generator() {
     navigate({ to: "/seo/collections" });
   };
 
+  const [open, setOpen] = useState(false);
+
+  const handleOpenDialog = () => setOpen(true);
+  const handleCloseDialog = () => setOpen(false);
+
+  const [filter, setFilter] = useState("Todas");
+
+  const isVisible = (group: string) => {
+    return filter === "Todas" || filter === group;
+  };
+
   return (
     <div className="w-full flex flex-col">
-      <div className="flex items-center gap-2 mb-6 px-6 pt-4">
+      {/* <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100">
+        <AlertDialog
+          open={open}
+          onClose={handleCloseDialog}
+          title={
+            <AlertDialogTitle>Resultado de la generación</AlertDialogTitle>
+          }
+          description={
+            <AlertDialogDescription>
+              <div className="flex flex-col gap-4"></div>
+            </AlertDialogDescription>
+          }
+          footer={
+            <AlertDialogFooter>
+              <div className="flex justify-end gap-2">
+                <button
+                  onClick={handleCloseDialog}
+                  className="px-4 py-2 border rounded text-gray-700 hover:bg-gray-200"
+                >
+                  Cancelar
+                </button>
+                <button
+                  onClick={() => {
+                    handleCloseDialog();
+                  }}
+                  className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700"
+                >
+                  Confirmar
+                </button>
+              </div>
+            </AlertDialogFooter>
+          }
+        ></AlertDialog>
+      </div> */}
+      <div className="flex items-center justify-start bg-white gap-2 px-6 h-14">
         <GoBackButton
           onClick={() => {
             goBack();
           }}
         />
-        <Title level="h1">Generador de Contenido</Title>
+        <p className="text-xs font-semibold text-gray-700">Colecciones</p>
       </div>
 
-      <div className="w-full flex justify-center gap-6 px-6 pb-6">
-        <div className="flex-1">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center justify-end mb-6">
-              <Button
-                variant="outline"
-                icon={<Settings size={16} />}
-                onClick={() => setConfigOpen(true)}
-              >
-                Configuración
-              </Button>
-            </div>
+      <div className="relative overflow-hidden h-44 bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
+        <p className="text-3xl font-bold text-white">Crear colecciones</p>
+        <span className="text-sm text-white font-semibold tracking-wide">
+          Transforma cada colección en una experiencia única: fusiona
+          creatividad y estrategia SEO para cautivar a tus clientes.
+        </span>
+        <BrainCircuit
+          className="absolute -right-7 text-indigo-500"
+          size={170}
+        />
+      </div>
 
-            <div className="mb-6">
-              <Label>Intención de Búsqueda</Label>
-              <div className="relative flex gap-2">
-                <div className="relative flex-1">
-                  <InputText
-                    value={collection.searchQuery}
-                    name="searchQuery"
-                    onChange={handleOnChange}
-                    className="pl-10"
-                    placeholder="¿Qué están buscando tus usuarios?"
-                  />
+      <div className="w-full flex flex-col-reverse md:flex-row justify-center gap-6 pt-4 px-6 pb-6">
+        <div className="flex-1 md:flex-3">
+          <div className="bg-white rounded-xl border border-gray-200 p-6">
+            {/* <div className="flex items-center justify-end mb-6">
+            </div> */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <Label>Nombre *</Label>
+                <div className="relative flex gap-2">
+                  <div className="relative flex-1">
+                    <InputText
+                      value={collection.name}
+                      name="name"
+                      onChange={handleOnChange}
+                      className="pl-10 border-none bg-gray-100 text-sm"
+                      placeholder="Nombre de la colección..."
+                    />
 
-                  <Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Search
+                      size={17}
+                      className="text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"
+                    />
+                  </div>
                 </div>
               </div>
-              {errors.searchQuery && errors.searchQuery.length > 0 && (
-                <div className="flex flex-wrap my-4 gap-3">
-                  {errors.searchQuery.map((errorMsg, index) => (
-                    <div className="py-1 px-3 rounded-md bg-red-100">
-                      <p
-                        className="text-xs font-semibold uppercase text-red-700"
-                        key={index}
-                      >
-                        {errorMsg}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-            <div className="mb-6">
-              <Label>URL</Label>
-              <div className="relative flex gap-2">
-                <div className="relative flex-1">
-                  <InputText
-                    value={collection.url}
-                    name="url"
-                    onChange={handleOnChange}
-                    className="pl-10"
-                    placeholder="¿Qué están buscando tus usuarios?"
-                  />
 
-                  <Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <div>
+                <Label className="text-xs">Intención de Búsqueda *</Label>
+                <div className="relative flex gap-2">
+                  <div className="relative flex-1">
+                    <InputText
+                      value={collection.searchQuery}
+                      name="searchQuery"
+                      onChange={handleOnChange}
+                      className="pl-10 border-none bg-gray-100 text-sm"
+                      placeholder="Palabras clave para búsqueda..."
+                    />
+                    <Search
+                      size={17}
+                      className="text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"
+                    />
+                  </div>
                 </div>
               </div>
-              {errors.url && errors.url.length > 0 && (
-                <div className="flex flex-wrap my-4 gap-3">
-                  {errors.url.map((errorMsg, index) => (
-                    <div className="py-1 px-3 rounded-md bg-red-100">
-                      <p
-                        className="text-xs font-semibold uppercase text-red-700"
-                        key={index}
-                      >
-                        {errorMsg}
-                      </p>
-                    </div>
-                  ))}
+
+              <div>
+                <Label>Url *</Label>
+                <div className="relative flex gap-2">
+                  <div className="relative flex-1">
+                    <InputText
+                      value={collection.url}
+                      name="url"
+                      onChange={handleOnChange}
+                      className="pl-10 border-none bg-gray-100 text-sm"
+                      placeholder="Url de la colección..."
+                    />
+
+                    <Search
+                      size={17}
+                      className="text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"
+                    />
+                  </div>
                 </div>
-              )}
-            </div>
+              </div>
 
-            {/* <BannerUploader banner={banner} onChange={setBanner} /> */}
+              <div>
+                <Label>Texto de Referencia</Label>
+                <Textarea
+                  value={referenceText}
+                  onChange={(e) => setReferenceText(e.target.value)}
+                  className="border-none bg-gray-100 text-sm"
+                  placeholder="Texto de referencia para una generación más precisa (opcional)..."
+                />
+              </div>
 
-            <div className="grid grid-cols-2 gap-6 mb-6">
               <KeywordInput
                 onAddKeyword={handleAddContentKeyword}
                 onRemoveKeyword={handleRemoveContentKeyword}
@@ -714,9 +884,26 @@ export function Generator() {
                 onAddKeyword={handleAddMetaKeyword}
                 onRemoveKeyword={handleRemoveMetaKeyword}
                 keywords={collection.metaKeywords}
-                label=" Keywords para Meta Contenido"
+                label="Keywords para Meta Contenido"
               />
             </div>
+
+            {/* <BannerUploader banner={banner} onChange={setBanner} /> */}
+
+            {/* <div className="grid grid-cols-2 gap-6 mb-6">
+              <KeywordInput
+                onAddKeyword={handleAddContentKeyword}
+                onRemoveKeyword={handleRemoveContentKeyword}
+                keywords={collection.keywords}
+                label="Keywords para Contenido"
+              />
+              <KeywordInput
+                onAddKeyword={handleAddMetaKeyword}
+                onRemoveKeyword={handleRemoveMetaKeyword}
+                keywords={collection.metaKeywords}
+                label="Keywords para Meta Contenido"
+              />
+            </div> */}
 
             {/* Products Section */}
             {/* <div className="mb-6">
@@ -783,44 +970,208 @@ export function Generator() {
                 </div>
               )}
             </div> */}
-
-            {/* Reference Text */}
-            <div className="mb-6">
-              <Textarea
-                value={referenceText}
-                onChange={(e) => setReferenceText(e.target.value)}
-                label="Texto de Referencia (Opcional)"
-              />
-            </div>
-
-            <div className="flex justify-end gap-3">
+            <div className="flex justify-end gap-3 mt-10">
               <button
-                onClick={() => setPreviewOpen(true)}
-                className="px-4 py-2 text-sm bg-white border border-gray-200 text-gray-700 rounded-xl hover:bg-gray-50 transition-all flex items-center justify-center gap-2 font-medium"
+                // onClick={() => setPreviewOpen(true)}
+                onClick={handleOpenDialog}
+                className="px-4 py-2 text-sm md:text-xs bg-white border border-gray-200 text-gray-700 rounded-xl hover:bg-gray-50 transition-all flex items-center justify-center gap-2 font-medium cursor-pointer"
               >
-                <Eye className="w-5 h-5" />
+                <Eye size={15} />
                 Vista Previa
               </button>
-              <button
-                onClick={handleGenerate}
+              <AlertDialog
+                open={open}
+                onClose={handleCloseDialog}
+                className="max-h-[90%] w-[1000px]"
+                title={
+                  <AlertDialogTitle>
+                    Resultado de la generación
+                  </AlertDialogTitle>
+                }
+                description={
+                  <AlertDialogDescription>
+                    <ExpandableDescription
+                      primary={
+                        <div className="flex flex-col gap-5 p-1">
+                          <div className="flex gap-3 items-start justify-start text-xs">
+                            <button
+                              onClick={() => setFilter("Todas")}
+                              className={`px-3 py-1.5 rounded-2xl font-semibold cursor-pointer ${
+                                filter === "Todas"
+                                  ? "bg-gray-100"
+                                  : "bg-gray-100 opacity-50"
+                              }`}
+                            >
+                              Todas
+                            </button>
+                            <button
+                              onClick={() => setFilter("SEO")}
+                              className={`px-4 py-1.5 rounded-2xl font-semibold cursor-pointer ${
+                                filter === "SEO"
+                                  ? "bg-indigo-50 text-indigo-600"
+                                  : "bg-indigo-50 text-indigo-600 opacity-50"
+                              }`}
+                            >
+                              SEO
+                            </button>
+                            <button
+                              onClick={() => setFilter("Página")}
+                              className={`px-4 py-1.5 rounded-2xl font-semibold cursor-pointer ${
+                                filter === "Página"
+                                  ? "bg-green-50 text-green-600"
+                                  : "bg-green-50 text-green-600 opacity-50"
+                              }`}
+                            >
+                              Página
+                            </button>
+                            <button
+                              onClick={() => setFilter("Google")}
+                              className={`px-4 py-1.5 rounded-2xl font-semibold cursor-pointer ${
+                                filter === "Google"
+                                  ? "bg-purple-50 text-purple-600"
+                                  : "bg-purple-50 text-purple-600 opacity-50"
+                              }`}
+                            >
+                              Google
+                            </button>
+                          </div>
+                          <div
+                            className={`flex flex-col transition-all duration-300 overflow-hidden ${
+                              isVisible("Página")
+                                ? "opacity-100 max-h-96"
+                                : "opacity-0 max-h-0"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between">
+                              <Label>Contenido Superior</Label>
+                              <div className="h-2 w-2 rounded-full bg-green-500"></div>
+                            </div>
+                            <InputText
+                              value={collection.name}
+                              name="name"
+                              onChange={handleOnChange}
+                              className="pl-4 text-xs border-none bg-gray-100"
+                              placeholder="Nombre de la colección..."
+                            />
+                          </div>
+
+                          {/* Grupo: Contenido Inferior (Página) */}
+                          <div
+                            className={`flex flex-col transition-all duration-300 overflow-hidden ${
+                              isVisible("Página")
+                                ? "opacity-100 max-h-96"
+                                : "opacity-0 max-h-0"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between">
+                              <Label>Contenido Inferior</Label>
+                              <div className="h-2 w-2 rounded-full bg-green-500"></div>
+                            </div>
+                            <InputText
+                              value={collection.name}
+                              name="name"
+                              onChange={handleOnChange}
+                              className="pl-4 text-xs border-none bg-gray-100"
+                              placeholder="Nombre de la colección..."
+                            />
+                          </div>
+
+                          {/* Grupo: Snippet (Google) */}
+                          <div
+                            className={`flex flex-col transition-all duration-300 overflow-hidden ${
+                              isVisible("Google")
+                                ? "opacity-100 max-h-96"
+                                : "opacity-0 max-h-0"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between">
+                              <Label>Snippet</Label>
+                              <div className="h-2 w-2 rounded-full bg-purple-500"></div>
+                            </div>
+                            <Textarea
+                              value={referenceText}
+                              onChange={(e) => setReferenceText(e.target.value)}
+                              className="border-none bg-gray-100 text-xs h-56"
+                              placeholder="Texto de referencia para una generación más precisa (opcional)..."
+                            />
+                          </div>
+
+                          {/* Grupo: Meta Título (SEO) */}
+                          <div
+                            className={`flex flex-col transition-all duration-300 overflow-hidden ${
+                              isVisible("SEO")
+                                ? "opacity-100 max-h-96"
+                                : "opacity-0 max-h-0"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between">
+                              <Label>Meta Título</Label>
+                              <div className="h-2 w-2 rounded-full bg-indigo-500"></div>
+                            </div>
+                            <InputText
+                              value={collection.name}
+                              name="name"
+                              onChange={handleOnChange}
+                              className="pl-4 text-xs border-none bg-gray-100"
+                              placeholder="Nombre de la colección..."
+                            />
+                          </div>
+
+                          {/* Grupo: Meta Descripción (SEO) */}
+                          <div
+                            className={`flex flex-col transition-all duration-300 overflow-hidden ${
+                              isVisible("SEO")
+                                ? "opacity-100 max-h-96"
+                                : "opacity-0 max-h-0"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between">
+                              <Label>Meta Descripción</Label>
+                              <div className="h-2 w-2 rounded-full bg-indigo-500"></div>
+                            </div>
+                            <InputText
+                              value={collection.name}
+                              name="name"
+                              onChange={handleOnChange}
+                              className="pl-4 text-xs border-none bg-gray-100"
+                              placeholder="Nombre de la colección..."
+                            />
+                          </div>
+                        </div>
+                      }
+                      secondary={
+                        <div>
+                          {/* <p>Contenido secundario del diálogo.</p> */}
+                        </div>
+                      }
+                    />
+                  </AlertDialogDescription>
+                }
+              ></AlertDialog>
+              <GenerateIaButton
+                shiny
+                shineSpeed={3}
                 disabled={
                   !collection.searchQuery ||
-                  errors.searchQuery.length > 0 ||
-                  errors.url.length > 0
+                  !selectedContentTypes.length ||
+                  metaMutation.isPending ||
+                  snippetMutation.isPending
                 }
-                className="px-4 py-2 text-sm bg-gradient-to-r from-indigo-500 to-blue-500 text-white rounded-xl hover:shadow-lg transition-all flex items-center justify-center gap-2 font-medium disabled:opacity-50 disabled:cursor-not-allowed "
+                size={"sm"}
+                isLoading={metaMutation.isPending || snippetMutation.isPending}
+                icon={<Wand2 size={15} className="text-indigo-500" />}
+                onClick={handleGenerate}
+                loadingText="Generando Contenido..."
               >
-                <Wand2 className="w-5 h-5" />
                 Generar Contenido
-              </button>
+              </GenerateIaButton>
             </div>
           </div>
         </div>
 
-        <div className="col-span-4">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-              <FileText className="w-5 h-5 text-indigo-500" />
+        <div className="flex-1">
+          <div className="bg-white rounded-xl p-6">
+            <h2 className="text-md font-semibold text-gray-700 mb-4 flex items-center gap-2">
               Contenidos a Generar
             </h2>
 
@@ -828,33 +1179,51 @@ export function Generator() {
               {contentTypes.map((type) => (
                 <div
                   key={type.id}
-                  className={`p-4 rounded-lg border transition-colors ${
-                    selectedContentTypes.includes(type.id)
-                      ? "bg-indigo-50 border-indigo-100"
-                      : "bg-gray-50 border-gray-200"
-                  }`}
+                  className={`flex rounded-lg bg-transparent hover:bg-gray-50 transition-colors p-4`}
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="font-medium text-gray-900 flex items-center gap-2">
-                      {React.cloneElement(type.icon as any, {
-                        className: "w-4 h-4 text-indigo-500",
-                      })}
-                      {type.name}
-                    </h3>
-                    <button
-                      // onClick={() => handleContentTypeToggle(type.id)}
-                      className={`w-5 h-5 rounded-full border flex items-center cursor-pointer justify-center ${
-                        selectedContentTypes.includes(type.id)
-                          ? "bg-indigo-500 border-indigo-500 text-white"
-                          : "border-gray-300"
-                      }`}
-                    >
-                      {selectedContentTypes.includes(type.id) && (
-                        <CheckCircle2 className="w-4 h-4" />
-                      )}
-                    </button>
+                  <div>
+                    <ContentTypeButton
+                      key={type.id}
+                      type={type}
+                      selectedContentTypes={selectedContentTypes}
+                      handleContentTypeToggle={handleContentTypeToggle}
+                      metaMutation={metaMutation}
+                      snippetMutation={snippetMutation}
+                    />
                   </div>
-                  <p className="text-sm text-gray-600">{type.description}</p>
+                  <div className="flex flex-col w-full items-start justify-between pl-4">
+                    <div className="flex w-full items-center justify-between mb-2">
+                      <h3 className="text-sm font-semibold text-gray-900 flex items-center gap-2">
+                        {/* {React.cloneElement(type.icon as any, {
+                        className: "w-4 h-4 text-indigo-500",
+                      })} */}
+                        {type.name}
+                      </h3>
+                      <span
+                        className={`flex items-center justify-center px-3 py-1 rounded-xl gap-2 text-xs font-bold ${
+                          type.social === "SEO"
+                            ? "bg-indigo-50 text-indigo-600"
+                            : type.social === "Página"
+                              ? "bg-green-50 text-green-600"
+                              : "bg-purple-50 text-purple-600"
+                        }`}
+                      >
+                        <div
+                          className={`w-2 h-2 rounded-full ${
+                            type.social === "SEO"
+                              ? "bg-indigo-600"
+                              : type.social === "Página"
+                                ? "bg-green-600"
+                                : "bg-purple-500"
+                          }`}
+                        ></div>
+                        {type.social}
+                      </span>
+                    </div>
+                    <p className="w-5/6 text-sm text-gray-600">
+                      {type.description}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>

@@ -231,7 +231,7 @@ function NavLink({
       className={`flex items-center gap-3 ${!collapsed ? "px-3 py-2.5" : "w-8 h-9 justify-center"} rounded-lg transition-colors ${
         isActive
           ? "bg-indigo-500 text-white font-bold"
-          : "text-gray-500 hover:bg-gray-100 hover:text-indigo-700"
+          : "text-gray-700 hover:bg-gray-100 hover:text-indigo-700"
       }`}
     >
       {React.isValidElement(icon)

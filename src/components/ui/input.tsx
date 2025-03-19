@@ -28,7 +28,10 @@ type LabelProps = PropsWithChildren<ComponentProps<"label">>;
 
 export function Label({ children, ...props }: LabelProps) {
   return (
-    <label {...props} className="block text-sm font-medium text-dark mb-1">
+    <label
+      {...props}
+      className="block text-sm md:text-xs font-semibold text-gray-900 mb-3"
+    >
       {children}
     </label>
   );
@@ -54,7 +57,7 @@ export function InputText({
       {label && (
         <Label
           htmlFor={id}
-          className="block text-sm font-medium text-dark mb-1"
+          className="block text-sm md:text-xs font-medium text-dark mb-1"
         >
           {label}
         </Label>

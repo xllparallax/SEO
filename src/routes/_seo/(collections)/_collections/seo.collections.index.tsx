@@ -1,21 +1,21 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowUpRight, Plus, Calendar, Layers } from "lucide-react";
-import { useState } from "react";
-import { MdCategory, MdPublish, MdVisibility } from "react-icons/md";
+import { Tab } from "../../../../components/ui/tab";
 import { Card } from "../../../../components/collections";
-import { useQuery } from "@tanstack/react-query";
+import { Text } from "../../../../components/ui/text";
 import { Statu } from "../../../../components/ui/statu";
 import { Title } from "../../../../components/ui/title";
-import { Text } from "../../../../components/ui/text";
-import { CategoryLabel } from "../../../../components/collections/category-label";
 import { Button } from "../../../../components/ui/button";
-import { Tab } from "../../../../components/ui/tab";
-import { InputSearch } from "../../../../components/ui/input-search";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { DataTable } from "../../../../components/ui/data-table";
+import { CategoryLabel } from "../../../../components/collections/category-label";
+import { InputSearch } from "../../../../components/ui/input-search";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { MdCategory, MdPublish, MdVisibility } from "react-icons/md";
+import { ArrowUpRight, Plus, Calendar, Layers } from "lucide-react";
 import {
-  DeleteButton,
   EditButton,
   ViewButton,
+  DeleteButton,
 } from "../../../../components/ui/actions";
 import {
   NextButton,
@@ -96,7 +96,7 @@ function RouteComponent() {
         <Layers className="absolute -right-7 text-indigo-500" size={170} />
       </div>
       <div className="p-6 pt-4 flex-1">
-        <div className="flex w-full justify-end items-center mb-6">
+        <div className="flex w-full justify-end items-center mb-4">
           <div className="flex gap-2">
             <Button
               icon={<Plus size={16} />}
@@ -208,7 +208,7 @@ function RouteComponent() {
               },
             ]}
             actions={(item) => (
-              <div className="flex justify-end space-x-2">
+              <div className="flex justify-start space-x-2">
                 <ViewButton onClick={() => console.log("Ver", item)} />
                 <EditButton
                   onClick={() =>

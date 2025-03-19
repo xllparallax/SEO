@@ -16,7 +16,8 @@ const buttonVariants = cva(
       variant: {
         default: "bg-main text-white hover:bg-main-hover",
         secondary: "bg-secondary text-white hover:bg-secondary-hover",
-        outline: "border-2 border-main text-main hover:bg-main-light",
+        outline:
+          "border-2 border-main text-main hover:bg-main-light hover:text-white",
         disabled: "bg-disabled text-gray-200 cursor-not-allowed opacity-50",
         loading: "bg-main opacity-70",
       },

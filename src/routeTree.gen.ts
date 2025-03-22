@@ -32,6 +32,7 @@ import { Route as RestaurantsreportsRestaurantsReportsImport } from './routes/_r
 import { Route as RestaurantsmessagesRestaurantsMessagesImport } from './routes/_restaurants/(messages)/restaurants.messages'
 import { Route as RestaurantsdashboardRestaurantsDashboardImport } from './routes/_restaurants/(dashboard)/restaurants.dashboard'
 import { Route as RestaurantsanalyticsRestaurantsAnalyticsImport } from './routes/_restaurants/(analytics)/restaurants.analytics'
+import { Route as AgentsconfigAgentsConfigImport } from './routes/_agents/(config)/agents.config'
 import { Route as SeorecipesSeoRecipesIndexImport } from './routes/_seo/(recipes)/seo.recipes.index'
 import { Route as SeoonPageSeoOnPageIndexImport } from './routes/_seo/(on-page)/seo.on-page.index'
 import { Route as SeorecipesSeoRecipesGenerateImport } from './routes/_seo/(recipes)/seo.recipes.generate'
@@ -173,6 +174,12 @@ const RestaurantsanalyticsRestaurantsAnalyticsRoute =
     path: '/restaurants/analytics',
     getParentRoute: () => RestaurantsRoute,
   } as any)
+
+const AgentsconfigAgentsConfigRoute = AgentsconfigAgentsConfigImport.update({
+  id: '/_agents/(config)/agents/config',
+  path: '/agents/config',
+  getParentRoute: () => rootRoute,
+} as any)
 
 const SeorecipesSeoRecipesIndexRoute = SeorecipesSeoRecipesIndexImport.update({
   id: '/(recipes)/seo/recipes/',
@@ -342,6 +349,13 @@ declare module '@tanstack/react-router' {
       path: '/invitations/accept'
       fullPath: '/invitations/accept'
       preLoaderRoute: typeof InvitationsAcceptIndexImport
+      parentRoute: typeof rootRoute
+    }
+    '/_agents/(config)/agents/config': {
+      id: '/_agents/(config)/agents/config'
+      path: '/agents/config'
+      fullPath: '/agents/config'
+      preLoaderRoute: typeof AgentsconfigAgentsConfigImport
       parentRoute: typeof rootRoute
     }
     '/_restaurants/(analytics)/restaurants/analytics': {
@@ -613,6 +627,7 @@ export interface FileRoutesByFullPath {
   '/restaurants': typeof RestaurantsRestaurantsIndexRoute
   '/seo': typeof SeoSeoIndexRoute
   '/invitations/accept': typeof InvitationsAcceptIndexRoute
+  '/agents/config': typeof AgentsconfigAgentsConfigRoute
   '/restaurants/analytics': typeof RestaurantsanalyticsRestaurantsAnalyticsRoute
   '/restaurants/dashboard': typeof RestaurantsdashboardRestaurantsDashboardRoute
   '/restaurants/messages': typeof RestaurantsmessagesRestaurantsMessagesRoute
@@ -644,6 +659,7 @@ export interface FileRoutesByTo {
   '/restaurants': typeof RestaurantsRestaurantsIndexRoute
   '/seo': typeof SeoSeoIndexRoute
   '/invitations/accept': typeof InvitationsAcceptIndexRoute
+  '/agents/config': typeof AgentsconfigAgentsConfigRoute
   '/restaurants/analytics': typeof RestaurantsanalyticsRestaurantsAnalyticsRoute
   '/restaurants/dashboard': typeof RestaurantsdashboardRestaurantsDashboardRoute
   '/restaurants/messages': typeof RestaurantsmessagesRestaurantsMessagesRoute
@@ -680,6 +696,7 @@ export interface FileRoutesById {
   '/_restaurants/restaurants/': typeof RestaurantsRestaurantsIndexRoute
   '/_seo/seo/': typeof SeoSeoIndexRoute
   '/invitations/accept/': typeof InvitationsAcceptIndexRoute
+  '/_agents/(config)/agents/config': typeof AgentsconfigAgentsConfigRoute
   '/_restaurants/(analytics)/restaurants/analytics': typeof RestaurantsanalyticsRestaurantsAnalyticsRoute
   '/_restaurants/(dashboard)/restaurants/dashboard': typeof RestaurantsdashboardRestaurantsDashboardRoute
   '/_restaurants/(messages)/restaurants/messages': typeof RestaurantsmessagesRestaurantsMessagesRoute
@@ -713,6 +730,7 @@ export interface FileRouteTypes {
     | '/restaurants'
     | '/seo'
     | '/invitations/accept'
+    | '/agents/config'
     | '/restaurants/analytics'
     | '/restaurants/dashboard'
     | '/restaurants/messages'
@@ -743,6 +761,7 @@ export interface FileRouteTypes {
     | '/restaurants'
     | '/seo'
     | '/invitations/accept'
+    | '/agents/config'
     | '/restaurants/analytics'
     | '/restaurants/dashboard'
     | '/restaurants/messages'
@@ -777,6 +796,7 @@ export interface FileRouteTypes {
     | '/_restaurants/restaurants/'
     | '/_seo/seo/'
     | '/invitations/accept/'
+    | '/_agents/(config)/agents/config'
     | '/_restaurants/(analytics)/restaurants/analytics'
     | '/_restaurants/(dashboard)/restaurants/dashboard'
     | '/_restaurants/(messages)/restaurants/messages'
@@ -808,6 +828,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   LoginRoute: typeof LoginRoute
   InvitationsAcceptIndexRoute: typeof InvitationsAcceptIndexRoute
+  AgentsconfigAgentsConfigRoute: typeof AgentsconfigAgentsConfigRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
@@ -818,6 +839,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   LoginRoute: LoginRoute,
   InvitationsAcceptIndexRoute: InvitationsAcceptIndexRoute,
+  AgentsconfigAgentsConfigRoute: AgentsconfigAgentsConfigRoute,
 }
 
 export const routeTree = rootRoute
@@ -836,7 +858,8 @@ export const routeTree = rootRoute
         "/_seo",
         "/about",
         "/login",
-        "/invitations/accept/"
+        "/invitations/accept/",
+        "/_agents/(config)/agents/config"
       ]
     },
     "/": {
@@ -914,6 +937,9 @@ export const routeTree = rootRoute
     },
     "/invitations/accept/": {
       "filePath": "invitations/accept/index.tsx"
+    },
+    "/_agents/(config)/agents/config": {
+      "filePath": "_agents/(config)/agents.config.tsx"
     },
     "/_restaurants/(analytics)/restaurants/analytics": {
       "filePath": "_restaurants/(analytics)/restaurants.analytics.tsx",

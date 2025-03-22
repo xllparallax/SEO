@@ -1,3 +1,4 @@
+import { Conversation } from "../components/restaurants/ConversationList";
 import { Restaurant } from "../types";
 
 export const restaurants: Restaurant[] = [
@@ -85,5 +86,63 @@ export const restaurants: Restaurant[] = [
     createdAt: '2023-06-18T16:30:00Z',
     totalInteractions: 289,
     resolutionRate: 0.81,
+  },
+];
+
+export const conversations: Conversation[] = [
+  {
+    id: '1',
+    restaurantId: '1',
+    channel: 'whatsapp',
+    customerName: 'María García',
+    status: 'active',
+    startTime: '2023-07-15T18:30:00Z',
+    lastMessageTime: '2023-07-15T18:45:00Z',
+    messages: 8,
+    topic: 'Reservations',
+  },
+  {
+    id: '2',
+    restaurantId: '1',
+    channel: 'facebook',
+    customerName: 'Juan Pérez',
+    status: 'resolved',
+    startTime: '2023-07-15T17:15:00Z',
+    lastMessageTime: '2023-07-15T17:30:00Z',
+    messages: 6,
+    topic: 'Menu Information',
+  },
+  {
+    id: '3',
+    restaurantId: '2',
+    channel: 'web',
+    customerName: 'Ana Martínez',
+    status: 'transferred',
+    startTime: '2023-07-15T19:00:00Z',
+    lastMessageTime: '2023-07-15T19:20:00Z',
+    messages: 12,
+    topic: 'Complaint',
+  },
+  {
+    id: '4',
+    restaurantId: '4',
+    channel: 'instagram',
+    customerName: 'Carlos Rodríguez',
+    status: 'active',
+    startTime: '2023-07-15T20:10:00Z',
+    lastMessageTime: '2023-07-15T20:25:00Z',
+    messages: 9,
+    topic: 'Opening Hours',
+  },
+  {
+    id: '5',
+    restaurantId: '1',
+    channel: 'whatsapp',
+    customerName: 'Laura Sánchez',
+    status: 'resolved',
+    startTime: '2023-07-15T16:45:00Z',
+    lastMessageTime: '2023-07-15T17:00:00Z',
+    messages: 7,
+    topic: 'Reservations',
   },
 ];

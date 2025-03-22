@@ -3,7 +3,7 @@ import OrganizationCard from "../../components/restaurants/OrganizationCard";
 import { useEffect, useState } from "react";
 import { Agent, Provider } from "../../types";
 import axios from "axios";
-import { Button } from "../../components/button";
+import { Button } from "../../components/ui/button";
 import { LuPlus, LuX } from "react-icons/lu";
 
 export const Route = createFileRoute("/_restaurants/restaurants/")({

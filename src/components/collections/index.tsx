@@ -18,8 +18,8 @@ import {
   MdStorage,
   MdInsertLink,
 } from "react-icons/md";
-import { Button } from "../button";
-import Avatar from "../ui/avatar";
+import { Button } from "../ui/button";
+import { Avatar } from "../ui/avatar";
 
 const data = {
   title: "Best Smart TVs for Home Entertainment",
@@ -70,6 +70,11 @@ const data = {
 };
 
 import { Snippet } from "./snippet";
+import { Tab } from "../ui/tab";
+import { Text } from "../ui/text";
+import { Span } from "../ui/span";
+import { InputText, Label } from "../ui/input";
+import { Textarea } from "../ui/text-area";
 
 type Collection = {
   metaTitle: string;
@@ -360,18 +365,13 @@ export function SEOFields({ collection }: { collection: Collection }) {
             { name: "Búsqueda por voz", id: "voice", icon: Mic },
             { name: "Productos", id: "products", icon: ShoppingBasket },
           ].map((tab) => (
-            <button
-              key={tab.id}
+            <Tab
               onClick={() => setActiveTab(tab.id)}
-              className={`py-4 px-6 border-b-2 flex items-center font-medium text-sm cursor-pointer ${
-                activeTab === tab.id
-                  ? "border-indigo-500 text-indigo-600"
-                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-              }`}
+              active={activeTab === tab.id}
             >
               <tab.icon className="h-4 w-4 mr-2" />
               {tab.name}
-            </button>
+            </Tab>
           ))}
         </nav>
       </div>
@@ -381,46 +381,39 @@ export function SEOFields({ collection }: { collection: Collection }) {
           <div key="content" className="space-y-4">
             <div>
               <div className="flex justify-between items-center mb-1">
-                <label className="block text-sm font-medium text-gray-700">
-                  Meta Título
-                </label>
-                <button
+                <Label>Meta Título</Label>
+                <Button
+                  size="sm"
+                  icon={<Sparkles size={16} />}
                   onClick={() => handleAIDialogOpen("metaTitle")}
-                  className="px-3 py-1 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2"
                 >
-                  <Sparkles size={16} />
                   Sugerir con IA
-                </button>
+                </Button>
               </div>
-              <input
-                type="text"
+              <InputText
                 value={editedCollection.metaTitle}
                 onChange={(e) => handleInputChange("metaTitle", e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
                 placeholder="Ej. black-friday-2025"
               />
             </div>
 
             <div>
               <div className="flex justify-between items-center mb-1">
-                <label className="block text-sm font-medium text-gray-700">
-                  Meta Descripción
-                </label>
-                <button
+                <Label>Meta Descripción</Label>
+                <Button
+                  size="sm"
+                  icon={<Sparkles size={16} />}
                   onClick={() => handleAIDialogOpen("metaDescription")}
-                  className="px-3 py-1 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2"
                 >
-                  <Sparkles size={16} />
                   Sugerir con IA
-                </button>
+                </Button>
               </div>
-              <textarea
+              <Textarea
                 rows={3}
                 value={editedCollection.metaDescription}
                 onChange={(e) =>
                   handleInputChange("metaDescription", e.target.value)
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
                 placeholder="Ingrese la meta descripción"
               />
             </div>
@@ -430,22 +423,19 @@ export function SEOFields({ collection }: { collection: Collection }) {
         {activeTab === "voice" && (
           <div key="voice">
             <div className="flex justify-between items-center mb-1">
-              <label className="block text-sm font-medium text-gray-700">
-                Contenido para búsqueda por voz
-              </label>
-              <button
+              <Label>Contenido para búsqueda por voz</Label>
+              <Button
+                size="sm"
+                icon={<Sparkles size={16} />}
                 onClick={() => handleAIDialogOpen("voiceSearch")}
-                className="px-3 py-1 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2"
               >
-                <Sparkles size={16} />
                 Sugerir con IA
-              </button>
+              </Button>
             </div>
-            <textarea
+            <Textarea
               rows={6}
               value={editedCollection.voiceSearch}
               onChange={(e) => handleInputChange("voiceSearch", e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
               placeholder="Ej. Descripción optimizada para búsqueda por voz"
             />
           </div>
@@ -453,7 +443,7 @@ export function SEOFields({ collection }: { collection: Collection }) {
 
         {activeTab === "position0" && (
           <Snippet
-            data={data}
+            data={collection.snippet}
             onEdit={handleSnippetChange}
             onRegenerate={() => {}}
             isRegenerating={false}
@@ -461,12 +451,7 @@ export function SEOFields({ collection }: { collection: Collection }) {
         )}
 
         <div className="flex justify-end">
-          <button
-            onClick={saveChanges}
-            className="px-4 py-2 bg-indigo-600 rounded-lg text-sm font-medium text-white hover:bg-indigo-700 flex items-center"
-          >
-            Guardar cambios
-          </button>
+          <Button onClick={saveChanges}>Guardar cambios</Button>
         </div>
       </div>
 
@@ -688,19 +673,27 @@ export const MetricsCard: React.FC<MetricsCardProps> = ({
     <div className="bg-white rounded-lg shadow-sm p-6">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-gray-500">{title}</p>
-          <p className="mt-1 text-2xl font-semibold text-gray-900">{value}</p>
+          <Text
+          // className="text-sm font-medium text-gray-500"
+          >
+            {title}
+          </Text>
+          <Text
+          // className="mt-1 text-2xl font-semibold text-gray-900"
+          >
+            {value}
+          </Text>
 
           {change && (
             <div className="mt-1 flex items-center">
-              <span
-                className={`text-sm font-medium ${
-                  change.positive ? "text-green-600" : "text-red-600"
-                }`}
+              <Span
+              // className={`text-sm font-medium ${
+              //   change.positive ? "text-green-600" : "text-red-600"
+              // }`}
               >
                 {change.positive ? "+" : ""}
                 {change.value}
-              </span>
+              </Span>
             </div>
           )}
         </div>

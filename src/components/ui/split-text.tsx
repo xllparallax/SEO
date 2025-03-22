@@ -14,7 +14,7 @@ interface SplitTextProps {
   onLetterAnimationComplete?: () => void;
 }
 
-const SplitText: React.FC<SplitTextProps> = ({
+export function SplitText({
   text = "",
   className = "",
   delay = 100,
@@ -25,7 +25,7 @@ const SplitText: React.FC<SplitTextProps> = ({
   rootMargin = "-100px",
   textAlign = "center",
   onLetterAnimationComplete,
-}) => {
+}: SplitTextProps) {
   const words = text.split(" ").map((word) => word.split(""));
   const letters = words.flat();
   const [inView, setInView] = useState(false);
@@ -106,6 +106,4 @@ const SplitText: React.FC<SplitTextProps> = ({
       ))}
     </p>
   );
-};
-
-export default SplitText;
+}

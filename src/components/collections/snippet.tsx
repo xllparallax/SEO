@@ -9,6 +9,12 @@ import {
   ThumbsDown,
   RefreshCw,
 } from "lucide-react";
+import { InputText, Label } from "../ui/input";
+import { Button } from "../ui/button";
+import { Textarea } from "../ui/text-area";
+import { Title } from "../ui/title";
+import { Text } from "../ui/text";
+import { Span } from "../ui/span";
 
 type SnippetData = {
   title: string;
@@ -22,7 +28,7 @@ type SnippetData = {
     };
   }[];
   conclusion: string;
-  frequently_asked_questions: {
+  faq: {
     question: string;
     answer: string;
   }[];
@@ -54,7 +60,6 @@ const AIDialog: React.FC<AIDialogProps> = ({
   onSelect,
   type,
   context,
-  sectionIndex,
 }) => {
   const [suggestions, setSuggestions] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -149,7 +154,7 @@ const AIDialog: React.FC<AIDialogProps> = ({
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold">
+          <Title level="h3">
             {type === "section"
               ? "Sugerir nueva sección"
               : type === "question"
@@ -161,7 +166,7 @@ const AIDialog: React.FC<AIDialogProps> = ({
                     : type === "introduction"
                       ? "Sugerir introducción"
                       : "Sugerir conclusión"}
-          </h3>
+          </Title>
           <button
             onClick={onClose}
             className="text-gray-500 hover:text-gray-700"
@@ -173,24 +178,23 @@ const AIDialog: React.FC<AIDialogProps> = ({
         <div className="mb-4">
           <div className="flex items-center gap-2 mb-2">
             <MessageSquare size={16} className="text-indigo-600" />
-            <span className="text-sm text-gray-600">Contexto actual</span>
+            <Span>Contexto actual</Span>
           </div>
-          <p className="text-sm bg-gray-50 p-3 rounded-md">
+          <Text>
             {context ||
               "Generando sugerencias basadas en el contenido existente..."}
-          </p>
+          </Text>
         </div>
 
         <div className="mb-4">
           <div className="flex items-center gap-2">
-            <input
-              type="text"
+            <InputText
               value={refinementPrompt}
               onChange={(e) => setRefinementPrompt(e.target.value)}
               placeholder="Escribe instrucciones específicas para refinar las sugerencias..."
-              className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
             />
-            <button
+            <Button
+              icon={<RefreshCw size={16} />}
               onClick={handleRefinement}
               disabled={!refinementPrompt}
               className={`px-4 py-2 rounded-md flex items-center gap-2 ${
@@ -199,9 +203,8 @@ const AIDialog: React.FC<AIDialogProps> = ({
                   : "bg-gray-200 text-gray-500 cursor-not-allowed"
               }`}
             >
-              <RefreshCw size={16} />
               Refinar
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -218,10 +221,8 @@ const AIDialog: React.FC<AIDialogProps> = ({
               >
                 {type === "section" && (
                   <>
-                    <h4 className="font-medium mb-2">{suggestion.subtitle}</h4>
-                    <p className="text-sm text-gray-600 mb-2">
-                      {suggestion.paragraph}
-                    </p>
+                    <Title level="h4">{suggestion.subtitle}</Title>
+                    <Text>{suggestion.paragraph}</Text>
                     {suggestion.list && (
                       <ul className="list-disc list-inside text-sm text-gray-600">
                         {suggestion.list.items.map(
@@ -235,8 +236,8 @@ const AIDialog: React.FC<AIDialogProps> = ({
                 )}
                 {type === "question" && (
                   <>
-                    <h4 className="font-medium mb-2">{suggestion.question}</h4>
-                    <p className="text-sm text-gray-600">{suggestion.answer}</p>
+                    <Title level="h4">{suggestion.question}</Title>
+                    <Text>{suggestion.answer}</Text>
                   </>
                 )}
                 {(type === "item" ||
@@ -247,22 +248,22 @@ const AIDialog: React.FC<AIDialogProps> = ({
                 )}
                 <div className="flex justify-between items-center mt-3">
                   <div className="flex gap-2">
-                    <button
+                    <Button
+                      icon={<ThumbsUp size={14} />}
                       onClick={() => onSelect(suggestion)}
                       className="px-3 py-1 bg-indigo-600 text-white rounded-md text-sm hover:bg-indigo-700 flex items-center gap-1"
                     >
-                      <ThumbsUp size={14} />
                       Usar esta sugerencia
-                    </button>
-                    <button
+                    </Button>
+                    <Button
+                      icon={<ThumbsDown size={14} />}
                       onClick={() =>
                         setFeedback("Esta sugerencia no es relevante porque...")
                       }
                       className="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm hover:bg-gray-200 flex items-center gap-1"
                     >
-                      <ThumbsDown size={14} />
                       No es relevante
-                    </button>
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -303,7 +304,7 @@ export function Snippet({ data, onEdit }: SnippetProps) {
     if (type === "section") {
       context = `Título actual: "${data.title}"\nIntroducción: "${data.introduction}"\nSecciones existentes: ${data.content.map((s) => s.subtitle).join(", ")}`;
     } else if (type === "question") {
-      context = `Preguntas existentes: ${data.frequently_asked_questions.map((faq) => faq.question).join(", ")}`;
+      context = `Preguntas existentes: ${data.faq.map((faq) => faq.question).join(", ")}`;
     } else if (type === "item" && typeof sectionIndex === "number") {
       const section = data.content[sectionIndex];
       context = `Sección: "${section.subtitle}"\nContenido: "${section.paragraph}"\nItems existentes: ${section.list?.items.join(", ")}`;
@@ -329,10 +330,7 @@ export function Snippet({ data, onEdit }: SnippetProps) {
     if (aiDialog.type === "section") {
       onEdit("content", [...data.content, suggestion]);
     } else if (aiDialog.type === "question") {
-      onEdit("frequently_asked_questions", [
-        ...data.frequently_asked_questions,
-        suggestion,
-      ]);
+      onEdit("faq", [...data.faq, suggestion]);
     } else if (
       aiDialog.type === "item" &&
       typeof aiDialog.sectionIndex === "number"
@@ -354,37 +352,30 @@ export function Snippet({ data, onEdit }: SnippetProps) {
   return (
     <div>
       <div className="flex justify-between items-center mb-1">
-        <label className="block text-sm font-medium text-gray-700">
-          Título del Snippet
-        </label>
-        <button
+        <Label>Título del Snippet</Label>
+        <Button
+          size="sm"
+          icon={<Sparkles size={16} />}
           onClick={() => handleAIDialogOpen("title")}
-          className="px-3 py-1 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2"
         >
-          <Sparkles size={16} />
           Sugerir con IA
-        </button>
+        </Button>
       </div>
-      <input
-        type="text"
+      <InputText
         value={data.title}
         onChange={(e) => onEdit("title", e.target.value)}
-        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
       />
-
       <div className="flex justify-between items-center mt-4 mb-1">
-        <label className="block text-sm font-medium text-gray-700">
-          Introducción
-        </label>
-        <button
+        <Label>Introducción</Label>
+        <Button
+          size="sm"
+          icon={<Sparkles size={16} />}
           onClick={() => handleAIDialogOpen("introduction")}
-          className="px-3 py-1 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2"
         >
-          <Sparkles size={16} />
           Sugerir con IA
-        </button>
+        </Button>
       </div>
-      <textarea
+      <Textarea
         rows={3}
         value={data.introduction}
         onChange={(e) => onEdit("introduction", e.target.value)}
@@ -396,36 +387,28 @@ export function Snippet({ data, onEdit }: SnippetProps) {
         {data.content.map((section, index) => (
           <div key={index} className="mt-2 p-4 bg-gray-100 rounded-lg">
             <div className="flex justify-between items-center mb-1">
-              <label className="block text-sm font-medium text-gray-700">
-                Subtítulo
-              </label>
-              <button
+              <Label>Subtítulo</Label>
+              <Button
+                icon={<Sparkles size={16} />}
                 onClick={() => {
-                  const newContent = [...data.content];
-                  const currentSection = newContent[index];
                   handleAIDialogOpen("section", index);
                 }}
                 className="px-3 py-1 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2"
               >
-                <Sparkles size={16} />
                 Sugerir con IA
-              </button>
+              </Button>
             </div>
-            <input
-              type="text"
+            <InputText
               value={section.subtitle}
               onChange={(e) => {
                 const newContent = [...data.content];
                 newContent[index].subtitle = e.target.value;
                 onEdit("content", newContent);
               }}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
             />
 
-            <label className="block text-sm font-medium text-gray-700 mt-2 mb-1">
-              Texto
-            </label>
-            <textarea
+            <Label>Texto</Label>
+            <Textarea
               rows={2}
               value={section.paragraph}
               onChange={(e) => {
@@ -433,58 +416,53 @@ export function Snippet({ data, onEdit }: SnippetProps) {
                 newContent[index].paragraph = e.target.value;
                 onEdit("content", newContent);
               }}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
             />
 
             {section.list && (
               <div className="mt-2">
-                <label className="block text-sm font-medium text-gray-700">
+                <Label className="block text-sm font-medium text-gray-700">
                   Lista
-                </label>
+                </Label>
                 {section.list.items.map((item, i) => (
                   <div key={i} className="flex items-center gap-2 mt-1">
-                    <input
-                      type="text"
+                    <InputText
                       value={item}
                       onChange={(e) => {
                         const newContent = [...data.content];
                         newContent[index].list!.items[i] = e.target.value;
                         onEdit("content", newContent);
                       }}
-                      className="w-full px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
                     />
-                    <button
+                    <Button
+                      size="sm"
+                      icon={<Trash size={16} />}
                       onClick={() => {
                         const newContent = [...data.content];
                         newContent[index].list!.items.splice(i, 1);
                         onEdit("content", newContent);
                       }}
-                      className="text-red-500 text-xs"
-                    >
-                      <Trash size={16} />
-                    </button>
+                      className="text-red-500"
+                    ></Button>
                   </div>
                 ))}
 
                 <div className="flex gap-2 mt-2">
-                  <button
+                  <Button
+                    icon={<Plus size={16} />}
                     onClick={() => {
                       const newContent = [...data.content];
                       newContent[index].list!.items.push("");
                       onEdit("content", newContent);
                     }}
-                    className="px-2 py-1 bg-gray-300 rounded-lg text-sm font-medium text-gray-800 hover:bg-gray-400 flex gap-2 items-center"
                   >
-                    <Plus size={16} />
                     Manual
-                  </button>
-                  <button
+                  </Button>
+                  <Button
+                    icon={<Sparkles size={16} />}
                     onClick={() => handleAIDialogOpen("item", index)}
-                    className="px-3 py-1 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2"
                   >
-                    <Sparkles size={16} />
                     Sugerir con IA
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}
@@ -493,123 +471,105 @@ export function Snippet({ data, onEdit }: SnippetProps) {
       </div>
 
       <div className="flex gap-2 mt-4">
-        <button
+        <Button
+          icon={<Plus size={16} />}
           onClick={() =>
             onEdit("content", [
               ...data.content,
               { subtitle: "", paragraph: "", list: { type: "ul", items: [] } },
             ])
           }
-          className="px-4 py-2 bg-gray-300 rounded-lg text-sm font-medium text-gray-800 hover:bg-gray-400 flex gap-2 items-center"
         >
-          <Plus size={16} />
           Manual
-        </button>
-        <button
+        </Button>
+        <Button
+          icon={<Sparkles size={16} />}
           onClick={() => handleAIDialogOpen("section")}
-          className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2"
         >
-          <Sparkles size={16} />
           Sugerir con IA
-        </button>
+        </Button>
       </div>
 
       <div className="flex justify-between items-center mt-6 mb-1">
-        <label className="block text-sm font-medium text-gray-700">
-          Conclusión
-        </label>
-        <button
+        <Label>Conclusión</Label>
+        <Button
+          icon={<Sparkles size={16} />}
           onClick={() => handleAIDialogOpen("conclusion")}
-          className="px-3 py-1 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2"
         >
-          <Sparkles size={16} />
           Sugerir con IA
-        </button>
+        </Button>
       </div>
-      <textarea
+      <Textarea
         rows={3}
         value={data.conclusion}
         onChange={(e) => onEdit("conclusion", e.target.value)}
-        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
       />
 
       <div className="mt-4 mb-1">
         <div className="flex justify-between items-center">
-          <h3 className="text-lg font-semibold">Preguntas Frecuentes</h3>
+          <Title level="h3">Preguntas Frecuentes</Title>
         </div>
-        {data.frequently_asked_questions.map((faq, index) => (
+        {data.faq.map((faq, index) => (
           <div key={index} className="mt-2 p-4 bg-gray-100 rounded-lg">
             <div className="flex justify-between items-center">
-              <label className="block text-sm font-medium text-gray-700">
-                Pregunta
-              </label>
+              <Label>Pregunta</Label>
               <div className="flex gap-2">
-                <button
+                <Button
+                  icon={<Trash size={16} />}
                   onClick={() => {
-                    const newFAQs = [...data.frequently_asked_questions];
+                    const newFAQs = [...data.faq];
                     newFAQs.splice(index, 1);
-                    onEdit("frequently_asked_questions", newFAQs);
+                    onEdit("faq", newFAQs);
                   }}
-                  className="text-red-500 text-xs"
-                >
-                  <Trash size={16} />
-                </button>
-                <button
+                  className="text-red-500"
+                ></Button>
+                <Button
+                  icon={<Sparkles size={16} />}
                   onClick={() => handleAIDialogOpen("question")}
-                  className="px-3 py-1 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2"
                 >
-                  <Sparkles size={16} />
                   Sugerir con IA
-                </button>
+                </Button>
               </div>
             </div>
-            <input
-              type="text"
+            <InputText
               value={faq.question}
               onChange={(e) => {
-                const newFAQs = [...data.frequently_asked_questions];
+                const newFAQs = [...data.faq];
                 newFAQs[index].question = e.target.value;
-                onEdit("frequently_asked_questions", newFAQs);
+                onEdit("faq", newFAQs);
               }}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
             />
 
-            <label className="block text-sm font-medium text-gray-700 mt-2">
+            <Label className="block text-sm font-medium text-gray-700 mt-2">
               Respuesta
-            </label>
-            <textarea
+            </Label>
+            <Textarea
               rows={2}
               value={faq.answer}
               onChange={(e) => {
-                const newFAQs = [...data.frequently_asked_questions];
+                const newFAQs = [...data.faq];
                 newFAQs[index].answer = e.target.value;
-                onEdit("frequently_asked_questions", newFAQs);
+                onEdit("faq", newFAQs);
               }}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
             />
           </div>
         ))}
 
         <div className="flex gap-2 mt-4">
-          <button
+          <Button
+            icon={<Plus size={16} />}
             onClick={() =>
-              onEdit("frequently_asked_questions", [
-                ...data.frequently_asked_questions,
-                { question: "", answer: "" },
-              ])
+              onEdit("faq", [...data.faq, { question: "", answer: "" }])
             }
-            className="px-4 py-2 bg-gray-300 rounded-lg text-sm font-medium text-gray-800 hover:bg-gray-400 flex gap-2 items-center"
           >
-            <Plus size={16} />
             Manual
-          </button>
-          <button
+          </Button>
+          <Button
+            icon={<Sparkles size={16} />}
             onClick={() => handleAIDialogOpen("question")}
-            className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2"
           >
-            <Sparkles size={16} />
             Sugerir con IA
-          </button>
+          </Button>
         </div>
       </div>
 

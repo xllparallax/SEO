@@ -1,4 +1,4 @@
-import Avatar from "../ui/avatar";
+import { Avatar } from "../ui/avatar";
 import { authClient } from "../../../lib/auth-client";
 import { SuccessNotification } from "../alerts";
 import { motion, AnimatePresence } from "framer-motion";

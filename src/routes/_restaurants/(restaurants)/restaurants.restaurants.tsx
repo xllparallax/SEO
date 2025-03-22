@@ -1,5 +1,5 @@
 import { createFileRoute, Navigate } from '@tanstack/react-router'
-import { Button } from '../../../components/button'
+import { Button } from '../../../components/ui/button'
 import { LuPlus, LuSearch, LuFilter, LuSlidersHorizontal } from 'react-icons/lu'
 import { restaurants } from '../../../data/mockData'
 import RestaurantCard from '../../../components/restaurants/RestaurantCard'
@@ -9,7 +9,7 @@ export const Route = createFileRoute(
   '/_restaurants/(restaurants)/restaurants/restaurants',
 )({
   component: RouteComponent,
-})
+});
 
 function RouteComponent() {
   const [searchTerm, setSearchTerm] = useState('')
@@ -97,5 +97,5 @@ function RouteComponent() {
         )}
       </div>
     </>
-  )
+  );
 }

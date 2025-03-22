@@ -1,20 +1,17 @@
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
-import { userQueryOptions } from '../lib/api'
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { userQueryOptions } from "../lib/api";
 import {
   LuLayoutDashboard,
-  LuFileChartColumn,
-  LuChartPie,
-  LuSettings,
   LuMessagesSquare,
   LuStore,
   LuWorkflow,
   LuDatabase,
   LuBell,
   LuChartColumn,
-} from 'react-icons/lu'
-import { RiRobot3Line } from 'react-icons/ri'
-import { NavItem, Sidebar } from '../components/sidebar'
-import logoNebula from '../../public/logo-ligth.webp'
+} from "react-icons/lu";
+import { RiRobot3Line } from "react-icons/ri";
+import { NavItem, Sidebar } from "../components/sidebar";
+import logoNebula from "../../public/logo-ligth.webp";
 
 const navItems: NavItem[] = [
   {
@@ -35,12 +32,12 @@ const navItems: NavItem[] = [
     icon: <RiRobot3Line size={16} />,
     to: '/restaurants/config',
   },
-  // {
-  //   path: '/restaurants/messages',
-  //   label: 'Chat',
-  //   icon: <LuMessagesSquare size={16} />,
-  //   to: '/restaurants/messages',
-  // },
+  {
+    path: '/restaurants/messages',
+    label: 'Chat',
+    icon: <LuMessagesSquare size={16} />,
+    to: '/restaurants/messages',
+  },
   {
     path: '/restaurants/n8n',
     label: 'N8N flow',
@@ -75,31 +72,31 @@ const navItems: NavItem[] = [
   //   label: "Settings",
   //   icon: <LuSettings size={16} />,
   // },
-]
+];
 
 const organization = {
-  name: 'Nebula ',
-  description: 'Purchase account management',
+  name: "Nebula ",
+  description: "Purchase account management",
   logoUrl: logoNebula,
-}
+};
 
 const user = {
-  name: 'Jack Sparrow',
-  role: 'Admin',
-  avatarUrl: 'https://v0.dev/placeholder.svg?height=40&width=40',
-}
+  name: "Jack Sparrow",
+  role: "Admin",
+  avatarUrl: "https://v0.dev/placeholder.svg?height=40&width=40",
+};
 
 export const Route = createFileRoute('/_restaurants')({
   beforeLoad: async ({ context }) => {
-    const queryClient = context.queryClient
+    const queryClient = context.queryClient;
 
     try {
-      await queryClient.fetchQuery(userQueryOptions)
+      await queryClient.fetchQuery(userQueryOptions);
     } catch (error) {
-      console.log('error', { error })
+      console.log("error", { error });
       throw redirect({
-        to: '/login',
-      })
+        to: "/login",
+      });
     }
   },
   component: () => {
@@ -110,6 +107,6 @@ export const Route = createFileRoute('/_restaurants')({
           <Outlet />
         </section>
       </main>
-    )
+    );
   },
-})
+});

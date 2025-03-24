@@ -530,7 +530,7 @@ function RouteComponent() {
                         </p>
 
                         <div className="space-y-4">
-                          {functionExamples.map((func, index) => (
+                          {/* {functionExamples.map((func, index) => (
                             <div
                               key={index}
                               className="border border-gray-200 rounded-md p-4"
@@ -578,7 +578,7 @@ function RouteComponent() {
                                 </div>
                               </div>
                             </div>
-                          ))}
+                          ))} */}
 
                           <Button
                             variant="outline"

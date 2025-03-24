@@ -1,9 +1,11 @@
 import { createFileRoute, Navigate } from '@tanstack/react-router'
 import { Button } from '../../../components/ui/button'
-import { LuPlus, LuSearch, LuFilter, LuSlidersHorizontal } from 'react-icons/lu'
-import { restaurants } from '../../../data/mockData'
+import { LuPlus, LuSearch, LuFilter, LuSlidersHorizontal, LuX } from 'react-icons/lu'
+// import { restaurants } from '../../../data/mockData'
 import RestaurantCard from '../../../components/restaurants/RestaurantCard'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import axios from 'axios'
+import { Restaurant } from '../../../types'
 
 export const Route = createFileRoute(
   '/_restaurants/(restaurants)/restaurants/restaurants',
@@ -13,12 +15,71 @@ export const Route = createFileRoute(
 
 function RouteComponent() {
   const [searchTerm, setSearchTerm] = useState('')
+  const [restaurant, setRestaurant] = useState<Restaurant[]>([])
   const [statusFilter, setStatusFilter] = useState<string>('all')
+  const [isOpen, setIsOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [formData, setFormData] = useState({
+    nameOrganization: "",
+    address: ""
+  })
 
-  const filteredRestaurants = restaurants.filter((restaurant) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    })
+  }
+  
+  const handleCreateRestaurant = async () => {
+    if (!formData.nameOrganization || !formData.address) {
+      alert("Todos los campos son obligatorios");
+      return;
+    }
+
+    try {
+      const response = await axios.post("http://localhost:3000/agents/create/restaurant", formData);
+      setRestaurant([...restaurant, response.data]);
+      setFormData({ nameOrganization: "", address: "" });
+      // setIsAddingProvider(false);
+      console.log()
+      alert("Proveedor creado con éxito!");
+    } catch (error) {
+      console.error("Error al crear proveedor:", error);
+    }
+  }
+
+  const openModal = () => setIsOpen(true);
+  const closeModal = () => {
+    setIsOpen(false);
+    // setIsAddingProvider(false);
+  };
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [restRes] = await Promise.all([
+          axios.get("http://localhost:3000/agents/all/restaurant"),
+          // axios.get("http://localhost:3000/agents/all/provider"),
+        ]);
+
+        console.log(restRes.data)
+        setRestaurant(restRes.data);
+        // setProviders(providersRes.data);
+      } catch (error) {
+        console.error("Error cargando datos:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const filteredRestaurants = (restaurant || []).filter((restaurant) => {
     const matchesSearch =
-      restaurant.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      restaurant.address.toLowerCase().includes(searchTerm.toLowerCase())
+      restaurant.nameOrganization?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      restaurant.address?.toLowerCase().includes(searchTerm.toLowerCase())
 
     const matchesStatus =
       statusFilter === 'all' || restaurant.status === statusFilter
@@ -26,7 +87,8 @@ function RouteComponent() {
     return matchesSearch && matchesStatus
   })
 
-  const handleViewRestaurant = () => {}
+
+  const handleViewRestaurant = () => { }
 
   return (
     <>
@@ -37,13 +99,67 @@ function RouteComponent() {
             Gestionar todos los espacios de trabajo del restaurante
           </p>
         </div>
-        <Button className="group inline-block rounded-lg bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 p-[2px] focus:ring-3 focus:outline-none mt-4 sm:mt-0">
+        <Button
+          onClick={openModal}
+          className="group inline-block rounded-lg bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 p-[2px] focus:ring-3 focus:outline-none mt-4 sm:mt-0">
           <span className="flex items-center justify-center gap-2 rounded-md bg-white px-8 py-2 text-sm font-semibold text-black group-hover:bg-transparent hover:text-white leading-none">
             <LuPlus size={16} className="inline-block" />
             Crear Restaurante
           </span>
         </Button>
       </div>
+
+      {isOpen && (
+        <div className="fixed inset-0 bg-black/50 bg-opacity-50 flex justify-center items-center z-50">
+          <div className="bg-white rounded-lg shadow-lg w-full max-w-3xl p-6 relative z-50">
+            {/* Botón Cerrar */}
+            <button
+              className="absolute top-4 right-4 text-gray-600 hover:text-gray-900"
+              onClick={closeModal}
+            >
+              <LuX size={20} />
+            </button>
+
+            <h2 className="text-xl font-semibold mb-4 text-center">
+              Crear Restaurante
+            </h2>
+
+            <input
+              type="text"
+              name="nameOrganization"
+              value={formData.nameOrganization}
+              onChange={handleChange}
+              placeholder="Nombre del restaurante"
+              className="w-full border border-gray-300 rounded-md p-2 mb-4 focus:ring-2 focus:ring-blue-500 outline-none"
+            />
+
+            <input
+              type="text"
+              name="address"
+              value={formData.address}
+              onChange={handleChange}
+              placeholder="Direccion del restaurante"
+              className="w-full border border-gray-300 rounded-md p-2 mb-4 focus:ring-2 focus:ring-blue-500 outline-none"
+            />
+
+            <div className="flex justify-end gap-2 mt-4">
+              <Button
+                onClick={closeModal}
+                className="bg-gray-200 text-black hover:bg-gray-300 px-4 py-2 rounded-md"
+              >
+                Cancelar
+              </Button>
+              <Button
+                onClick={handleCreateRestaurant}
+                className="bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 px-4 py-2 rounded-md cursor-pointer"
+              >
+                Crear
+              </Button>
+            </div>
+
+          </div>
+        </div>
+      )}
 
       <div className="bg-white rounded-xl shadow-sm p-4 mb-6">
         <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 items-stretch">
@@ -89,7 +205,7 @@ function RouteComponent() {
         ) : (
           filteredRestaurants.map((restaurant) => (
             <RestaurantCard
-              key={restaurant.id}
+              key={restaurant.organizationId}
               restaurant={restaurant}
               onView={handleViewRestaurant}
             />

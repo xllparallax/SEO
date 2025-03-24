@@ -1,6 +1,6 @@
 export interface Restaurant {
   agentId: string;
-  id: string;
+  organizationId: string;
   nameOrganization: string;
   name: string
   provider: string
@@ -35,3 +35,4 @@ export interface Provider {
   provider: string
   models: string
 }
+

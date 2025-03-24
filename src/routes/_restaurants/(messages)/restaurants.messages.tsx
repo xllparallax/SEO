@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LuClock, LuEarth, LuFilter, LuInstagram, LuMessageCircle, LuSearch } from 'react-icons/lu';
 import { Button } from '../../../components/ui/button';
 import { RiFacebookCircleFill, RiWhatsappLine } from 'react-icons/ri';
@@ -24,8 +24,10 @@ interface Conversation {
   avatar: string
   lastMessage: string
   messageCount: number
+  numberUser: string
   topic: string
-  status: "Active" | "Resolved" | "Transferred"
+  status: "Active" | "Resolved" | "Transferred" | "Pending"
+  statusConversation: "bot" | "pending" | "human"
   channel: "WhatsApp" | "Facebook" | "Web" | "Instagram"
   startTime: string
   lastUpdated: string
@@ -37,104 +39,102 @@ function RouteComponent() {
   const [input, setInput] = useState("");
   const [socket, setSocket] = useState<WebSocket | null>(null);
 
-  const [conversations, setConversations] = useState<Conversation[]>(sampleConversations)
+  const [conversations, setConversations] = useState<Conversation[]>([])
   const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(null)
   const [newMessage, setNewMessage] = useState("")
   const [searchTerm, setSearchTerm] = useState("")
   const [statusFilter, setStatusFilter] = useState("all")
   const [channelFilter, setChannelFilter] = useState("all")
 
-  useEffect(() => {
-    // Conectarse al WebSocket
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const sendMessage = async () => {
+    if (!selectedConversation) return;
+
+    // No permitir enviar si no está en estado "human"
+    if (selectedConversation.statusConversation !== "human") {
+      console.warn("❌ No puedes enviar mensajes si no has tomado el control (Take Over)");
+      return;
+    }
+
+    if (newMessage.trim() === "") return;
+
     try {
-      const ws = new WebSocket("ws://localhost:3000")
-
-      ws.onopen = () => {
-        console.log("✅ Conectado al WebSocket")
-      }
-
-      ws.onmessage = (event) => {
-        const receivedMessage = JSON.parse(event.data)
-        console.log("📩 Mensaje recibido del WebSocket:", receivedMessage)
-
-        // Actualizar mensajes si pertenecen a la conversación seleccionada
-        if (selectedConversation && receivedMessage.conversationId === selectedConversation.id) {
-          const newMsg: Message = {
-            id: Date.now().toString(),
-            content: receivedMessage.message,
-            sender: "user",
-            timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-          }
-
-          setConversations((prev) =>
-            prev.map((conv) =>
-              conv.id === selectedConversation.id
-                ? {
-                  ...conv,
-                  messages: [...conv.messages, newMsg],
-                  lastMessage: newMsg.content,
-                  lastUpdated: newMsg.timestamp,
-                }
-                : conv,
-            ),
-          )
-        }
-      }
-
-      ws.onerror = (error) => {
-        console.error("❌ Error en WebSocket:", error)
-      }
-
-      ws.onclose = () => {
-        console.log("🔌 Conexión cerrada")
-      }
-
-      setSocket(ws)
-
-      return () => {
-        ws.close()
-      }
-    } catch (error) {
-      console.error("Error al conectar con WebSocket:", error)
-    }
-  }, [selectedConversation])
-
-  const sendMessage = () => {
-    if (newMessage.trim() === "" || !selectedConversation) return
-
-    const newMsg: Message = {
-      id: Date.now().toString(),
-      content: newMessage,
-      sender: "agent",
-      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-    }
-
-    // Actualizar la conversación con el nuevo mensaje
-    setConversations((prev) =>
-      prev.map((conv) =>
-        conv.id === selectedConversation.id
-          ? {
-            ...conv,
-            messages: [...conv.messages, newMsg],
-            lastMessage: newMsg.content,
-            lastUpdated: newMsg.timestamp,
-          }
-          : conv,
-      ),
-    )
-
-    // Enviar mensaje por WebSocket
-    if (socket && socket.readyState === WebSocket.OPEN) {
-      socket.send(
-        JSON.stringify({
-          conversationId: selectedConversation.id,
+      // Enviar al backend (que guarda y emite por WebSocket)
+      const res = await fetch("http://localhost:3000/agents/message/client", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          phoneNumber: selectedConversation.numberUser,
           message: newMessage,
         }),
-      )
-    }
+      });
 
-    setNewMessage("")
-  }
+      if (!res.ok) {
+        const err = await res.json();
+        console.error("❌ Error al enviar mensaje:", err);
+        return;
+      }
+
+      // No actualices localmente aquí. El WebSocket se encargará de reflejarlo.
+
+      setNewMessage("");
+    } catch (err) {
+      console.error("❌ Error en fetch:", err);
+    }
+  };
+
+
+  useEffect(() => {
+    const fetchConversations = async () => {
+      try {
+        const response = await fetch("http://localhost:3000/agents/get/chat/context");
+        const data = await response.json();
+
+        const mappedConversations: Conversation[] = data.map((conv: any) => {
+          const messages: Message[] = conv.messages.map((msg: any) => ({
+            id: msg.id,
+            content: msg.message,
+            sender: msg.sender,
+            timestamp: new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          }));
+
+          return {
+            id: conv.conversationId,
+            username: conv.nameUser,
+            avatar: "",
+            lastMessage: messages[messages.length - 1]?.content || "",
+            messageCount: messages.length,
+            numberUser: conv.numberUser,
+            topic: "Sin tema",
+            status: conv.statu === "human"
+              ? "Transferred"
+              : conv.statu === "pending"
+                ? "Pending"
+                : "Active",
+            statusConversation: conv.statu,
+            channel: "WhatsApp",
+            startTime: new Date(messages[0]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            lastUpdated: new Date(messages[messages.length - 1]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            messages
+          };
+        });
+
+        setConversations(mappedConversations);
+      } catch (error) {
+        console.error("Error al obtener las conversaciones:", error);
+      }
+    };
+
+    fetchConversations();
+  }, []);
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [selectedConversation?.messages.length]);
 
   const filteredConversations = conversations.filter((conv) => {
     const matchesSearch =
@@ -145,6 +145,68 @@ function RouteComponent() {
 
     return matchesSearch && matchesStatus && matchesChannel
   })
+
+  const handleStatusChange = async () => {
+    if (!selectedConversation) return;
+
+    // Estado actual
+    const currentStatu = selectedConversation.statusConversation;
+
+    // Determinar nuevo valor
+    let newValue: "bot" | "human" = "bot";
+    if (currentStatu === "bot" || currentStatu === "pending") {
+      newValue = "human";
+    } else if (currentStatu === "human") {
+      newValue = "bot";
+    }
+
+    try {
+      const res = await fetch("http://localhost:3000/agents/changed/status", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          status: true,
+          value: newValue,
+          userPhone: selectedConversation.numberUser,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        const updatedStatus =
+          newValue === "human" ? "Transferred" : "Active";
+
+        // Actualizar la lista
+        setConversations((prev) =>
+          prev.map((conv) =>
+            conv.id === selectedConversation.id
+              ? {
+                ...conv,
+                status: updatedStatus,
+                statusConversation: newValue,
+              }
+              : conv
+          )
+        );
+
+        // Actualizar la conversación seleccionada
+        setSelectedConversation((prev) =>
+          prev
+            ? {
+              ...prev,
+              status: updatedStatus,
+              statusConversation: newValue,
+            }
+            : prev
+        );
+      } else {
+        console.error("❌ Error desde el servidor:", data);
+      }
+    } catch (err) {
+      console.error("❌ Error al cambiar el estado:", err);
+    }
+  };
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -173,6 +235,116 @@ function RouteComponent() {
         return <LuMessageCircle />
     }
   }
+
+  useEffect(() => {
+    const ws = new WebSocket("ws://localhost:3000");
+
+    ws.onopen = () => {
+      console.log("✅ Conectado al WebSocket");
+    };
+
+    ws.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      console.log("📩 Mensaje recibido del WebSocket:", data);
+
+      // ✅ Si el mensaje es una actualización de estado
+      if (data.type === "status-update") {
+        setConversations((prevConvs) =>
+          prevConvs.map((conv) => {
+            if (conv.numberUser === data.numberUser) {
+              const newStatus =
+                data.value === "human"
+                  ? "Transferred"
+                  : data.value === "pending"
+                    ? "Pending"
+                    : "Active";
+
+              return {
+                ...conv,
+                statusConversation: data.value,
+                status: newStatus,
+              };
+            }
+            return conv;
+          })
+        );
+
+        if (selectedConversation?.numberUser === data.numberUser) {
+          const newStatus =
+            data.value === "human"
+              ? "Transferred"
+              : data.value === "pending"
+                ? "Pending"
+                : "Active";
+
+          setSelectedConversation((prev) =>
+            prev
+              ? {
+                ...prev,
+                statusConversation: data.value,
+                status: newStatus,
+              }
+              : prev
+          );
+        }
+
+        return; // 👈 Nos salimos para no seguir con lógica de mensajes
+      }
+
+      // ✅ Si es un mensaje normal
+      const newMsg: Message = {
+        id: Date.now().toString(),
+        content: data.message,
+        sender: data.sender === "agent" ? "agent" : "user",
+        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      };
+
+      setConversations((prevConvs) =>
+        prevConvs.map((conv) => {
+          if (conv.id === data.conversationId) {
+            const updatedMessages = [...conv.messages, newMsg];
+
+            return {
+              ...conv,
+              messages: updatedMessages,
+              lastMessage: newMsg.content,
+              messageCount: updatedMessages.length,
+              lastUpdated: newMsg.timestamp,
+            };
+          }
+          return conv;
+        })
+      );
+
+      if (selectedConversation?.id === data.conversationId) {
+        setSelectedConversation((prev) =>
+          prev
+            ? {
+              ...prev,
+              messages: [...prev.messages, newMsg],
+              lastMessage: newMsg.content,
+              lastUpdated: newMsg.timestamp,
+              messageCount: prev.messageCount + 1,
+            }
+            : prev
+        );
+      }
+    };
+
+    ws.onerror = (error) => {
+      console.error("❌ Error en WebSocket:", error);
+    };
+
+    ws.onclose = () => {
+      console.log("🔌 Conexión cerrada");
+    };
+
+    setSocket(ws);
+
+    return () => {
+      ws.close();
+    };
+  }, [selectedConversation]);
 
   return (
     <>
@@ -313,14 +485,18 @@ function RouteComponent() {
                   >
                     {selectedConversation.status}
                   </span>
-                  <Button variant="outline" size="sm">
-                    Take Over
+                  <Button variant="outline" size="sm" onClick={handleStatusChange}>
+                    {selectedConversation.statusConversation === "human"
+                      ? "Give Up"
+                      : selectedConversation.statusConversation === "pending"
+                        ? "Over Control"
+                        : "Take Over"}
                   </Button>
                 </div>
               </div>
 
               {/* Mensajes */}
-              <div className="flex-1 overflow-y-auto p-4 bg-gray-50 h-[calc(100vh-24rem)]">
+              <div className="flex-1 overflow-y-auto p-4 bg-[#e5ddd5] h-[calc(100vh-24rem)]">
                 {selectedConversation.messages.map((message) => (
                   <div
                     key={message.id}
@@ -334,7 +510,7 @@ function RouteComponent() {
                     <div className={`max-w-[70%] ${message.sender === "agent" ? "order-1" : "order-2"}`}>
                       <div
                         className={`p-3 rounded-lg ${message.sender === "agent"
-                          ? "bg-blue-600 text-white rounded-br-none"
+                          ? "bg-main text-white rounded-br-none"
                           : "bg-white text-gray-800 rounded-bl-none shadow-sm"
                           }`}
                       >
@@ -347,12 +523,15 @@ function RouteComponent() {
                       </div>
                     </div>
                     {message.sender === "agent" && (
-                      <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white ml-2">
+                      <div className="w-8 h-8 bg-main-light text-white rounded-full flex items-center justify-center ml-2 mr-1">
                         A
                       </div>
                     )}
                   </div>
                 ))}
+
+                {/* Este div invisible marca el fondo para hacer scroll automático */}
+                <div ref={messagesEndRef} />
               </div>
 
               {/* Input para enviar mensajes */}
@@ -361,16 +540,20 @@ function RouteComponent() {
                   <input
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
+                    disabled={selectedConversation?.statusConversation !== "human"}
                     placeholder="Escribe un mensaje..."
-                    className="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light"
+                    className="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light disabled:opacity-50"
                     onKeyDown={(e) => {
                       if (e.key === "Enter" && !e.shiftKey) {
-                        e.preventDefault()
-                        sendMessage()
+                        e.preventDefault();
+                        sendMessage();
                       }
                     }}
                   />
-                  <Button onClick={sendMessage}>Enviar</Button>
+
+                  <Button onClick={sendMessage} disabled={selectedConversation?.statusConversation !== "human"}>
+                    Enviar
+                  </Button>
                 </div>
               </div>
             </>
@@ -403,150 +586,3 @@ function RouteComponent() {
     </>
   );
 }
-
-
-// Datos de ejemplo
-const sampleConversations: Conversation[] = [
-  {
-    id: "1",
-    username: "María García",
-    avatar: "",
-    lastMessage: "We are 4 people and would like to come at 8:00 PM if possible.",
-    messageCount: 8,
-    topic: "Reservations",
-    status: "Active",
-    channel: "WhatsApp",
-    startTime: "1:30 PM",
-    lastUpdated: "1:45 PM",
-    messages: [
-      {
-        id: "1",
-        content: "Hello, I would like to make a reservation for tomorrow night.",
-        sender: "user",
-        timestamp: "1:30 PM",
-      },
-      {
-        id: "2",
-        content:
-          "Hi there! I'd be happy to help you with a reservation. How many people will be in your party, and what time would you prefer?",
-        sender: "agent",
-        timestamp: "1:31 PM",
-      },
-      {
-        id: "3",
-        content: "We are 4 people and would like to come at 8:00 PM if possible.",
-        sender: "user",
-        timestamp: "1:32 PM",
-      },
-      {
-        id: "4",
-        content: "Let me check our availability for tomorrow at 8:00 PM for 4 people...",
-        sender: "agent",
-        timestamp: "1:33 PM",
-      },
-    ],
-  },
-  {
-    id: "2",
-    username: "Juan Pérez",
-    avatar: "",
-    lastMessage: "Thank you for the information!",
-    messageCount: 6,
-    topic: "Menu Information",
-    status: "Resolved",
-    channel: "Facebook",
-    startTime: "12:15 PM",
-    lastUpdated: "12:30 PM",
-    messages: [
-      {
-        id: "1",
-        content: "Do you have vegetarian options on your menu?",
-        sender: "user",
-        timestamp: "12:15 PM",
-      },
-      {
-        id: "2",
-        content:
-          "Yes, we have several vegetarian options! Our chef has created a special vegetarian menu that includes pasta, salads, and plant-based main courses.",
-        sender: "agent",
-        timestamp: "12:17 PM",
-      },
-      {
-        id: "3",
-        content: "That sounds great! Do you also have vegan options?",
-        sender: "user",
-        timestamp: "12:20 PM",
-      },
-      {
-        id: "4",
-        content: "We have vegan options as well. I can send you our full menu if you'd like to see all the options.",
-        sender: "agent",
-        timestamp: "12:22 PM",
-      },
-      {
-        id: "5",
-        content: "Yes, please send me the menu.",
-        sender: "user",
-        timestamp: "12:25 PM",
-      },
-      {
-        id: "6",
-        content: "Here is our menu: [Menu Link]. Let me know if you have any other questions!",
-        sender: "agent",
-        timestamp: "12:27 PM",
-      },
-      {
-        id: "7",
-        content: "Thank you for the information!",
-        sender: "user",
-        timestamp: "12:30 PM",
-      },
-    ],
-  },
-  {
-    id: "3",
-    username: "Ana Martínez",
-    avatar: "",
-    lastMessage: "I understand. I'll wait for the manager to contact me.",
-    messageCount: 12,
-    topic: "Complaint",
-    status: "Transferred",
-    channel: "Web",
-    startTime: "2:00 PM",
-    lastUpdated: "2:20 PM",
-    messages: [
-      {
-        id: "1",
-        content: "I had a bad experience at your restaurant yesterday. The service was very slow.",
-        sender: "user",
-        timestamp: "2:00 PM",
-      },
-      {
-        id: "2",
-        content: "I'm very sorry to hear about your experience. Could you provide more details about what happened?",
-        sender: "agent",
-        timestamp: "2:02 PM",
-      },
-      {
-        id: "3",
-        content: "We waited over an hour for our food, and when it arrived, one dish was cold.",
-        sender: "user",
-        timestamp: "2:05 PM",
-      },
-      {
-        id: "4",
-        content:
-          "I sincerely apologize for this experience. This is not the level of service we aim to provide. I'll need to transfer this to our restaurant manager who will contact you directly to resolve this issue.",
-        sender: "agent",
-        timestamp: "2:10 PM",
-      },
-      {
-        id: "5",
-        content: "I understand. I'll wait for the manager to contact me.",
-        sender: "user",
-        timestamp: "2:15 PM",
-      },
-    ],
-  },
-
-]

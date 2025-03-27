@@ -3,7 +3,6 @@ import React from "react";
 import { useState } from "react";
 import { MdMenu, MdClose, MdLogout } from "react-icons/md";
 import { Link, useNavigate, useLocation } from "@tanstack/react-router";
-import { ChevronRight } from "lucide-react";
 
 export interface NavItem {
   path: string;

@@ -67,6 +67,8 @@ function RouteComponent() {
 
       const collections: Collection[] = await response.json();
 
+      console.log(collections);
+
       return collections.map((collection) => ({
         ...collection,
         updatedAt: formatDate(collection.updatedAt),

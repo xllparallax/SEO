@@ -42,7 +42,7 @@ export function KeywordInput({
           <div className="flex-1">
             <InputText
               value={customKeyword}
-              className="border-none text-sm bg-gray-100"
+              className="border-none text-xs bg-gray-100"
               onChange={(e) => setCustomKeyword(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={placeholder}

@@ -1,4 +1,4 @@
-import { Generator } from "../../../components/collections/generator";
+import { Generator } from "../../../collections/generate/components";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute(

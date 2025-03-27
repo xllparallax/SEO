@@ -11,7 +11,7 @@ interface ExpandableDescriptionProps {
 export const AlertDialogTitle: React.FC<{ children: ReactNode }> = ({
   children,
 }) => (
-  <h2 className="text-sm font-semibold text-gray-900 text-left">{children}</h2>
+  <h3 className="text-sm font-semibold text-gray-900 text-left">{children}</h3>
 );
 
 export const AlertDialogDescription: React.FC<{ children: ReactNode }> = ({
@@ -25,11 +25,12 @@ export const ExpandableDescription: React.FC<ExpandableDescriptionProps> = ({
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="flex w-full h-full overflow-hidden rounded">
+    <div className="flex w-full h-full overflow-auto rounded">
       <div
-        className={`transition-all duration-300 pr-4 ${
+        className={`transition-all h-[78vh] overflow-y-auto duration-300 pr-4 ${
           expanded ? "w-3/5" : "w-[calc(100%-3rem)]"
         }`}
+        style={{ scrollbarWidth: "none" }}
       >
         {primary}
       </div>

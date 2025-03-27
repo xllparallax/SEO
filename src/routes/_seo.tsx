@@ -20,34 +20,34 @@ const navItems: NavItem[] = [
     icon: <LayoutDashboard size={20} />,
   },
   {
+    path: "/seo/collections",
     label: "Colecciones",
     icon: <Layers size={20} />,
-    path: "/seo/collections",
   },
   {
+    path: "/seo/recipes",
     label: "Recetas",
     icon: <BookOpen size={20} />,
-    path: "/seo/recipes",
   },
   {
+    path: "/seo/enriched-content",
     label: "Contenido Enriquecido",
     icon: <Code size={20} />,
-    path: "/seo/enriched-content",
   },
   {
+    path: "/seo/on-page",
     label: "SEO On Page",
     icon: <Search size={20} />,
-    path: "/seo/on-page",
   },
   {
+    path: "/seo/blogs",
     label: "Blogs",
     icon: <FileText size={20} />,
-    path: "/seo/blogs",
   },
   {
+    path: "/seo/connections",
     label: "Conexiones",
     icon: <Settings2 size={20} />,
-    path: "/seo/connections",
   },
 ];
 

@@ -36,6 +36,9 @@ export function Generator() {
     bannerDesktop: null,
     bannerMobile: null,
     selectedProducts: [],
+    category1: "",
+    category2: "",
+    category3: "",
   });
 
   const [generatedCollection, setGeneratedCollection] =
@@ -56,9 +59,6 @@ export function Generator() {
       [name]: value,
     }));
   };
-
-  const [referenceText, setReferenceText] = useState("");
-  // const [configOpen, setConfigOpen] = useState(false);
 
   const handleContentTypeToggle = (contentType: string) => {
     setSelectedContentTypes((prev) =>
@@ -105,7 +105,6 @@ export function Generator() {
       const errorMessages = Object.entries(fieldErrors)
         .map(([field, messages]) => messages[0])
         .filter(Boolean);
-
       errorMessages.forEach((message) => {
         AlertNotification(message);
       });
@@ -115,11 +114,21 @@ export function Generator() {
 
     try {
       if (selectedContentTypes.includes("meta")) {
-        metaMutation.mutate(collection);
+        const metaResponse = await metaMutation.mutateAsync(collection);
+        setGeneratedCollection((prev) => ({
+          ...prev,
+          metaTitle: metaResponse.metaTitle,
+          metaDescription: metaResponse.metaDescription,
+        }));
       }
 
       if (selectedContentTypes.includes("snippet")) {
-        snippetMutation.mutate(collection);
+        const snippetResponse = await snippetMutation.mutateAsync(collection);
+        setGeneratedCollection((prev) => ({
+          ...prev,
+          snippetTitle: snippetResponse.snippetTitle,
+          snippetDescription: snippetResponse.snippetDescription,
+        }));
       }
     } catch (error) {
       console.error("Error al generar contenido:", error);
@@ -176,9 +185,8 @@ export function Generator() {
           <div className="flex flex-col bg-white rounded-xl border border-gray-200 p-6 gap-10">
             <GenerateCollectionForm
               collection={collection}
+              setCollection={setCollection}
               handleOnChange={handleOnChange}
-              referenceText={referenceText}
-              setReferenceText={setReferenceText}
               handleAddContentKeyword={handleAddContentKeyword}
               handleRemoveContentKeyword={handleRemoveContentKeyword}
               handleAddMetaKeyword={handleAddMetaKeyword}
@@ -198,7 +206,10 @@ export function Generator() {
 
             <div className="flex justify-end gap-3 mt-10">
               <button
-                onClick={() => setOpen(true)}
+                onClick={() => {
+                  setOpen(true);
+                  console.log(collection);
+                }}
                 className="px-4 py-2 text-sm md:text-xs bg-white border border-gray-200 text-gray-700 rounded-xl hover:bg-gray-50 transition-all flex items-center justify-center gap-2 font-medium cursor-pointer disabled:opacity-50"
               >
                 <Eye size={15} />
@@ -234,131 +245,14 @@ export function Generator() {
           />
         </div>
 
-        {/* <Transition appear show={showProductSearch} as={Fragment}>
-          <Dialog
-            as="div"
-            className="relative z-50"
-            onClose={() => setShowProductSearch(false)}
-          >
-            <Transition.Child
-              as={Fragment}
-              enter="ease-out duration-300"
-              enterFrom="opacity-0"
-              enterTo="opacity-100"
-              leave="ease-in duration-200"
-              leaveFrom="opacity-100"
-              leaveTo="opacity-0"
-            >
-              <div className="fixed inset-0 bg-black bg-opacity-25" />
-            </Transition.Child>
-
-            <div className="fixed inset-0 overflow-y-auto">
-              <div className="flex min-h-full items-center justify-center p-4">
-                <Transition.Child
-                  as={Fragment}
-                  enter="ease-out duration-300"
-                  enterFrom="opacity-0 scale-95"
-                  enterTo="opacity-100 scale-100"
-                  leave="ease-in duration-200"
-                  leaveFrom="opacity-100 scale-100"
-                  leaveTo="opacity-0 scale-95"
-                >
-                  <Dialog.Panel className="w-full max-w-2xl transform overflow-hidden rounded-2xl bg-white p-6 shadow-xl transition-all">
-                    <div className="flex items-center justify-between mb-6">
-                      <Dialog.Title className="text-xl font-semibold text-gray-900">
-                        Agregar Productos
-                      </Dialog.Title>
-                      <button
-                        onClick={() => setShowProductSearch(false)}
-                        className="text-gray-400 hover:text-gray-500"
-                      >
-                        <X className="w-6 h-6" />
-                      </button>
-                    </div>
-
-                    <div className="mb-6">
-                      <div className="flex gap-4 mb-4">
-                        <div className="flex-1">
-                          <div className="relative">
-                            <input
-                              type="text"
-                              value={productSearchTerm}
-                              onChange={(e) =>
-                                setProductSearchTerm(e.target.value)
-                              }
-                              placeholder="Buscar productos..."
-                              className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-indigo-500/20"
-                            />
-                            <Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                          </div>
-                        </div>
-                        <button className="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg flex items-center gap-2 hover:bg-gray-200">
-                          <Filter className="w-5 h-5" />
-                          Filtros
-                          <ChevronDown className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="space-y-2 max-h-[400px] overflow-y-auto">
-                      {filteredProducts.map((product) => (
-                        <div
-                          key={product.id}
-                          onClick={() => handleSelectProduct(product)}
-                          className="flex items-center gap-4 p-4 rounded-lg hover:bg-gray-50 cursor-pointer"
-                        >
-                          <img
-                            src={product.image}
-                            alt={product.name}
-                            className="w-16 h-16 object-cover rounded-lg"
-                          />
-                          <div className="flex-1 min-w-0">
-                            <h4 className="font-medium text-gray-900">
-                              {product.name}
-                            </h4>
-                            <div className="flex items-center gap-2 mt-1">
-                              <span className="text-sm text-gray-500">
-                                SKU: {product.sku}
-                              </span>
-                              <span className="text-sm text-gray-500">•</span>
-                              <span className="text-sm text-gray-500">
-                                Stock: {product.stock}
-                              </span>
-                            </div>
-                          </div>
-                          <div className="text-right">
-                            <div className="font-medium text-gray-900">
-                              ${product.price}
-                            </div>
-                            <div className="text-sm text-gray-500">
-                              {product.stock} disponibles
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </Dialog.Panel>
-                </Transition.Child>
-              </div>
-            </div>
-          </Dialog>
-        </Transition> */}
-
-        {/* Modals */}
-        {/* <PreviewModal
-            isOpen={previewOpen}
-            onClose={() => setPreviewOpen(false)}
-            isGenerating={isGenerating}
-          /> */}
-        {/* 
-        {configOpen && (
+        {/* {configOpen && (
           <PromptConfiguration onClose={() => setConfigOpen(false)} />
-        )} */}
+        )}  */}
         <GeneratedPreview
           open={open}
-          collection={collection}
           handleCloseDialog={() => setOpen(false)}
           generatedCollection={generatedCollection}
+          onChange={handleOnChangeGeneratedCollection}
           metaMutation={metaMutation}
           snippetMutation={snippetMutation}
           filter={filter}

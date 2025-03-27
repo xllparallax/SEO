@@ -6,7 +6,7 @@ import AlertDialog, {
   AlertDialogDescription,
 } from "../../../components/ui/alert-dialog";
 import { InputText, Label } from "../../../components/ui/input";
-import { CollectionProps, MutationStatus } from "../types";
+import { MutationStatus } from "../types";
 
 interface GeneratedCollection {
   snippetTitle: string;
@@ -18,9 +18,9 @@ interface GeneratedCollection {
 
 interface GeneratedPreviewProps {
   open: boolean;
-  collection: CollectionProps;
   handleCloseDialog: () => void;
   generatedCollection: GeneratedCollection;
+  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   metaMutation: MutationStatus;
   snippetMutation: MutationStatus;
   filter: string;
@@ -29,9 +29,9 @@ interface GeneratedPreviewProps {
 
 const GeneratedPreview: React.FC<GeneratedPreviewProps> = ({
   open,
-  collection,
   handleCloseDialog,
   generatedCollection,
+  onChange,
   metaMutation,
   snippetMutation,
   filter,
@@ -93,32 +93,17 @@ const GeneratedPreview: React.FC<GeneratedPreviewProps> = ({
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <Label>Contenido Superior</Label>
-                    <div className="h-2 w-2 rounded-full bg-green-500"></div>
+                    <Label>Contenido Principal</Label>
+                    <div className="flex items-center justify-center gap-2">
+                      <span className="text-xs font-black text-green-500">
+                        {generatedCollection.voiceSearch.length}
+                      </span>
+                      <div className="h-2 w-2 rounded-full bg-green-500"></div>
+                    </div>
                   </div>
                   <InputText
-                    value={collection.name}
-                    name="name"
-                    // onChange={handleOnChange}
-                    className="pl-4 text-xs border-none bg-gray-100"
-                    placeholder="Nombre de la colección..."
-                  />
-                </div>
-
-                <div
-                  className={`flex flex-col transition-all duration-300 overflow-hidden ${
-                    isVisible("Página")
-                      ? "opacity-100 max-h-96"
-                      : "opacity-0 max-h-0"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <Label>Contenido Inferior</Label>
-                    <div className="h-2 w-2 rounded-full bg-green-500"></div>
-                  </div>
-                  <InputText
-                    value={collection.name}
-                    name="name"
+                    value={generatedCollection.voiceSearch}
+                    name="voiceSearch"
                     // onChange={handleOnChange}
                     className="pl-4 text-xs border-none bg-gray-100"
                     placeholder="Nombre de la colección..."
@@ -133,18 +118,48 @@ const GeneratedPreview: React.FC<GeneratedPreviewProps> = ({
                   }`}
                 >
                   <div className="flex items-center justify-between">
+                    <Label>Título Snippet</Label>
+                    <div className="flex items-center justify-center gap-2">
+                      <span className="text-xs font-black text-purple-500">
+                        {generatedCollection.snippetTitle.length}
+                      </span>
+                      <div className="h-2 w-2 rounded-full bg-purple-500"></div>
+                    </div>
+                  </div>
+                  <InputText
+                    value={generatedCollection.snippetTitle}
+                    name="snippetTitle"
+                    onChange={onChange}
+                    className="pl-4 text-xs border-none bg-gray-100"
+                    placeholder="Nombre de la colección..."
+                  />
+                </div>
+
+                <div
+                  className={`flex flex-col transition-all duration-300 overflow-hidden ${
+                    isVisible("Google")
+                      ? "opacity-100 max-h-96"
+                      : "opacity-0 max-h-0"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
                     <Label>Snippet</Label>
-                    <div className="h-2 w-2 rounded-full bg-purple-500"></div>
+                    <div className="flex items-center justify-center gap-2">
+                      <span className="text-xs font-black text-purple-500">
+                        {generatedCollection.snippetDescription.length}
+                      </span>
+                      <div className="h-2 w-2 rounded-full bg-purple-500"></div>
+                    </div>
                   </div>
                   <Textarea
-                    // value={referenceText}
-                    // onChange={(e) => setReferenceText(e.target.value)}
+                    value={generatedCollection.snippetDescription}
+                    name="snippetDescription"
+                    onChange={onChange}
                     className="border-none bg-gray-100 text-xs h-56"
                     placeholder="Texto de referencia para una generación más precisa (opcional)..."
                   />
                 </div>
 
-                {/* Grupo: Meta Título (SEO) */}
                 <div
                   className={`flex flex-col transition-all duration-300 overflow-hidden ${
                     isVisible("SEO")
@@ -154,12 +169,17 @@ const GeneratedPreview: React.FC<GeneratedPreviewProps> = ({
                 >
                   <div className="flex items-center justify-between">
                     <Label>Meta Título</Label>
-                    <div className="h-2 w-2 rounded-full bg-indigo-500"></div>
+                    <div className="flex items-center justify-center gap-2">
+                      <span className="text-xs font-black text-indigo-500">
+                        {generatedCollection.metaTitle.length}
+                      </span>
+                      <div className="h-2 w-2 rounded-full bg-indigo-500"></div>
+                    </div>
                   </div>
                   <InputText
-                    value={collection.name}
-                    name="name"
-                    // onChange={handleOnChange}
+                    value={generatedCollection.metaTitle}
+                    name="metaTitle"
+                    onChange={onChange}
                     className="pl-4 text-xs border-none bg-gray-100"
                     placeholder="Nombre de la colección..."
                   />
@@ -174,12 +194,17 @@ const GeneratedPreview: React.FC<GeneratedPreviewProps> = ({
                 >
                   <div className="flex items-center justify-between">
                     <Label>Meta Descripción</Label>
-                    <div className="h-2 w-2 rounded-full bg-indigo-500"></div>
+                    <div className="flex items-center justify-center gap-2">
+                      <span className="text-xs font-black text-indigo-500">
+                        {generatedCollection.metaDescription.length}
+                      </span>
+                      <div className="h-2 w-2 rounded-full bg-indigo-500"></div>
+                    </div>
                   </div>
                   <InputText
-                    value={collection.name}
-                    name="name"
-                    // onChange={handleOnChange}
+                    value={generatedCollection.metaDescription}
+                    name="metaDescription"
+                    onChange={onChange}
                     className="pl-4 text-xs border-none bg-gray-100"
                     placeholder="Nombre de la colección..."
                   />

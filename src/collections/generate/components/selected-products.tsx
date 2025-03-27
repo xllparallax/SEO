@@ -1,23 +1,70 @@
-import React from "react";
+import { CSS } from "@dnd-kit/utilities";
 import { Card } from "../../../components/collections";
 import { Button } from "../../../components/ui/button";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { CardContent } from "../../../components/ui/card";
 import { AddProductsVtex } from "../../../components/add-products-vtex";
-import { Package, Tag, X } from "lucide-react";
+import React from "react";
 import { CollectionProps, Product } from "../types";
+import { Package, Tag, X, GripVertical } from "lucide-react";
+import {
+  useSensor,
+  useSensors,
+  DndContext,
+  DragEndEvent,
+  closestCenter,
+  PointerSensor,
+  KeyboardSensor,
+} from "@dnd-kit/core";
+import {
+  arrayMove,
+  useSortable,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
 
 interface SelectProductCollectionFormProps {
   collection: CollectionProps;
   setCollection: React.Dispatch<React.SetStateAction<CollectionProps>>;
 }
 
-const SelectedProducts: React.FC<{
+interface SortableProductItemProps {
   product: Product;
   onRemove: (productId: string) => void;
-}> = ({ product, onRemove }) => {
+  index: number;
+}
+
+const SortableProductItem: React.FC<SortableProductItemProps> = ({
+  product,
+  onRemove,
+  index,
+}) => {
+  const { attributes, listeners, setNodeRef, transform, transition } =
+    useSortable({ id: product.productId });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+
   return (
-    <div className="flex items-center p-3 rounded-lg border border-gray-200 bg-white">
+    <div
+      ref={setNodeRef}
+      style={style}
+      className="flex items-center p-3 rounded-lg border border-gray-200 bg-white"
+    >
+      <div
+        className="flex-shrink-0 mr-2 p-1 cursor-grab text-gray-500 hover:text-gray-700"
+        {...attributes}
+        {...listeners}
+      >
+        <GripVertical size={16} className="text-gray-400" />
+      </div>
+
+      <div className="flex-shrink-0 mr-2 bg-gray-200 text-gray-400 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+        {index}
+      </div>
       <div className="flex-shrink-0 h-10 w-10 mr-3 bg-gray-100 rounded-md overflow-hidden">
         <img
           src={product.imageURL || "/placeholder.svg"}
@@ -34,7 +81,10 @@ const SelectedProducts: React.FC<{
         </p>
       </div>
       <button
-        onClick={() => onRemove(product.productId)}
+        onClick={(e) => {
+          e.stopPropagation();
+          onRemove(product.productId);
+        }}
         className="p-1 text-gray-500 hover:bg-gray-100 text-2xl leading-none cursor-pointer rounded-full"
         aria-label="Remover producto"
       >
@@ -49,43 +99,99 @@ export function SelectProducts({
   setCollection,
 }: SelectProductCollectionFormProps): JSX.Element {
   const [open, setOpen] = useState<boolean>(false);
-
   const [selectedProductsData, setSelectedProductsData] = useState<Product[]>(
     []
   );
 
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
+
+  const fetchProductsData = async (productIds: string[]) => {
+    try {
+      return productIds.map((id) => {
+        const existingProduct = selectedProductsData.find(
+          (p) => p.productId === id
+        );
+        if (existingProduct) {
+          return existingProduct;
+        }
+      });
+    } catch (error) {
+      console.error("Error fetching product data:", error);
+      return [];
+    }
+  };
+
+  useEffect(() => {
+    const loadProductsData = async () => {
+      if (
+        collection.selectedProducts &&
+        collection.selectedProducts.length > 0
+      ) {
+        const productsData: Product[] = await fetchProductsData(
+          collection.selectedProducts
+        );
+        return setSelectedProductsData(productsData);
+      } else {
+        setSelectedProductsData([]);
+      }
+    };
+
+    loadProductsData();
+  }, [collection.selectedProducts]);
+
   const handleToggleSelect = (product: Product) => {
     const isSelected = collection.selectedProducts.includes(product.productId);
-
-    setCollection((prev: CollectionProps) => {
-      if (isSelected) {
-        const updated = prev.selectedProducts.filter(
+    if (isSelected) {
+      setCollection((prev: CollectionProps) => ({
+        ...prev,
+        selectedProducts: prev.selectedProducts.filter(
           (id: string) => id !== product.productId
-        );
-        return { ...prev, selectedProducts: updated };
-      } else {
-        const updated = [...prev.selectedProducts, product.productId];
-        return { ...prev, selectedProducts: updated };
-      }
-    });
-
-    setSelectedProductsData((prev: Product[]) => {
-      if (isSelected) {
-        return prev.filter((p) => p.productId !== product.productId);
-      } else {
-        return [...prev, product];
-      }
-    });
+        ),
+      }));
+    } else {
+      setCollection((prev: CollectionProps) => ({
+        ...prev,
+        selectedProducts: [...prev.selectedProducts, product.productId],
+      }));
+      setSelectedProductsData((prev) => [...prev, product]);
+    }
   };
 
   const handleRemoveSelected = (productId: string) => {
+    console.log("Removiendo producto:", productId);
     setCollection((prev: CollectionProps) => ({
       ...prev,
       selectedProducts: prev.selectedProducts.filter((id) => id !== productId),
     }));
-    setSelectedProductsData((prev) =>
-      prev.filter((p) => p.productId !== productId)
-    );
+  };
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+
+    if (over && active.id !== over.id) {
+      setSelectedProductsData((items) => {
+        const oldIndex = items.findIndex(
+          (item) => item.productId === active.id
+        );
+        const newIndex = items.findIndex((item) => item.productId === over.id);
+
+        const newArray = arrayMove(items, oldIndex, newIndex);
+
+        const newProductIds = newArray.map((item) => item.productId);
+
+        setCollection((prev: CollectionProps) => ({
+          ...prev,
+          selectedProducts: newProductIds,
+        }));
+
+        return newArray;
+      });
+    }
   };
 
   return (
@@ -99,6 +205,9 @@ export function SelectProducts({
               </h2>
               <p className="text-xs text-gray-600">
                 Selecciona los productos que deseas asociar a esta colección.
+                Arrastra el ícono{" "}
+                <GripVertical size={14} className="inline mx-1" /> para cambiar
+                el orden.
               </p>
             </div>
             {collection.selectedProducts.length > 0 && (
@@ -113,14 +222,28 @@ export function SelectProducts({
             )}
           </div>
           {selectedProductsData.length > 0 ? (
-            <div className="bg-gray-50 grid grid-cols-1 md:grid-cols-2 gap-3 p-4 h-auto">
-              {selectedProductsData.map((product: Product) => (
-                <SelectedProducts
-                  key={product.productId}
-                  product={product}
-                  onRemove={handleRemoveSelected}
-                />
-              ))}
+            <div className="bg-gray-50 p-4">
+              <div className="space-y-3">
+                <DndContext
+                  sensors={sensors}
+                  collisionDetection={closestCenter}
+                  onDragEnd={handleDragEnd}
+                >
+                  <SortableContext
+                    items={selectedProductsData.map((p) => p.productId)}
+                    strategy={verticalListSortingStrategy}
+                  >
+                    {selectedProductsData.map((product, index) => (
+                      <SortableProductItem
+                        key={product.productId}
+                        product={product}
+                        onRemove={handleRemoveSelected}
+                        index={index + 1}
+                      />
+                    ))}
+                  </SortableContext>
+                </DndContext>
+              </div>
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">

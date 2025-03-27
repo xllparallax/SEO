@@ -74,12 +74,12 @@ export function Select({
           </svg>
         </div>
         {open && (
-          <div className="absolute left-0 right-0 mt-1 rounded-md bg-white shadow z-10">
+          <div className="absolute left-0 right-0 mt-3 rounded-md bg-white border border-gray-200 z-10">
             {options.map((option) => (
               <div
                 key={option.value}
                 onClick={() => handleOptionClick(option)}
-                className={`p-2 text-gray-600 cursor-pointer hover:bg-gray-100 ${
+                className={`p-2 text-xs text-gray-600 cursor-pointer hover:bg-gray-100 ${
                   option.value === value ? "bg-gray-100" : ""
                 }`}
               >

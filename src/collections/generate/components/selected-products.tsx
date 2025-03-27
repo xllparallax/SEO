@@ -56,23 +56,26 @@ export function SelectProducts({
 
   const handleToggleSelect = (product: Product) => {
     const isSelected = collection.selectedProducts.includes(product.productId);
-    if (isSelected) {
-      setCollection((prev: CollectionProps) => ({
-        ...prev,
-        selectedProducts: prev.selectedProducts.filter(
+
+    setCollection((prev: CollectionProps) => {
+      if (isSelected) {
+        const updated = prev.selectedProducts.filter(
           (id: string) => id !== product.productId
-        ),
-      }));
-      setSelectedProductsData((prev) =>
-        prev.filter((p) => p.productId !== product.productId)
-      );
-    } else {
-      setCollection((prev: CollectionProps) => ({
-        ...prev,
-        selectedProducts: [...prev.selectedProducts, product.productId],
-      }));
-      setSelectedProductsData((prev) => [...prev, product]);
-    }
+        );
+        return { ...prev, selectedProducts: updated };
+      } else {
+        const updated = [...prev.selectedProducts, product.productId];
+        return { ...prev, selectedProducts: updated };
+      }
+    });
+
+    setSelectedProductsData((prev: Product[]) => {
+      if (isSelected) {
+        return prev.filter((p) => p.productId !== product.productId);
+      } else {
+        return [...prev, product];
+      }
+    });
   };
 
   const handleRemoveSelected = (productId: string) => {

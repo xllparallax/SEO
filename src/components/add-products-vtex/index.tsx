@@ -10,7 +10,7 @@ import { InputText } from "../ui/input";
 import { useGetProducts } from "../../collections/generate/hooks/use-get-products";
 import { ChevronLeft, ChevronRight, CircleCheck, Search } from "lucide-react";
 import { Select } from "../ui/select";
-import { useGetSellers } from "../../collections/generate/hooks/use-get-sellers";
+// import { useGetSellers } from "../../collections/generate/hooks/use-get-sellers";
 
 interface QuerysProps {
   searchQuery: string;
@@ -153,9 +153,9 @@ export function AddProductsVtex({
     to: querys.to,
   });
 
-  const { data: sellers, isLoading: isLoadingSellers } = useGetSellers({
-    open,
-  });
+  // const { data: sellers, isLoading: isLoadingSellers } = useGetSellers({
+  //   open,
+  // });
 
   const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -188,7 +188,12 @@ export function AddProductsVtex({
                 value={selected.optionQuery}
                 onChange={(val: QuerysProps["optionQuery"]) => {
                   setSelected((prev) => ({ ...prev, optionQuery: val }));
-                  setQuerys((prev) => ({ ...prev, optionQuery: val }));
+                  setQuerys((prev) => ({
+                    ...prev,
+                    from: 0,
+                    to: 11,
+                    optionQuery: val,
+                  }));
                 }}
                 placeholder="Buscar por..."
                 absolute="absolute left-10 top-1/2 -translate-y-1/2"
@@ -196,7 +201,7 @@ export function AddProductsVtex({
               />
             </div>
             <div className="flex items-center justify-start gap-4 w-full">
-              <Select
+              {/* <Select
                 options={sellers}
                 value={selected.sellers}
                 onChange={(val: QuerysProps["sellers"]) => {
@@ -205,7 +210,7 @@ export function AddProductsVtex({
                 }}
                 placeholder="Seller"
                 className="w-24 bg-gray-100 text-xs"
-              />
+              /> */}
             </div>
           </div>
           <div

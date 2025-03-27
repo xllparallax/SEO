@@ -17,6 +17,9 @@ export function Generator() {
   const navigate = useNavigate();
   const { metaMutation, snippetMutation } = useGenerateCollection();
 
+  const [open, setOpen] = useState(false);
+  const [filter, setFilter] = useState("Todas");
+
   const [selectedContentTypes, setSelectedContentTypes] = useState<string[]>([
     "meta",
     "content",
@@ -55,7 +58,7 @@ export function Generator() {
   };
 
   const [referenceText, setReferenceText] = useState("");
-  const [configOpen, setConfigOpen] = useState(false);
+  // const [configOpen, setConfigOpen] = useState(false);
 
   const handleContentTypeToggle = (contentType: string) => {
     setSelectedContentTypes((prev) =>
@@ -143,17 +146,6 @@ export function Generator() {
 
   const goBack = () => {
     navigate({ to: "/seo/collections" });
-  };
-
-  const [open, setOpen] = useState(false);
-
-  const handleOpenDialog = () => setOpen(true);
-  const handleCloseDialog = () => setOpen(false);
-
-  const [filter, setFilter] = useState("Todas");
-
-  const isVisible = (group: string) => {
-    return filter === "Todas" || filter === group;
   };
 
   return (

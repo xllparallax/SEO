@@ -3,7 +3,7 @@ import { InputText } from "./input";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   searchQuery: string;
-  onClear: () => void;
+  onClear?: () => void;
 }
 
 export function InputSearch({ searchQuery, onClear, ...props }: InputProps) {
@@ -12,9 +12,9 @@ export function InputSearch({ searchQuery, onClear, ...props }: InputProps) {
       <InputText
         {...props}
         value={searchQuery}
-        className="pl-9 pr-4 py-2 w-64"
+        className="pl-9 pr-4 py-1.5 w-64"
       />
-      <Search size={16} className="absolute left-3 top-2.5 text-gray-400" />
+      <Search size={16} className="absolute left-3 top-2 text-gray-400" />
       {searchQuery && (
         <button
           onClick={onClear}

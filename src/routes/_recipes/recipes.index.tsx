@@ -80,8 +80,8 @@ function RecipesPage() {
   };
 
   return (
-    <div className="bg-gray-50 flex flex-col">
-      <div className="flex-1 py-6 px-6">
+    <>
+      <section className="flex-1 py-6 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm relative overflow-hidden">
@@ -331,7 +331,7 @@ function RecipesPage() {
             </ul>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

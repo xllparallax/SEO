@@ -200,7 +200,7 @@ function BannersPage() {
   return (
     <>
       {/* Main content area */}
-      <div className="flex-1 py-6 px-6">
+      <section className="flex-1 py-6 px-6">
         {/* Stats cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm relative overflow-hidden">
@@ -579,7 +579,7 @@ function BannersPage() {
             </li>
           </ul>
         </div>
-      </div>
+      </section>
     </>
   );
 }

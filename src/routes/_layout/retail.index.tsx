@@ -1,23 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  FileText,
-  BookOpen,
-  LayoutGrid,
-  ClipboardCheck,
-  Store,
-  LineChart,
-  Link as Ranking,
-  ChevronRight,
-  Tag,
-} from "lucide-react";
+import { Store, LineChart, ChevronRight } from "lucide-react";
 import { ReactNode, useState } from "react";
 
-export const Route = createFileRoute("/_layout/pricing/")({
+export const Route = createFileRoute("/_layout/retail/")({
   component: Catalog,
 });
 
 export interface Automation {
+  slug: string;
   id: string;
   title: string;
   description: string;
@@ -52,17 +43,17 @@ export interface CMSConnection {
 
 export const categories: Category[] = [
   {
-    id: "pricing",
-    title: "Pricing",
+    id: "retail",
+    title: "Retail",
     description:
-      "Descubre estrategias de precios inteligentes para maximizar tus ingresos y atraer más clientes.",
-    icon: <Tag className="w-5 h-5" />,
+      "Automatiza procesos claves del comercio como comparación de precios, gestión de inventario y más.",
+    icon: <Store className="w-5 h-5" />,
     services: [
       {
         id: "price-comparator",
         title: "Comparador de Precios",
         description:
-          "Analiza y compara precios del mercado para optimizar tu estrategia comercial.",
+          "Analiza precios de la competencia y mejora tu estrategia comercial.",
         icon: <LineChart className="w-4 h-4" />,
       },
     ],
@@ -71,64 +62,13 @@ export const categories: Category[] = [
 
 export const automations: Automation[] = [
   {
-    id: "auto-1",
-    title: "Generador de Meta Tags",
-    description: "Crea meta tags optimizados para SEO basados en tu contenido",
-    category: "seo",
-    service: "on-page-seo",
-    icon: <Ranking className="w-4 h-4" />,
-    popular: true,
-  },
-  {
-    id: "auto-2",
-    title: "Optimizador de Imágenes",
-    description:
-      "Mejora el rendimiento y SEO de las imágenes con ALT text y compresión",
-    category: "seo",
-    service: "enriched-content",
-    icon: <FileText className="w-4 h-4" />,
-  },
-  {
-    id: "auto-3",
-    title: "Estructura de Recetas Schema",
-    description: "Genera automáticamente schema markup para recetas",
-    category: "seo",
-    service: "recipes",
-    icon: <ClipboardCheck className="w-4 h-4" />,
-    popular: true,
-  },
-  {
-    id: "auto-4",
-    title: "Asistente de Reservas",
-    description: "Automatiza reservas y gestiona disponibilidad en tiempo real",
-    category: "agents",
-    service: "restaurants",
-    icon: <Store className="w-4 h-4" />,
-    popular: true,
-  },
-  {
+    slug: "pricing",
     id: "auto-5",
     title: "Monitor de Competencia",
     description: "Monitoriza precios de competidores y ajusta estrategias",
-    category: "pricing",
+    category: "retail",
     service: "price-comparator",
     icon: <LineChart className="w-4 h-4" />,
-  },
-  {
-    id: "auto-6",
-    title: "Optimizador de Colecciones",
-    description: "Mejora la estructura y palabras clave de tus colecciones",
-    category: "seo",
-    service: "collections",
-    icon: <LayoutGrid className="w-4 h-4" />,
-  },
-  {
-    id: "auto-7",
-    title: "Creador de Outline para Blog",
-    description: "Genera estructuras de contenido SEO-friendly para blogs",
-    category: "seo",
-    service: "blogs",
-    icon: <BookOpen className="w-4 h-4" />,
   },
 ];
 
@@ -230,23 +170,14 @@ function Catalog() {
       if (automation.service === "collections") {
         return `/collections`;
       }
-      return `/automation/${automation.id}`;
+      return `/automation/${automation.slug}`;
     }
 
-    return `/automation/${automation.id}`;
+    return `/${automation.slug}`;
   };
 
   return (
     <div className="p-6">
-      {/* <div className="mb-4">
-        <h1 className="text-2xl font-semibold text-gray-800">
-          ¡Bienvenido de nuevo, John!
-        </h1>
-        <p className="text-gray-600 mt-1">
-          Potencia tu negocio con nuestras soluciones de IA
-        </p>
-      </div> */}
-
       <div className="space-y-10">
         {totalMatchingAutomations > 0 &&
           categoriesWithResults.map((category) => {
@@ -269,15 +200,9 @@ function Catalog() {
                   >
                     {category.icon}
                   </span>
-                  <div>
-                    <h2 className="text-xl font-medium text-gray-800">
-                      {category.title}
-                    </h2>
-                    <p>
-                      Optimiza tu contenido y mejora el posicionamiento de tu
-                      negocio en los buscadores.
-                    </p>
-                  </div>
+                  <h2 className="text-xl font-medium text-gray-800">
+                    {category.title}
+                  </h2>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -285,10 +210,10 @@ function Catalog() {
                     <Link
                       key={automation.id}
                       to={getAutomationDestination(automation)}
-                      className="flex flex-col justify-evenly border-2 bg-white border-gray-200 rounded-xl p-4 hover:border-gray-300 transition-colors"
+                      className="flex flex-col justify-evenly border-2 bg-white border-gray-200 rounded p-4 hover:border-gray-300 transition-colors rounded-xl"
                     >
-                      <div className="flex items-center gap-2 mb-2">
-                        <span className="p-2 rounded-lg bg-blue-50 text-blue-600">
+                      <div className="flex items-center mb-2">
+                        <span className="text-gray-600 mr-2">
                           {automation.icon}
                         </span>
                         <h3 className="font-medium text-gray-800">

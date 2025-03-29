@@ -74,3 +74,16 @@
   --font-extrabold: 800;
   --font-black: 900; */
 }
+
+@keyframes shine {
+  0% {
+    background-position: 100%;
+  }
+  100% {
+    background-position: -100%;
+  }
+}
+
+.animate-shine {
+  animation: shine 5s linear infinite;
+}

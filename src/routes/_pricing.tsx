@@ -1,8 +1,8 @@
+import logoNebula from "../../public/logo-ligth.webp";
 import { NavItem, Sidebar } from "../components/sidebar";
 import { userQueryOptions } from "../lib/api";
-import { ArrowRightLeft, LayoutDashboard } from "lucide-react";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import logoNebula from "../../public/logo-ligth.webp";
+import { ArrowRightLeft, History, LayoutDashboard, Store } from "lucide-react";
 
 const navItems: NavItem[] = [
   {
@@ -14,6 +14,16 @@ const navItems: NavItem[] = [
     path: "/pricing/comparison",
     label: "Comparación de Productos",
     icon: <ArrowRightLeft size={20} />,
+  },
+  {
+    path: "/pricing/historial",
+    label: "Historial",
+    icon: <History size={20} />,
+  },
+  {
+    path: "/pricing/sellers",
+    label: "Sellers",
+    icon: <Store size={20} />,
   },
 ];
 

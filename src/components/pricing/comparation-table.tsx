@@ -1,6 +1,6 @@
+import SaveReportModal from "./save-report-modal";
 import React, { useState } from "react";
 import { ShoppingBag, Save, Edit, Trash } from "lucide-react";
-import SaveReportModal from "./save-report-modal";
 
 interface ProductVariant {
   id: number;

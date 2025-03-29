@@ -1,11 +1,6 @@
 import { useState } from "react";
 import { ChevronDown, ChevronUp, Search } from "lucide-react";
-
-interface Column {
-  header: string;
-  accessor: string;
-  cell?: (value: any, row: any) => React.ReactNode;
-}
+import { Column } from "./types";
 
 interface DataTableProps {
   columns: Column[];

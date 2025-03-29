@@ -132,3 +132,9 @@ export interface ComparisonReport {
   products?: ProductBase[];
   productIds?: number[];
 }
+
+export interface Column {
+  header: string;
+  accessor: string;
+  cell?: (value: any, row: any) => React.ReactNode;
+}

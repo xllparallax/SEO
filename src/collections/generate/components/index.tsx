@@ -36,6 +36,8 @@ export function Generator() {
     bannerDesktop: null,
     bannerMobile: null,
     selectedProducts: [],
+    links: [],
+    hyperLinks: [],
     category1: "",
     category2: "",
     category3: "",

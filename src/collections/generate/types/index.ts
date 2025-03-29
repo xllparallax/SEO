@@ -8,6 +8,8 @@ export interface CollectionProps {
   bannerDesktop: File | null;
   bannerMobile: File | null;
   selectedProducts: string[];
+  links: string[];
+  hyperLinks: string[];
   category1: string;
   category2: string;
   category3: string;

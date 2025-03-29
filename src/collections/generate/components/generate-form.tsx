@@ -195,6 +195,22 @@ export function GenerateCollectionForm({
           keywords={collection.metaKeywords}
           label="Keywords para Meta Contenido"
         />
+        <div className="w-full">
+          <div className="flex items-center gap-2">
+            <Label className="text-xs">Links</Label>
+            <InfoTooltip message="Agrega uno o más enlaces relacionados con la colección. Estos pueden ser hipervínculos a productos, páginas de referencia o cualquier recurso adicional que complemente la información de la colección (opcional)." />
+          </div>
+          <div className="flex items-center justify-center gap-3">
+            <InputText
+              className="border-none bg-gray-100 text-xs"
+              placeholder="Agregar hyperlink..."
+            />
+            <InputText
+              className="border-none bg-gray-100 text-xs"
+              placeholder="Aregar link..."
+            />
+          </div>
+        </div>
 
         <div className="w-full">
           <div className="flex items-center gap-2">

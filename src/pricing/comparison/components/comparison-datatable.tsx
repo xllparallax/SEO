@@ -3,15 +3,14 @@ import DataTable from "../../../components/pricing/datatable";
 import { ShoppingBag } from "lucide-react";
 
 interface Props {
-  data: ProductBase[];
-  title: string;
+  data: any;
+  title?: string;
   selectedProductIds: number[];
   setSelectedProductIds: React.Dispatch<React.SetStateAction<number[]>>;
 }
 
 export function ComparisonDataTablePricing({
   data,
-  title,
   selectedProductIds,
   setSelectedProductIds,
 }: Props) {
@@ -63,7 +62,6 @@ export function ComparisonDataTablePricing({
       cell: (variantes: any) => {
         if (!variantes || variantes.length === 0) return "No disponible";
 
-        // Encontrar el precio más bajo entre todas las variantes
         const precioMasBajo = Math.min(...variantes.map((v: any) => v.precio));
 
         return (
@@ -76,7 +74,7 @@ export function ComparisonDataTablePricing({
       accessor: "categoria",
     },
     {
-      header: "Marketplaces disponibles",
+      header: "Disponibilidad",
       accessor: "variantes",
       cell: (variantes: any) => {
         if (!variantes || variantes.length === 0) return "Ninguno";
@@ -106,7 +104,6 @@ export function ComparisonDataTablePricing({
         if (!caracteristicas || caracteristicas.length === 0)
           return "No disponible";
 
-        // Mostrar solo las primeras 2 características para no sobrecargar la UI
         const caracteristicasMostradas = caracteristicas.slice(0, 2);
 
         return (
@@ -143,5 +140,5 @@ export function ComparisonDataTablePricing({
     },
   ];
 
-  return <DataTable columns={productColumns} data={data} title={title} />;
+  return <DataTable columns={productColumns} data={data} searchable={false} />;
 }

@@ -16,7 +16,7 @@ const navItems: NavItem[] = [
     icon: <ArrowRightLeft size={20} />,
   },
   {
-    path: "/pricing/historial",
+    path: "/pricing/price-history",
     label: "Historial",
     icon: <History size={20} />,
   },

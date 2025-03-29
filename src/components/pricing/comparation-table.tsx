@@ -47,7 +47,6 @@ const ComparisonTable: React.FC<ComparisonTableProps> = ({
 }) => {
   const [isSaveModalOpen, setIsSaveModalOpen] = useState(false);
 
-  // Función para formatear el precio
   const formatCurrency = (value: number | null) => {
     if (value === null) return "No disponible";
     return new Intl.NumberFormat("es-CO", {
@@ -57,7 +56,6 @@ const ComparisonTable: React.FC<ComparisonTableProps> = ({
     }).format(value);
   };
 
-  // Características comunes para mostrar
   const commonCharacteristics = [
     "Tamaño de pantalla",
     "Resolución",

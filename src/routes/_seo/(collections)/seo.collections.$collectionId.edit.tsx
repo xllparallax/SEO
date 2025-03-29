@@ -223,7 +223,7 @@ export const Route = createFileRoute(
   loader: async ({ params }) => {
     const collectionId = params.collectionId;
     const response = await fetch(
-      `http://localhost:3000/collections/single/${collectionId}`
+      `http://localhost:3000/collections/${collectionId}`
     );
 
     if (!response.ok) throw Error();

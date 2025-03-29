@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ChartData, ProductData } from "../pricing.index";
+import { ChartData, ProductData } from "../../_layout/pricing.index";
 import { Calendar, LineChart, TrendingDown, TrendingUp } from "lucide-react";
 import { DataTable } from "../../../components/ui/data-table";
 import { PriceChart } from "../../../components/pricing";

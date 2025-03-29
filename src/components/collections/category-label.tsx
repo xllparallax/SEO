@@ -38,11 +38,11 @@ export function CategoryLabel({ categories }: CategoryLabelProps) {
         <div key={`${category}-${idx}`} className="flex items-center">
           {idx > 0 && <ChevronRight size={12} className="mx-1 text-gray-400" />}
           <div
-            className={
+            className={` text-xs ${
               idx === categoryPath.length - 1
                 ? "text-gray-700 font-medium flex items-center"
                 : "text-gray-500"
-            }
+            }`}
           >
             {category}
           </div>

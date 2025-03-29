@@ -71,7 +71,7 @@ function EventsPage() {
           as="link"
           to="/seo/collections/events/create"
         >
-          Nuevo evento
+          Evento
         </Button>
       </div>
       <DataTable

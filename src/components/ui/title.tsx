@@ -1,7 +1,7 @@
-import { cva } from "class-variance-authority";
 import { cn } from "../../lib";
+import { cva } from "class-variance-authority";
 
-const headingVariants = cva("font-primary text-gray-900", {
+const headingVariants = cva("font-primary font-bold text-gray-700", {
   variants: {
     level: {
       h1: "text-h1 leading-h1",

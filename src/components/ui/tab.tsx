@@ -4,11 +4,11 @@ import { cva } from "class-variance-authority";
 import { ComponentProps, ElementType, PropsWithChildren } from "react";
 
 const tabVariants = cva(
-  "font-medium text-sm flex items-center transition-all duration-300 cursor-pointer",
+  "font-medium text-xs flex items-center transition-all duration-300 cursor-pointer",
   {
     variants: {
       active: {
-        true: "",
+        true: "font-bold",
         false: "",
       },
       variant: {

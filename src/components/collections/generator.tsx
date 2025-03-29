@@ -474,14 +474,22 @@ export function Generator() {
     referenceText: "",
     url: "",
   });
+
   const [selectedContentTypes, setSelectedContentTypes] = useState<string[]>([
     "meta",
     "content",
     "snippet",
   ]);
+
   const [referenceText, setReferenceText] = useState("");
   const [configOpen, setConfigOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
+
+  const [errors, setErrors] = useState({
+    searchQuery: [] as string[],
+    url: [] as string[],
+  });
+
   const navigate = useNavigate();
 
   const handleAddContentKeyword = (keyword: string) => {
@@ -519,6 +527,54 @@ export function Generator() {
       .replace(/[^\w\s-]/g, "")
       .replace(/\s+/g, "-");
 
+  const validateSearchQuery = (query: string): string[] => {
+    const errors: string[] = [];
+
+    if (!query.trim()) {
+      errors.push("El campo de búsqueda es obligatorio.");
+    }
+
+    if (query.trim().length < 5) {
+      errors.push("El campo de búsqueda debe tener al menos 5 caracteres.");
+    }
+
+    if (query.length > 100) {
+      errors.push("El campo de búsqueda no puede superar 100 caracteres.");
+    }
+
+    // Solo se permiten letras, números y espacios
+    if (!/^[a-zA-Z0-9\s]+$/.test(query)) {
+      errors.push(
+        "El campo de búsqueda contiene caracteres no permitidos. Solo se permiten letras, números y espacios."
+      );
+    }
+
+    const slug = slugify(query);
+    if (!slug) {
+      errors.push("La búsqueda no genera una URL válida.");
+    }
+
+    return errors;
+  };
+
+  const validateUrl = (url: string): string[] => {
+    const urlErrors: string[] = [];
+    if (!url.trim()) {
+      urlErrors.push("La URL es obligatoria.");
+    }
+    if (url !== url.toLowerCase()) {
+      urlErrors.push("La URL debe estar en minúsculas.");
+    }
+    if (/\s/.test(url)) {
+      urlErrors.push("La URL no debe contener espacios. Use '-' en su lugar.");
+    }
+
+    if (!/^[a-z0-9-]+$/.test(url)) {
+      urlErrors.push("La URL tiene un formato inválido.");
+    }
+    return urlErrors;
+  };
+
   const handleGenerate = async () => {
     const validationResult = CollectionSchema.safeParse(collection);
     if (!validationResult.success) {
@@ -531,10 +587,17 @@ export function Generator() {
     const { name, value } = e.target;
 
     if (name === "searchQuery") {
+      const newUrl = slugify(value);
       setCollection((prev) => ({
         ...prev,
         searchQuery: value,
-        url: slugify(value),
+        url: newUrl,
+      }));
+      // Actualizamos tanto los errores de URL como los de searchQuery
+      setErrors((prev) => ({
+        ...prev,
+        url: [],
+        searchQuery: validateSearchQuery(value),
       }));
     } else {
       setCollection((prev) => ({
@@ -545,7 +608,7 @@ export function Generator() {
   };
 
   const goBack = () => {
-    navigate({ to: "/seo/collections" });
+    navigate({ to: "/collections" });
   };
 
   return (
@@ -559,71 +622,100 @@ export function Generator() {
         <Title level="h1">Generador de Contenido</Title>
       </div>
 
-      <div className="w-full flex justify-center gap-6 px-6 pb-6">
-        <div className="flex-1">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center justify-end mb-6">
-              <Button
-                variant="outline"
-                icon={<Settings size={16} />}
-                onClick={() => setConfigOpen(true)}
-              >
-                Configuración
-              </Button>
-            </div>
-
-            <div className="mb-6">
-              <Label>Intención de Búsqueda</Label>
-              <div className="relative flex gap-2">
-                <div className="relative flex-1">
-                  <InputText
-                    value={collection.searchQuery}
-                    name="searchQuery"
-                    onChange={handleOnChange}
-                    className="pl-10"
-                    placeholder="¿Qué están buscando tus usuarios?"
-                  />
-
-                  <Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                </div>
+      <form>
+        <div className="w-full flex justify-center gap-6 px-6 pb-6">
+          <div className="flex-1">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+              <div className="flex items-center justify-end mb-6">
+                <Button
+                  variant="outline"
+                  icon={<Settings size={16} />}
+                  onClick={() => setConfigOpen(true)}
+                >
+                  Configuración
+                </Button>
               </div>
-            </div>
-            <div className="mb-6">
-              <Label>URL</Label>
-              <div className="relative flex gap-2">
-                <div className="relative flex-1">
-                  <InputText
-                    value={collection.url}
-                    name="url"
-                    onChange={handleOnChange}
-                    className="pl-10"
-                    placeholder="¿Qué están buscando tus usuarios?"
-                  />
 
-                  <Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <div className="mb-6">
+                <Label>Intención de Búsqueda</Label>
+                <div className="relative flex gap-2">
+                  <div className="relative flex-1">
+                    <InputText
+                      value={collection.searchQuery}
+                      name="searchQuery"
+                      onChange={handleOnChange}
+                      className="pl-10"
+                      placeholder="¿Qué están buscando tus usuarios?"
+                    />
+
+                    <Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  </div>
                 </div>
+                {errors.searchQuery && errors.searchQuery.length > 0 && (
+                  <div className="flex flex-wrap my-4 gap-3">
+                    {errors.searchQuery.map((errorMsg, index) => (
+                      <div className="py-1 px-3 rounded-md bg-red-100">
+                        <p
+                          className="text-xs font-semibold uppercase text-red-700"
+                          key={index}
+                        >
+                          {errorMsg}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
-            </div>
+              <div className="mb-6">
+                <Label>URL</Label>
+                <div className="relative flex gap-2">
+                  <div className="relative flex-1">
+                    <InputText
+                      value={collection.url}
+                      name="url"
+                      onChange={handleOnChange}
+                      className="pl-10"
+                      placeholder="¿Qué están buscando tus usuarios?"
+                    />
 
-            {/* <BannerUploader banner={banner} onChange={setBanner} /> */}
+                    <Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  </div>
+                </div>
+                {errors.url && errors.url.length > 0 && (
+                  <div className="flex flex-wrap my-4 gap-3">
+                    {errors.url.map((errorMsg, index) => (
+                      <div className="py-1 px-3 rounded-md bg-red-100">
+                        <p
+                          className="text-xs font-semibold uppercase text-red-700"
+                          key={index}
+                        >
+                          {errorMsg}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
 
-            <div className="grid grid-cols-2 gap-6 mb-6">
-              <KeywordInput
-                onAddKeyword={handleAddContentKeyword}
-                onRemoveKeyword={handleRemoveContentKeyword}
-                keywords={collection.keywords}
-                label="Keywords para Contenido"
-              />
-              <KeywordInput
-                onAddKeyword={handleAddMetaKeyword}
-                onRemoveKeyword={handleRemoveMetaKeyword}
-                keywords={collection.metaKeywords}
-                label=" Keywords para Meta Contenido"
-              />
-            </div>
+              {/* <BannerUploader banner={banner} onChange={setBanner} /> */}
 
-            {/* Products Section */}
-            {/* <div className="mb-6">
+              <div className="grid grid-cols-2 gap-6 mb-6">
+                <KeywordInput
+                  onAddKeyword={handleAddContentKeyword}
+                  onRemoveKeyword={handleRemoveContentKeyword}
+                  keywords={collection.keywords}
+                  label="Keywords para Contenido"
+                />
+                <KeywordInput
+                  onAddKeyword={handleAddMetaKeyword}
+                  onRemoveKeyword={handleRemoveMetaKeyword}
+                  keywords={collection.metaKeywords}
+                  label=" Keywords para Meta Contenido"
+                />
+              </div>
+
+              {/* Products Section */}
+              {/* <div className="mb-6">
               <div className="flex items-center justify-between mb-2">
                 <label className="block text-sm font-medium text-gray-700">
                   Productos Relacionados
@@ -688,80 +780,84 @@ export function Generator() {
               )}
             </div> */}
 
-            {/* Reference Text */}
-            <div className="mb-6">
-              <Textarea
-                value={referenceText}
-                onChange={(e) => setReferenceText(e.target.value)}
-                label="Texto de Referencia (Opcional)"
-              />
-            </div>
+              {/* Reference Text */}
+              <div className="mb-6">
+                <Textarea
+                  value={referenceText}
+                  onChange={(e) => setReferenceText(e.target.value)}
+                  label="Texto de Referencia (Opcional)"
+                />
+              </div>
 
-            <div className="flex justify-end gap-3">
-              <button
-                onClick={() => setPreviewOpen(true)}
-                className="px-4 py-2 text-sm bg-white border border-gray-200 text-gray-700 rounded-xl hover:bg-gray-50 transition-all flex items-center justify-center gap-2 font-medium"
-              >
-                <Eye className="w-5 h-5" />
-                Vista Previa
-              </button>
-              <button
-                onClick={handleGenerate}
-                disabled={!collection.searchQuery}
-                className="px-4 py-2 text-sm bg-gradient-to-r from-indigo-500 to-blue-500 text-white rounded-xl hover:shadow-lg transition-all flex items-center justify-center gap-2 font-medium disabled:opacity-50 disabled:cursor-not-allowed "
-              >
-                <Wand2 className="w-5 h-5" />
-                Generar Contenido
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="col-span-4">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-              <FileText className="w-5 h-5 text-indigo-500" />
-              Contenidos a Generar
-            </h2>
-
-            <div className="space-y-4">
-              {contentTypes.map((type) => (
-                <div
-                  key={type.id}
-                  className={`p-4 rounded-lg border transition-colors ${
-                    selectedContentTypes.includes(type.id)
-                      ? "bg-indigo-50 border-indigo-100"
-                      : "bg-gray-50 border-gray-200"
-                  }`}
+              <div className="flex justify-end gap-3">
+                <button
+                  onClick={() => setPreviewOpen(true)}
+                  className="px-4 py-2 text-sm bg-white border border-gray-200 text-gray-700 rounded-xl hover:bg-gray-50 transition-all flex items-center justify-center gap-2 font-medium"
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="font-medium text-gray-900 flex items-center gap-2">
-                      {React.cloneElement(type.icon as any, {
-                        className: "w-4 h-4 text-indigo-500",
-                      })}
-                      {type.name}
-                    </h3>
-                    <button
-                      // onClick={() => handleContentTypeToggle(type.id)}
-                      className={`w-5 h-5 rounded-full border flex items-center cursor-pointer justify-center ${
-                        selectedContentTypes.includes(type.id)
-                          ? "bg-indigo-500 border-indigo-500 text-white"
-                          : "border-gray-300"
-                      }`}
-                    >
-                      {selectedContentTypes.includes(type.id) && (
-                        <CheckCircle2 className="w-4 h-4" />
-                      )}
-                    </button>
-                  </div>
-                  <p className="text-sm text-gray-600">{type.description}</p>
-                </div>
-              ))}
+                  <Eye className="w-5 h-5" />
+                  Vista Previa
+                </button>
+                <Button
+                  icon={<Wand2 size={16} />}
+                  onClick={handleGenerate}
+                  // disabled={
+                  //   !collection.searchQuery ||
+                  //   errors.searchQuery.length > 0 ||
+                  //   errors.url.length > 0
+                  // }
+                  className="px-4 py-2 text-sm bg-gradient-to-r from-indigo-500 to-blue-500 text-white rounded-xl hover:shadow-lg transition-all flex items-center justify-center gap-2 font-medium disabled:opacity-50 disabled:cursor-not-allowed "
+                >
+                  Generar Contenido
+                </Button>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* <Transition appear show={showProductSearch} as={Fragment}>
+          <div className="col-span-4">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+              <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <FileText className="w-5 h-5 text-indigo-500" />
+                Contenidos a Generar
+              </h2>
+
+              <div className="space-y-4">
+                {contentTypes.map((type) => (
+                  <div
+                    key={type.id}
+                    className={`p-4 rounded-lg border transition-colors ${
+                      selectedContentTypes.includes(type.id)
+                        ? "bg-indigo-50 border-indigo-100"
+                        : "bg-gray-50 border-gray-200"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <h3 className="font-medium text-gray-900 flex items-center gap-2">
+                        {React.cloneElement(type.icon as any, {
+                          className: "w-4 h-4 text-indigo-500",
+                        })}
+                        {type.name}
+                      </h3>
+                      <button
+                        // onClick={() => handleContentTypeToggle(type.id)}
+                        className={`w-5 h-5 rounded-full border flex items-center cursor-pointer justify-center ${
+                          selectedContentTypes.includes(type.id)
+                            ? "bg-indigo-500 border-indigo-500 text-white"
+                            : "border-gray-300"
+                        }`}
+                      >
+                        {selectedContentTypes.includes(type.id) && (
+                          <CheckCircle2 className="w-4 h-4" />
+                        )}
+                      </button>
+                    </div>
+                    <p className="text-sm text-gray-600">{type.description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* <Transition appear show={showProductSearch} as={Fragment}>
           <Dialog
             as="div"
             className="relative z-50"
@@ -871,17 +967,18 @@ export function Generator() {
           </Dialog>
         </Transition> */}
 
-        {/* Modals */}
-        {/* <PreviewModal
+          {/* Modals */}
+          {/* <PreviewModal
             isOpen={previewOpen}
             onClose={() => setPreviewOpen(false)}
             isGenerating={isGenerating}
           /> */}
 
-        {configOpen && (
-          <PromptConfiguration onClose={() => setConfigOpen(false)} />
-        )}
-      </div>
+          {configOpen && (
+            <PromptConfiguration onClose={() => setConfigOpen(false)} />
+          )}
+        </div>
+      </form>
     </div>
   );
 }

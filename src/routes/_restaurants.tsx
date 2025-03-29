@@ -12,6 +12,7 @@ import {
 import { RiRobot3Line } from "react-icons/ri";
 import { NavItem, Sidebar } from "../components/sidebar";
 import logoNebula from "../../public/logo-ligth.webp";
+import { Navbar } from "../components/navbar";
 
 const navItems: NavItem[] = [
   {
@@ -92,8 +93,9 @@ export const Route = createFileRoute("/_restaurants")({
   component: () => {
     return (
       <main className="flex h-screen">
+        <Navbar />
         <Sidebar navItems={navItems} organization={organization} user={user} />
-        <section className="flex-1 overflow-y-auto">
+        <section className="flex-1 overflow-y-auto pt-[3.5rem]">
           <Outlet />
         </section>
       </main>

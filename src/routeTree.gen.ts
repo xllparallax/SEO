@@ -15,15 +15,28 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Route as rootRoute } from './routes/__root'
 import { Route as LoginImport } from './routes/login'
 import { Route as AboutImport } from './routes/about'
-import { Route as SeoImport } from './routes/_seo'
 import { Route as RestaurantsImport } from './routes/_restaurants'
-import { Route as PricingImport } from './routes/_pricing'
-import { Route as IndexImport } from './routes/index'
+import { Route as RecipesImport } from './routes/_recipes'
+import { Route as OnPageImport } from './routes/_on-page'
+import { Route as LayoutImport } from './routes/_layout'
+import { Route as CollectionsImport } from './routes/_collections'
+import { Route as AdminImport } from './routes/_admin'
+import { Route as LayoutIndexImport } from './routes/_layout/index'
 import { Route as InvitationsAcceptIndexImport } from './routes/invitations/accept/index'
-import { Route as SeoSeoIndexImport } from './routes/_seo/seo.index'
 import { Route as RestaurantsRestaurantsIndexImport } from './routes/_restaurants/restaurants.index'
-import { Route as PricingPricingIndexImport } from './routes/_pricing/pricing.index'
+import { Route as RecipesRecipesIndexImport } from './routes/_recipes/recipes.index'
+import { Route as OnPageOnPageIndexImport } from './routes/_on-page/on-page.index'
+import { Route as LayoutSettingsIndexImport } from './routes/_layout/settings.index'
+import { Route as LayoutSeoIndexImport } from './routes/_layout/seo.index'
+import { Route as LayoutPricingIndexImport } from './routes/_layout/pricing.index'
+import { Route as LayoutAgentsIndexImport } from './routes/_layout/agents.index'
+import { Route as AdminAdminIndexImport } from './routes/_admin/admin.index'
 import { Route as SeocollectionsCollectionsImport } from './routes/_seo/(collections)/_collections'
+import { Route as RecipesRecipesGenerateImport } from './routes/_recipes/recipes.generate'
+import { Route as CollectionsCollectionsGenerateImport } from './routes/_collections/collections.generate'
+import { Route as LayoutcollectionsCollectionsIndexImport } from './routes/_layout/(collections)/collections.index'
+import { Route as CollectionsCollectionsEventsIndexImport } from './routes/_collections/collections.events.index'
+import { Route as CollectionsCollectionsBannersIndexImport } from './routes/_collections/collections.banners.index'
 import { Route as SeoenrichedContentSeoEnrichedContentImport } from './routes/_seo/(enriched-content)/seo.enriched-content'
 import { Route as SeoblogsSeoBlogsImport } from './routes/_seo/(blogs)/seo.blogs'
 import { Route as RestaurantssettingsRestaurantsSettingsImport } from './routes/_restaurants/(settings)/restaurants.settings'
@@ -35,7 +48,12 @@ import { Route as RestaurantsanalyticsRestaurantsAnalyticsImport } from './route
 import { Route as PricingsellersPricingSellersImport } from './routes/_pricing/(sellers)/pricing.sellers'
 import { Route as PricinghistoryPricingHistoryImport } from './routes/_pricing/(history)/pricing.history'
 import { Route as PricingcomparisonPricingComparisonImport } from './routes/_pricing/(comparison)/pricing.comparison'
+import { Route as CollectionsCollectionsCollectionIdEditImport } from './routes/_collections/collections.$collectionId.edit'
+import { Route as CollectionsCollectionEventsCreateImport } from './routes/_collections/collection.events.create'
 import { Route as AgentsconfigAgentsConfigImport } from './routes/_agents/(config)/agents.config'
+import { Route as AdminusersAdminUsersImport } from './routes/_admin/(users)/admin.users'
+import { Route as AdmintokensAdminTokensImport } from './routes/_admin/(tokens)/admin.tokens'
+import { Route as AdminorganizationsAdminOrganizationsImport } from './routes/_admin/(organizations)/admin.organizations'
 import { Route as SeorecipesSeoRecipesIndexImport } from './routes/_seo/(recipes)/seo.recipes.index'
 import { Route as SeoonPageSeoOnPageIndexImport } from './routes/_seo/(on-page)/seo.on-page.index'
 import { Route as SeoconnectionsSeoConnectionsIndexImport } from './routes/_seo/(connections)/seo.connections.index'
@@ -69,42 +87,51 @@ const AboutRoute = AboutImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
-const SeoRoute = SeoImport.update({
-  id: '/_seo',
-  getParentRoute: () => rootRoute,
-} as any)
-
 const RestaurantsRoute = RestaurantsImport.update({
   id: '/_restaurants',
   getParentRoute: () => rootRoute,
 } as any)
 
-const PricingRoute = PricingImport.update({
-  id: '/_pricing',
+const RecipesRoute = RecipesImport.update({
+  id: '/_recipes',
   getParentRoute: () => rootRoute,
 } as any)
 
-const IndexRoute = IndexImport.update({
-  id: '/',
-  path: '/',
+const OnPageRoute = OnPageImport.update({
+  id: '/_on-page',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const LayoutRoute = LayoutImport.update({
+  id: '/_layout',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const CollectionsRoute = CollectionsImport.update({
+  id: '/_collections',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const AdminRoute = AdminImport.update({
+  id: '/_admin',
   getParentRoute: () => rootRoute,
 } as any)
 
 const SeocollectionsRoute = SeocollectionsImport.update({
-  id: '/(collections)',
-  getParentRoute: () => SeoRoute,
+  id: '/_seo/(collections)',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const LayoutIndexRoute = LayoutIndexImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LayoutRoute,
 } as any)
 
 const InvitationsAcceptIndexRoute = InvitationsAcceptIndexImport.update({
   id: '/invitations/accept/',
   path: '/invitations/accept/',
   getParentRoute: () => rootRoute,
-} as any)
-
-const SeoSeoIndexRoute = SeoSeoIndexImport.update({
-  id: '/seo/',
-  path: '/seo/',
-  getParentRoute: () => SeoRoute,
 } as any)
 
 const RestaurantsRestaurantsIndexRoute =
@@ -114,10 +141,46 @@ const RestaurantsRestaurantsIndexRoute =
     getParentRoute: () => RestaurantsRoute,
   } as any)
 
-const PricingPricingIndexRoute = PricingPricingIndexImport.update({
+const RecipesRecipesIndexRoute = RecipesRecipesIndexImport.update({
+  id: '/recipes/',
+  path: '/recipes/',
+  getParentRoute: () => RecipesRoute,
+} as any)
+
+const OnPageOnPageIndexRoute = OnPageOnPageIndexImport.update({
+  id: '/on-page/',
+  path: '/on-page/',
+  getParentRoute: () => OnPageRoute,
+} as any)
+
+const LayoutSettingsIndexRoute = LayoutSettingsIndexImport.update({
+  id: '/settings/',
+  path: '/settings/',
+  getParentRoute: () => LayoutRoute,
+} as any)
+
+const LayoutSeoIndexRoute = LayoutSeoIndexImport.update({
+  id: '/seo/',
+  path: '/seo/',
+  getParentRoute: () => LayoutRoute,
+} as any)
+
+const LayoutPricingIndexRoute = LayoutPricingIndexImport.update({
   id: '/pricing/',
   path: '/pricing/',
-  getParentRoute: () => PricingRoute,
+  getParentRoute: () => LayoutRoute,
+} as any)
+
+const LayoutAgentsIndexRoute = LayoutAgentsIndexImport.update({
+  id: '/agents/',
+  path: '/agents/',
+  getParentRoute: () => LayoutRoute,
+} as any)
+
+const AdminAdminIndexRoute = AdminAdminIndexImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => AdminRoute,
 } as any)
 
 const SeocollectionsCollectionsRoute = SeocollectionsCollectionsImport.update({
@@ -125,17 +188,51 @@ const SeocollectionsCollectionsRoute = SeocollectionsCollectionsImport.update({
   getParentRoute: () => SeocollectionsRoute,
 } as any)
 
+const RecipesRecipesGenerateRoute = RecipesRecipesGenerateImport.update({
+  id: '/recipes/generate',
+  path: '/recipes/generate',
+  getParentRoute: () => RecipesRoute,
+} as any)
+
+const CollectionsCollectionsGenerateRoute =
+  CollectionsCollectionsGenerateImport.update({
+    id: '/collections/generate',
+    path: '/collections/generate',
+    getParentRoute: () => CollectionsRoute,
+  } as any)
+
+const LayoutcollectionsCollectionsIndexRoute =
+  LayoutcollectionsCollectionsIndexImport.update({
+    id: '/(collections)/collections/',
+    path: '/collections/',
+    getParentRoute: () => LayoutRoute,
+  } as any)
+
+const CollectionsCollectionsEventsIndexRoute =
+  CollectionsCollectionsEventsIndexImport.update({
+    id: '/collections/events/',
+    path: '/collections/events/',
+    getParentRoute: () => CollectionsRoute,
+  } as any)
+
+const CollectionsCollectionsBannersIndexRoute =
+  CollectionsCollectionsBannersIndexImport.update({
+    id: '/collections/banners/',
+    path: '/collections/banners/',
+    getParentRoute: () => CollectionsRoute,
+  } as any)
+
 const SeoenrichedContentSeoEnrichedContentRoute =
   SeoenrichedContentSeoEnrichedContentImport.update({
-    id: '/(enriched-content)/seo/enriched-content',
+    id: '/_seo/(enriched-content)/seo/enriched-content',
     path: '/seo/enriched-content',
-    getParentRoute: () => SeoRoute,
+    getParentRoute: () => rootRoute,
   } as any)
 
 const SeoblogsSeoBlogsRoute = SeoblogsSeoBlogsImport.update({
-  id: '/(blogs)/seo/blogs',
+  id: '/_seo/(blogs)/seo/blogs',
   path: '/seo/blogs',
-  getParentRoute: () => SeoRoute,
+  getParentRoute: () => rootRoute,
 } as any)
 
 const RestaurantssettingsRestaurantsSettingsRoute =
@@ -182,23 +279,37 @@ const RestaurantsanalyticsRestaurantsAnalyticsRoute =
 
 const PricingsellersPricingSellersRoute =
   PricingsellersPricingSellersImport.update({
-    id: '/(sellers)/pricing/sellers',
+    id: '/_pricing/(sellers)/pricing/sellers',
     path: '/pricing/sellers',
-    getParentRoute: () => PricingRoute,
+    getParentRoute: () => rootRoute,
   } as any)
 
 const PricinghistoryPricingHistoryRoute =
   PricinghistoryPricingHistoryImport.update({
-    id: '/(history)/pricing/history',
+    id: '/_pricing/(history)/pricing/history',
     path: '/pricing/history',
-    getParentRoute: () => PricingRoute,
+    getParentRoute: () => rootRoute,
   } as any)
 
 const PricingcomparisonPricingComparisonRoute =
   PricingcomparisonPricingComparisonImport.update({
-    id: '/(comparison)/pricing/comparison',
+    id: '/_pricing/(comparison)/pricing/comparison',
     path: '/pricing/comparison',
-    getParentRoute: () => PricingRoute,
+    getParentRoute: () => rootRoute,
+  } as any)
+
+const CollectionsCollectionsCollectionIdEditRoute =
+  CollectionsCollectionsCollectionIdEditImport.update({
+    id: '/collections/$collectionId/edit',
+    path: '/collections/$collectionId/edit',
+    getParentRoute: () => CollectionsRoute,
+  } as any)
+
+const CollectionsCollectionEventsCreateRoute =
+  CollectionsCollectionEventsCreateImport.update({
+    id: '/collection/events/create',
+    path: '/collection/events/create',
+    getParentRoute: () => CollectionsRoute,
   } as any)
 
 const AgentsconfigAgentsConfigRoute = AgentsconfigAgentsConfigImport.update({
@@ -207,37 +318,56 @@ const AgentsconfigAgentsConfigRoute = AgentsconfigAgentsConfigImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
+const AdminusersAdminUsersRoute = AdminusersAdminUsersImport.update({
+  id: '/(users)/admin/users',
+  path: '/admin/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+
+const AdmintokensAdminTokensRoute = AdmintokensAdminTokensImport.update({
+  id: '/(tokens)/admin/tokens',
+  path: '/admin/tokens',
+  getParentRoute: () => AdminRoute,
+} as any)
+
+const AdminorganizationsAdminOrganizationsRoute =
+  AdminorganizationsAdminOrganizationsImport.update({
+    id: '/(organizations)/admin/organizations',
+    path: '/admin/organizations',
+    getParentRoute: () => AdminRoute,
+  } as any)
+
 const SeorecipesSeoRecipesIndexRoute = SeorecipesSeoRecipesIndexImport.update({
-  id: '/(recipes)/seo/recipes/',
+  id: '/_seo/(recipes)/seo/recipes/',
   path: '/seo/recipes/',
-  getParentRoute: () => SeoRoute,
+  getParentRoute: () => rootRoute,
 } as any)
 
 const SeoonPageSeoOnPageIndexRoute = SeoonPageSeoOnPageIndexImport.update({
-  id: '/(on-page)/seo/on-page/',
+  id: '/_seo/(on-page)/seo/on-page/',
   path: '/seo/on-page/',
-  getParentRoute: () => SeoRoute,
+  getParentRoute: () => rootRoute,
 } as any)
 
 const SeoconnectionsSeoConnectionsIndexRoute =
   SeoconnectionsSeoConnectionsIndexImport.update({
-    id: '/(connections)/seo/connections/',
+    id: '/_seo/(connections)/seo/connections/',
     path: '/seo/connections/',
-    getParentRoute: () => SeoRoute,
+    getParentRoute: () => rootRoute,
   } as any)
 
 const SeorecipesSeoRecipesGenerateRoute =
   SeorecipesSeoRecipesGenerateImport.update({
-    id: '/(recipes)/seo/recipes/generate',
+    id: '/_seo/(recipes)/seo/recipes/generate',
     path: '/seo/recipes/generate',
-    getParentRoute: () => SeoRoute,
+    getParentRoute: () => rootRoute,
   } as any)
 
 const SeoconnectionsSeoConnectionsConnectRoute =
   SeoconnectionsSeoConnectionsConnectImport.update({
-    id: '/(connections)/seo/connections/connect',
+    id: '/_seo/(connections)/seo/connections/connect',
     path: '/seo/connections/connect',
-    getParentRoute: () => SeoRoute,
+    getParentRoute: () => rootRoute,
   } as any)
 
 const SeocollectionsSeoCollectionsProgramRoute =
@@ -307,18 +437,39 @@ const SeocollectionsCollectionsSeoCollectionsEventsIndexRoute =
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexImport
-      parentRoute: typeof rootRoute
-    }
-    '/_pricing': {
-      id: '/_pricing'
+    '/_admin': {
+      id: '/_admin'
       path: ''
       fullPath: ''
-      preLoaderRoute: typeof PricingImport
+      preLoaderRoute: typeof AdminImport
+      parentRoute: typeof rootRoute
+    }
+    '/_collections': {
+      id: '/_collections'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof CollectionsImport
+      parentRoute: typeof rootRoute
+    }
+    '/_layout': {
+      id: '/_layout'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof LayoutImport
+      parentRoute: typeof rootRoute
+    }
+    '/_on-page': {
+      id: '/_on-page'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof OnPageImport
+      parentRoute: typeof rootRoute
+    }
+    '/_recipes': {
+      id: '/_recipes'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof RecipesImport
       parentRoute: typeof rootRoute
     }
     '/_restaurants': {
@@ -326,13 +477,6 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: ''
       preLoaderRoute: typeof RestaurantsImport
-      parentRoute: typeof rootRoute
-    }
-    '/_seo': {
-      id: '/_seo'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof SeoImport
       parentRoute: typeof rootRoute
     }
     '/about': {
@@ -349,12 +493,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginImport
       parentRoute: typeof rootRoute
     }
+    '/_layout/': {
+      id: '/_layout/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof LayoutIndexImport
+      parentRoute: typeof LayoutImport
+    }
+    '/_collections/collections/generate': {
+      id: '/_collections/collections/generate'
+      path: '/collections/generate'
+      fullPath: '/collections/generate'
+      preLoaderRoute: typeof CollectionsCollectionsGenerateImport
+      parentRoute: typeof CollectionsImport
+    }
+    '/_recipes/recipes/generate': {
+      id: '/_recipes/recipes/generate'
+      path: '/recipes/generate'
+      fullPath: '/recipes/generate'
+      preLoaderRoute: typeof RecipesRecipesGenerateImport
+      parentRoute: typeof RecipesImport
+    }
     '/_seo/(collections)': {
       id: '/_seo/(collections)'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof SeocollectionsImport
-      parentRoute: typeof SeoImport
+      parentRoute: typeof rootRoute
     }
     '/_seo/(collections)/_collections': {
       id: '/_seo/(collections)/_collections'
@@ -363,12 +528,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeocollectionsCollectionsImport
       parentRoute: typeof SeocollectionsRoute
     }
-    '/_pricing/pricing/': {
-      id: '/_pricing/pricing/'
+    '/_admin/admin/': {
+      id: '/_admin/admin/'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminAdminIndexImport
+      parentRoute: typeof AdminImport
+    }
+    '/_layout/agents/': {
+      id: '/_layout/agents/'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof LayoutAgentsIndexImport
+      parentRoute: typeof LayoutImport
+    }
+    '/_layout/pricing/': {
+      id: '/_layout/pricing/'
       path: '/pricing'
       fullPath: '/pricing'
-      preLoaderRoute: typeof PricingPricingIndexImport
-      parentRoute: typeof PricingImport
+      preLoaderRoute: typeof LayoutPricingIndexImport
+      parentRoute: typeof LayoutImport
+    }
+    '/_layout/seo/': {
+      id: '/_layout/seo/'
+      path: '/seo'
+      fullPath: '/seo'
+      preLoaderRoute: typeof LayoutSeoIndexImport
+      parentRoute: typeof LayoutImport
+    }
+    '/_layout/settings/': {
+      id: '/_layout/settings/'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof LayoutSettingsIndexImport
+      parentRoute: typeof LayoutImport
+    }
+    '/_on-page/on-page/': {
+      id: '/_on-page/on-page/'
+      path: '/on-page'
+      fullPath: '/on-page'
+      preLoaderRoute: typeof OnPageOnPageIndexImport
+      parentRoute: typeof OnPageImport
+    }
+    '/_recipes/recipes/': {
+      id: '/_recipes/recipes/'
+      path: '/recipes'
+      fullPath: '/recipes'
+      preLoaderRoute: typeof RecipesRecipesIndexImport
+      parentRoute: typeof RecipesImport
     }
     '/_restaurants/restaurants/': {
       id: '/_restaurants/restaurants/'
@@ -377,19 +584,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RestaurantsRestaurantsIndexImport
       parentRoute: typeof RestaurantsImport
     }
-    '/_seo/seo/': {
-      id: '/_seo/seo/'
-      path: '/seo'
-      fullPath: '/seo'
-      preLoaderRoute: typeof SeoSeoIndexImport
-      parentRoute: typeof SeoImport
-    }
     '/invitations/accept/': {
       id: '/invitations/accept/'
       path: '/invitations/accept'
       fullPath: '/invitations/accept'
       preLoaderRoute: typeof InvitationsAcceptIndexImport
       parentRoute: typeof rootRoute
+    }
+    '/_admin/(organizations)/admin/organizations': {
+      id: '/_admin/(organizations)/admin/organizations'
+      path: '/admin/organizations'
+      fullPath: '/admin/organizations'
+      preLoaderRoute: typeof AdminorganizationsAdminOrganizationsImport
+      parentRoute: typeof AdminImport
+    }
+    '/_admin/(tokens)/admin/tokens': {
+      id: '/_admin/(tokens)/admin/tokens'
+      path: '/admin/tokens'
+      fullPath: '/admin/tokens'
+      preLoaderRoute: typeof AdmintokensAdminTokensImport
+      parentRoute: typeof AdminImport
+    }
+    '/_admin/(users)/admin/users': {
+      id: '/_admin/(users)/admin/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminusersAdminUsersImport
+      parentRoute: typeof AdminImport
     }
     '/_agents/(config)/agents/config': {
       id: '/_agents/(config)/agents/config'
@@ -398,26 +619,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AgentsconfigAgentsConfigImport
       parentRoute: typeof rootRoute
     }
+    '/_collections/collection/events/create': {
+      id: '/_collections/collection/events/create'
+      path: '/collection/events/create'
+      fullPath: '/collection/events/create'
+      preLoaderRoute: typeof CollectionsCollectionEventsCreateImport
+      parentRoute: typeof CollectionsImport
+    }
+    '/_collections/collections/$collectionId/edit': {
+      id: '/_collections/collections/$collectionId/edit'
+      path: '/collections/$collectionId/edit'
+      fullPath: '/collections/$collectionId/edit'
+      preLoaderRoute: typeof CollectionsCollectionsCollectionIdEditImport
+      parentRoute: typeof CollectionsImport
+    }
     '/_pricing/(comparison)/pricing/comparison': {
       id: '/_pricing/(comparison)/pricing/comparison'
       path: '/pricing/comparison'
       fullPath: '/pricing/comparison'
       preLoaderRoute: typeof PricingcomparisonPricingComparisonImport
-      parentRoute: typeof PricingImport
+      parentRoute: typeof rootRoute
     }
     '/_pricing/(history)/pricing/history': {
       id: '/_pricing/(history)/pricing/history'
       path: '/pricing/history'
       fullPath: '/pricing/history'
       preLoaderRoute: typeof PricinghistoryPricingHistoryImport
-      parentRoute: typeof PricingImport
+      parentRoute: typeof rootRoute
     }
     '/_pricing/(sellers)/pricing/sellers': {
       id: '/_pricing/(sellers)/pricing/sellers'
       path: '/pricing/sellers'
       fullPath: '/pricing/sellers'
       preLoaderRoute: typeof PricingsellersPricingSellersImport
-      parentRoute: typeof PricingImport
+      parentRoute: typeof rootRoute
     }
     '/_restaurants/(analytics)/restaurants/analytics': {
       id: '/_restaurants/(analytics)/restaurants/analytics'
@@ -466,14 +701,35 @@ declare module '@tanstack/react-router' {
       path: '/seo/blogs'
       fullPath: '/seo/blogs'
       preLoaderRoute: typeof SeoblogsSeoBlogsImport
-      parentRoute: typeof SeoImport
+      parentRoute: typeof rootRoute
     }
     '/_seo/(enriched-content)/seo/enriched-content': {
       id: '/_seo/(enriched-content)/seo/enriched-content'
       path: '/seo/enriched-content'
       fullPath: '/seo/enriched-content'
       preLoaderRoute: typeof SeoenrichedContentSeoEnrichedContentImport
-      parentRoute: typeof SeoImport
+      parentRoute: typeof rootRoute
+    }
+    '/_collections/collections/banners/': {
+      id: '/_collections/collections/banners/'
+      path: '/collections/banners'
+      fullPath: '/collections/banners'
+      preLoaderRoute: typeof CollectionsCollectionsBannersIndexImport
+      parentRoute: typeof CollectionsImport
+    }
+    '/_collections/collections/events/': {
+      id: '/_collections/collections/events/'
+      path: '/collections/events'
+      fullPath: '/collections/events'
+      preLoaderRoute: typeof CollectionsCollectionsEventsIndexImport
+      parentRoute: typeof CollectionsImport
+    }
+    '/_layout/(collections)/collections/': {
+      id: '/_layout/(collections)/collections/'
+      path: '/collections'
+      fullPath: '/collections'
+      preLoaderRoute: typeof LayoutcollectionsCollectionsIndexImport
+      parentRoute: typeof LayoutImport
     }
     '/_seo/(collections)/seo/collections/generate': {
       id: '/_seo/(collections)/seo/collections/generate'
@@ -494,35 +750,35 @@ declare module '@tanstack/react-router' {
       path: '/seo/connections/connect'
       fullPath: '/seo/connections/connect'
       preLoaderRoute: typeof SeoconnectionsSeoConnectionsConnectImport
-      parentRoute: typeof SeoImport
+      parentRoute: typeof rootRoute
     }
     '/_seo/(recipes)/seo/recipes/generate': {
       id: '/_seo/(recipes)/seo/recipes/generate'
       path: '/seo/recipes/generate'
       fullPath: '/seo/recipes/generate'
       preLoaderRoute: typeof SeorecipesSeoRecipesGenerateImport
-      parentRoute: typeof SeoImport
+      parentRoute: typeof rootRoute
     }
     '/_seo/(connections)/seo/connections/': {
       id: '/_seo/(connections)/seo/connections/'
       path: '/seo/connections'
       fullPath: '/seo/connections'
       preLoaderRoute: typeof SeoconnectionsSeoConnectionsIndexImport
-      parentRoute: typeof SeoImport
+      parentRoute: typeof rootRoute
     }
     '/_seo/(on-page)/seo/on-page/': {
       id: '/_seo/(on-page)/seo/on-page/'
       path: '/seo/on-page'
       fullPath: '/seo/on-page'
       preLoaderRoute: typeof SeoonPageSeoOnPageIndexImport
-      parentRoute: typeof SeoImport
+      parentRoute: typeof rootRoute
     }
     '/_seo/(recipes)/seo/recipes/': {
       id: '/_seo/(recipes)/seo/recipes/'
       path: '/seo/recipes'
       fullPath: '/seo/recipes'
       preLoaderRoute: typeof SeorecipesSeoRecipesIndexImport
-      parentRoute: typeof SeoImport
+      parentRoute: typeof rootRoute
     }
     '/_restaurants/(agents)/restaurants/agents/$agentId/config': {
       id: '/_restaurants/(agents)/restaurants/agents/$agentId/config'
@@ -578,23 +834,92 @@ declare module '@tanstack/react-router' {
 
 // Create and export the route tree
 
-interface PricingRouteChildren {
-  PricingPricingIndexRoute: typeof PricingPricingIndexRoute
-  PricingcomparisonPricingComparisonRoute: typeof PricingcomparisonPricingComparisonRoute
-  PricinghistoryPricingHistoryRoute: typeof PricinghistoryPricingHistoryRoute
-  PricingsellersPricingSellersRoute: typeof PricingsellersPricingSellersRoute
+interface AdminRouteChildren {
+  AdminAdminIndexRoute: typeof AdminAdminIndexRoute
+  AdminorganizationsAdminOrganizationsRoute: typeof AdminorganizationsAdminOrganizationsRoute
+  AdmintokensAdminTokensRoute: typeof AdmintokensAdminTokensRoute
+  AdminusersAdminUsersRoute: typeof AdminusersAdminUsersRoute
 }
 
-const PricingRouteChildren: PricingRouteChildren = {
-  PricingPricingIndexRoute: PricingPricingIndexRoute,
-  PricingcomparisonPricingComparisonRoute:
-    PricingcomparisonPricingComparisonRoute,
-  PricinghistoryPricingHistoryRoute: PricinghistoryPricingHistoryRoute,
-  PricingsellersPricingSellersRoute: PricingsellersPricingSellersRoute,
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAdminIndexRoute: AdminAdminIndexRoute,
+  AdminorganizationsAdminOrganizationsRoute:
+    AdminorganizationsAdminOrganizationsRoute,
+  AdmintokensAdminTokensRoute: AdmintokensAdminTokensRoute,
+  AdminusersAdminUsersRoute: AdminusersAdminUsersRoute,
 }
 
-const PricingRouteWithChildren =
-  PricingRoute._addFileChildren(PricingRouteChildren)
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface CollectionsRouteChildren {
+  CollectionsCollectionsGenerateRoute: typeof CollectionsCollectionsGenerateRoute
+  CollectionsCollectionEventsCreateRoute: typeof CollectionsCollectionEventsCreateRoute
+  CollectionsCollectionsCollectionIdEditRoute: typeof CollectionsCollectionsCollectionIdEditRoute
+  CollectionsCollectionsBannersIndexRoute: typeof CollectionsCollectionsBannersIndexRoute
+  CollectionsCollectionsEventsIndexRoute: typeof CollectionsCollectionsEventsIndexRoute
+}
+
+const CollectionsRouteChildren: CollectionsRouteChildren = {
+  CollectionsCollectionsGenerateRoute: CollectionsCollectionsGenerateRoute,
+  CollectionsCollectionEventsCreateRoute:
+    CollectionsCollectionEventsCreateRoute,
+  CollectionsCollectionsCollectionIdEditRoute:
+    CollectionsCollectionsCollectionIdEditRoute,
+  CollectionsCollectionsBannersIndexRoute:
+    CollectionsCollectionsBannersIndexRoute,
+  CollectionsCollectionsEventsIndexRoute:
+    CollectionsCollectionsEventsIndexRoute,
+}
+
+const CollectionsRouteWithChildren = CollectionsRoute._addFileChildren(
+  CollectionsRouteChildren,
+)
+
+interface LayoutRouteChildren {
+  LayoutIndexRoute: typeof LayoutIndexRoute
+  LayoutAgentsIndexRoute: typeof LayoutAgentsIndexRoute
+  LayoutPricingIndexRoute: typeof LayoutPricingIndexRoute
+  LayoutSeoIndexRoute: typeof LayoutSeoIndexRoute
+  LayoutSettingsIndexRoute: typeof LayoutSettingsIndexRoute
+  LayoutcollectionsCollectionsIndexRoute: typeof LayoutcollectionsCollectionsIndexRoute
+}
+
+const LayoutRouteChildren: LayoutRouteChildren = {
+  LayoutIndexRoute: LayoutIndexRoute,
+  LayoutAgentsIndexRoute: LayoutAgentsIndexRoute,
+  LayoutPricingIndexRoute: LayoutPricingIndexRoute,
+  LayoutSeoIndexRoute: LayoutSeoIndexRoute,
+  LayoutSettingsIndexRoute: LayoutSettingsIndexRoute,
+  LayoutcollectionsCollectionsIndexRoute:
+    LayoutcollectionsCollectionsIndexRoute,
+}
+
+const LayoutRouteWithChildren =
+  LayoutRoute._addFileChildren(LayoutRouteChildren)
+
+interface OnPageRouteChildren {
+  OnPageOnPageIndexRoute: typeof OnPageOnPageIndexRoute
+}
+
+const OnPageRouteChildren: OnPageRouteChildren = {
+  OnPageOnPageIndexRoute: OnPageOnPageIndexRoute,
+}
+
+const OnPageRouteWithChildren =
+  OnPageRoute._addFileChildren(OnPageRouteChildren)
+
+interface RecipesRouteChildren {
+  RecipesRecipesGenerateRoute: typeof RecipesRecipesGenerateRoute
+  RecipesRecipesIndexRoute: typeof RecipesRecipesIndexRoute
+}
+
+const RecipesRouteChildren: RecipesRouteChildren = {
+  RecipesRecipesGenerateRoute: RecipesRecipesGenerateRoute,
+  RecipesRecipesIndexRoute: RecipesRecipesIndexRoute,
+}
+
+const RecipesRouteWithChildren =
+  RecipesRoute._addFileChildren(RecipesRouteChildren)
 
 interface RestaurantsRouteChildren {
   RestaurantsRestaurantsIndexRoute: typeof RestaurantsRestaurantsIndexRoute
@@ -677,45 +1002,28 @@ const SeocollectionsRouteWithChildren = SeocollectionsRoute._addFileChildren(
   SeocollectionsRouteChildren,
 )
 
-interface SeoRouteChildren {
-  SeocollectionsRoute: typeof SeocollectionsRouteWithChildren
-  SeoSeoIndexRoute: typeof SeoSeoIndexRoute
-  SeoblogsSeoBlogsRoute: typeof SeoblogsSeoBlogsRoute
-  SeoenrichedContentSeoEnrichedContentRoute: typeof SeoenrichedContentSeoEnrichedContentRoute
-  SeoconnectionsSeoConnectionsConnectRoute: typeof SeoconnectionsSeoConnectionsConnectRoute
-  SeorecipesSeoRecipesGenerateRoute: typeof SeorecipesSeoRecipesGenerateRoute
-  SeoconnectionsSeoConnectionsIndexRoute: typeof SeoconnectionsSeoConnectionsIndexRoute
-  SeoonPageSeoOnPageIndexRoute: typeof SeoonPageSeoOnPageIndexRoute
-  SeorecipesSeoRecipesIndexRoute: typeof SeorecipesSeoRecipesIndexRoute
-}
-
-const SeoRouteChildren: SeoRouteChildren = {
-  SeocollectionsRoute: SeocollectionsRouteWithChildren,
-  SeoSeoIndexRoute: SeoSeoIndexRoute,
-  SeoblogsSeoBlogsRoute: SeoblogsSeoBlogsRoute,
-  SeoenrichedContentSeoEnrichedContentRoute:
-    SeoenrichedContentSeoEnrichedContentRoute,
-  SeoconnectionsSeoConnectionsConnectRoute:
-    SeoconnectionsSeoConnectionsConnectRoute,
-  SeorecipesSeoRecipesGenerateRoute: SeorecipesSeoRecipesGenerateRoute,
-  SeoconnectionsSeoConnectionsIndexRoute:
-    SeoconnectionsSeoConnectionsIndexRoute,
-  SeoonPageSeoOnPageIndexRoute: SeoonPageSeoOnPageIndexRoute,
-  SeorecipesSeoRecipesIndexRoute: SeorecipesSeoRecipesIndexRoute,
-}
-
-const SeoRouteWithChildren = SeoRoute._addFileChildren(SeoRouteChildren)
-
 export interface FileRoutesByFullPath {
-  '/': typeof SeocollectionsCollectionsRouteWithChildren
-  '': typeof SeoRouteWithChildren
+  '': typeof RestaurantsRouteWithChildren
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
-  '/pricing': typeof PricingPricingIndexRoute
+  '/': typeof SeocollectionsCollectionsRouteWithChildren
+  '/collections/generate': typeof CollectionsCollectionsGenerateRoute
+  '/recipes/generate': typeof RecipesRecipesGenerateRoute
+  '/admin': typeof AdminAdminIndexRoute
+  '/agents': typeof LayoutAgentsIndexRoute
+  '/pricing': typeof LayoutPricingIndexRoute
+  '/seo': typeof LayoutSeoIndexRoute
+  '/settings': typeof LayoutSettingsIndexRoute
+  '/on-page': typeof OnPageOnPageIndexRoute
+  '/recipes': typeof RecipesRecipesIndexRoute
   '/restaurants': typeof RestaurantsRestaurantsIndexRoute
-  '/seo': typeof SeoSeoIndexRoute
   '/invitations/accept': typeof InvitationsAcceptIndexRoute
+  '/admin/organizations': typeof AdminorganizationsAdminOrganizationsRoute
+  '/admin/tokens': typeof AdmintokensAdminTokensRoute
+  '/admin/users': typeof AdminusersAdminUsersRoute
   '/agents/config': typeof AgentsconfigAgentsConfigRoute
+  '/collection/events/create': typeof CollectionsCollectionEventsCreateRoute
+  '/collections/$collectionId/edit': typeof CollectionsCollectionsCollectionIdEditRoute
   '/pricing/comparison': typeof PricingcomparisonPricingComparisonRoute
   '/pricing/history': typeof PricinghistoryPricingHistoryRoute
   '/pricing/sellers': typeof PricingsellersPricingSellersRoute
@@ -727,6 +1035,9 @@ export interface FileRoutesByFullPath {
   '/restaurants/settings': typeof RestaurantssettingsRestaurantsSettingsRoute
   '/seo/blogs': typeof SeoblogsSeoBlogsRoute
   '/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
+  '/collections/banners': typeof CollectionsCollectionsBannersIndexRoute
+  '/collections/events': typeof CollectionsCollectionsEventsIndexRoute
+  '/collections': typeof LayoutcollectionsCollectionsIndexRoute
   '/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
   '/seo/collections/program': typeof SeocollectionsSeoCollectionsProgramRoute
   '/seo/connections/connect': typeof SeoconnectionsSeoConnectionsConnectRoute
@@ -744,15 +1055,27 @@ export interface FileRoutesByFullPath {
 }
 
 export interface FileRoutesByTo {
-  '/': typeof SeocollectionsCollectionsRouteWithChildren
   '': typeof RestaurantsRouteWithChildren
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
-  '/pricing': typeof PricingPricingIndexRoute
+  '/': typeof SeocollectionsCollectionsRouteWithChildren
+  '/collections/generate': typeof CollectionsCollectionsGenerateRoute
+  '/recipes/generate': typeof RecipesRecipesGenerateRoute
+  '/admin': typeof AdminAdminIndexRoute
+  '/agents': typeof LayoutAgentsIndexRoute
+  '/pricing': typeof LayoutPricingIndexRoute
+  '/seo': typeof LayoutSeoIndexRoute
+  '/settings': typeof LayoutSettingsIndexRoute
+  '/on-page': typeof OnPageOnPageIndexRoute
+  '/recipes': typeof RecipesRecipesIndexRoute
   '/restaurants': typeof RestaurantsRestaurantsIndexRoute
-  '/seo': typeof SeoSeoIndexRoute
   '/invitations/accept': typeof InvitationsAcceptIndexRoute
+  '/admin/organizations': typeof AdminorganizationsAdminOrganizationsRoute
+  '/admin/tokens': typeof AdmintokensAdminTokensRoute
+  '/admin/users': typeof AdminusersAdminUsersRoute
   '/agents/config': typeof AgentsconfigAgentsConfigRoute
+  '/collection/events/create': typeof CollectionsCollectionEventsCreateRoute
+  '/collections/$collectionId/edit': typeof CollectionsCollectionsCollectionIdEditRoute
   '/pricing/comparison': typeof PricingcomparisonPricingComparisonRoute
   '/pricing/history': typeof PricinghistoryPricingHistoryRoute
   '/pricing/sellers': typeof PricingsellersPricingSellersRoute
@@ -764,6 +1087,9 @@ export interface FileRoutesByTo {
   '/restaurants/settings': typeof RestaurantssettingsRestaurantsSettingsRoute
   '/seo/blogs': typeof SeoblogsSeoBlogsRoute
   '/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
+  '/collections/banners': typeof CollectionsCollectionsBannersIndexRoute
+  '/collections/events': typeof CollectionsCollectionsEventsIndexRoute
+  '/collections': typeof LayoutcollectionsCollectionsIndexRoute
   '/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
   '/seo/collections/program': typeof SeocollectionsSeoCollectionsProgramRoute
   '/seo/connections/connect': typeof SeoconnectionsSeoConnectionsConnectRoute
@@ -782,19 +1108,34 @@ export interface FileRoutesByTo {
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
-  '/': typeof IndexRoute
-  '/_pricing': typeof PricingRouteWithChildren
+  '/_admin': typeof AdminRouteWithChildren
+  '/_collections': typeof CollectionsRouteWithChildren
+  '/_layout': typeof LayoutRouteWithChildren
+  '/_on-page': typeof OnPageRouteWithChildren
+  '/_recipes': typeof RecipesRouteWithChildren
   '/_restaurants': typeof RestaurantsRouteWithChildren
-  '/_seo': typeof SeoRouteWithChildren
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
+  '/_layout/': typeof LayoutIndexRoute
+  '/_collections/collections/generate': typeof CollectionsCollectionsGenerateRoute
+  '/_recipes/recipes/generate': typeof RecipesRecipesGenerateRoute
   '/_seo/(collections)': typeof SeocollectionsRouteWithChildren
   '/_seo/(collections)/_collections': typeof SeocollectionsCollectionsRouteWithChildren
-  '/_pricing/pricing/': typeof PricingPricingIndexRoute
+  '/_admin/admin/': typeof AdminAdminIndexRoute
+  '/_layout/agents/': typeof LayoutAgentsIndexRoute
+  '/_layout/pricing/': typeof LayoutPricingIndexRoute
+  '/_layout/seo/': typeof LayoutSeoIndexRoute
+  '/_layout/settings/': typeof LayoutSettingsIndexRoute
+  '/_on-page/on-page/': typeof OnPageOnPageIndexRoute
+  '/_recipes/recipes/': typeof RecipesRecipesIndexRoute
   '/_restaurants/restaurants/': typeof RestaurantsRestaurantsIndexRoute
-  '/_seo/seo/': typeof SeoSeoIndexRoute
   '/invitations/accept/': typeof InvitationsAcceptIndexRoute
+  '/_admin/(organizations)/admin/organizations': typeof AdminorganizationsAdminOrganizationsRoute
+  '/_admin/(tokens)/admin/tokens': typeof AdmintokensAdminTokensRoute
+  '/_admin/(users)/admin/users': typeof AdminusersAdminUsersRoute
   '/_agents/(config)/agents/config': typeof AgentsconfigAgentsConfigRoute
+  '/_collections/collection/events/create': typeof CollectionsCollectionEventsCreateRoute
+  '/_collections/collections/$collectionId/edit': typeof CollectionsCollectionsCollectionIdEditRoute
   '/_pricing/(comparison)/pricing/comparison': typeof PricingcomparisonPricingComparisonRoute
   '/_pricing/(history)/pricing/history': typeof PricinghistoryPricingHistoryRoute
   '/_pricing/(sellers)/pricing/sellers': typeof PricingsellersPricingSellersRoute
@@ -806,6 +1147,9 @@ export interface FileRoutesById {
   '/_restaurants/(settings)/restaurants/settings': typeof RestaurantssettingsRestaurantsSettingsRoute
   '/_seo/(blogs)/seo/blogs': typeof SeoblogsSeoBlogsRoute
   '/_seo/(enriched-content)/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
+  '/_collections/collections/banners/': typeof CollectionsCollectionsBannersIndexRoute
+  '/_collections/collections/events/': typeof CollectionsCollectionsEventsIndexRoute
+  '/_layout/(collections)/collections/': typeof LayoutcollectionsCollectionsIndexRoute
   '/_seo/(collections)/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
   '/_seo/(collections)/seo/collections/program': typeof SeocollectionsSeoCollectionsProgramRoute
   '/_seo/(connections)/seo/connections/connect': typeof SeoconnectionsSeoConnectionsConnectRoute
@@ -825,15 +1169,27 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | ''
     | '/about'
     | '/login'
+    | '/'
+    | '/collections/generate'
+    | '/recipes/generate'
+    | '/admin'
+    | '/agents'
     | '/pricing'
-    | '/restaurants'
     | '/seo'
+    | '/settings'
+    | '/on-page'
+    | '/recipes'
+    | '/restaurants'
     | '/invitations/accept'
+    | '/admin/organizations'
+    | '/admin/tokens'
+    | '/admin/users'
     | '/agents/config'
+    | '/collection/events/create'
+    | '/collections/$collectionId/edit'
     | '/pricing/comparison'
     | '/pricing/history'
     | '/pricing/sellers'
@@ -845,6 +1201,9 @@ export interface FileRouteTypes {
     | '/restaurants/settings'
     | '/seo/blogs'
     | '/seo/enriched-content'
+    | '/collections/banners'
+    | '/collections/events'
+    | '/collections'
     | '/seo/collections/generate'
     | '/seo/collections/program'
     | '/seo/connections/connect'
@@ -861,15 +1220,27 @@ export interface FileRouteTypes {
     | '/seo/collections/events'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
     | ''
     | '/about'
     | '/login'
+    | '/'
+    | '/collections/generate'
+    | '/recipes/generate'
+    | '/admin'
+    | '/agents'
     | '/pricing'
-    | '/restaurants'
     | '/seo'
+    | '/settings'
+    | '/on-page'
+    | '/recipes'
+    | '/restaurants'
     | '/invitations/accept'
+    | '/admin/organizations'
+    | '/admin/tokens'
+    | '/admin/users'
     | '/agents/config'
+    | '/collection/events/create'
+    | '/collections/$collectionId/edit'
     | '/pricing/comparison'
     | '/pricing/history'
     | '/pricing/sellers'
@@ -881,6 +1252,9 @@ export interface FileRouteTypes {
     | '/restaurants/settings'
     | '/seo/blogs'
     | '/seo/enriched-content'
+    | '/collections/banners'
+    | '/collections/events'
+    | '/collections'
     | '/seo/collections/generate'
     | '/seo/collections/program'
     | '/seo/connections/connect'
@@ -897,19 +1271,34 @@ export interface FileRouteTypes {
     | '/seo/collections/events'
   id:
     | '__root__'
-    | '/'
-    | '/_pricing'
+    | '/_admin'
+    | '/_collections'
+    | '/_layout'
+    | '/_on-page'
+    | '/_recipes'
     | '/_restaurants'
-    | '/_seo'
     | '/about'
     | '/login'
+    | '/_layout/'
+    | '/_collections/collections/generate'
+    | '/_recipes/recipes/generate'
     | '/_seo/(collections)'
     | '/_seo/(collections)/_collections'
-    | '/_pricing/pricing/'
+    | '/_admin/admin/'
+    | '/_layout/agents/'
+    | '/_layout/pricing/'
+    | '/_layout/seo/'
+    | '/_layout/settings/'
+    | '/_on-page/on-page/'
+    | '/_recipes/recipes/'
     | '/_restaurants/restaurants/'
-    | '/_seo/seo/'
     | '/invitations/accept/'
+    | '/_admin/(organizations)/admin/organizations'
+    | '/_admin/(tokens)/admin/tokens'
+    | '/_admin/(users)/admin/users'
     | '/_agents/(config)/agents/config'
+    | '/_collections/collection/events/create'
+    | '/_collections/collections/$collectionId/edit'
     | '/_pricing/(comparison)/pricing/comparison'
     | '/_pricing/(history)/pricing/history'
     | '/_pricing/(sellers)/pricing/sellers'
@@ -921,6 +1310,9 @@ export interface FileRouteTypes {
     | '/_restaurants/(settings)/restaurants/settings'
     | '/_seo/(blogs)/seo/blogs'
     | '/_seo/(enriched-content)/seo/enriched-content'
+    | '/_collections/collections/banners/'
+    | '/_collections/collections/events/'
+    | '/_layout/(collections)/collections/'
     | '/_seo/(collections)/seo/collections/generate'
     | '/_seo/(collections)/seo/collections/program'
     | '/_seo/(connections)/seo/connections/connect'
@@ -939,25 +1331,55 @@ export interface FileRouteTypes {
 }
 
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  PricingRoute: typeof PricingRouteWithChildren
+  AdminRoute: typeof AdminRouteWithChildren
+  CollectionsRoute: typeof CollectionsRouteWithChildren
+  LayoutRoute: typeof LayoutRouteWithChildren
+  OnPageRoute: typeof OnPageRouteWithChildren
+  RecipesRoute: typeof RecipesRouteWithChildren
   RestaurantsRoute: typeof RestaurantsRouteWithChildren
-  SeoRoute: typeof SeoRouteWithChildren
   AboutRoute: typeof AboutRoute
   LoginRoute: typeof LoginRoute
+  SeocollectionsRoute: typeof SeocollectionsRouteWithChildren
   InvitationsAcceptIndexRoute: typeof InvitationsAcceptIndexRoute
   AgentsconfigAgentsConfigRoute: typeof AgentsconfigAgentsConfigRoute
+  PricingcomparisonPricingComparisonRoute: typeof PricingcomparisonPricingComparisonRoute
+  PricinghistoryPricingHistoryRoute: typeof PricinghistoryPricingHistoryRoute
+  PricingsellersPricingSellersRoute: typeof PricingsellersPricingSellersRoute
+  SeoblogsSeoBlogsRoute: typeof SeoblogsSeoBlogsRoute
+  SeoenrichedContentSeoEnrichedContentRoute: typeof SeoenrichedContentSeoEnrichedContentRoute
+  SeoconnectionsSeoConnectionsConnectRoute: typeof SeoconnectionsSeoConnectionsConnectRoute
+  SeorecipesSeoRecipesGenerateRoute: typeof SeorecipesSeoRecipesGenerateRoute
+  SeoconnectionsSeoConnectionsIndexRoute: typeof SeoconnectionsSeoConnectionsIndexRoute
+  SeoonPageSeoOnPageIndexRoute: typeof SeoonPageSeoOnPageIndexRoute
+  SeorecipesSeoRecipesIndexRoute: typeof SeorecipesSeoRecipesIndexRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  PricingRoute: PricingRouteWithChildren,
+  AdminRoute: AdminRouteWithChildren,
+  CollectionsRoute: CollectionsRouteWithChildren,
+  LayoutRoute: LayoutRouteWithChildren,
+  OnPageRoute: OnPageRouteWithChildren,
+  RecipesRoute: RecipesRouteWithChildren,
   RestaurantsRoute: RestaurantsRouteWithChildren,
-  SeoRoute: SeoRouteWithChildren,
   AboutRoute: AboutRoute,
   LoginRoute: LoginRoute,
+  SeocollectionsRoute: SeocollectionsRouteWithChildren,
   InvitationsAcceptIndexRoute: InvitationsAcceptIndexRoute,
   AgentsconfigAgentsConfigRoute: AgentsconfigAgentsConfigRoute,
+  PricingcomparisonPricingComparisonRoute:
+    PricingcomparisonPricingComparisonRoute,
+  PricinghistoryPricingHistoryRoute: PricinghistoryPricingHistoryRoute,
+  PricingsellersPricingSellersRoute: PricingsellersPricingSellersRoute,
+  SeoblogsSeoBlogsRoute: SeoblogsSeoBlogsRoute,
+  SeoenrichedContentSeoEnrichedContentRoute:
+    SeoenrichedContentSeoEnrichedContentRoute,
+  SeoconnectionsSeoConnectionsConnectRoute:
+    SeoconnectionsSeoConnectionsConnectRoute,
+  SeorecipesSeoRecipesGenerateRoute: SeorecipesSeoRecipesGenerateRoute,
+  SeoconnectionsSeoConnectionsIndexRoute:
+    SeoconnectionsSeoConnectionsIndexRoute,
+  SeoonPageSeoOnPageIndexRoute: SeoonPageSeoOnPageIndexRoute,
+  SeorecipesSeoRecipesIndexRoute: SeorecipesSeoRecipesIndexRoute,
 }
 
 export const routeTree = rootRoute
@@ -970,26 +1392,70 @@ export const routeTree = rootRoute
     "__root__": {
       "filePath": "__root.tsx",
       "children": [
-        "/",
-        "/_pricing",
+        "/_admin",
+        "/_collections",
+        "/_layout",
+        "/_on-page",
+        "/_recipes",
         "/_restaurants",
-        "/_seo",
         "/about",
         "/login",
+        "/_seo/(collections)",
         "/invitations/accept/",
-        "/_agents/(config)/agents/config"
-      ]
-    },
-    "/": {
-      "filePath": "index.tsx"
-    },
-    "/_pricing": {
-      "filePath": "_pricing.tsx",
-      "children": [
-        "/_pricing/pricing/",
+        "/_agents/(config)/agents/config",
         "/_pricing/(comparison)/pricing/comparison",
         "/_pricing/(history)/pricing/history",
-        "/_pricing/(sellers)/pricing/sellers"
+        "/_pricing/(sellers)/pricing/sellers",
+        "/_seo/(blogs)/seo/blogs",
+        "/_seo/(enriched-content)/seo/enriched-content",
+        "/_seo/(connections)/seo/connections/connect",
+        "/_seo/(recipes)/seo/recipes/generate",
+        "/_seo/(connections)/seo/connections/",
+        "/_seo/(on-page)/seo/on-page/",
+        "/_seo/(recipes)/seo/recipes/"
+      ]
+    },
+    "/_admin": {
+      "filePath": "_admin.tsx",
+      "children": [
+        "/_admin/admin/",
+        "/_admin/(organizations)/admin/organizations",
+        "/_admin/(tokens)/admin/tokens",
+        "/_admin/(users)/admin/users"
+      ]
+    },
+    "/_collections": {
+      "filePath": "_collections.tsx",
+      "children": [
+        "/_collections/collections/generate",
+        "/_collections/collection/events/create",
+        "/_collections/collections/$collectionId/edit",
+        "/_collections/collections/banners/",
+        "/_collections/collections/events/"
+      ]
+    },
+    "/_layout": {
+      "filePath": "_layout.tsx",
+      "children": [
+        "/_layout/",
+        "/_layout/agents/",
+        "/_layout/pricing/",
+        "/_layout/seo/",
+        "/_layout/settings/",
+        "/_layout/(collections)/collections/"
+      ]
+    },
+    "/_on-page": {
+      "filePath": "_on-page.tsx",
+      "children": [
+        "/_on-page/on-page/"
+      ]
+    },
+    "/_recipes": {
+      "filePath": "_recipes.tsx",
+      "children": [
+        "/_recipes/recipes/generate",
+        "/_recipes/recipes/"
       ]
     },
     "/_restaurants": {
@@ -1005,29 +1471,26 @@ export const routeTree = rootRoute
         "/_restaurants/(agents)/restaurants/agents/$agentId/config"
       ]
     },
-    "/_seo": {
-      "filePath": "_seo.tsx",
-      "children": [
-        "/_seo/(collections)",
-        "/_seo/seo/",
-        "/_seo/(blogs)/seo/blogs",
-        "/_seo/(enriched-content)/seo/enriched-content",
-        "/_seo/(connections)/seo/connections/connect",
-        "/_seo/(recipes)/seo/recipes/generate",
-        "/_seo/(connections)/seo/connections/",
-        "/_seo/(on-page)/seo/on-page/",
-        "/_seo/(recipes)/seo/recipes/"
-      ]
-    },
     "/about": {
       "filePath": "about.tsx"
     },
     "/login": {
       "filePath": "login.tsx"
     },
+    "/_layout/": {
+      "filePath": "_layout/index.tsx",
+      "parent": "/_layout"
+    },
+    "/_collections/collections/generate": {
+      "filePath": "_collections/collections.generate.tsx",
+      "parent": "/_collections"
+    },
+    "/_recipes/recipes/generate": {
+      "filePath": "_recipes/recipes.generate.tsx",
+      "parent": "/_recipes"
+    },
     "/_seo/(collections)": {
       "filePath": "_seo/(collections)",
-      "parent": "/_seo",
       "children": [
         "/_seo/(collections)/_collections",
         "/_seo/(collections)/seo/collections/generate",
@@ -1046,35 +1509,72 @@ export const routeTree = rootRoute
         "/_seo/(collections)/_collections/seo/collections/events/"
       ]
     },
-    "/_pricing/pricing/": {
-      "filePath": "_pricing/pricing.index.tsx",
-      "parent": "/_pricing"
+    "/_admin/admin/": {
+      "filePath": "_admin/admin.index.tsx",
+      "parent": "/_admin"
+    },
+    "/_layout/agents/": {
+      "filePath": "_layout/agents.index.tsx",
+      "parent": "/_layout"
+    },
+    "/_layout/pricing/": {
+      "filePath": "_layout/pricing.index.tsx",
+      "parent": "/_layout"
+    },
+    "/_layout/seo/": {
+      "filePath": "_layout/seo.index.tsx",
+      "parent": "/_layout"
+    },
+    "/_layout/settings/": {
+      "filePath": "_layout/settings.index.tsx",
+      "parent": "/_layout"
+    },
+    "/_on-page/on-page/": {
+      "filePath": "_on-page/on-page.index.tsx",
+      "parent": "/_on-page"
+    },
+    "/_recipes/recipes/": {
+      "filePath": "_recipes/recipes.index.tsx",
+      "parent": "/_recipes"
     },
     "/_restaurants/restaurants/": {
       "filePath": "_restaurants/restaurants.index.tsx",
       "parent": "/_restaurants"
     },
-    "/_seo/seo/": {
-      "filePath": "_seo/seo.index.tsx",
-      "parent": "/_seo"
-    },
     "/invitations/accept/": {
       "filePath": "invitations/accept/index.tsx"
+    },
+    "/_admin/(organizations)/admin/organizations": {
+      "filePath": "_admin/(organizations)/admin.organizations.tsx",
+      "parent": "/_admin"
+    },
+    "/_admin/(tokens)/admin/tokens": {
+      "filePath": "_admin/(tokens)/admin.tokens.tsx",
+      "parent": "/_admin"
+    },
+    "/_admin/(users)/admin/users": {
+      "filePath": "_admin/(users)/admin.users.tsx",
+      "parent": "/_admin"
     },
     "/_agents/(config)/agents/config": {
       "filePath": "_agents/(config)/agents.config.tsx"
     },
+    "/_collections/collection/events/create": {
+      "filePath": "_collections/collection.events.create.tsx",
+      "parent": "/_collections"
+    },
+    "/_collections/collections/$collectionId/edit": {
+      "filePath": "_collections/collections.$collectionId.edit.tsx",
+      "parent": "/_collections"
+    },
     "/_pricing/(comparison)/pricing/comparison": {
-      "filePath": "_pricing/(comparison)/pricing.comparison.tsx",
-      "parent": "/_pricing"
+      "filePath": "_pricing/(comparison)/pricing.comparison.tsx"
     },
     "/_pricing/(history)/pricing/history": {
-      "filePath": "_pricing/(history)/pricing.history.tsx",
-      "parent": "/_pricing"
+      "filePath": "_pricing/(history)/pricing.history.tsx"
     },
     "/_pricing/(sellers)/pricing/sellers": {
-      "filePath": "_pricing/(sellers)/pricing.sellers.tsx",
-      "parent": "/_pricing"
+      "filePath": "_pricing/(sellers)/pricing.sellers.tsx"
     },
     "/_restaurants/(analytics)/restaurants/analytics": {
       "filePath": "_restaurants/(analytics)/restaurants.analytics.tsx",
@@ -1101,12 +1601,22 @@ export const routeTree = rootRoute
       "parent": "/_restaurants"
     },
     "/_seo/(blogs)/seo/blogs": {
-      "filePath": "_seo/(blogs)/seo.blogs.tsx",
-      "parent": "/_seo"
+      "filePath": "_seo/(blogs)/seo.blogs.tsx"
     },
     "/_seo/(enriched-content)/seo/enriched-content": {
-      "filePath": "_seo/(enriched-content)/seo.enriched-content.tsx",
-      "parent": "/_seo"
+      "filePath": "_seo/(enriched-content)/seo.enriched-content.tsx"
+    },
+    "/_collections/collections/banners/": {
+      "filePath": "_collections/collections.banners.index.tsx",
+      "parent": "/_collections"
+    },
+    "/_collections/collections/events/": {
+      "filePath": "_collections/collections.events.index.tsx",
+      "parent": "/_collections"
+    },
+    "/_layout/(collections)/collections/": {
+      "filePath": "_layout/(collections)/collections.index.tsx",
+      "parent": "/_layout"
     },
     "/_seo/(collections)/seo/collections/generate": {
       "filePath": "_seo/(collections)/seo.collections.generate.tsx",
@@ -1117,24 +1627,19 @@ export const routeTree = rootRoute
       "parent": "/_seo/(collections)"
     },
     "/_seo/(connections)/seo/connections/connect": {
-      "filePath": "_seo/(connections)/seo.connections.connect.tsx",
-      "parent": "/_seo"
+      "filePath": "_seo/(connections)/seo.connections.connect.tsx"
     },
     "/_seo/(recipes)/seo/recipes/generate": {
-      "filePath": "_seo/(recipes)/seo.recipes.generate.tsx",
-      "parent": "/_seo"
+      "filePath": "_seo/(recipes)/seo.recipes.generate.tsx"
     },
     "/_seo/(connections)/seo/connections/": {
-      "filePath": "_seo/(connections)/seo.connections.index.tsx",
-      "parent": "/_seo"
+      "filePath": "_seo/(connections)/seo.connections.index.tsx"
     },
     "/_seo/(on-page)/seo/on-page/": {
-      "filePath": "_seo/(on-page)/seo.on-page.index.tsx",
-      "parent": "/_seo"
+      "filePath": "_seo/(on-page)/seo.on-page.index.tsx"
     },
     "/_seo/(recipes)/seo/recipes/": {
-      "filePath": "_seo/(recipes)/seo.recipes.index.tsx",
-      "parent": "/_seo"
+      "filePath": "_seo/(recipes)/seo.recipes.index.tsx"
     },
     "/_restaurants/(agents)/restaurants/agents/$agentId/config": {
       "filePath": "_restaurants/(agents)/restaurants.agents.$agentId.config.tsx",

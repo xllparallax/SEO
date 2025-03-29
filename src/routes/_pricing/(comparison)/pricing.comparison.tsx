@@ -8,7 +8,7 @@ import {
   ProductVariant,
   SavedReportsDrawer,
 } from "../../../components/pricing";
-import { ProductCharacteristic } from "../pricing.index";
+import { ProductCharacteristic } from "../../_layout/pricing.index";
 
 export const Route = createFileRoute(
   "/_pricing/(comparison)/pricing/comparison"

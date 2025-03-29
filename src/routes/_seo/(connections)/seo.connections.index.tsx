@@ -420,7 +420,7 @@ function App() {
           as="link"
           to="/seo/connections/connect"
         >
-          Nueva conexión
+          Conexión
         </Button>
       </div>
 

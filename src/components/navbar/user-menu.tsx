@@ -2,10 +2,10 @@ import { Avatar } from "../ui/avatar";
 import { authClient } from "../../../lib/auth-client";
 import { SuccessNotification } from "../alerts";
 import { motion, AnimatePresence } from "framer-motion";
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { LogOut, Settings, User, ChevronDown } from "lucide-react";
 
-const UserMenu: React.FC = () => {
+export function UserMenu() {
   const { data: session, isPending } = authClient.useSession();
   const menuRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -97,6 +97,4 @@ const UserMenu: React.FC = () => {
       </AnimatePresence>
     </div>
   );
-};
-
-export default UserMenu;
+}

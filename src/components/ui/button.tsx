@@ -61,9 +61,9 @@ export function Button<T extends ElementType = "button">({
     <Component
       className={cn(
         buttonVariants({
+          className,
           size,
           variant: isLoading ? "loading" : isDisabled ? "disabled" : variant,
-          className,
         }),
         isDisabled && "opacity-50"
       )}

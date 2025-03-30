@@ -1,11 +1,10 @@
 import { Tab } from "../../../components/ui/tab";
 import { Store } from "lucide-react";
-import DataTable from "../../../components/pricing/datatable";
 import { SellerData } from "../../../pricing/sellers/types";
 import { useEffect, useState } from "react";
 import { createFileRoute, useLocation } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/_pricing/(pricing)/pricing/sellers")({
+export const Route = createFileRoute("/_layout/(pricing)/pricing/sellers")({
   component: RouteComponent,
 });
 

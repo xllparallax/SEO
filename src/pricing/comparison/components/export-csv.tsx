@@ -49,7 +49,7 @@ export function ExportCSVPricing({ products }: Props) {
     <Button
       icon={<Download size={14} />}
       onClick={handleExportCSV}
-      className="text-xs px-3 py-2"
+      className="text-xs px-3 py-2 bg-green-500 hover:bg-green-600"
     >
       Exportar a CSV
     </Button>

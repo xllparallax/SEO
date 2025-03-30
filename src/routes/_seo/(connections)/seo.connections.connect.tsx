@@ -1,24 +1,21 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import {
-  ShoppingBag,
   Globe,
-  Store,
-  Settings,
-  CheckCircle2,
-  AlertCircle,
-  Loader2,
-  ArrowLeft,
-  Boxes,
-  Workflow,
-  Bot,
+  ShoppingBag,
   Database,
+  Box,
+  RefreshCw,
+  Layers,
+  Gauge,
+  Tag as PriceTag,
 } from "lucide-react";
-import { GoBackButton } from "../../../components/ui/button-go-back";
+import { useQuery } from "@tanstack/react-query";
+import { InputText } from "../../../components/ui/input";
 import { Title } from "../../../components/ui/title";
 import { Text } from "../../../components/ui/text";
-import { InputText } from "../../../components/ui/input";
 import { SaveButton } from "../../../components/ui/save-button";
+import { GoBackButton } from "../../../components/ui/button-go-back";
 
 export const Route = createFileRoute(
   "/_seo/(connections)/seo/connections/connect"
@@ -26,456 +23,205 @@ export const Route = createFileRoute(
   component: RouteComponent,
 });
 
-type AutomationType =
-  | "product-sync"
-  | "order-sync"
-  | "inventory-sync"
-  | "price-sync"
-  | "category-sync";
-type PlatformType = "vtex" | "wordpress" | "shopify" | "contentful";
-
-type CmsConnection = {
-  id: string;
-  name: string;
-  platform: PlatformType;
-  automationType: AutomationType;
-  status: "connected" | "error" | "disconnected" | "testing";
-  lastSync: string;
-  credentials: {
-    apiKey?: string;
-    apiSecret?: string;
-    baseUrl?: string;
-    customEndpoints?: {
-      products?: string;
-      categories?: string;
-      orders?: string;
-    };
-  };
-};
-
-type ConnectionFormData = {
-  name: string;
-  platform: PlatformType;
-  automationType: AutomationType;
-  apiKey: string;
-  apiSecret: string;
-  baseUrl: string;
-  customEndpoints: {
-    products: string;
-    categories: string;
-    orders: string;
-  };
-};
-
 function RouteComponent() {
-  const [connections, setConnections] = useState<CmsConnection[]>([
-    {
-      id: "1",
-      name: "Main Store Products",
-      platform: "vtex",
-      automationType: "product-sync",
-      status: "connected",
-      lastSync: "2025-03-13",
-      credentials: {
-        apiKey: "****",
-        apiSecret: "****",
-        baseUrl: "https://api.vtex.com",
-      },
-    },
-    {
-      id: "2",
-      name: "Blog Content",
-      platform: "wordpress",
-      automationType: "category-sync",
-      status: "error",
-      lastSync: "2025-03-12",
-      credentials: {
-        apiKey: "****",
-        baseUrl: "https://myblog.com/wp-json",
-      },
-    },
-    {
-      id: "3",
-      name: "Inventory Sync",
-      platform: "shopify",
-      automationType: "inventory-sync",
-      status: "connected",
-      lastSync: "2025-03-13",
-      credentials: {
-        apiKey: "****",
-        apiSecret: "****",
-        baseUrl: "https://mystore.myshopify.com",
-      },
-    },
-  ]);
-
-  const [isCreating, setIsCreating] = useState(false);
-  const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
-  const [testingConnection, setTestingConnection] = useState(false);
-  const [connectionFormData, setConnectionFormData] =
-    useState<ConnectionFormData>({
-      name: "",
-      platform: "wordpress",
-      automationType: "product-sync",
-      apiKey: "",
-      apiSecret: "",
-      baseUrl: "",
-      customEndpoints: {
-        products: "",
-        categories: "",
-        orders: "",
-      },
-    });
+  const [selectedAutomation, setSelectedAutomation] = useState<string | null>(
+    null
+  );
+  const [selectedCMS, setSelectedCMS] = useState<string | null>(null);
   const navigate = useNavigate();
 
-  const platforms: {
-    id: PlatformType;
-    name: string;
-    description: string;
-    icon: JSX.Element;
-  }[] = [
-    {
-      id: "wordpress",
-      name: "WordPress",
-      description: "Connect to WordPress sites via REST API",
-      icon: <Globe className="w-6 h-6" />,
-    },
-    {
-      id: "shopify",
-      name: "Shopify",
-      description: "Integrate with Shopify e-commerce platform",
-      icon: <Store className="w-6 h-6" />,
-    },
-    {
-      id: "vtex",
-      name: "VTEX",
-      description: "Connect to VTEX commerce platform",
-      icon: <ShoppingBag className="w-6 h-6" />,
-    },
-    {
-      id: "contentful",
-      name: "Contentful",
-      description: "Integrate with Contentful headless CMS",
-      icon: <Database className="w-6 h-6" />,
-    },
-  ];
+  const { data: automations } = useQuery({
+    queryKey: ["automations"],
+    queryFn: async () => {
+      const response = await fetch(
+        "http://localhost:3000/automations/all-cms-integrations"
+      );
+      const automations = await response.json();
 
-  const automationTypes: {
-    id: AutomationType;
-    name: string;
-    description: string;
-    icon: JSX.Element;
-  }[] = [
-    {
-      id: "product-sync",
-      name: "Product Synchronization",
-      description: "Sync product data between platforms",
-      icon: <Boxes className="w-6 h-6" />,
+      return automations[0].automations;
     },
-    {
-      id: "order-sync",
-      name: "Order Management",
-      description: "Keep orders synchronized across systems",
-      icon: <ShoppingBag className="w-6 h-6" />,
-    },
-    {
-      id: "inventory-sync",
-      name: "Inventory Control",
-      description: "Real-time inventory synchronization",
-      icon: <Bot className="w-6 h-6" />,
-    },
-    {
-      id: "price-sync",
-      name: "Price Updates",
-      description: "Automatic price synchronization",
-      icon: <Workflow className="w-6 h-6" />,
-    },
-    {
-      id: "category-sync",
-      name: "Category Management",
-      description: "Keep categories in sync",
-      icon: <Globe className="w-6 h-6" />,
-    },
-  ];
+  });
 
-  // const getPlatformIcon = (platform: string) => {
-  //   switch (platform) {
-  //     case "vtex":
-  //       return <ShoppingBag className="w-5 h-5" />;
-  //     case "wordpress":
-  //       return <Globe className="w-5 h-5" />;
-  //     case "shopify":
-  //       return <Store className="w-5 h-5" />;
-  //     case "contentful":
-  //       return <Database className="w-5 h-5" />;
-  //     default:
-  //       return <Settings className="w-5 h-5" />;
-  //   }
-  // };
-
-  // const getStatusIcon = (status: string) => {
-  //   switch (status) {
-  //     case "connected":
-  //       return <CheckCircle2 className="w-4 h-4" />;
-  //     case "error":
-  //       return <AlertCircle className="w-4 h-4" />;
-  //     case "testing":
-  //       return <Loader2 className="w-4 h-4 animate-spin" />;
-  //     default:
-  //       return <AlertCircle className="w-4 h-4" />;
-  //   }
-  // };
-
-  // const getStatusColor = (status: string) => {
-  //   switch (status) {
-  //     case "connected":
-  //       return "bg-green-100 text-green-800";
-  //     case "testing":
-  //       return "bg-blue-100 text-blue-800";
-  //     case "error":
-  //       return "bg-red-100 text-red-800";
-  //     default:
-  //       return "bg-gray-100 text-gray-800";
-  //   }
-  // };
-
-  // const handleTestConnection = async () => {
-  //   setTestingConnection(true);
-  //   // Simulate API call
-  //   await new Promise((resolve) => setTimeout(resolve, 2000));
-  //   setTestingConnection(false);
-  // };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const newConnection: CmsConnection = {
-      id: Date.now().toString(),
-      name: connectionFormData.name,
-      platform: connectionFormData.platform,
-      automationType: connectionFormData.automationType,
-      status: "connected",
-      lastSync: new Date().toISOString().split("T")[0],
-      credentials: {
-        apiKey: connectionFormData.apiKey,
-        apiSecret: connectionFormData.apiSecret,
-        baseUrl: connectionFormData.baseUrl,
-        customEndpoints: connectionFormData.customEndpoints,
-      },
-    };
-    setConnections([...connections, newConnection]);
-    setIsCreating(false);
-    setConnectionFormData({
-      name: "",
-      platform: "wordpress",
-      automationType: "product-sync",
-      apiKey: "",
-      apiSecret: "",
-      baseUrl: "",
-      customEndpoints: {
-        products: "",
-        categories: "",
-        orders: "",
-      },
-    });
+  const getAutomationIcon = (name: string) => {
+    switch (name) {
+      case "Product Synchronization":
+        return RefreshCw;
+      case "Inventory Control":
+        return Gauge;
+      case "Price Updates":
+        return PriceTag;
+      case "Category Management":
+        return Layers;
+      default:
+        return Box;
+    }
   };
 
-  const goBack = () => {
-    navigate({ to: "/seo/connections" });
+  const getCMSIcon = (name: string) => {
+    switch (name) {
+      case "WordPress":
+        return Globe;
+      case "Shopify":
+        return ShoppingBag;
+      case "Contentful":
+        return Database;
+      default:
+        return Box;
+    }
+  };
+
+  const getCompatibleCMS = (automationId: string) => {
+    return automations.filter(
+      (automatation) => automatation.id === automationId
+    )[0].cmsIntegrations;
   };
 
   return (
-    <div className="w-full p-6">
-      <div className="flex items-center mb-8">
-        <GoBackButton onClick={goBack} />
-        <div>
-          <Title>Nueva conexión</Title>
-          <Text>Configura tu CMS integration and automation</Text>
-        </div>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-8">
-        <div className="bg-white p-6 rounded-lg shadow-sm space-y-6">
-          <Title>Información Básica</Title>
-          <div>
-            <InputText
-              label="Vendor"
-              value={connectionFormData.name}
-              onChange={(e) =>
-                setConnectionFormData({
-                  ...connectionFormData,
-                  name: e.target.value,
-                })
-              }
+    <div className="flex h-screen bg-gray-50">
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <header className="bg-white border-b border-gray-200">
+          <div className="flex p-3">
+            <GoBackButton
+              onClick={() => {
+                navigate({ to: "/seo/connections" });
+              }}
             />
+            <div className="flex items-center space-x-4">
+              <div>
+                <Title>Nueva conexión</Title>
+                <Text>Configura tu automatización y CMS</Text>
+              </div>
+            </div>
           </div>
-        </div>
+        </header>
 
-        <div className="bg-white p-6 rounded-lg shadow-sm space-y-6">
-          <Title>Choose Platform</Title>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {platforms.map((platform) => (
-              <label
-                key={platform.id}
-                className={`
-              flex items-start gap-4 p-4 rounded-lg border-2 cursor-pointer
-              ${
-                connectionFormData.platform === platform.id
-                  ? "border-purple-500 bg-purple-50"
-                  : "border-gray-200 hover:border-gray-300"
-              }
-            `}
+        <main className="flex-1 overflow-auto">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
+              <Title>Seleccionar Automatización</Title>
+              <div className="grid md:grid-cols-2 gap-4">
+                {automations?.map((automation) => {
+                  const Icon = getAutomationIcon(automation.name);
+                  return (
+                    <button
+                      key={automation.id}
+                      onClick={() => {
+                        setSelectedAutomation(automation.id);
+                        getCompatibleCMS(automation.id);
+                      }}
+                      className={`flex cursor-pointer items-start p-4 border-2 rounded-lg transition-colors ${
+                        selectedAutomation === automation.id
+                          ? "border-indigo-500 bg-indigo-50"
+                          : "border-gray-200 hover:border-indigo-500"
+                      }`}
+                    >
+                      <div
+                        className={`flex-shrink-0 p-2 rounded-lg ${
+                          selectedAutomation === automation.id
+                            ? "bg-indigo-100"
+                            : "bg-gray-100"
+                        }`}
+                      >
+                        <Icon
+                          className={`w-6 h-6 ${
+                            selectedAutomation === automation.id
+                              ? "text-indigo-600"
+                              : "text-gray-600"
+                          }`}
+                        />
+                      </div>
+                      <div className="ml-4 text-left">
+                        <Title level="h3">{automation.name}</Title>
+                        <Text>{automation.description}</Text>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {selectedAutomation && (
+              <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
+                <Title>Seleccionar CMS Compatible</Title>
+                <div className="grid md:grid-cols-2 gap-4">
+                  {getCompatibleCMS(selectedAutomation).map((cms) => {
+                    const Icon = getCMSIcon(cms.name);
+                    return (
+                      <button
+                        key={cms.id}
+                        onClick={() => setSelectedCMS(cms.cmsId)}
+                        className={`flex cursor-pointer items-start p-4 border-2 rounded-lg transition-colors ${
+                          selectedCMS === cms.cmsId
+                            ? "border-indigo-500 bg-indigo-50"
+                            : "border-gray-200 hover:border-indigo-500"
+                        }`}
+                      >
+                        <div
+                          className={`flex-shrink-0 p-2 rounded-lg ${
+                            selectedCMS === cms.cmsId
+                              ? "bg-indigo-100"
+                              : "bg-gray-100"
+                          }`}
+                        >
+                          <Icon
+                            className={`w-6 h-6 ${
+                              selectedCMS === cms.cmsId
+                                ? "text-indigo-600"
+                                : "text-gray-600"
+                            }`}
+                          />
+                        </div>
+                        <div className="ml-4 text-left">
+                          <Title>{cms.cmsName}</Title>
+                          <Text>Conectar con {cms.cmsName}</Text>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {selectedAutomation && selectedCMS && (
+              <div className="bg-white rounded-lg shadow-sm p-6">
+                <Title>Detalles de la conexión</Title>
+                <div className="space-y-4 ">
+                  <InputText label="Vendor" name="apiKey" />
+                  <div>
+                    <InputText label="API Key" name="apiKey" />
+                  </div>
+                  <div>
+                    <InputText label="API Secret" name="apiSecret" />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="mt-8 flex justify-end space-x-4">
+              <button
+                className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50"
+                onClick={() => {
+                  setSelectedAutomation(null);
+                  setSelectedCMS(null);
+                }}
               >
-                <input
-                  type="radio"
-                  name="platform"
-                  value={platform.id}
-                  checked={connectionFormData.platform === platform.id}
-                  onChange={(e) =>
-                    setConnectionFormData({
-                      ...connectionFormData,
-                      platform: e.target.value as PlatformType,
-                    })
-                  }
-                  className="sr-only"
-                />
-                <div
-                  className={`
-              p-2 rounded-lg
-              ${
-                connectionFormData.platform === platform.id
-                  ? "bg-purple-100 text-purple-600"
-                  : "bg-gray-100 text-gray-500"
-              }
-            `}
-                >
-                  {platform.icon}
-                </div>
-                <div>
-                  <div className="font-medium text-gray-900">
-                    {platform.name}
-                  </div>
-                  <div className="text-sm text-gray-500">
-                    {platform.description}
-                  </div>
-                </div>
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <div className="bg-white p-6 rounded-lg shadow-sm space-y-6">
-          <Title>Choose Automation</Title>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {automationTypes.map((type) => (
-              <label
-                key={type.id}
-                className={`
-              flex items-start gap-4 p-4 rounded-lg border-2 cursor-pointer
-              ${
-                connectionFormData.automationType === type.id
-                  ? "border-purple-500 bg-purple-50"
-                  : "border-gray-200 hover:border-gray-300"
-              }
-            `}
+                Cancelar
+              </button>
+              <SaveButton />
+              {/* <button
+                className={`px-4 py-2 rounded-md text-white ${
+                  selectedAutomation && selectedCMS
+                    ? "bg-indigo-600 hover:bg-indigo-700"
+                    : "bg-gray-400 cursor-not-allowed"
+                }`}
+                disabled={!selectedAutomation || !selectedCMS}
               >
-                <input
-                  type="radio"
-                  name="automationType"
-                  value={type.id}
-                  checked={connectionFormData.automationType === type.id}
-                  onChange={(e) =>
-                    setConnectionFormData({
-                      ...connectionFormData,
-                      automationType: e.target.value as AutomationType,
-                    })
-                  }
-                  className="sr-only"
-                />
-                <div
-                  className={`
-              p-2 rounded-lg
-              ${
-                connectionFormData.automationType === type.id
-                  ? "bg-purple-100 text-purple-600"
-                  : "bg-gray-100 text-gray-500"
-              }
-            `}
-                >
-                  {type.icon}
-                </div>
-                <div>
-                  <div className="font-medium text-gray-900">{type.name}</div>
-                  <div className="text-sm text-gray-500">
-                    {type.description}
-                  </div>
-                </div>
-              </label>
-            ))}
-          </div>
-        </div>
-
-        {/* Connection Details */}
-        <div className="bg-white p-6 rounded-lg shadow-sm space-y-6">
-          <Title>Detalles de la conexión</Title>
-          <div className="space-y-4">
-            <div>
-              <InputText
-                required
-                type="password"
-                label="API Key"
-                value={connectionFormData.apiKey}
-                onChange={(e) =>
-                  setConnectionFormData({
-                    ...connectionFormData,
-                    apiKey: e.target.value,
-                  })
-                }
-              />
-            </div>
-            <div>
-              <InputText
-                required
-                type="password"
-                label=" API Secret"
-                value={connectionFormData.apiSecret}
-                onChange={(e) =>
-                  setConnectionFormData({
-                    ...connectionFormData,
-                    apiSecret: e.target.value,
-                  })
-                }
-              />
-            </div>
-            <div>
-              <InputText
-                required
-                type="password"
-                label=" API Secret"
-                value={connectionFormData.apiSecret}
-                onChange={(e) =>
-                  setConnectionFormData({
-                    ...connectionFormData,
-                    apiSecret: e.target.value,
-                  })
-                }
-              />
+                Continuar
+              </button> */}
             </div>
           </div>
-        </div>
-
-        <div className="flex justify-end">
-          <div className="space-x-3">
-            <button
-              type="button"
-              onClick={() => setIsCreating(false)}
-              className="px-4 py-2 text-gray-700 hover:bg-gray-50 rounded-lg"
-            >
-              Cancel
-            </button>
-            <SaveButton />
-          </div>
-        </div>
-      </form>
+        </main>
+      </div>
     </div>
   );
 }

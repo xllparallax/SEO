@@ -52,7 +52,7 @@ export const DataTable = <T,>({
                 </th>
               ))}
               {actions && (
-                <th className="px-6 py-3 text-left text-xs text-gray-500 tracking-wider cursor-pointer">
+                <th className="px-6 py-3 flex justify-end text-left text-xs text-gray-500 tracking-wider cursor-pointer">
                   Acciones
                 </th>
               )}

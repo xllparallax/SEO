@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, useLocation } from "@tanstack/react-router";
 
 export const Route = createFileRoute(
-  "/_pricing/(pricing)/pricing/price-history"
+  "/_layout/(pricing)/pricing/price-history"
 )({
   component: RouteComponent,
 });

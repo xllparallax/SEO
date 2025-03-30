@@ -8,6 +8,7 @@ interface Props {
 export function BackToListPricing({ onClick }: Props) {
   return (
     <Button
+      variant="outline"
       icon={<ArrowLeft size={14} />}
       onClick={onClick}
       className="text-xs px-3 py-2"

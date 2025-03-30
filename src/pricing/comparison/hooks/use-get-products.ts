@@ -32,9 +32,16 @@ export function useGetProductsComparison({
       dateFrom,
       characteristics,
     ],
-    // queryFn: async () => {
-    //     const response = await fetch()
-    // }
+    queryFn: async () => {
+      const response = await fetch("http://localhost:3000/pricing/products", {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      const data = await response.json();
+
+      return data.data;
+    },
     enabled: viewMode === "list",
   });
 }

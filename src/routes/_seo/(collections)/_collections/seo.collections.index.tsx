@@ -90,13 +90,6 @@ function RouteComponent() {
 
   return (
     <section className="flex flex-col">
-      <div className="relative overflow-hidden h-44 bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
-        <p className="text-3xl font-bold text-white">Colecciones</p>
-        <span className="text-sm text-white font-semibold tracking-wide">
-          Gestiona y optimiza tus colecciones de productos para un mejor SEO.
-        </span>
-        <Layers className="absolute -right-7 text-indigo-500" size={170} />
-      </div>
       <div className="p-6 pt-4 flex-1">
         <div className="flex w-full justify-end items-center mb-4">
           <div className="flex gap-2">

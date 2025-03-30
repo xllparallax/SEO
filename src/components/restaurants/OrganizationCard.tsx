@@ -21,9 +21,9 @@ interface AgentCardProps {
 const AgentCard: React.FC<AgentCardProps> = ({ agent, onView }) => {
   const getStatusBadge = (status?: string | null) => {
     switch (status) {
-      case 'active':
+      case 'activate':
         return <Badge variant="success">Activo</Badge>;
-      case 'inactive':
+      case 'desactivate':
         return <Badge variant="error">Inactivo</Badge>;
       default:
         return <Badge variant="warning">Pendiente</Badge>;

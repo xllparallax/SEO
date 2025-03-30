@@ -28,8 +28,6 @@ interface SidebarProps {
   onLogout?: () => void
 }
 
-
-
 export function Sidebar({ navItems, organization, user, onLogout }: SidebarProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(false)
@@ -122,7 +120,7 @@ function SidebarContent({
     <div className="flex flex-col h-full">
       <div className="flex items-center justify-between p-3 border-b border-gray-200">
         {!collapsed && (
-          <button className="flex items-center gap-2" onClick={() => navigate({ to: "/agents/dashboard" })}>
+          <button className="flex items-center gap-2" onClick={() => navigate({ to: "/restaurants/dashboard" })}>
             {organization.logoUrl ? (
               <img
                 src={organization.logoUrl || "/placeholder.svg"}

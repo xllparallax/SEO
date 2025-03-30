@@ -1,8 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from "react";
 import { LuClock, LuEarth, LuFilter, LuInstagram, LuMessageCircle, LuSearch } from 'react-icons/lu';
 import { Button } from '../../../components/ui/button';
 import { RiFacebookCircleFill, RiWhatsappLine } from 'react-icons/ri';
+import { userQueryOptions } from '../../../lib/api';
+// import soundNotify from "../../../../public/sound/confident-543.mp3"
 
 export const Route = createFileRoute(
   '/_restaurants/(messages)/restaurants/messages',
@@ -16,6 +19,7 @@ interface Message {
   content: string
   sender: "user" | "agent"
   timestamp: string
+  channelConfigId?: string;
 }
 
 interface Conversation {
@@ -30,11 +34,16 @@ interface Conversation {
   statusConversation: "bot" | "pending" | "human"
   channel: "WhatsApp" | "Facebook" | "Web" | "Instagram"
   startTime: string
+  started: string
   lastUpdated: string
+  channelConfigId?: string;
   messages: Message[]
+  isUnread?: boolean;
 }
 
 function RouteComponent() {
+  // const { data: userData, isLoading } = useQuery(userQueryOptions);
+
   const [messages, setMessages] = useState<{ username: string; message: string }[]>([]);
   const [input, setInput] = useState("");
   const [socket, setSocket] = useState<WebSocket | null>(null);
@@ -46,10 +55,21 @@ function RouteComponent() {
   const [statusFilter, setStatusFilter] = useState("all")
   const [channelFilter, setChannelFilter] = useState("all")
 
+
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const conversationsRef = useRef<Conversation[]>([]);
+
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
+
+  const playNotificationSound = () => {
+    const audio = new Audio("/sound/confident-543.mp3")
+    audio.volume = 0.5; // opcional
+    audio.play().catch((err) => {
+      console.warn("No se pudo reproducir el sonido:", err);
+    });
+  }
 
   const sendMessage = async () => {
     if (!selectedConversation) return;
@@ -63,13 +83,16 @@ function RouteComponent() {
     if (newMessage.trim() === "") return;
 
     try {
-      // Enviar al backend (que guarda y emite por WebSocket)
+      const msgToSend = newMessage;
+      setNewMessage("");
+
       const res = await fetch("http://localhost:3000/agents/message/client", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           phoneNumber: selectedConversation.numberUser,
-          message: newMessage,
+          message: msgToSend,
+          channelConfigId: selectedConversation.channelConfigId,
         }),
       });
 
@@ -78,20 +101,22 @@ function RouteComponent() {
         console.error("❌ Error al enviar mensaje:", err);
         return;
       }
-
-      // No actualices localmente aquí. El WebSocket se encargará de reflejarlo.
-
-      setNewMessage("");
     } catch (err) {
       console.error("❌ Error en fetch:", err);
     }
+
   };
 
 
   useEffect(() => {
     const fetchConversations = async () => {
       try {
-        const response = await fetch("http://localhost:3000/agents/get/chat/context");
+        // const agentId = userData?.memberships?.[0]?.agentId
+        const agentId = "ee3c08f8-50e3-4c9d-bac7-64014ac65bda"
+        console.log(agentId)
+        if(!agentId) return
+
+        const response = await fetch(`http://localhost:3000/agents/get/chat/context?agentId=${agentId}`);
         const data = await response.json();
 
         const mappedConversations: Conversation[] = data.map((conv: any) => {
@@ -99,7 +124,9 @@ function RouteComponent() {
             id: msg.id,
             content: msg.message,
             sender: msg.sender,
-            timestamp: new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            // timestamp: new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            timestamp: msg.createdAt,
+            channelConfigId: msg.channelConfigId,
           }));
 
           return {
@@ -117,6 +144,15 @@ function RouteComponent() {
                 : "Active",
             statusConversation: conv.statu,
             channel: "WhatsApp",
+            channelConfigId: conv.channelConfigId || messages[0]?.channelConfigId,
+            started: new Date(conv?.started || Date.now()).toLocaleString('es-CO', {
+              hour: '2-digit',
+              minute: '2-digit',
+              day: '2-digit',
+              month: '2-digit',
+              year: 'numeric',
+              hour12: false,
+            }), //.replace(',', ' •'),
             startTime: new Date(messages[0]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             lastUpdated: new Date(messages[messages.length - 1]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             messages
@@ -124,6 +160,7 @@ function RouteComponent() {
         });
 
         setConversations(mappedConversations);
+        conversationsRef.current = mappedConversations;
       } catch (error) {
         console.error("Error al obtener las conversaciones:", error);
       }
@@ -211,13 +248,15 @@ function RouteComponent() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "Active":
-        return "bg-blue-100 text-blue-800"
-      case "Resolved":
+        // return "bg-blue-100 text-blue-800"
         return "bg-green-100 text-green-800"
+      case "Resolved":
+        return "bg-green-200 text-green-800"
       case "Transferred":
-        return "bg-yellow-100 text-yellow-800"
+        return "bg-red-100 text-red-800"
       default:
-        return "bg-gray-100 text-gray-800"
+        return "bg-yellow-100 text-yellow-800"
+      // return "bg-gray-100 text-gray-800"
     }
   }
 
@@ -245,76 +284,130 @@ function RouteComponent() {
 
     ws.onmessage = (event) => {
       const data = JSON.parse(event.data);
-      console.log("📩 Mensaje recibido del WebSocket:", data);
+      const timestamp = new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
 
-      // ✅ Si el mensaje es una actualización de estado
       if (data.type === "status-update") {
-        setConversations((prevConvs) =>
-          prevConvs.map((conv) => {
-            if (conv.numberUser === data.numberUser) {
-              const newStatus =
-                data.value === "human"
-                  ? "Transferred"
-                  : data.value === "pending"
-                    ? "Pending"
-                    : "Active";
+        const newStatus =
+          data.value === "human"
+            ? "Transferred"
+            : data.value === "pending"
+              ? "Pending"
+              : "Active";
 
+        const statusMessages: Message[] = [];
+
+        if (data.message?.trim()) {
+          statusMessages.push({
+            id: `${Date.now()}-user`,
+            content: data.message,
+            sender: "user",
+            timestamp: new Date().toISOString(),
+          });
+        }
+
+        if (data.messageBot?.trim()) {
+          statusMessages.push({
+            id: `${Date.now()}-agent`,
+            content: data.messageBot,
+            sender: "agent",
+            timestamp: new Date().toISOString(),
+          });
+        }
+
+        setConversations((prevConvs) => {
+          let updatedConvs = prevConvs.map((conv) => {
+            if (conv.numberUser === data.numberUser) {
+              const updatedMessages = [...conv.messages, ...statusMessages];
               return {
                 ...conv,
+                messages: updatedMessages,
+                lastMessage: statusMessages.at(-1)?.content || conv.lastMessage,
+                messageCount: updatedMessages.length,
+                lastUpdated: timestamp,
+                status: newStatus as Conversation["status"],
                 statusConversation: data.value,
-                status: newStatus,
+                isUnread: selectedConversation?.numberUser !== conv.numberUser,
               };
             }
             return conv;
-          })
-        );
+          });
+
+          const movedConv = updatedConvs.find(c => c.numberUser === data.numberUser);
+          updatedConvs = updatedConvs.filter(c => c.numberUser !== data.numberUser);
+          if (movedConv) updatedConvs.unshift(movedConv);
+          
+          conversationsRef.current = updatedConvs
+          return updatedConvs;
+        });
 
         if (selectedConversation?.numberUser === data.numberUser) {
-          const newStatus =
-            data.value === "human"
-              ? "Transferred"
-              : data.value === "pending"
-                ? "Pending"
-                : "Active";
-
           setSelectedConversation((prev) =>
             prev
               ? {
                 ...prev,
-                statusConversation: data.value,
+                messages: [...prev.messages, ...statusMessages],
+                lastMessage: statusMessages.at(-1)?.content || prev.lastMessage,
+                messageCount: prev.messageCount + statusMessages.length,
+                lastUpdated: timestamp,
                 status: newStatus,
+                statusConversation: data.value,
               }
               : prev
           );
+          messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
         }
 
-        return; // 👈 Nos salimos para no seguir con lógica de mensajes
+        return;
       }
 
-      // ✅ Si es un mensaje normal
+      // Mensaje normal
+      if (data.sender === "user") {
+        const found = conversationsRef.current.find(conv => conv.id === data.conversationId);
+
+        // 🔊 Solo reproducir si no estamos viendo esa conversación (opcional)
+        const isDifferentConversation = selectedConversation?.id !== data.conversationId;
+
+        if (
+          (found?.statusConversation === "pending" || found?.statusConversation === "human") &&
+          isDifferentConversation // Opcional: evitar sonido si ya la tienes abierta
+        ) {
+          playNotificationSound();
+        }
+      }
+
       const newMsg: Message = {
         id: Date.now().toString(),
         content: data.message,
         sender: data.sender === "agent" ? "agent" : "user",
-        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        timestamp: new Date().toISOString(),
       };
 
-      setConversations((prevConvs) =>
-        prevConvs.map((conv) => {
+      setConversations((prevConvs) => {
+        let updatedConvs = prevConvs.map((conv) => {
           if (conv.id === data.conversationId) {
             const updatedMessages = [...conv.messages, newMsg];
-
             return {
               ...conv,
               messages: updatedMessages,
               lastMessage: newMsg.content,
               messageCount: updatedMessages.length,
-              lastUpdated: newMsg.timestamp,
+              lastUpdated: timestamp,
+              isUnread: selectedConversation?.id !== conv.id,
             };
           }
           return conv;
-        })
-      );
+        });
+
+        const movedConv = updatedConvs.find(c => c.id === data.conversationId);
+        updatedConvs = updatedConvs.filter(c => c.id !== data.conversationId);
+        if (movedConv) updatedConvs.unshift(movedConv);
+
+        conversationsRef.current = updatedConvs
+        return updatedConvs;
+      });
 
       if (selectedConversation?.id === data.conversationId) {
         setSelectedConversation((prev) =>
@@ -323,11 +416,12 @@ function RouteComponent() {
               ...prev,
               messages: [...prev.messages, newMsg],
               lastMessage: newMsg.content,
-              lastUpdated: newMsg.timestamp,
               messageCount: prev.messageCount + 1,
+              lastUpdated: timestamp,
             }
             : prev
         );
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
       }
     };
 
@@ -349,7 +443,7 @@ function RouteComponent() {
   return (
     <>
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold text-text-dark">Conversaciones</h1>
+        <h1 className="text-2xl font-semibold text-text-dark bg-">Conversaciones</h1>
         <p className="text-text-light">Gestionar y supervisar las interacciones con los clientes</p>
       </div>
 
@@ -379,7 +473,7 @@ function RouteComponent() {
                 >
                   <option value="all">All Status</option>
                   <option value="Active">Active</option>
-                  <option value="Resolved">Resolved</option>
+                  <option value="Resolved">Pending</option>
                   <option value="Transferred">Transferred</option>
                 </select>
                 <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
@@ -416,15 +510,31 @@ function RouteComponent() {
                 {filteredConversations.map((conversation) => (
                   <div
                     key={conversation.id}
-                    onClick={() => setSelectedConversation(conversation)}
-                    className={`p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer transition-colors ${selectedConversation?.id === conversation.id ? "bg-gray-100" : ""
-                      }`}
+                    onClick={() => {
+                      setSelectedConversation(conversation);
+                      setConversations((prev) =>
+                        prev.map((conv) =>
+                          conv.id === conversation.id ? { ...conv, isUnread: false } : conv
+                        )
+                      );
+                    }}
+                    className={`p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer transition-colors
+                      ${selectedConversation?.id === conversation.id ? "bg-gray-100" : ""}
+                      ${conversation.isUnread ? "bg-blue-50" : ""}
+                    `}
                   >
                     <div className="flex justify-between items-start mb-1">
                       <div className="flex items-center">
-                        <div className="w-8 h-8 mr-3 flex-shrink-0 bg-gray-200 rounded-full flex items-center justify-center text-gray-600">
-                          {conversation.username.charAt(0)}
+
+                        <div className="relative mr-3">
+                          <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600">
+                            {conversation.username.charAt(0)}
+                          </div>
+                          {conversation.isUnread && (
+                            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-600 rounded-full border border-white shadow-sm"></span>
+                          )}
                         </div>
+
                         <div>
                           <h4 className="font-medium">{conversation.username}</h4>
                           <div className="flex items-center text-sm text-gray-500">
@@ -440,7 +550,7 @@ function RouteComponent() {
                     <div className="flex justify-between items-center mt-2">
                       <div className="flex items-center text-xs text-gray-500">
                         <LuClock size={12} className="mr-1" />
-                        <span>Started {conversation.startTime}</span>
+                        <span>Started {conversation.started}</span>
                       </div>
                       <div>
                         <span
@@ -475,7 +585,7 @@ function RouteComponent() {
                         <span className="ml-1">{selectedConversation.channel}</span>
                       </span>
                       <span className="mx-2">•</span>
-                      <span className="ml-1">Started {selectedConversation.startTime}</span>
+                      <span className="ml-1">Started {selectedConversation.started}</span>
                     </div>
                   </div>
                 </div>
@@ -519,7 +629,11 @@ function RouteComponent() {
                       <div
                         className={`text-xs text-gray-500 mt-1 ${message.sender === "agent" ? "text-right" : "text-left"}`}
                       >
-                        {message.timestamp}
+                        {new Date(message.timestamp).toLocaleTimeString([], {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                          hour12: false,
+                        })}
                       </div>
                     </div>
                     {message.sender === "agent" && (

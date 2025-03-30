@@ -339,7 +339,7 @@ function RouteComponent() {
                 Este mensaje se enviará cuando finalice una conversación.
               </p>
               <textarea
-                value={getConfigAgent.farewellMessage || ''}
+                value={formData.farewellMessage || ''}
                 onChange={(e) => setFormData({ ...formData, farewellMessage: e.target.value })}
                 className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
               />
@@ -350,7 +350,7 @@ function RouteComponent() {
                 Estilo de comunicación
               </label>
               <select
-                value={getConfigAgent.communicationStyle || 'friendly'}
+                value={formData.communicationStyle || 'friendly'}
                 onChange={(e) => setFormData({ ...formData, communicationStyle: e.target.value })}
                 className="w-full p-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
               >
@@ -709,8 +709,8 @@ function RouteComponent() {
                                   </div>
                                   <input
                                     type={showKey ? "text" : "password"}
-                                    value={formData.apiKey}
-                                    onChange={(e) => setFormData({ ...formData, nameAgent: e.target.value })}
+                                    value={formData.apiKey || ''}
+                                    onChange={(e) => setFormData({ ...formData, apiKey: e.target.value })}
                                     // placeholder={`Enter ${providerName} API key`}
                                     className="pl-10 pr-10 py-2 w-full border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
                                   // disabled={loading}

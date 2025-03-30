@@ -59,16 +59,16 @@ export interface CategoryData {
 }
 
 export interface ProductFilterOptions {
-  query: string;
+  // query: string;
   marketplace?: string[];
-  category?: number[];
-  seller?: number[];
-  minPrice?: number;
-  maxPrice?: number;
-  stock?: boolean;
-  dateTo?: string;
-  dateFrom?: string;
-  characteristics?: Record<string, string[]>;
+  // category?: number[];
+  // seller?: number[];
+  // minPrice?: number;
+  // maxPrice?: number;
+  // stock?: boolean;
+  // dateTo?: string;
+  // dateFrom?: string;
+  // characteristics?: Record<string, string[]>;
 }
 
 export interface ProductVariant {

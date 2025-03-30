@@ -1,22 +1,27 @@
-import { useMutation } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
+import { ProductIds } from "../types";
 
-interface Props {
-  viewMode: "list" | "comparison";
-  selectedProductIds: number[];
-}
+export function useGetComparisonProducts(ids: ProductIds) {
+  return useQuery({
+    queryKey: ["get-products-comparison", ids],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      if (Array.isArray(ids)) {
+        ids.forEach((id) => params.append("ids", id.toString()));
+      } else {
+        params.append("ids", ids);
+      }
 
-export function useGetComparisonProducts({
-  viewMode,
-  selectedProductIds,
-}: Props) {
-  const comparisonProducts = useMutation({
-    mutationKey: ["get-comparison-products", selectedProductIds],
-    mutationFn: async () => {
-      //   const response = await fetch();
+      const response = await fetch(
+        `http://localhost:3000/pricing/products/comparison?${params.toString()}`
+      );
+
+      if (!response.ok) {
+        throw new Error("Error fetching product comparison data");
+      }
+
+      const data = await response.json();
+      return data.data;
     },
   });
-
-  return {
-    comparisonProducts,
-  };
 }

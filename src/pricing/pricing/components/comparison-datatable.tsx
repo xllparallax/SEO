@@ -34,11 +34,11 @@ export function ComparisonDataTablePricing({
     {
       header: "Producto",
       accessor: "name",
-      cell: (value: string, row: ProductBase) => (
+      cell: (value: string, row: any) => (
         <div className="flex items-center">
-          {row.image_url ? (
+          {row.imageUrl ? (
             <img
-              src={row.image_url}
+              src={row.imageUrl}
               alt={value}
               className="w-10 h-10 object-cover rounded mr-3"
             />
@@ -47,11 +47,9 @@ export function ComparisonDataTablePricing({
               <ShoppingBag className="h-6 w-6 text-gray-400" />
             </div>
           )}
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1 capitalize">
             <div className="font-medium text-gray-700 text-xs">{value}</div>
-            <div className="text-gray-500 text-xs">
-              {row.brand} {row.model && `- ${row.model}`}
-            </div>
+            <div className="text-gray-500 text-xs">{row.seller}</div>
           </div>
         </div>
       ),
@@ -62,7 +60,7 @@ export function ComparisonDataTablePricing({
       cell: (value: number, row: any) => {
         return (
           <div className="font-medium text-xs">
-            {formatCurrency(row?.precio_minimo)}
+            {formatCurrency(row?.price)}
           </div>
         );
       },
@@ -71,7 +69,14 @@ export function ComparisonDataTablePricing({
       header: "Categoría",
       accessor: "categoria",
       cell: (value: string, row: any) => {
-        return <div className="font-medium text-xs">{row.category?.name}</div>;
+        const normalizeText = (text: string) =>
+          text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+
+        return (
+          <div className="font-medium text-xs capitalize">
+            {normalizeText(row.category)}
+          </div>
+        );
       },
     },
     {
@@ -80,14 +85,17 @@ export function ComparisonDataTablePricing({
       cell: (value: any, row: any) => {
         return (
           <div className="flex flex-wrap gap-1">
-            {row.marketplaces?.map((mp: string, idx: number) => (
+            <span className="px-2 py-1 rounded-full text-xs bg-gray-100 text-gray-800 capitalize">
+              {row.marketplace}
+            </span>
+            {/* {row.marketplaces?.map((mp: string, idx: number) => (
               <span
                 key={idx}
                 className="px-2 py-1 rounded-full text-xs bg-gray-100 text-gray-800"
               >
                 {mp}
               </span>
-            ))}
+            ))} */}
           </div>
         );
       },

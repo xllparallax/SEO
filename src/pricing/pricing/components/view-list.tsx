@@ -1,37 +1,24 @@
-import { ProductFilterOptions } from "../../../components/pricing/types";
 import { useGetProductsComparison } from "../hooks/use-get-products";
 import { ComparisonDataTablePricing } from "./comparison-datatable";
 import { ClearSelectionProductsPricing } from "./clear-selection-products";
 import { CompareSelectedProductsPricing } from "./compare-selected-products";
 
 interface Props {
-  viewMode: "list" | "comparison";
-  filters: ProductFilterOptions;
+  name: string;
+  category: string;
   selectedProductIds: number[];
   setSelectedProductIds: React.Dispatch<React.SetStateAction<number[]>>;
   handleStartComparison: () => void;
 }
 
 export function ViewListPricing({
-  viewMode,
-  filters,
+  name,
+  category,
   selectedProductIds,
   setSelectedProductIds,
   handleStartComparison,
 }: Props) {
-  const { data, isLoading } = useGetProductsComparison({
-    query: filters.query,
-    marketplace: filters.marketplace,
-    category: filters.category,
-    seller: filters.seller,
-    minPrice: filters.minPrice,
-    maxPrice: filters.maxPrice,
-    stock: filters.stock,
-    dateTo: filters.dateTo,
-    dateFrom: filters.dateFrom,
-    characteristics: filters.characteristics,
-    viewMode,
-  });
+  const { data, isLoading } = useGetProductsComparison({ name, category });
 
   return isLoading ? (
     <div className="flex justify-center items-center h-64">

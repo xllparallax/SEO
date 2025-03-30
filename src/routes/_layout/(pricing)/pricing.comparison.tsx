@@ -1,231 +1,55 @@
-import { InputSearch } from "../../../components/ui/input-search";
 import { ShoppingBag } from "lucide-react";
-import ComparisonTable from "../../../components/pricing/comparation-table";
-import { useNavigate, createFileRoute } from "@tanstack/react-router";
-import SavedReportsDrawer from "../../../pricing/comparison/components/saved-reports-drawers";
-import {
-  // ProductBase,
-  // ComparisonProduct,
-  ProductFilterOptions,
-} from "../../../components/pricing/types";
-import {
-  ViewListPrecing,
-  ViewListPricing,
-} from "../../../pricing/comparison/components/view-list";
-import { ExportCSVPricing } from "../../../pricing/comparison/components/export-csv";
-import { MyReportsPricing } from "../../../pricing/comparison/components/my-reports";
-import { BackToListPricing } from "../../../pricing/comparison/components/back-to-list";
-// import { useGetComparisonProducts } from "../../../pricing/comparison/hooks/use-get-comparison-p";
-import { ViewComparisonPricing } from "../../../pricing/comparison/components/view-comparison";
-import { useGetProductsComparison } from "../../../pricing/comparison/hooks/use-get-products";
+import { ComparisonTable } from "../../../pricing/comparison/components/comparision-table";
+import { useMemo, useState } from "react";
+import { ProductFilterOptions } from "../../../components/pricing/types";
 import { useGetComparisonProducts } from "../../../pricing/comparison/hooks/use-get-comparison-p";
-import { useCallback, useMemo, useState } from "react";
+import { ProductIds, ProductSearch } from "../../../pricing/comparison/types";
+import { createFileRoute, useSearch } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_layout/(pricing)/pricing/comparison")({
-  component: RouteComponent,
-  validateSearch: (search: Record<string, unknown>) => {
+  component: PricinComparisionPage,
+  validateSearch: (search: Record<string, unknown>): ProductSearch => {
     return {
-      reportId:
-        typeof search.reportId === "string" ? search.reportId : undefined,
+      ids: search.ids as ProductIds,
     };
   },
 });
 
-function RouteComponent() {
-  const navigate = useNavigate();
-
-  const [filters, setFilters] = useState<ProductFilterOptions>({
-    query: "",
-    marketplace: [],
-    category: [],
-    seller: [],
-    minPrice: 0,
-    maxPrice: 0,
-    stock: false,
-    dateTo: "",
-    dateFrom: "",
-    characteristics: {},
+function PricinComparisionPage() {
+  const search = useSearch({
+    from: "/_layout/(pricing)/pricing/comparison",
   });
 
-  const [selectedProductIds, setSelectedProductIds] = useState<number[]>([]);
-  const [viewMode, setViewMode] = useState<"list" | "comparison">("list");
+  const ids =
+    typeof search.ids === "string"
+      ? (search.ids as string).split(",")
+      : (search.ids as string[]);
 
-  const { data: products, isLoading } = useGetProductsComparison({
-    query: filters.query,
-    marketplace: filters.marketplace,
-    category: filters.category,
-    seller: filters.seller,
-    minPrice: filters.minPrice,
-    maxPrice: filters.maxPrice,
-    stock: filters.stock,
-    dateTo: filters.dateTo,
-    dateFrom: filters.dateFrom,
-    characteristics: filters.characteristics,
-    viewMode,
-  });
+  const { data, isLoading } = useGetComparisonProducts(ids);
 
-  const handleOnChangeFilter = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const { name, value } = e.target;
-      setFilters((prev) => ({ ...prev, [name]: value }));
-    },
+  const availableMarketplaces = useMemo(
+    () => [
+      "Olímpica",
+      "Mercado Libre",
+      "Éxito",
+      "Falabella",
+      "Alkosto",
+      "Jumbo",
+    ],
     []
   );
 
-  const toggleProductSelection = useCallback((productId: number) => {
-    setSelectedProductIds((prev) =>
-      prev.includes(productId)
-        ? prev.filter((id) => id !== productId)
-        : [...prev, productId]
-    );
-  }, []);
+  const [filters, setFilters] = useState<ProductFilterOptions>({
+    marketplace: availableMarketplaces,
+  });
 
-  const handleStartComparison = useCallback(() => {
-    if (selectedProductIds.length === 0) return;
-    setViewMode("comparison");
-    setCurrentReportId(null);
-    setCurrentReportName("");
-    // Aquí podrías agregar alguna lógica adicional para obtener datos de comparación específicos.
-  }, [selectedProductIds]);
-
-  // const handleStartComparison = async () => {
-  //   if (selectedProductIds.length === 0) return;
-
-  //   setComparisonLoading(true);
-  //   try {
-  //     // const data = await fetchComparisonProducts(selectedProductIds);
-  //     // console.log("Datos de comparación recibidos:", data);
-  //     // setComparisonProducts(data);
-  //     setViewMode("comparison");
-  //     setCurrentReportId(null);
-  //     setCurrentReportName("");
-  //     // navigate("/productos");
-  //   } catch (error) {
-  //     console.error("Error fetching comparison data:", error);
-  //   } finally {
-  //     setComparisonLoading(false);
-  //   }
-  // };
-
-  // const [marketplaces, setMarketplaces] = useState<string[]>([
-  //   "Olímpica",
-  //   "Mercado Libre",
-  //   "Éxito",
-  //   "Falabella",
-  //   "Alkosto",
-  //   "Jumbo",
-  // ]);
-  // const [comparisonLoading, setComparisonLoading] = useState(false);
-  const [isReportsDrawerOpen, setIsReportsDrawerOpen] = useState(false);
-  const [currentReportId, setCurrentReportId] = useState<string | null>(null);
-  const [currentReportName, setCurrentReportName] = useState<string>("");
-
-  // useEffect(() => {
-  //   const { reportId } = search;
-  //   if (reportId) {
-  //     loadReportById(reportId);
-  //   }
-  // }, [search]);
-
-  // const loadReportById = async (reportId: string) => {
-  //   setIsLoading(true);
-  //   try {
-  //     const report = await fetchReportWithProducts(reportId);
-  //     if (report && report.products) {
-  //       setComparisonProducts(report.products);
-  //       setViewMode("comparison");
-  //       setCurrentReportId(report.id);
-  //       setCurrentReportName(report.nombre);
-  //     }
-  //   } catch (error) {
-  //     console.error("Error loading report:", error);
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   const loadProducts = async () => {
-  //     if (viewMode === "comparison" && currentReportId) return;
-
-  //     setIsLoading(true);
-  //     // const data = await fetchUniqueProducts(filters);
-  //     // setProducts(data);
-  //     // setIsLoading(false);
-  //   };
-
-  //   loadProducts();
-  // }, [filters, viewMode, currentReportId]);
-
-  const handleFilterChange = (newFilters: ProductFilterOptions) => {
-    setFilters(newFilters);
-    setViewMode("list");
-    setSelectedProductIds([]);
-    setCurrentReportId(null);
-    setCurrentReportName("");
-    // navigate("/productos");
-  };
-
-  const handleSaveReport = async (name: string) => {
-    try {
-      console.log("ProductComparison - Guardando informe:", name);
-      console.log("currentReportId:", currentReportId);
-      console.log("selectedProductIds:", selectedProductIds);
-
-      if (currentReportId) {
-        console.log("Actualizando nombre del informe:", currentReportId, name);
-        // const success = await updateReportName(currentReportId, name);
-        // if (success) {
-        //   console.log("Nombre actualizado con éxito");
-        //   setCurrentReportName(name);
-        // } else {
-        //   console.error("Error al actualizar el nombre del informe");
-        // }
-      } else {
-        // Crear un nuevo informe
-        // En vista de comparación, usar los IDs de productos en el estado selectedProductIds
-        const productIdsToSave =
-          viewMode === "comparison"
-            ? comparisonProducts.map((p) => p.id)
-            : selectedProductIds;
-
-        console.log("Creando nuevo informe con productos:", productIdsToSave);
-
-        // const reportId = await createComparisonReport(name, productIdsToSave);
-
-        // if (reportId) {
-        //   console.log("Informe creado con ID:", reportId);
-        //   setCurrentReportId(reportId);
-        //   setCurrentReportName(name);
-        // navigate(`/productos?reportId=${reportId}`);
-        navigate({});
-        // } else {
-        //   console.error("Error al crear el informe, no se recibió ID");
-        // }
-      }
-    } catch (error) {
-      console.error("Error guardando informe:", error);
-    }
-  };
-
-  const handleDeleteReport = async () => {
-    if (!currentReportId) return;
-
-    if (window.confirm("¿Estás seguro de eliminar este informe?")) {
-      // const success = await deleteReport(currentReportId);
-      // if (success) {
-      //   setViewMode("list");
-      //   setCurrentReportId(null);
-      //   setCurrentReportName("");
-      //   navigate("/productos");
-      // }
-    }
-  };
-
-  const handleSelectReport = (reportId: string) => {
-    // navigate(`/productos?reportId=${reportId}`);
-    setIsReportsDrawerOpen(false);
-  };
+  const sortedSelectedMarketplaces = useMemo(
+    () =>
+      availableMarketplaces.filter((mp) =>
+        filters.marketplace ? filters.marketplace.includes(mp) : false
+      ),
+    [availableMarketplaces, filters.marketplace]
+  );
 
   return (
     <div className="flex flex-col w-full">
@@ -238,62 +62,56 @@ function RouteComponent() {
         </span>
         <ShoppingBag className="absolute -right-7 text-indigo-500" size={170} />
       </div>
-      <div className="w-full flex flex-col gap-5 p-4">
-        <div className="w-full flex justify-end items-center">
-          <div className="w-full flex items-center justify-between space-x-3">
-            {viewMode === "list" && (
-              <InputSearch
-                searchQuery={filters.query}
-                name="query"
-                onChange={handleOnChangeFilter}
-                placeholder="Buscar productos..."
-              />
-            )}
 
-            <div className="flex items-center gap-4">
-              <MyReportsPricing onClick={() => setIsReportsDrawerOpen(true)} />
-
-              {viewMode === "list" && <ExportCSVPricing products={products} />}
-              {viewMode === "comparison" && (
-                <BackToListPricing
-                  onClick={() => {
-                    setViewMode("list");
-                    setCurrentReportId(null);
-                    setCurrentReportName("");
+      <div className="p-4">
+        <div className="bg-white rounded-lg p-4 mb-6">
+          <h3 className="text-xs mb-6 text-gray-600 font-semibold">
+            Marketplaces a comparar
+          </h3>
+          <div className="flex flex-wrap items-center gap-4">
+            {availableMarketplaces.map((mp) => (
+              <label
+                key={mp}
+                className="inline-flex items-center space-x-2 cursor-pointer p-2 rounded-md hover:bg-gray-100 transition-colors duration-200"
+              >
+                <input
+                  type="checkbox"
+                  className="form-checkbox h-4 w-4 text-indigo-600 transition-colors duration-200"
+                  checked={
+                    mp === "Olímpica" ||
+                    (filters.marketplace
+                      ? filters.marketplace.includes(mp)
+                      : false)
+                  }
+                  disabled={mp === "Olímpica"}
+                  onChange={(e) => {
+                    if (mp === "Olímpica") return;
+                    if (e.target.checked) {
+                      setFilters((prev) => ({
+                        ...prev,
+                        marketplace: [...(prev.marketplace || []), mp],
+                      }));
+                    } else {
+                      setFilters((prev) => ({
+                        ...prev,
+                        marketplace: (prev.marketplace || []).filter(
+                          (m) => m !== mp
+                        ),
+                      }));
+                    }
                   }}
                 />
-              )}
-            </div>
+                <span className="text-xs text-gray-600">{mp}</span>
+              </label>
+            ))}
           </div>
         </div>
-
-        {/* <FilterPanel
-          onFilterChange={handleFilterChange}
-          initialFilters={filters}
-        /> */}
-
-        {viewMode === "list" ? (
-          <ViewListPricing
-            viewMode={viewMode}
-            filters={filters}
-            selectedProductIds={selectedProductIds}
-            setSelectedProductIds={setSelectedProductIds}
-            handleStartComparison={handleStartComparison}
-          />
-        ) : (
-          <ViewComparisonPricing
-            viewMode={viewMode}
-            filters={filters}
-            setFilters={setFilters}
-            selectedProductIds={selectedProductIds}
+        {!isLoading && (
+          <ComparisonTable
+            products={data}
+            selectedMarketplaces={sortedSelectedMarketplaces}
           />
         )}
-
-        <SavedReportsDrawer
-          isOpen={isReportsDrawerOpen}
-          onClose={() => setIsReportsDrawerOpen(false)}
-          onSelectReport={handleSelectReport}
-        />
       </div>
     </div>
   );

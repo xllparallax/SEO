@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
+import { createFileRoute, useSearch } from "@tanstack/react-router";
 import { ComparisonTable } from "../../../pricing/comparison/components/comparision-table";
 import { Button } from "../../../components/ui/button";
-import { ChevronLeft, FileClock, Save } from "lucide-react";
+import { FileClock, Save } from "lucide-react";
 
 type ProductIds = string;
 

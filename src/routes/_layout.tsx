@@ -150,13 +150,14 @@ function PricingSidebar({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
         </div>
 
         <nav className="flex flex-col gap-2">
-          <button
-            className={`flex items-center text-blue-600 px-3 py-2 bg-blue-50 rounded-lg font-medium text-sm ${sidebarCollapsed ? "justify-center" : ""}`}
-            title="Dashboard"
+          <Button
+            as="link"
+            to="/pricing"
+            icon={<LayoutGrid className="w-4 h-4" />}
+            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""}`}
           >
-            <LayoutGrid className="w-4 h-4" />
             {!sidebarCollapsed && <span className="ml-2">Dashboard</span>}
-          </button>
+          </Button>
 
           <Button
             as="link"
@@ -166,14 +167,6 @@ function PricingSidebar({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
           >
             {!sidebarCollapsed && <span className="ml-2">Comparación</span>}
           </Button>
-
-          <button
-            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm ${sidebarCollapsed ? "justify-center" : ""}`}
-            title="Configuración"
-          >
-            <Settings className="w-4 h-4" />
-            {!sidebarCollapsed && <span className="ml-2">Configuración</span>}
-          </button>
         </nav>
       </div>
     </div>

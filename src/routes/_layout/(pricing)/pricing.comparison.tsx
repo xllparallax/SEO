@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { ShoppingBag } from "lucide-react";
 import { ComparisonTable } from "../../../pricing/comparison/components/comparision-table";
 import { useMemo, useState } from "react";
 import { ProductFilterOptions } from "../../../components/pricing/types";

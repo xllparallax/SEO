@@ -81,8 +81,6 @@ function PricinComparisionPage() {
     });
   }, [data]);
 
-  console.log(processedProducts);
-
   return (
     <div className="flex flex-col w-full">
       <div className="relative overflow-hidden h-44 bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">

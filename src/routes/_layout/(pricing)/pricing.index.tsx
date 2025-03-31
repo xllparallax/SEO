@@ -11,6 +11,8 @@ import { QueryFilterPricing } from "../../../pricing/pricing/components/query-fi
 import { Filter, ShoppingBag } from "lucide-react";
 import { useCallback, useState } from "react";
 import { QuantityProductsPricing } from "../../../pricing/pricing/components/quantity-products";
+import { MyReportsPricing } from "../../../pricing/comparison/components/my-reports";
+import SavedReportsDrawer from "../../../pricing/comparison/components/saved-reports-drawers";
 
 type PricingFilterProps = {
   name: string;
@@ -43,6 +45,8 @@ function RouteComponent() {
   const [quantityProducts, setQuantityProducts] = useState<string>("5");
   const [showFilters, setShowFilters] = useState<boolean>(false);
 
+  const [isReportsDrawerOpen, setIsReportsDrawerOpen] = useState(false);
+
   const handleShowFilters = () => setShowFilters((prev) => !prev);
 
   const handleStartComparison = useCallback(() => {
@@ -53,6 +57,11 @@ function RouteComponent() {
       search: { ids: selectedProductIds.join(",") },
     });
   }, [selectedProductIds, navigate]);
+
+  const handleSelectReport = (reportId: string) => {
+    // navigate(`/productos?reportId=${reportId}`);
+    setIsReportsDrawerOpen(false);
+  };
 
   return (
     <div className="flex flex-col w-full">
@@ -71,8 +80,11 @@ function RouteComponent() {
             <QueryFilterPricing name={filters.name} />
 
             <div className="flex gap-4 items-center">
+              <MyReportsPricing onClick={() => setIsReportsDrawerOpen(true)} />
               {selectedProductIds.length > 0 && (
-                <ExportCSVPricing selectedProductIds={selectedProductIds} />
+                <>
+                  <ExportCSVPricing selectedProductIds={selectedProductIds} />
+                </>
               )}
               <QuantityProductsPricing
                 quantity={quantityProducts}
@@ -116,6 +128,11 @@ function RouteComponent() {
             selectedProductIds={selectedProductIds}
             setSelectedProductIds={setSelectedProductIds}
             handleStartComparison={handleStartComparison}
+          />
+          <SavedReportsDrawer
+            isOpen={isReportsDrawerOpen}
+            onClose={() => setIsReportsDrawerOpen(false)}
+            onSelectReport={handleSelectReport}
           />
         </div>
       </div>

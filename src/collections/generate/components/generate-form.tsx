@@ -36,7 +36,7 @@ export function GenerateCollectionForm({
   handleRemoveMetaKeyword,
 }: CollectionFormProps): JSX.Element {
   const { data: categories, isLoading: isLoadingCategories } =
-    useGetCategories<Category[]>();
+    useGetCategories<any[]>();
 
   const [selectedCategory1, setSelectedCategory1] = useState<string>("");
   const [selectedCategory2, setSelectedCategory2] = useState<string>("");
@@ -177,7 +177,7 @@ export function GenerateCollectionForm({
           <Textarea
             value={collection.referenceText}
             name="referenceText"
-            onChange={handleOnChange}
+            // onChange={handleOnChange}
             className="border-none bg-gray-100 text-xs"
             placeholder="Texto de referencia para una generación más precisa..."
           />

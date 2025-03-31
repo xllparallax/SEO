@@ -321,7 +321,7 @@ function HomeSidebar({
 }
 
 function DynamicSidebar() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true); // Lo dejamos abierto por defecto
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const pathname = useLocation().pathname;
 
@@ -333,10 +333,14 @@ function DynamicSidebar() {
 
   return (
     <aside
-      className={`fixed inset-0 z-20 h-[calc(100vh-57px)] transform lg:transform-none lg:opacity-100 lg:relative lg:flex transition-all duration-300 ease-in-out ${sidebarOpen ? "translate-x-0 opacity-100" : "-translate-x-full opacity-0 lg:translate-x-0 lg:opacity-100"}`}
+      className={`fixed inset-y-0 left-0 z-20 h-full transition-all duration-300 ease-in-out ${
+        sidebarOpen ? "translate-x-0" : "-translate-x-full"
+      }`}
     >
       <div
-        className={`relative bg-white h-full overflow-y-auto border-r border-gray-100 flex flex-col transition-all duration-300 ${sidebarCollapsed ? "w-16" : "w-64 max-w-xs"}`}
+        className={`bg-white h-full overflow-y-auto border-r border-gray-100 flex flex-col transition-all duration-300 ${
+          sidebarCollapsed ? "w-16" : "w-64"
+        }`}
       >
         {isHome && (
           <HomeSidebar

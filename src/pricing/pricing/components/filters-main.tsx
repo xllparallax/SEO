@@ -1,58 +1,26 @@
-import { useRouter } from "@tanstack/react-router";
-import { Select, Option } from "../../../components/ui/select";
-import { useState, useEffect } from "react";
-import { Label } from "../../../components/ui/input";
+import { CategoryFilterPricing } from "./category-filter";
+import { MinPriceFilterPricing } from "./min-price-filter";
+import { MaxPriceFilterPricing } from "./max-price-filter";
+import { MarketplaceFilterPricing } from "./marketplace-filter";
 
-export function FiltersMainPricing({ category }: { category: string }) {
-  const router = useRouter();
-  const [selectedCategory, setSelectedCategory] = useState(category);
-
-  const options: Option[] = [
-    { value: "", label: "Todos" },
-    { value: "1", label: "Mercado Libre" },
-    { value: "2", label: "Olimpica" },
-  ];
-
-  const handleChange = (value: string) => {
-    setSelectedCategory(value);
-  };
-
-  useEffect(() => {
-    const handler = setTimeout(() => {
-      router.navigate({
-        search: (prev) => {
-          const newSearch = { ...prev };
-          if (selectedCategory) {
-            newSearch.category = selectedCategory;
-          } else {
-            delete newSearch.category;
-          }
-          return newSearch;
-        },
-      });
-    }, 500);
-
-    return () => clearTimeout(handler);
-  }, [selectedCategory, router]);
-
-  useEffect(() => {
-    if (category !== selectedCategory) {
-      setSelectedCategory(category);
-    }
-  }, [category]);
-
+export function FiltersMainPricing({
+  category,
+  marketplace,
+  minPrice,
+  maxPrice,
+}: {
+  category: string;
+  marketplace: string;
+  minPrice: string;
+  maxPrice: string;
+}) {
   return (
-    <div className="flex flex-col gap-5 w-auto">
-      <h2></h2>
-      <div className="flex flex-col gap-1 w-auto items-start justify-start p-2">
-        <Label>Categorías</Label>
-        <Select
-          options={options}
-          value={selectedCategory}
-          onChange={handleChange}
-          placeholder="Seleccione una opción"
-          className="w-36"
-        />
+    <div className="w-full p-4 bg-white rounded-lg">
+      <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 ">
+        <CategoryFilterPricing category={category} />
+        <MarketplaceFilterPricing marketplace={marketplace} />
+        <MinPriceFilterPricing minPrice={minPrice} />
+        <MaxPriceFilterPricing maxPrice={maxPrice} />
       </div>
     </div>
   );

@@ -18,23 +18,23 @@ const user = {
 
 export function Navbar() {
   const [currentOrganization, setCurrentOrganization] = useState(null);
-  const [credits, setCredits] = useState(120);
+  // const [credits, setCredits] = useState(120);
 
   const handleLogout = () => {
     console.log("Logging out...");
   };
 
-  const handleRecharge = (amount = 0) => {
-    if (amount > 0) {
-      setCredits((prev) => prev + amount);
-      // setShowModal(false);
-    } else {
-      // setShowModal(true);
-    }
-  };
+  // const handleRecharge = (amount = 0) => {
+  //   if (amount > 0) {
+  //     setCredits((prev) => prev + amount);
+  //     // setShowModal(false);
+  //   } else {
+  //     // setShowModal(true);
+  //   }
+  // };
 
   return (
-    <header className="w-full bg-white px-4 z-10 border-b border-gray-200">
+    <header className="w-full fixed top-0 bg-white px-4 z-50 shadow-md border-gray-200">
       <nav className="mx-auto flex items-center justify-between relative">
         <>
           <div className="flex items-center gap-5 min-w-0 flex-1">
@@ -67,9 +67,9 @@ export function Navbar() {
 
           <div className="flex items-center gap-5 min-w-0 flex-1 justify-end">
             <div className="flex items-center bg-gray-50 rounded-full px-3 py-1.5 border border-gray-100">
-              <span className="text-amber-600 mr-1.5">🪙</span>
-              <span className="text-gray-700 text-sm font-medium">120</span>
-              <span className="text-blue-500 text-sm font-medium ml-2 hover:underline cursor-pointer">
+              <span className="text-amber-600 mr-1.5 text-xs">🪙</span>
+              <span className="text-gray-700 text-xs font-medium">120</span>
+              <span className="text-blue-500 text-xs font-medium ml-2 hover:underline cursor-pointer">
                 + Recargar
               </span>
             </div>

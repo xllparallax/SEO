@@ -1,12 +1,27 @@
 import { useState } from "react";
-import { ChevronDown, ChevronUp, Search } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Search,
+} from "lucide-react";
 import { Column } from "./types";
+import { useRouter } from "@tanstack/react-router";
+
+interface PaginationMeta {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
 
 interface DataTableProps {
   columns: Column[];
   data: any[];
   title?: string;
   searchable?: boolean;
+  meta?: PaginationMeta;
 }
 
 const DataTable = ({
@@ -14,7 +29,9 @@ const DataTable = ({
   data,
   title,
   searchable = true,
+  meta,
 }: DataTableProps) => {
+  const router = useRouter();
   const [searchTerm, setSearchTerm] = useState("");
   const [sortColumn, setSortColumn] = useState("");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
@@ -54,6 +71,13 @@ const DataTable = ({
         value.toString().toLowerCase().includes(searchTerm.toLowerCase())
     );
   });
+
+  const handlePageChange = (newPage: number) => {
+    const pageStr = newPage.toString().replace(/"/g, "");
+    router.navigate({
+      search: (prev) => ({ ...prev, page: pageStr }),
+    });
+  };
 
   return (
     <div className="bg-white rounded-lg shadow-sm overflow-hidden">
@@ -136,6 +160,29 @@ const DataTable = ({
           </tbody>
         </table>
       </div>
+      {meta && (
+        <div className="w-full flex items-center justify-center">
+          <div className="w-1/2 flex items-center justify-between p-4">
+            <button
+              onClick={() => handlePageChange(meta.page - 1)}
+              disabled={meta.page <= 1}
+              className="p-2 bg-gray-200 rounded-full disabled:opacity-50"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <span className="text-xs text-gray-700">
+              Página {meta.page} de <strong>{meta.totalPages}</strong>
+            </span>
+            <button
+              onClick={() => handlePageChange(meta.page + 1)}
+              disabled={meta.page >= meta.totalPages}
+              className="p-2 bg-gray-200 rounded-full disabled:opacity-50"
+            >
+              <ChevronRight size={16} />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -55,7 +55,7 @@ export function ComparisonDataTablePricing({
       ),
     },
     {
-      header: "Precio más bajo",
+      header: "Precio",
       accessor: "variantes",
       cell: (value: number, row: any) => {
         return (
@@ -112,7 +112,7 @@ export function ComparisonDataTablePricing({
           <div>
             {attributes.map((attr: any, idx: number) => (
               <div key={idx}>
-                <span className="font-medium text-xs">{attr.name}:</span>{" "}
+                <span className="font-medium text-xs">{attr.name}:</span>
                 {attr.value}
               </div>
             ))}
@@ -138,5 +138,12 @@ export function ComparisonDataTablePricing({
     },
   ];
 
-  return <DataTable columns={productColumns} data={data} searchable={false} />;
+  return (
+    <DataTable
+      columns={productColumns}
+      data={data.data}
+      searchable={false}
+      meta={data.meta}
+    />
+  );
 }

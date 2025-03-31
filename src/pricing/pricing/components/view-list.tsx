@@ -6,6 +6,10 @@ import { CompareSelectedProductsPricing } from "./compare-selected-products";
 interface Props {
   name: string;
   category: string;
+  page: string;
+  minPrice: string;
+  maxPrice: string;
+  quantity: string;
   selectedProductIds: number[];
   setSelectedProductIds: React.Dispatch<React.SetStateAction<number[]>>;
   handleStartComparison: () => void;
@@ -14,11 +18,22 @@ interface Props {
 export function ViewListPricing({
   name,
   category,
+  page,
+  minPrice,
+  maxPrice,
+  quantity,
   selectedProductIds,
   setSelectedProductIds,
   handleStartComparison,
 }: Props) {
-  const { data, isLoading } = useGetProductsComparison({ name, category });
+  const { data, isLoading } = useGetProductsComparison({
+    name,
+    category,
+    limit: quantity,
+    page,
+    minPrice,
+    maxPrice,
+  });
 
   return isLoading ? (
     <div className="flex justify-center items-center h-64">

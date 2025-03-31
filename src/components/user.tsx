@@ -44,15 +44,15 @@ export function NewUnifiedMenu({
     <div className="relative" ref={menuRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="group flex items-center gap-3 px-4 py-2 bg-white rounded-2xlborder-gray-200 hover:border-gray-300 transition-all duration-200 cursor-pointer"
+        className="group flex items-center gap-3 p-4 bg-white rounded-2xl border-gray-200 hover:border-gray-300 transition-all duration-200 cursor-pointer"
       >
         {/* Organization Section */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 group-hover:from-blue-100 group-hover:to-indigo-100 transition-colors">
+          <div className="flex items-center justify-center w-6 h-6 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 group-hover:from-blue-100 group-hover:to-indigo-100 transition-colors">
             <img
               src="https://storage.googleapis.com/banners_collections/olimpica.lgoo.png"
               alt=""
-              className="rounded-xl"
+              className="rounded-full"
             />
             {/* {currentOrganization ? (
               <span className="text-base font-semibold text-indigo-700">
@@ -62,7 +62,7 @@ export function NewUnifiedMenu({
               <Building className="w-5 h-5 text-indigo-600" />
             )} */}
           </div>
-          <span className="text-sm font-medium text-gray-700">
+          <span className="text-xs font-medium text-gray-700">
             {currentOrganization?.name || "Seleccionar"}
           </span>
         </div>
@@ -72,12 +72,12 @@ export function NewUnifiedMenu({
 
         {/* User Section */}
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-gray-200">
+          <div className="w-6 h-6 overflow-hidden">
             {user.image ? (
               <img
                 src={user.image}
                 alt={user.name}
-                className="w-full h-full object-cover"
+                className="rounded-full object-cover"
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
@@ -88,7 +88,7 @@ export function NewUnifiedMenu({
             )}
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-gray-700">
+            <span className="text-xs font-medium text-gray-700">
               {user.name}
             </span>
             <ChevronDown
@@ -116,14 +116,14 @@ export function NewUnifiedMenu({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Buscar organización..."
-                className="w-full px-3 py-2 text-sm bg-gray-50 rounded-lg border-0 focus:ring-2 focus:ring-indigo-500 placeholder-gray-400"
+                className="w-full px-3 py-2 text-xs bg-gray-50 rounded-lg border-0 focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-400"
               />
             </div>
 
             {/* Organizations List */}
             <div className="max-h-64 overflow-y-auto">
               {filteredOrganizations.length === 0 ? (
-                <div className="px-4 py-3 text-sm text-gray-500">
+                <div className="px-4 py-3 text-xs text-gray-500">
                   No se encontraron organizaciones
                 </div>
               ) : (
@@ -143,42 +143,41 @@ export function NewUnifiedMenu({
                       }`}
                     >
                       <div
-                        className={`flex items-center justify-center w-8 h-8 rounded-lg ${
+                        className={`flex items-center justify-center w-6 h-6 rounded-lg ${
                           currentOrganization?.id === org.id
                             ? "bg-indigo-100"
                             : "bg-gray-100"
                         }`}
                       >
-                        <span className="text-sm font-medium">
+                        <span className="text-xs font-medium">
                           {org.name.charAt(0).toUpperCase()}
                         </span>
                       </div>
-                      <span className="font-medium">{org.name}</span>
+                      <span className="text-xs font-medium">{org.name}</span>
                     </button>
                   ))}
                 </div>
               )}
             </div>
 
-            {/* User Menu Options */}
-            <div className="border-t border-gray-100 p-2">
+            <div className="border-t border-gray-100 p-2 text-xs">
               <a
                 href="#"
-                className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+                className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
               >
-                <User size={16} /> Perfil
+                <User size={14} /> Perfil
               </a>
               <a
                 href="#"
-                className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+                className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
               >
-                <Settings size={16} /> Configuración
+                <Settings size={14} /> Configuración
               </a>
               <button
                 onClick={onLogout}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors"
+                className="w-full flex items-center gap-3 p-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors"
               >
-                <LogOut size={16} /> Cerrar sesión
+                <LogOut size={14} /> Cerrar sesión
               </button>
             </div>
           </motion.div>

@@ -26,6 +26,7 @@ export const Route = createFileRoute("/_layout")({
     try {
       await queryClient.fetchQuery(userQueryOptions);
     } catch (error) {
+      console.log({ error });
       throw redirect({ to: "/login" });
     }
   },

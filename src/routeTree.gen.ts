@@ -47,6 +47,7 @@ import { Route as RestaurantsmessagesRestaurantsMessagesImport } from './routes/
 import { Route as RestaurantsdashboardRestaurantsDashboardImport } from './routes/_restaurants/(dashboard)/restaurants.dashboard'
 import { Route as RestaurantsanalyticsRestaurantsAnalyticsImport } from './routes/_restaurants/(analytics)/restaurants.analytics'
 import { Route as LayoutpricingPricingSellersImport } from './routes/_layout/(pricing)/pricing.sellers'
+import { Route as LayoutpricingPricingProductMappingImport } from './routes/_layout/(pricing)/pricing.product-mapping'
 import { Route as LayoutpricingPricingPriceHistoryImport } from './routes/_layout/(pricing)/pricing.price-history'
 import { Route as LayoutpricingPricingHistoryImport } from './routes/_layout/(pricing)/pricing.history'
 import { Route as LayoutpricingPricingDashboardImport } from './routes/_layout/(pricing)/pricing.dashboard'
@@ -288,6 +289,13 @@ const LayoutpricingPricingSellersRoute =
   LayoutpricingPricingSellersImport.update({
     id: '/(pricing)/pricing/sellers',
     path: '/pricing/sellers',
+    getParentRoute: () => LayoutRoute,
+  } as any)
+
+const LayoutpricingPricingProductMappingRoute =
+  LayoutpricingPricingProductMappingImport.update({
+    id: '/(pricing)/pricing/product-mapping',
+    path: '/pricing/product-mapping',
     getParentRoute: () => LayoutRoute,
   } as any)
 
@@ -696,6 +704,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutpricingPricingPriceHistoryImport
       parentRoute: typeof LayoutImport
     }
+    '/_layout/(pricing)/pricing/product-mapping': {
+      id: '/_layout/(pricing)/pricing/product-mapping'
+      path: '/pricing/product-mapping'
+      fullPath: '/pricing/product-mapping'
+      preLoaderRoute: typeof LayoutpricingPricingProductMappingImport
+      parentRoute: typeof LayoutImport
+    }
     '/_layout/(pricing)/pricing/sellers': {
       id: '/_layout/(pricing)/pricing/sellers'
       path: '/pricing/sellers'
@@ -939,6 +954,7 @@ interface LayoutRouteChildren {
   LayoutpricingPricingDashboardRoute: typeof LayoutpricingPricingDashboardRoute
   LayoutpricingPricingHistoryRoute: typeof LayoutpricingPricingHistoryRoute
   LayoutpricingPricingPriceHistoryRoute: typeof LayoutpricingPricingPriceHistoryRoute
+  LayoutpricingPricingProductMappingRoute: typeof LayoutpricingPricingProductMappingRoute
   LayoutpricingPricingSellersRoute: typeof LayoutpricingPricingSellersRoute
   LayoutcollectionsCollectionsIndexRoute: typeof LayoutcollectionsCollectionsIndexRoute
   LayoutpricingPricingIndexRoute: typeof LayoutpricingPricingIndexRoute
@@ -955,6 +971,8 @@ const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutpricingPricingDashboardRoute: LayoutpricingPricingDashboardRoute,
   LayoutpricingPricingHistoryRoute: LayoutpricingPricingHistoryRoute,
   LayoutpricingPricingPriceHistoryRoute: LayoutpricingPricingPriceHistoryRoute,
+  LayoutpricingPricingProductMappingRoute:
+    LayoutpricingPricingProductMappingRoute,
   LayoutpricingPricingSellersRoute: LayoutpricingPricingSellersRoute,
   LayoutcollectionsCollectionsIndexRoute:
     LayoutcollectionsCollectionsIndexRoute,
@@ -1121,6 +1139,7 @@ export interface FileRoutesByFullPath {
   '/pricing/dashboard': typeof LayoutpricingPricingDashboardRoute
   '/pricing/history': typeof LayoutpricingPricingHistoryRoute
   '/pricing/price-history': typeof LayoutpricingPricingPriceHistoryRoute
+  '/pricing/product-mapping': typeof LayoutpricingPricingProductMappingRoute
   '/pricing/sellers': typeof LayoutpricingPricingSellersRoute
   '/restaurants/analytics': typeof RestaurantsanalyticsRestaurantsAnalyticsRoute
   '/restaurants/dashboard': typeof RestaurantsdashboardRestaurantsDashboardRoute
@@ -1175,6 +1194,7 @@ export interface FileRoutesByTo {
   '/pricing/dashboard': typeof LayoutpricingPricingDashboardRoute
   '/pricing/history': typeof LayoutpricingPricingHistoryRoute
   '/pricing/price-history': typeof LayoutpricingPricingPriceHistoryRoute
+  '/pricing/product-mapping': typeof LayoutpricingPricingProductMappingRoute
   '/pricing/sellers': typeof LayoutpricingPricingSellersRoute
   '/restaurants/analytics': typeof RestaurantsanalyticsRestaurantsAnalyticsRoute
   '/restaurants/dashboard': typeof RestaurantsdashboardRestaurantsDashboardRoute
@@ -1239,6 +1259,7 @@ export interface FileRoutesById {
   '/_layout/(pricing)/pricing/dashboard': typeof LayoutpricingPricingDashboardRoute
   '/_layout/(pricing)/pricing/history': typeof LayoutpricingPricingHistoryRoute
   '/_layout/(pricing)/pricing/price-history': typeof LayoutpricingPricingPriceHistoryRoute
+  '/_layout/(pricing)/pricing/product-mapping': typeof LayoutpricingPricingProductMappingRoute
   '/_layout/(pricing)/pricing/sellers': typeof LayoutpricingPricingSellersRoute
   '/_restaurants/(analytics)/restaurants/analytics': typeof RestaurantsanalyticsRestaurantsAnalyticsRoute
   '/_restaurants/(dashboard)/restaurants/dashboard': typeof RestaurantsdashboardRestaurantsDashboardRoute
@@ -1295,6 +1316,7 @@ export interface FileRouteTypes {
     | '/pricing/dashboard'
     | '/pricing/history'
     | '/pricing/price-history'
+    | '/pricing/product-mapping'
     | '/pricing/sellers'
     | '/restaurants/analytics'
     | '/restaurants/dashboard'
@@ -1348,6 +1370,7 @@ export interface FileRouteTypes {
     | '/pricing/dashboard'
     | '/pricing/history'
     | '/pricing/price-history'
+    | '/pricing/product-mapping'
     | '/pricing/sellers'
     | '/restaurants/analytics'
     | '/restaurants/dashboard'
@@ -1410,6 +1433,7 @@ export interface FileRouteTypes {
     | '/_layout/(pricing)/pricing/dashboard'
     | '/_layout/(pricing)/pricing/history'
     | '/_layout/(pricing)/pricing/price-history'
+    | '/_layout/(pricing)/pricing/product-mapping'
     | '/_layout/(pricing)/pricing/sellers'
     | '/_restaurants/(analytics)/restaurants/analytics'
     | '/_restaurants/(dashboard)/restaurants/dashboard'
@@ -1524,6 +1548,7 @@ export const routeTree = rootRoute
         "/_layout/(pricing)/pricing/dashboard",
         "/_layout/(pricing)/pricing/history",
         "/_layout/(pricing)/pricing/price-history",
+        "/_layout/(pricing)/pricing/product-mapping",
         "/_layout/(pricing)/pricing/sellers",
         "/_layout/(collections)/collections/",
         "/_layout/(pricing)/pricing/"
@@ -1678,6 +1703,10 @@ export const routeTree = rootRoute
     },
     "/_layout/(pricing)/pricing/price-history": {
       "filePath": "_layout/(pricing)/pricing.price-history.tsx",
+      "parent": "/_layout"
+    },
+    "/_layout/(pricing)/pricing/product-mapping": {
+      "filePath": "_layout/(pricing)/pricing.product-mapping.tsx",
       "parent": "/_layout"
     },
     "/_layout/(pricing)/pricing/sellers": {

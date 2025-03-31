@@ -79,7 +79,6 @@ export function ComparisonTable({
         </thead>
         <tbody className="divide-y divide-gray-200">
           {products.map((product, productIndex) => {
-            // Para cada producto, construimos un objeto que asocia a cada marketplace su background
             const columnStyles: Record<string, string> = {};
             selectedMarketplaces.forEach((mp) => {
               const variant = product.offers.find(
@@ -213,7 +212,7 @@ export function ComparisonTable({
                     URL
                   </td>
                   {selectedMarketplaces.map((mp, index) => {
-                    const variant = product.offers.find(
+                    const variant: any = product.offers.find(
                       (offer) =>
                         offer.marketplace.toLowerCase() === mp.toLowerCase()
                     );
@@ -224,9 +223,9 @@ export function ComparisonTable({
                           mp === "Olímpica" ? "bg-indigo-50" : ""
                         } ${columnStyles[mp]}`}
                       >
-                        {variant?.product_url ? (
+                        {variant?.productUrl ? (
                           <a
-                            href={variant.product_url}
+                            href={variant.productUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-indigo-600 hover:text-indigo-800 text-xs"

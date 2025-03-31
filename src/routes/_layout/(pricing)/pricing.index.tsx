@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   useSearch,
   useNavigate,
@@ -11,7 +13,8 @@ import { QueryFilterPricing } from "../../../pricing/pricing/components/query-fi
 import { Filter } from "lucide-react";
 import { useCallback, useState } from "react";
 import { QuantityProductsPricing } from "../../../pricing/pricing/components/quantity-products";
-import { ProductIds } from "../../../pricing/comparison/types";
+import { MyReportsPricing } from "../../../pricing/comparison/components/my-reports";
+import SavedReportsDrawer from "../../../pricing/comparison/components/saved-reports-drawers";
 
 type PricingFilterProps = {
   name: string;
@@ -44,6 +47,8 @@ function RouteComponent() {
   const [quantityProducts, setQuantityProducts] = useState<string>("5");
   const [showFilters, setShowFilters] = useState<boolean>(false);
 
+  const [isReportsDrawerOpen, setIsReportsDrawerOpen] = useState(false);
+
   const handleShowFilters = () => setShowFilters((prev) => !prev);
 
   const handleStartComparison = useCallback(() => {
@@ -51,9 +56,15 @@ function RouteComponent() {
 
     navigate({
       to: "/pricing/comparison",
-      search: { ids: selectedProductIds.join(",") as unknown as ProductIds },
+      search: { ids: selectedProductIds.join(",") as unknown as any },
     });
   }, [selectedProductIds, navigate]);
+
+  const handleSelectReport = (reportId: string) => {
+    //@ts-ignore
+    navigate({ to: "/productos", search: { reportId } });
+    setIsReportsDrawerOpen(false);
+  };
 
   return (
     <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
@@ -77,8 +88,11 @@ function RouteComponent() {
             <QueryFilterPricing name={filters.name} />
 
             <div className="flex gap-4 items-center">
+              <MyReportsPricing onClick={() => setIsReportsDrawerOpen(true)} />
               {selectedProductIds.length > 0 && (
-                <ExportCSVPricing selectedProductIds={selectedProductIds} />
+                <>
+                  <ExportCSVPricing selectedProductIds={selectedProductIds} />
+                </>
               )}
               <QuantityProductsPricing
                 quantity={quantityProducts}
@@ -122,6 +136,11 @@ function RouteComponent() {
             selectedProductIds={selectedProductIds}
             setSelectedProductIds={setSelectedProductIds}
             handleStartComparison={handleStartComparison}
+          />
+          <SavedReportsDrawer
+            isOpen={isReportsDrawerOpen}
+            onClose={() => setIsReportsDrawerOpen(false)}
+            onSelectReport={handleSelectReport}
           />
         </div>
       </div>

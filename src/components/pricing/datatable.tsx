@@ -47,23 +47,22 @@ const DataTable = ({
     }
   };
 
-  const sortedData = [...data].sort((a, b) => {
-    if (!sortColumn) return 0;
-
-    const aValue = a[sortColumn];
-    const bValue = b[sortColumn];
-
-    if (typeof aValue === "number" && typeof bValue === "number") {
-      return sortDirection === "asc" ? aValue - bValue : bValue - aValue;
-    }
-
-    const aString = String(aValue).toLowerCase();
-    const bString = String(bValue).toLowerCase();
-
-    return sortDirection === "asc"
-      ? aString.localeCompare(bString)
-      : bString.localeCompare(aString);
-  });
+  // Si data no es un array, se usa [] como fallback.
+  const sortedData = Array.isArray(data)
+    ? [...data].sort((a, b) => {
+        if (!sortColumn) return 0;
+        const aValue = a[sortColumn];
+        const bValue = b[sortColumn];
+        if (typeof aValue === "number" && typeof bValue === "number") {
+          return sortDirection === "asc" ? aValue - bValue : bValue - aValue;
+        }
+        const aString = String(aValue).toLowerCase();
+        const bString = String(bValue).toLowerCase();
+        return sortDirection === "asc"
+          ? aString.localeCompare(bString)
+          : bString.localeCompare(aString);
+      })
+    : [];
 
   const filteredData = sortedData.filter((row) => {
     if (!searchTerm) return true;
@@ -107,7 +106,7 @@ const DataTable = ({
         <table className="w-full table-fixed divide-y divide-gray-200">
           <thead className="bg-gray-50">
             <tr>
-              {columns.map((column, index) => (
+              {columns?.map((column, index) => (
                 <th
                   key={index}
                   scope="col"

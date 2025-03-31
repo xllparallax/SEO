@@ -18,7 +18,7 @@ export function NewUnifiedMenu({
   currentOrganization,
   onLogout,
 }: NewUnifiedMenuProps) {
-  const { data } = authClient.useSession() as any;
+  const { data } = authClient.useSession();
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
@@ -52,7 +52,7 @@ export function NewUnifiedMenu({
             />
           </div>
           <span className="text-xs font-medium text-gray-700">
-            {data?.user?.organizations?.[0].name}
+            {/* {data?.user?.organizations?.[0].name} */}
           </span>
         </div>
 

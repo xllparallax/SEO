@@ -26,10 +26,7 @@ export const Route = createFileRoute("/_layout")({
     try {
       await queryClient.fetchQuery(userQueryOptions);
     } catch (error) {
-      //@ts-ignore
-      if (error?.response?.status === 401 || error?.status === 401) {
-        throw redirect({ to: "/login" });
-      }
+      throw redirect({ to: "/login" });
     }
   },
   component: RouteComponent,

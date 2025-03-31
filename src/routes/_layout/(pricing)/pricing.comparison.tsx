@@ -25,7 +25,7 @@ function PricinComparisionPage() {
       ? (search.ids as string).split(",")
       : (search.ids as string[]);
 
-  const { data, isLoading } = useGetComparisonProducts(ids);
+  const { data } = useGetComparisonProducts(ids);
 
   const availableMarketplaces = useMemo(
     () => [

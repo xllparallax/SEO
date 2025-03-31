@@ -29,12 +29,12 @@ function PricinComparisionPage() {
 
   const availableMarketplaces = useMemo(
     () => [
-      "Olímpica",
-      "Mercado Libre",
-      "Éxito",
-      "Falabella",
-      "Alkosto",
-      "Jumbo",
+      "olimpica",
+      "mercadolibre",
+      "exito",
+      "falabella",
+      "alkosto",
+      "jumbo",
     ],
     []
   );
@@ -50,6 +50,38 @@ function PricinComparisionPage() {
       ),
     [availableMarketplaces, filters.marketplace]
   );
+
+  const processedProducts = useMemo(() => {
+    if (!data) return [];
+    return data.map((product) => {
+      const offers = product.offers;
+      if (offers.length > 0) {
+        const prices = offers.map((o) => parseFloat(String(o.price)));
+        const minPrice = Math.min(...prices);
+        const maxPrice = Math.max(...prices);
+        let lowestAssigned = false;
+        let highestAssigned = false;
+        for (const offer of offers) {
+          const price = parseFloat(String(offer.price));
+          if (!lowestAssigned && price === minPrice) {
+            offer.isLowest = true;
+            lowestAssigned = true;
+          } else {
+            offer.isLowest = false;
+          }
+          if (!highestAssigned && price === maxPrice) {
+            offer.isHighest = true;
+            highestAssigned = true;
+          } else {
+            offer.isHighest = false;
+          }
+        }
+      }
+      return product;
+    });
+  }, [data]);
+
+  console.log(processedProducts);
 
   return (
     <div className="flex flex-col w-full">

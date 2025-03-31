@@ -109,6 +109,7 @@ function RouteComponent() {
             name={filters.name}
             category={filters.category}
             page={filters.page}
+            marketplaces={filters.marketplace}
             minPrice={filters.minPrice}
             maxPrice={filters.maxPrice}
             quantity={quantityProducts}

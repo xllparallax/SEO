@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { ShoppingBag } from "lucide-react";
+import { Camera, ShoppingBag } from "lucide-react";
 
 type ComparisionProductOffer = {
   id_product: string;
@@ -11,6 +11,8 @@ type ComparisionProductOffer = {
   seller: string;
   product_url: string;
   image_url: string;
+  isLowest?: boolean;
+  isHighest?: boolean;
 };
 
 export type ComparisonProduct = {
@@ -55,222 +57,191 @@ export function ComparisonTable({
   return (
     <>
       <table className="w-full border-collapse bg-white rounded-lg shadow-sm">
-        <thead>
+        <thead className="sticky top-13">
           <tr className="bg-gray-50">
-            <th className="py-4 px-6 text-left text-xs font-normal text-gray-500 tracking-wider">
+            <th className="py-4 px-6 text-left text-xs font-normal text-gray-600 tracking-wider">
               Detalles del producto
             </th>
-            {selectedMarketplaces.map((marketplace, index) => (
+            {selectedMarketplaces.map((mp, index) => (
               <th
                 key={index}
-                className={`py-4 px-6 text-left text-xs font-normal text-gray-500 tracking-wider border-gray-100 border-b ${
-                  marketplace === "Olímpica" ? "bg-indigo-50" : ""
+                className={`py-4 px-6 text-left text-xs font-normal capitalize text-gray-600 tracking-wider border-gray-100 border-b ${
+                  mp === "Olímpica" ? "bg-indigo-50" : ""
                 }`}
               >
-                {marketplace}
+                {mp}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>
-          {products.map((product, productIndex) => (
-            <Fragment key={productIndex}>
-              <tr className="bg-gray-100">
-                <td
-                  colSpan={selectedMarketplaces.length + 1}
-                  className="py-3 px-6 text-left text-xs font-medium border-gray-100 border-b"
-                >
-                  {product.name}
-                </td>
-              </tr>
+        <tbody className="divide-y divide-gray-200">
+          {products.map((product, productIndex) => {
+            // Para cada producto, construimos un objeto que asocia a cada marketplace su background
+            const columnStyles: Record<string, string> = {};
+            selectedMarketplaces.forEach((mp) => {
+              const variant = product.offers.find(
+                (offer) => offer.marketplace.toLowerCase() === mp.toLowerCase()
+              );
+              if (variant) {
+                if (variant.isLowest && !variant.isHighest) {
+                  columnStyles[mp] = "bg-green-50";
+                } else if (variant.isHighest && !variant.isLowest) {
+                  columnStyles[mp] = "bg-red-50";
+                } else {
+                  columnStyles[mp] = "";
+                }
+              } else {
+                columnStyles[mp] = "";
+              }
+            });
 
-              <tr>
-                <td className="py-3 px-6 text-left text-xs text-gray-700 border-gray-100 border-b border-r font-medium">
-                  Imagen
-                </td>
-                {selectedMarketplaces.map((marketplace, index) => {
-                  const variant = product.offers.find(
-                    (offer) =>
-                      offer.marketplace.toLowerCase() ===
-                      marketplace.toLowerCase()
-                  );
+            return (
+              <Fragment key={productIndex}>
+                <tr className="bg-gray-100">
+                  <td
+                    colSpan={selectedMarketplaces.length + 1}
+                    className="py-3 px-6 text-left text-xs font-medium border-gray-100 border-b"
+                  >
+                    {product.name}
+                  </td>
+                </tr>
 
-                  return (
-                    <td
-                      key={index}
-                      className={`py-3 px-6 text-left text-sm border-gray-100 border-b ${
-                        marketplace === "Olímpica" ? "bg-indigo-50" : ""
-                      }`}
-                    >
-                      {variant?.image_url ? (
-                        <img
-                          src={variant.image_url}
-                          alt={product.name}
-                          className="w-20 h-20 object-cover rounded"
-                        />
-                      ) : (
-                        <div className="w-20 h-20 bg-gray-200 flex items-center justify-center rounded">
+                <tr>
+                  <td className="py-3 px-6 text-left text-xs text-gray-700 border-gray-100 border-b border-r font-medium">
+                    Imagen
+                  </td>
+                  {selectedMarketplaces.map((mp, index) => {
+                    const variant = product.offers.find(
+                      (offer) =>
+                        offer.marketplace.toLowerCase() === mp.toLowerCase()
+                    );
+                    return (
+                      <td
+                        key={index}
+                        className={`py-3 px-6 text-left text-sm border-gray-100 border-b ${mp === "Olímpica" ? "bg-indigo-50" : ""} ${
+                          columnStyles[mp]
+                        }`}
+                      >
+                        {variant?.offerImage ? (
+                          <img
+                            src={variant.offerImage}
+                            alt={product.name}
+                            className="w-20 h-20 object-cover rounded"
+                          />
+                        ) : (
+                          <div className="w-20 h-20 bg-gray-200 flex items-center justify-center rounded">
+                            <Camera className="w-6 h-6 text-gray-300" />
+                          </div>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+
+                <tr>
+                  <td className="py-3 px-6 text-left text-xs text-gray-700 border-gray-100 border-b border-r font-medium">
+                    Precio
+                  </td>
+                  {selectedMarketplaces.map((mp, index) => {
+                    const variant = product.offers.find(
+                      (offer) =>
+                        offer.marketplace.toLowerCase() === mp.toLowerCase()
+                    );
+                    return (
+                      <td
+                        key={index}
+                        className={`py-3 px-6 text-left text-xs border-b border-gray-100 ${
+                          mp === "Olímpica" ? "bg-indigo-50" : ""
+                        } ${columnStyles[mp]}`}
+                      >
+                        {variant ? (
+                          <div>
+                            <div className="font-medium">
+                              {formatCurrency(variant.price)}
+                            </div>
+                            {variant.previous_price && (
+                              <div className="text-xs text-gray-500 line-through">
+                                {formatCurrency(variant.previous_price)}
+                              </div>
+                            )}
+                          </div>
+                        ) : (
                           <span className="text-xs text-gray-500">
                             No hay datos
                           </span>
-                        </div>
-                      )}
-                    </td>
-                  );
-                })}
-              </tr>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
 
-              <tr>
-                <td className="py-3 px-6 text-left text-xs text-gray-700 border-gray-100 border-b border-r font-medium">
-                  Precio
-                </td>
-                {selectedMarketplaces.map((marketplace, index) => {
-                  const variant = product.offers.find(
-                    (offer) =>
-                      offer.marketplace.toLowerCase() ===
-                      marketplace.toLowerCase()
-                  );
+                <tr>
+                  <td className="py-3 px-6 text-left text-xs text-gray-700 border-gray-100 border-b border-r font-medium">
+                    Seller
+                  </td>
+                  {selectedMarketplaces.map((mp, index) => {
+                    const variant = product.offers.find(
+                      (offer) =>
+                        offer.marketplace.toLowerCase() === mp.toLowerCase()
+                    );
+                    return (
+                      <td
+                        key={index}
+                        className={`py-3 px-6 text-left text-sm border-b border-gray-100 ${
+                          mp === "Olímpica" ? "bg-indigo-50" : ""
+                        } ${columnStyles[mp]}`}
+                      >
+                        {variant?.seller ? (
+                          <span className="text-xs line-clamp-1">
+                            {variant.seller}
+                          </span>
+                        ) : (
+                          <span className="text-xs text-gray-600">
+                            No hay datos
+                          </span>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
 
-                  return (
-                    <td
-                      key={index}
-                      className={`py-3 px-6 text-left text-xs border-b border-gray-100 ${
-                        marketplace === "Olímpica" ? "bg-indigo-50" : ""
-                      }`}
-                    >
-                      {variant ? (
-                        <div>
-                          <div className="font-medium">
-                            {formatCurrency(variant.price)}
-                          </div>
-                          {variant.previous_price && (
-                            <div className="text-xs text-gray-500 line-through">
-                              {formatCurrency(variant.previous_price)}
-                            </div>
-                          )}
-                        </div>
-                      ) : (
-                        <span className="text-xs text-gray-500">
-                          No hay datos
-                        </span>
-                      )}
-                    </td>
-                  );
-                })}
-              </tr>
-
-              <tr>
-                <td className="py-3 px-6 text-left text-xs text-gray-700 border-gray-100 border-b border-r font-medium">
-                  Stock
-                </td>
-                {selectedMarketplaces.map((marketplace, index) => {
-                  const variant = product.offers.find(
-                    (offer) =>
-                      offer.marketplace.toLowerCase() ===
-                      marketplace.toLowerCase()
-                  );
-
-                  return (
-                    <td
-                      key={index}
-                      className={`py-3 px-6 text-left text-sm border-b border-gray-100 ${
-                        marketplace === "Olímpica" ? "bg-indigo-50" : ""
-                      }`}
-                    >
-                      {variant ? (
-                        <span
-                          className={`px-2 py-1 rounded-full text-xs ${
-                            variant.stock_available > 10
-                              ? "bg-green-100 text-green-800 font-semibold"
-                              : variant.stock_available > 0
-                                ? "bg-yellow-100 text-yellow-800"
-                                : "bg-red-100 text-red-800"
-                          }`}
-                        >
-                          {variant.stock_available > 0
-                            ? variant.stock_available
-                            : "Sin stock"}
-                        </span>
-                      ) : (
-                        <span className="text-xs text-gray-600">
-                          No hay datos
-                        </span>
-                      )}
-                    </td>
-                  );
-                })}
-              </tr>
-
-              <tr>
-                <td className="py-3 px-6 text-left text-xs text-gray-700 border-gray-100 border-b border-r font-medium">
-                  Seller
-                </td>
-                {selectedMarketplaces.map((marketplace, index) => {
-                  const variant = product.offers.find(
-                    (offer) =>
-                      offer.marketplace.toLowerCase() ===
-                      marketplace.toLowerCase()
-                  );
-
-                  return (
-                    <td
-                      key={index}
-                      className={`py-3 px-6 text-left text-sm border-b border-gray-100 ${
-                        marketplace === "Olímpica" ? "bg-indigo-50" : ""
-                      }`}
-                    >
-                      {variant?.seller ? (
-                        <span className="text-indigo-600 hover:text-indigo-800 text-xs">
-                          {variant.seller}
-                        </span>
-                      ) : (
-                        <span className="text-xs text-gray-600">
-                          No hay datos
-                        </span>
-                      )}
-                    </td>
-                  );
-                })}
-              </tr>
-
-              <tr>
-                <td className="py-3 px-6 text-left text-xs text-gray-700 border-gray-100 border-b border-r font-medium">
-                  URL
-                </td>
-                {selectedMarketplaces.map((marketplace, index) => {
-                  const variant = product.offers.find(
-                    (offer) =>
-                      offer.marketplace.toLowerCase() ===
-                      marketplace.toLowerCase()
-                  );
-
-                  return (
-                    <td
-                      key={index}
-                      className={`py-3 px-6 text-left text-sm border-b border-gray-100 ${
-                        marketplace === "Olímpica" ? "bg-indigo-50" : ""
-                      }`}
-                    >
-                      {variant?.product_url ? (
-                        <a
-                          href={variant.product_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-indigo-600 hover:text-indigo-800 text-xs"
-                        >
-                          Ver producto
-                        </a>
-                      ) : (
-                        <span className="text-xs text-gray-500">
-                          No hay datos
-                        </span>
-                      )}
-                    </td>
-                  );
-                })}
-              </tr>
-            </Fragment>
-          ))}
+                <tr>
+                  <td className="py-3 px-6 text-left text-xs text-gray-700 border-gray-100 border-b border-r font-medium">
+                    URL
+                  </td>
+                  {selectedMarketplaces.map((mp, index) => {
+                    const variant = product.offers.find(
+                      (offer) =>
+                        offer.marketplace.toLowerCase() === mp.toLowerCase()
+                    );
+                    return (
+                      <td
+                        key={index}
+                        className={`py-3 px-6 text-left text-sm border-b border-gray-100 ${
+                          mp === "Olímpica" ? "bg-indigo-50" : ""
+                        } ${columnStyles[mp]}`}
+                      >
+                        {variant?.product_url ? (
+                          <a
+                            href={variant.product_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-indigo-600 hover:text-indigo-800 text-xs"
+                          >
+                            Ver producto
+                          </a>
+                        ) : (
+                          <span className="text-xs text-gray-500">
+                            No hay datos
+                          </span>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              </Fragment>
+            );
+          })}
         </tbody>
       </table>
     </>

@@ -1,9 +1,11 @@
 import { Label } from "../../../components/ui/input";
 import { Select } from "../../../components/ui/select";
+import { Skeleton } from "../../../components/ui/skeleton";
 import { useRouter } from "@tanstack/react-router";
 import { useGetMarketplace } from "../hooks/use-get-marketplace";
 import { useEffect, useState } from "react";
-import { Skeleton } from "../../../components/ui/skeleton";
+import { Button } from "../../../components/ui/button";
+import { X } from "lucide-react";
 
 export function MarketplaceFilterPricing({
   marketplace,
@@ -14,6 +16,13 @@ export function MarketplaceFilterPricing({
   const [selectedMarketplace, setSelectedMarketplace] = useState(marketplace);
 
   const { data, isLoading } = useGetMarketplace();
+
+  const options = data
+    ? data.map((item: { id: string; name: string }) => ({
+        value: item.id,
+        label: item.name,
+      }))
+    : [];
 
   const handleChange = (value: string) => {
     setSelectedMarketplace(value);
@@ -38,7 +47,7 @@ export function MarketplaceFilterPricing({
   }, [selectedMarketplace, router]);
 
   useEffect(() => {
-    if (marketplace !== selectedMarketplace) {
+    if (marketplace && marketplace !== selectedMarketplace) {
       setSelectedMarketplace(marketplace);
     }
   }, [marketplace]);
@@ -49,13 +58,23 @@ export function MarketplaceFilterPricing({
       {isLoading ? (
         <Skeleton w="36" h="8" />
       ) : (
-        <Select
-          options={data}
-          value={selectedMarketplace}
-          onChange={handleChange}
-          placeholder="Seleccione una opción"
-          className="w-44 bg-gray-50 p-2"
-        />
+        <div className="relative">
+          <Select
+            options={options}
+            value={selectedMarketplace}
+            onChange={handleChange}
+            placeholder="Seleccione una opción"
+            className="w-44 bg-gray-50 p-2 capitalize"
+          />
+          {selectedMarketplace !== "" && (
+            <Button
+              onClick={() => setSelectedMarketplace("")}
+              className="absolute right-8 top-1/2 -translate-y-1/2 rounded-full p-1 bg-transparent hover:bg-gray-200"
+            >
+              <X size={16} className="text-gray-400" />
+            </Button>
+          )}
+        </div>
       )}
     </div>
   );

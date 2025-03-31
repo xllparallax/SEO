@@ -1,40 +1,45 @@
-import {
-  useSearch,
-  useNavigate,
-  createFileRoute,
-} from "@tanstack/react-router";
-import { useState } from "react";
-
-type PricingFilterProps = {
-  name: string;
-  category: string;
-  marketplace: string;
-  page: string;
-  minPrice: string;
-  maxPrice: string;
-};
+import { createFileRoute } from "@tanstack/react-router";
+import { LayoutDashboard } from "lucide-react";
+import { AveragePriceCardPricing } from "../../../pricing/dashboard/components/average-price-card";
+import { TotalSellersCardPricing } from "../../../pricing/dashboard/components/total-sellers-card";
+import { PriceHistoryCardPricing } from "../../../pricing/dashboard/components/price-history-chart";
+import { TotalProductsCardPricing } from "../../../pricing/dashboard/components/total-products-card";
+import { PriceVariationCardPricing } from "../../../pricing/dashboard/components/price-variation-card";
+import { RecentProductsTablePricing } from "../../../pricing/dashboard/components/recent-products-table";
+import { DistributionMarketplacePricing } from "../../../pricing/dashboard/components/distribution-marketplace-line";
 
 export const Route = createFileRoute("/_layout/(pricing)/pricing/dashboard")({
   component: RouteComponent,
-  validateSearch: (search: Record<string, unknown>): PricingFilterProps => {
-    return {
-      name: search.name as string,
-      category: search.category as string,
-      marketplace: search.marketplace as string,
-      page: search.page as string,
-      minPrice: search.minPrice as string,
-      maxPrice: search.maxPrice as string,
-    };
-  },
 });
 
 function RouteComponent() {
-  //   const navigate = useNavigate();
-  //   const filters = useSearch({ from: "/_layout/(pricing)/pricing/" });
-
-  //   const [selectedProductIds, setSelectedProductIds] = useState<number[]>([]);
-  //   const [quantityProducts, setQuantityProducts] = useState<string>("5");
-  //   const [showFilters, setShowFilters] = useState<boolean>(false);
-
-  return <div>Hello "/_layout/(pricing)/pricing/dashboard"!</div>;
+  return (
+    <div className="w-full flex flex-col gap-">
+      <div className="relative overflow-hidden h-44 bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
+        <p className="text-3xl font-bold text-white">Dashboard</p>
+        <span className="text-sm text-white font-semibold tracking-wide">
+          Conoce las estadísticas de tus productos.
+        </span>
+        <LayoutDashboard
+          className="absolute -right-7 text-indigo-500"
+          size={170}
+        />
+      </div>
+      <div className="flex flex-col p-5 gap-4">
+        <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <TotalProductsCardPricing />
+          <AveragePriceCardPricing />
+          <TotalSellersCardPricing />
+          <PriceVariationCardPricing />
+        </div>
+        <div className="w-full flex items-center justify-center gap-4">
+          <PriceHistoryCardPricing />
+          <DistributionMarketplacePricing />
+        </div>
+        <div className="w-full flex items-center justify-center">
+          <RecentProductsTablePricing />
+        </div>
+      </div>
+    </div>
+  );
 }

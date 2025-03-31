@@ -5,6 +5,7 @@ export function useGetProductsComparison(filters: {
   category?: string;
   quantity?: string;
   page?: string;
+  marketplaces?: string;
   minPrice?: string;
   maxPrice?: string;
   [key: string]: string | undefined;
@@ -32,6 +33,8 @@ export function useGetProductsComparison(filters: {
       });
 
       const data = await response.json();
+
+      console.log(data);
 
       return data;
     },

@@ -1,5 +1,5 @@
-import { Column, ProductBase } from "../../../components/pricing/types";
 import DataTable from "../../../components/pricing/datatable";
+import { Column } from "../../../components/pricing/types";
 import { ShoppingBag } from "lucide-react";
 
 interface Props {
@@ -80,7 +80,7 @@ export function ComparisonDataTablePricing({
       },
     },
     {
-      header: "Disponibilidad",
+      header: "Marketplaces",
       accessor: "marketplaces",
       cell: (value: any, row: any) => {
         return (
@@ -101,21 +101,18 @@ export function ComparisonDataTablePricing({
       },
     },
     {
-      header: "Atributos",
-      accessor: "attributes",
+      header: "Referencia",
+      accessor: "model",
       cell: (value: any, row: any) => {
-        const attributes = row.attributes;
+        const ref = row.model;
 
-        if (!attributes || attributes.length === 0) return "No disponible";
+        if (!ref || ref.length === 0) return "No disponible";
 
         return (
           <div>
-            {attributes.map((attr: any, idx: number) => (
-              <div key={idx}>
-                <span className="font-medium text-xs">{attr.name}:</span>
-                {attr.value}
-              </div>
-            ))}
+            <span className="text-xs text-gray-800 capitalize line-clamp-1">
+              {ref}
+            </span>
           </div>
         );
       },

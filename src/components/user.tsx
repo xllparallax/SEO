@@ -18,7 +18,7 @@ export function NewUnifiedMenu({
   currentOrganization,
   onLogout,
 }: NewUnifiedMenuProps) {
-  const { data } = authClient.useSession();
+  const { data } = authClient.useSession() as any;
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);

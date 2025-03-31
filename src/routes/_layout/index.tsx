@@ -4,14 +4,14 @@ import {
   Bot,
   Tag,
   ChevronRight,
-  Plus,
+  // Plus,
   LayoutGrid,
-  Eye,
-  Clock,
-  Filter,
-  ArrowUpDown,
-  Edit,
-  Trash2,
+  // Eye,
+  // Clock,
+  // Filter,
+  // ArrowUpDown,
+  // Edit,
+  // Trash2,
   ClipboardCheck,
   FileText,
   PanelTop,
@@ -376,10 +376,10 @@ function App() {
   );
 
   return (
-    <>
+    <div>
       <section className="flex-1 p-6 lg:p-8 overflow-y-auto">
         <DashboardView />
       </section>
-    </>
+    </div>
   );
 }

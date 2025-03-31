@@ -3,6 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 export function useGetProductsComparison(filters: {
   name?: string;
   category?: string;
+  quantity?: string;
+  page?: string;
+  minPrice?: string;
+  maxPrice?: string;
   [key: string]: string | undefined;
 }) {
   return useQuery({
@@ -29,7 +33,7 @@ export function useGetProductsComparison(filters: {
 
       const data = await response.json();
 
-      return data.products;
+      return data;
     },
   });
 }

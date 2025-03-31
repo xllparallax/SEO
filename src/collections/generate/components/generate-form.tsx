@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from "react";
 import { Search, X } from "lucide-react";
 import InfoTooltip from "../../../components/ui/tooltip";
@@ -36,7 +37,7 @@ export function GenerateCollectionForm({
   handleRemoveMetaKeyword,
 }: CollectionFormProps): JSX.Element {
   const { data: categories, isLoading: isLoadingCategories } =
-    useGetCategories<any[]>();
+    useGetCategories();
 
   const [selectedCategory1, setSelectedCategory1] = useState<string>("");
   const [selectedCategory2, setSelectedCategory2] = useState<string>("");

@@ -83,7 +83,7 @@ export function ComparisonDataTablePricing({
     {
       header: "Marketplaces Disponibles",
       accessor: "marketplaces",
-      cell: (value: any, row: any) => {
+      cell: (_: any, row: any) => {
         return (
           <div className="flex flex-wrap gap-1">
             <span className="px-2 py-1 rounded-full text-xs bg-gray-100 text-gray-800 capitalize">

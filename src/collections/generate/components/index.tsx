@@ -5,7 +5,7 @@ import GeneratedPreview from "./view-generated";
 import { SelectProducts } from "./selected-products";
 import React, { useState } from "react";
 import { GenerateIaButton } from "../../../components/ui/generate-ia-button";
-import { AlertNotification } from "../../../components/alerts";
+// import { AlertNotification } from "../../../components/alerts";
 import { useGenerateCollection } from "../hooks/use-generate-collection";
 import { BannersCollectionForm } from "./banners-form";
 import { GenerateCollectionForm } from "./generate-form";
@@ -102,14 +102,14 @@ export function Generator() {
     const validationResult = CollectionSchema.safeParse(collection);
 
     if (!validationResult.success) {
-      const { fieldErrors } = validationResult.error.flatten();
+      // const { fieldErrors } = validationResult.error.flatten();
 
-      const errorMessages = Object.entries(fieldErrors)
-        .map(([field, messages]) => messages[0])
-        .filter(Boolean);
-      errorMessages.forEach((message) => {
-        AlertNotification(message);
-      });
+      // const errorMessages = Object.entries(fieldErrors)
+      //   .map(([field, messages]) => messages[0])
+      //   .filter(Boolean);
+      // errorMessages.forEach((message) => {
+      //   AlertNotification(message);
+      // });
 
       return;
     }

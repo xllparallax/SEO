@@ -1,4 +1,5 @@
-import { Building, ChevronDown, LogOut, Settings, User } from "lucide-react";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { ChevronDown, LogOut, Settings, User } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 

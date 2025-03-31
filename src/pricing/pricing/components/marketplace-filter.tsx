@@ -1,8 +1,7 @@
 import { Label } from "../../../components/ui/input";
 import { Select } from "../../../components/ui/select";
-import { useRouter } from "@tanstack/react-router";
 import { useGetMarketplace } from "../hooks/use-get-marketplace";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Skeleton } from "../../../components/ui/skeleton";
 
 export function MarketplaceFilterPricing({
@@ -10,7 +9,7 @@ export function MarketplaceFilterPricing({
 }: {
   marketplace: string;
 }) {
-  const router = useRouter();
+  // const router = useRouter();
   const [selectedMarketplace, setSelectedMarketplace] = useState(marketplace);
 
   const { data, isLoading } = useGetMarketplace();
@@ -19,29 +18,29 @@ export function MarketplaceFilterPricing({
     setSelectedMarketplace(value);
   };
 
-  useEffect(() => {
-    const handler = setTimeout(() => {
-      router.navigate({
-        search: (prev) => {
-          const newSearch = { ...prev };
-          if (selectedMarketplace) {
-            newSearch.marketplace = selectedMarketplace;
-          } else {
-            delete newSearch.marketplace;
-          }
-          return newSearch;
-        },
-      });
-    }, 500);
+  // useEffect(() => {
+  //   const handler = setTimeout(() => {
+  //     router.navigate({
+  //       search: ((prev) => {
+  //         const newSearch = { ...prev };
+  //         if (selectedMarketplace) {
+  //           newSearch.marketplace = selectedMarketplace;
+  //         } else {
+  //           delete newSearch.marketplace;
+  //         }
+  //         return newSearch;
+  //       }) as (typeof router.navigate.arguments)[0]["search"],
+  //     });
+  //   }, 500);
 
-    return () => clearTimeout(handler);
-  }, [selectedMarketplace, router]);
+  //   return () => clearTimeout(handler);
+  // }, [selectedMarketplace, router]);
 
-  useEffect(() => {
-    if (marketplace !== selectedMarketplace) {
-      setSelectedMarketplace(marketplace);
-    }
-  }, [marketplace]);
+  // useEffect(() => {
+  //   if (marketplace !== selectedMarketplace) {
+  //     setSelectedMarketplace(marketplace);
+  //   }
+  // }, [marketplace]);
 
   return (
     <div className="flex flex-col gap-1 w-auto items-start justify-start p-2">

@@ -77,7 +77,7 @@ const categories = [
 function App() {
   return (
     <Fragment>
-      <section className="flex-1 p-6 lg:p-8 overflow-y-auto">
+      <section className="flex-1 p-6 overflow-y-auto">
         <div className="grid grid-cols-1 gap-6">
           <div className="bg-gradient-to-r from-indigo-500 to-blue-600 rounded-xl p-6 text-white">
             <h1 className="text-2xl font-bold mb-2">

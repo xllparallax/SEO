@@ -1,9 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Title } from "../../components/ui/title";
-import { Text } from "../../components/ui/text";
-import { Button } from "../../components/ui/button";
-import { Calendar, Plus, Tag } from "lucide-react";
+import { Calendar, Tag } from "lucide-react";
 import { DataTable } from "../../components/ui/data-table";
 import { InputSearch } from "../../components/ui/input-search";
 import { DeleteButton, ViewButton } from "../../components/ui/actions";

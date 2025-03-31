@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   Search,
   X,
@@ -20,62 +21,61 @@ import {
 } from "react-icons/md";
 import { Button } from "../ui/button";
 import { Avatar } from "../ui/avatar";
-
-const data = {
-  title: "Best Smart TVs for Home Entertainment",
-  introduction:
-    "Finding the perfect Smart TV can enhance your home entertainment experience. In this guide, we explore the top choices based on features, price, and technology.",
-  content: [
-    {
-      subtitle: "What is the best Smart TV for gaming?",
-      paragraph:
-        "Choosing a Smart TV for gaming requires considering refresh rate, response time, and compatibility with gaming consoles.",
-      list: {
-        type: "ul",
-        items: [
-          "High refresh rate (120Hz or higher)",
-          "Low input lag for smooth gameplay",
-          "Support for HDMI 2.1",
-        ],
-      },
-    },
-    {
-      subtitle: "How to choose the right screen size?",
-      paragraph:
-        "Selecting the right screen size depends on the viewing distance and the room’s layout.",
-      list: {
-        type: "ol",
-        items: [
-          "Measure the distance from the TV to the seating area.",
-          "Use a size-to-distance chart for an optimal experience.",
-          "Consider the resolution (4K or 8K) for a sharper image.",
-        ],
-      },
-    },
-  ],
-  conclusion:
-    "Smart TVs offer a range of features tailored for different needs. Whether you prioritize gaming, streaming, or general entertainment, choosing the right TV enhances your experience.",
-  frequently_asked_questions: [
-    {
-      question: "Which brand offers the best Smart TV in 2024?",
-      answer:
-        "Brands like Samsung, LG, and Sony are known for high-quality Smart TVs with cutting-edge technology.",
-    },
-    {
-      question: "Is OLED or QLED better?",
-      answer:
-        "OLED provides deeper blacks and better contrast, while QLED offers brighter images and durability.",
-    },
-  ],
-};
-
-import { Snippet } from "./snippet";
+// import { Snippet } from "./snippet";
 import { Tab } from "../ui/tab";
 import { Text } from "../ui/text";
 import { Span } from "../ui/span";
 import { InputText, Label } from "../ui/input";
 import { Textarea } from "../ui/text-area";
 import { SaveButton } from "../ui/save-button";
+
+// const data = {
+//   title: "Best Smart TVs for Home Entertainment",
+//   introduction:
+//     "Finding the perfect Smart TV can enhance your home entertainment experience. In this guide, we explore the top choices based on features, price, and technology.",
+//   content: [
+//     {
+//       subtitle: "What is the best Smart TV for gaming?",
+//       paragraph:
+//         "Choosing a Smart TV for gaming requires considering refresh rate, response time, and compatibility with gaming consoles.",
+//       list: {
+//         type: "ul",
+//         items: [
+//           "High refresh rate (120Hz or higher)",
+//           "Low input lag for smooth gameplay",
+//           "Support for HDMI 2.1",
+//         ],
+//       },
+//     },
+//     {
+//       subtitle: "How to choose the right screen size?",
+//       paragraph:
+//         "Selecting the right screen size depends on the viewing distance and the room’s layout.",
+//       list: {
+//         type: "ol",
+//         items: [
+//           "Measure the distance from the TV to the seating area.",
+//           "Use a size-to-distance chart for an optimal experience.",
+//           "Consider the resolution (4K or 8K) for a sharper image.",
+//         ],
+//       },
+//     },
+//   ],
+//   conclusion:
+//     "Smart TVs offer a range of features tailored for different needs. Whether you prioritize gaming, streaming, or general entertainment, choosing the right TV enhances your experience.",
+//   frequently_asked_questions: [
+//     {
+//       question: "Which brand offers the best Smart TV in 2024?",
+//       answer:
+//         "Brands like Samsung, LG, and Sony are known for high-quality Smart TVs with cutting-edge technology.",
+//     },
+//     {
+//       question: "Is OLED or QLED better?",
+//       answer:
+//         "OLED provides deeper blacks and better contrast, while QLED offers brighter images and durability.",
+//     },
+//   ],
+// };
 
 type Collection = {
   metaTitle: string;
@@ -352,9 +352,9 @@ export function SEOFields({ collection }: { collection: Collection }) {
     setAIDialog(null);
   };
 
-  const saveChanges = () => {
-    alert("Cambios guardados correctamente");
-  };
+  // const saveChanges = () => {
+  //   alert("Cambios guardados correctamente");
+  // };
 
   return (
     <div>
@@ -441,15 +441,15 @@ export function SEOFields({ collection }: { collection: Collection }) {
             />
           </div>
         )}
-
+        {/* 
         {activeTab === "position0" && (
           <Snippet
-            data={collection.snippet}
-            onEdit={handleSnippetChange}
-            onRegenerate={() => {}}
-            isRegenerating={false}
+          // data={collection.snippet}
+          // onEdit={handleSnippetChange}
+          // onRegenerate={() => {}}
+          // isRegenerating={false}
           />
-        )}
+        )} */}
 
         <div className="flex justify-end">
           <SaveButton />

@@ -6,7 +6,6 @@ import {
 } from "@tanstack/react-router";
 import { Navbar } from "../components/navbar";
 import {
-  ArrowLeft,
   Calendar,
   ChevronDown,
   ChevronLeft,

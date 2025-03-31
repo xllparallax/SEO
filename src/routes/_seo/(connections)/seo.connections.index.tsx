@@ -4,8 +4,6 @@ import {
   ShoppingBag,
   Globe,
   CheckCircle2,
-  Loader2,
-  ArrowLeft,
   Database,
   Plus,
   RefreshCw,
@@ -14,8 +12,6 @@ import {
   Box,
   Tag as PriceTag,
   XCircle,
-  Pencil,
-  Trash2,
 } from "lucide-react";
 import { Button } from "../../../components/ui/button";
 import { Title } from "../../../components/ui/title";

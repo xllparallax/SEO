@@ -1,8 +1,9 @@
 import React from "react";
 
 import { useState } from "react";
-import { MdMenu, MdClose, MdLogout } from "react-icons/md";
-import { Link, useNavigate, useLocation } from "@tanstack/react-router";
+import { MdMenu, MdClose } from "react-icons/md";
+import { Link } from "@tanstack/react-router";
+import { Span } from "../ui/span";
 
 export interface NavItem {
   path: string;
@@ -68,7 +69,6 @@ export function Sidebar({ navItems }: SidebarProps) {
 
 function SidebarContent({
   navItems,
-
   collapsed = false,
   setCollapsed,
   isOpen,

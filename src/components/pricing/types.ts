@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 export interface KpiCard {
   title: string;
   value: string | number;

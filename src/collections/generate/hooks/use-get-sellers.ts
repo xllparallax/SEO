@@ -4,7 +4,7 @@ interface ProductProps {
   open: boolean;
 }
 
-export function  ({ open }: ProductProps) {
+export function useGetSellers({ open }: ProductProps) {
   return useQuery({
     queryKey: ["get-sellers"],
     queryFn: async () => {

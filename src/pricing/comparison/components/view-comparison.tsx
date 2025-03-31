@@ -15,10 +15,7 @@ export function ViewComparisonPricing({
   setFilters,
   selectedProductIds,
 }: Props) {
-  const { comparisonProducts } = useGetComparisonProducts({
-    selectedProductIds,
-    viewMode,
-  });
+  const { comparisonProducts } = useGetComparisonProducts([]);
 
   const marketplaces = useMemo(
     () => [

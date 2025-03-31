@@ -1,4 +1,4 @@
-import { Column, ProductBase } from "../../../components/pricing/types";
+import { Column } from "../../../components/pricing/types";
 import DataTable from "../../../components/pricing/datatable";
 import { ShoppingBag } from "lucide-react";
 
@@ -80,7 +80,7 @@ export function ComparisonDataTablePricing({
       },
     },
     {
-      header: "Disponibilidad",
+      header: "Marketplaces Disponibles",
       accessor: "marketplaces",
       cell: (value: any, row: any) => {
         return (
@@ -100,26 +100,26 @@ export function ComparisonDataTablePricing({
         );
       },
     },
-    {
-      header: "Atributos",
-      accessor: "attributes",
-      cell: (value: any, row: any) => {
-        const attributes = row.attributes;
+    // {
+    //   header: "Atributos",
+    //   accessor: "attributes",
+    //   cell: (value: any, row: any) => {
+    //     const attributes = row.attributes;
 
-        if (!attributes || attributes.length === 0) return "No disponible";
+    //     if (!attributes || attributes.length === 0) return "No disponible";
 
-        return (
-          <div>
-            {attributes.map((attr: any, idx: number) => (
-              <div key={idx}>
-                <span className="font-medium text-xs">{attr.name}:</span>
-                {attr.value}
-              </div>
-            ))}
-          </div>
-        );
-      },
-    },
+    //     return (
+    //       <div>
+    //         {attributes.map((attr: any, idx: number) => (
+    //           <div key={idx}>
+    //             <span className="font-medium text-xs">{attr.name}:</span>
+    //             {attr.value}
+    //           </div>
+    //         ))}
+    //       </div>
+    //     );
+    //   },
+    // },
     {
       header: "Comparar",
       accessor: "id",

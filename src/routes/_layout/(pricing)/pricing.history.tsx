@@ -1,21 +1,19 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
-import { ChartData, ProductData } from '../../_layout/whatever.index'
-import { Calendar, LineChart, TrendingDown, TrendingUp } from 'lucide-react'
-import { DataTable } from '../../../components/ui/data-table'
-import { PriceChart } from '../../../components/pricing'
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { Calendar, LineChart, TrendingDown, TrendingUp } from "lucide-react";
+import { DataTable } from "../../../components/ui/data-table";
 
-export const Route = createFileRoute('/_layout/(pricing)/pricing/history')({
+export const Route = createFileRoute("/_layout/(pricing)/pricing/history")({
   component: RouteComponent,
-})
+});
 
 function RouteComponent() {
-  const [products, setProducts] = useState<ProductData[]>([])
-  const [selectedProduct, setSelectedProduct] = useState<number | null>(null)
-  const [priceHistory, setPriceHistory] = useState<ChartData[]>([])
-  const [stockHistory, setStockHistory] = useState<any[]>([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [productName, setProductName] = useState('')
+  const [products, setProducts] = useState<any[]>([]);
+  const [selectedProduct, setSelectedProduct] = useState<number | null>(null);
+  const [priceHistory, setPriceHistory] = useState<any[]>([]);
+  const [stockHistory, setStockHistory] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [productName, setProductName] = useState("");
 
   //   useEffect(() => {
   //     const loadProducts = async () => {
@@ -61,40 +59,41 @@ function RouteComponent() {
   //   }, [selectedProduct]);
 
   const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat('es-CO', {
-      style: 'currency',
-      currency: 'COP',
+    return new Intl.NumberFormat("es-CO", {
+      style: "currency",
+      currency: "COP",
       minimumFractionDigits: 0,
-    }).format(value)
-  }
+    }).format(value);
+  };
 
   const formatDate = (dateString: string) => {
-    const date = new Date(dateString)
-    return new Intl.DateTimeFormat('es-CO', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(date)
-  }
+    const date = new Date(dateString);
+    return new Intl.DateTimeFormat("es-CO", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(date);
+  };
 
   const getPriceChange = () => {
-    if (priceHistory.length < 2) return { value: 0, percentage: 0, isUp: false }
+    if (priceHistory.length < 2)
+      return { value: 0, percentage: 0, isUp: false };
 
-    const firstPrice = priceHistory[0].precio
-    const lastPrice = priceHistory[priceHistory.length - 1].precio
-    const change = lastPrice - firstPrice
-    const percentage = (change / firstPrice) * 100
+    const firstPrice = priceHistory[0].precio;
+    const lastPrice = priceHistory[priceHistory.length - 1].precio;
+    const change = lastPrice - firstPrice;
+    const percentage = (change / firstPrice) * 100;
 
     return {
       value: Math.abs(change),
       percentage: Math.abs(percentage),
       isUp: change >= 0,
-    }
-  }
+    };
+  };
 
-  const priceChange = getPriceChange()
+  const priceChange = getPriceChange();
 
   return (
     <div className="p-6">
@@ -110,7 +109,7 @@ function RouteComponent() {
         <select
           id="product-select"
           className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
-          value={selectedProduct || ''}
+          value={selectedProduct || ""}
           onChange={(e) => setSelectedProduct(Number(e.target.value))}
         >
           <option value="">Seleccionar producto...</option>
@@ -143,24 +142,24 @@ function RouteComponent() {
                     </p>
                   </div>
                   <div
-                    className={`p-2 rounded-md ${priceChange.isUp ? 'bg-red-100' : 'bg-green-100'}`}
+                    className={`p-2 rounded-md ${priceChange.isUp ? "bg-red-100" : "bg-green-100"}`}
                   >
                     {priceChange.isUp ? (
                       <TrendingUp
-                        className={`h-6 w-6 ${priceChange.isUp ? 'text-red-500' : 'text-green-500'}`}
+                        className={`h-6 w-6 ${priceChange.isUp ? "text-red-500" : "text-green-500"}`}
                       />
                     ) : (
                       <TrendingDown
-                        className={`h-6 w-6 ${priceChange.isUp ? 'text-red-500' : 'text-green-500'}`}
+                        className={`h-6 w-6 ${priceChange.isUp ? "text-red-500" : "text-green-500"}`}
                       />
                     )}
                   </div>
                 </div>
                 <div className="flex items-center mt-4">
                   <span
-                    className={`text-sm ${priceChange.isUp ? 'text-red-500' : 'text-green-500'}`}
+                    className={`text-sm ${priceChange.isUp ? "text-red-500" : "text-green-500"}`}
                   >
-                    {priceChange.isUp ? '+' : '-'}
+                    {priceChange.isUp ? "+" : "-"}
                     {priceChange.percentage.toFixed(2)}%
                   </span>
                   <span className="text-gray-500 text-sm ml-1">
@@ -191,11 +190,11 @@ function RouteComponent() {
               </div>
             </div>
 
-            <PriceChart
+            {/* <PriceChart
               data={priceHistory}
               multiSeries={true}
               title="Historial de Precios"
-            />
+            /> */}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -204,18 +203,18 @@ function RouteComponent() {
                 data={priceHistory}
                 columns={[
                   {
-                    header: 'Fecha',
-                    key: 'fecha',
+                    header: "Fecha",
+                    key: "fecha",
                     render: (item) => formatDate(item.fecha),
                   },
                   {
-                    header: 'Precio',
-                    key: 'precio',
+                    header: "Precio",
+                    key: "precio",
                     render: (item) => formatCurrency(item.precio),
                   },
                   {
-                    key: 'marketplace',
-                    header: 'Marketplace',
+                    key: "marketplace",
+                    header: "Marketplace",
                   },
                 ]}
               />
@@ -226,24 +225,24 @@ function RouteComponent() {
                 data={stockHistory}
                 columns={[
                   {
-                    key: 'fecha',
-                    header: 'Fecha',
+                    key: "fecha",
+                    header: "Fecha",
                     render: (item) => formatDate(item.fecha),
                   },
                   {
-                    key: 'stock',
-                    header: 'Stock Disponible',
+                    key: "stock",
+                    header: "Stock Disponible",
                     render: (item) => (
                       <span
                         className={`px-2 py-1 rounded-full text-xs ${
                           item.value > 10
-                            ? 'bg-green-100 text-green-800'
+                            ? "bg-green-100 text-green-800"
                             : item.value > 0
-                              ? 'bg-yellow-100 text-yellow-800'
-                              : 'bg-red-100 text-red-800'
+                              ? "bg-yellow-100 text-yellow-800"
+                              : "bg-red-100 text-red-800"
                         }`}
                       >
-                        {item.value > 0 ? item.value : 'Sin stock'}
+                        {item.value > 0 ? item.value : "Sin stock"}
                       </span>
                     ),
                   },
@@ -264,5 +263,5 @@ function RouteComponent() {
         </div>
       )}
     </div>
-  )
+  );
 }

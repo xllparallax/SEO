@@ -2,7 +2,6 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   LuSave,
-  LuPlay,
   LuHistory,
   LuCode,
   LuSparkles,

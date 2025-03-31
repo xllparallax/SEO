@@ -1,7 +1,6 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import React, { useState } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import {
-  ArrowLeft,
   Eye,
   Pencil,
   Trash2,
@@ -12,14 +11,8 @@ import {
   ChevronDown,
   Image,
   Clock,
-  Settings,
-  CalendarRange,
   ListFilter,
   SortAsc,
-  LayoutGrid,
-  FileText,
-  UploadCloud,
-  Tag as TagIcon,
   Star,
   Megaphone,
 } from "lucide-react";

@@ -10,7 +10,6 @@ import {
   Link as Ranking,
   ChevronRight,
   Bot,
-  Tag,
 } from "lucide-react";
 import { ReactNode, useState } from "react";
 

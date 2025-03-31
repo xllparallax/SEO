@@ -1,14 +1,12 @@
-import { useState, useEffect } from "react";
-import { createFileRoute, useMatch } from "@tanstack/react-router";
+import { useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
 import {
   LuSave,
-  LuPlay,
   LuHistory,
   LuCode,
   LuSparkles,
   LuCpu,
   LuMessageSquare,
-  LuStore,
 } from "react-icons/lu";
 
 import Card, {
@@ -27,9 +25,6 @@ export const Route = createFileRoute(
 });
 
 function RouteComponent() {
-  // const match = useMatch({ from: '/_agents/agents/$agentId/edit' })
-  // const agentId = match.params.agentId
-
   const [activeTab, setActiveTab] = useState("instructions");
   const [selectedModel, setSelectedModel] = useState("gpt-4");
 

@@ -38,7 +38,7 @@ function RouteComponent() {
   return (
     <Fragment>
       <Navbar />
-      <main className="flex flex-1">
+      <main className="flex h-[calc(100vh-(56px+1rem))] w-full">
         <DynamicSidebar />
         <Outlet />
       </main>
@@ -333,7 +333,7 @@ function DynamicSidebar() {
 
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-20 h-full transition-all duration-300 ease-in-out ${
+      className={`transition-all duration-300 ease-in-out ${
         sidebarOpen ? "translate-x-0" : "-translate-x-full"
       }`}
     >

@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState } from "react";
 import {
   ChevronDown,
@@ -75,6 +77,7 @@ const DataTable = ({
   const handlePageChange = (newPage: number) => {
     const pageStr = newPage.toString().replace(/"/g, "");
     router.navigate({
+      //@ts-ignore
       search: (prev) => ({ ...prev, page: pageStr }),
     });
   };

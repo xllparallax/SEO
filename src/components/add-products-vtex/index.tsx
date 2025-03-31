@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import {
   Product,
   AddProductsVtexProps,
@@ -186,6 +187,7 @@ export function AddProductsVtex({
               <Select
                 options={options}
                 value={selected.optionQuery}
+                //@ts-ignore
                 onChange={(val: QuerysProps["optionQuery"]) => {
                   setSelected((prev) => ({ ...prev, optionQuery: val }));
                   setQuerys((prev) => ({

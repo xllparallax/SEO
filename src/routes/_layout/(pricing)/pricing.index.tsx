@@ -8,7 +8,7 @@ import { ViewListPricing } from "../../../pricing/pricing/components/view-list";
 import { ExportCSVPricing } from "../../../pricing/pricing/components/export-csv";
 import { FiltersMainPricing } from "../../../pricing/pricing/components/filters-main";
 import { QueryFilterPricing } from "../../../pricing/pricing/components/query-filter";
-import { Filter, ShoppingBag } from "lucide-react";
+import { Filter } from "lucide-react";
 import { useCallback, useState } from "react";
 import { QuantityProductsPricing } from "../../../pricing/pricing/components/quantity-products";
 
@@ -55,18 +55,23 @@ function RouteComponent() {
   }, [selectedProductIds, navigate]);
 
   return (
-    <div className="flex flex-col w-full">
-      <div className="relative overflow-hidden h-44 bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
-        <p className="text-3xl font-bold text-white">
-          Comparación de Productos
-        </p>
-        <span className="text-sm text-white font-semibold tracking-wide">
-          Compara los precios de tus productos en diferentes marketplaces.
-        </span>
-        <ShoppingBag className="absolute -right-7 text-indigo-500" size={170} />
+    <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
+      <div className="bg-linear-to-r rounded-xl from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
+        <div className="w-full">
+          <p className="text-3xl font-bold text-white">
+            Comparación de Productos
+          </p>
+          <span className="text-sm text-white font-semibold tracking-wide">
+            Compara los precios de tus productos en diferentes marketplaces.
+          </span>
+          {/* <ShoppingBag
+            className="absolute -right-6 -top-15 text-indigo-500"
+            size={170}
+          /> */}
+        </div>
       </div>
       <div className="w-full flex flex-col">
-        <div className="w-full flex flex-col gap-4 p-6">
+        <div className="w-full flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <QueryFilterPricing name={filters.name} />
 

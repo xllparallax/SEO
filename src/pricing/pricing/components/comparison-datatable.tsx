@@ -58,7 +58,7 @@ export function ComparisonDataTablePricing({
     {
       header: "Precio",
       accessor: "variantes",
-      cell: (value: number, row: any) => {
+      cell: (_: number, row: any) => {
         return (
           <div className="font-medium text-xs">
             {formatCurrency(row?.price)}
@@ -69,7 +69,7 @@ export function ComparisonDataTablePricing({
     {
       header: "Categoría",
       accessor: "categoria",
-      cell: (value: string, row: any) => {
+      cell: (_: string, row: any) => {
         const normalizeText = (text: string) =>
           text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 

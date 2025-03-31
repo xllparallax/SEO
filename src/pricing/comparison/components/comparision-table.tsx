@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Fragment } from "react";
 import { Camera, ShoppingBag } from "lucide-react";
 
@@ -113,7 +114,7 @@ export function ComparisonTable({
                     Imagen
                   </td>
                   {selectedMarketplaces.map((mp, index) => {
-                    const variant = product.offers.find(
+                    const variant: any = product.offers.find(
                       (offer) =>
                         offer.marketplace.toLowerCase() === mp.toLowerCase()
                     );

@@ -4,12 +4,6 @@ import { Button } from "../ui/button";
 import { useState } from "react";
 import { NewUnifiedMenu } from "../user";
 
-const organizations = [
-  { id: 1, name: "Organización 1" },
-  { id: 2, name: "Olimpica" },
-  { id: 3, name: "Organización 3" },
-];
-
 const user = {
   name: "John Doe",
   image:
@@ -54,7 +48,6 @@ export function Navbar() {
           </div>
 
           <NewUnifiedMenu
-            organizations={organizations}
             currentOrganization={currentOrganization}
             onSelectOrganization={setCurrentOrganization}
             user={user}

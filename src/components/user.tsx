@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { authClient } from "../../lib/auth-client";
 
 interface NewUnifiedMenuProps {
-  // organizations: any[];
   currentOrganization: any | null;
   onSelectOrganization: (org: any) => void;
   user: {
@@ -16,13 +15,10 @@ interface NewUnifiedMenuProps {
 }
 
 export function NewUnifiedMenu({
-  // organizations,
   currentOrganization,
-  // onSelectOrganization,
-  // user,
   onLogout,
 }: NewUnifiedMenuProps) {
-  const { data } = authClient.useSession();
+  const { data } = authClient.useSession() as any;
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
@@ -110,14 +106,10 @@ export function NewUnifiedMenu({
             </div>
 
             <div className="max-h-64 overflow-y-auto">
-              {data?.user.organizations.map((organization) => (
+              {data?.user.organizations.map((organization: any) => (
                 <button
                   key={organization.id}
-                  onClick={() => {
-                    // onSelectOrganization(org);
-                    // setIsOpen(false);
-                    // setSearchTerm("");
-                  }}
+                  onClick={() => {}}
                   className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-colors ${
                     currentOrganization?.id === organization.id
                       ? "bg-indigo-50 text-indigo-700"

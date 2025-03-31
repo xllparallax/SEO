@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import DataTable from "../../../components/pricing/datatable";
 import { Column } from "../../../components/pricing/types";
 import { ShoppingBag } from "lucide-react";
@@ -103,7 +104,7 @@ export function ComparisonDataTablePricing({
     {
       header: "Referencia",
       accessor: "model",
-      cell: (value: any, row: any) => {
+      cell: (_: any, row: any) => {
         const ref = row.model;
 
         if (!ref || ref.length === 0) return "No disponible";

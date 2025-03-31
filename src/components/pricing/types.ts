@@ -59,15 +59,16 @@ export interface CategoryData {
 }
 
 export interface ProductFilterOptions {
+  // query: string;
   marketplace?: string[];
-  categoria?: number[];
-  seller?: number[];
-  precioMin?: number;
-  precioMax?: number;
-  stock?: boolean;
-  fechaDesde?: string;
-  fechaHasta?: string;
-  caracteristicas?: Record<string, string[]>;
+  // category?: number[];
+  // seller?: number[];
+  // minPrice?: number;
+  // maxPrice?: number;
+  // stock?: boolean;
+  // dateTo?: string;
+  // dateFrom?: string;
+  // characteristics?: Record<string, string[]>;
 }
 
 export interface ProductVariant {
@@ -96,25 +97,25 @@ export interface ComparisonProduct {
   caracteristicas: ProductCharacteristic[];
 }
 
-export interface ProductBase {
-  id: number;
-  nombre: string;
-  marca: string;
-  modelo: string;
-  sku: string;
-  categoria: string;
-  descripcion: string;
-  imagen: string | null;
-  variantes: {
-    id: number;
-    marketplace: string;
-    precio: number;
-    precioAnterior: number | null;
-    stock: number;
-    seller: string | null;
-  }[];
-  caracteristicas: ProductCharacteristic[];
-}
+// export interface ProductBase {
+//   id: number;
+//   nombre: string;
+//   marca: string;
+//   modelo: string;
+//   sku: string;
+//   categoria: string;
+//   descripcion: string;
+//   imagen: string | null;
+//   variantes: {
+//     id: number;
+//     marketplace: string;
+//     precio: number;
+//     precioAnterior: number | null;
+//     stock: number;
+//     seller: string | null;
+//   }[];
+//   caracteristicas: ProductCharacteristic[];
+// }
 
 export interface CategoryCharacteristic {
   id: number;
@@ -137,4 +138,51 @@ export interface Column {
   header: string;
   accessor: string;
   cell?: (value: any, row: any) => React.ReactNode;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+}
+
+export type ProductBase = {
+  id: string;
+  name: string;
+  brand: string;
+  model: string;
+  sku: string;
+  description: string;
+  image_url: string;
+  category_id: string;
+};
+
+export interface ProductOffer {
+  id_product: string;
+  product_base_id: string;
+  marketplace: string;
+  seller_id: number;
+  price: number;
+  previous_price: number;
+  currency: string;
+  stock_available: number;
+  product_url: string;
+  image_url: string;
+  extraction_date: string;
+  active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export type Attribute = {
+  id: string;
+  name: string;
+  type: "string" | "number" | "boolean";
+  unit?: string;
+  category_id: string;
+};
+
+export interface ProductAttribute {
+  product_base_id: string;
+  attribute_id: string;
+  value: string;
 }

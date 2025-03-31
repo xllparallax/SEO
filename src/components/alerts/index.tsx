@@ -10,7 +10,7 @@ export const SuccessNotification = ({ message }: { message: string }) => {
   });
 };
 
-export const AlertNotification = (message: string) => {
+export const AlertNotification = ({ message }: { message: string }) => {
   enqueueSnackbar(message, {
     variant: "info",
     anchorOrigin: {

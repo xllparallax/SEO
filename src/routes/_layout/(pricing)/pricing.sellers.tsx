@@ -98,7 +98,8 @@ function RouteComponent() {
       <div className="relative overflow-hidden h-44 bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
         <p className="text-3xl font-bold text-white">Comparación de Sellers</p>
         <span className="text-sm text-white font-semibold tracking-wide">
-          Compara los sellers de tus tiendas con el de tu competencia.
+          Analiza y compara el desempeño de los vendedores de tu tienda con la
+          competencia.
         </span>
         <Store className="absolute -right-7 text-indigo-500" size={170} />
       </div>

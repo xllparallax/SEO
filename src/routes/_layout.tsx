@@ -1,33 +1,80 @@
-import { Link } from "@tanstack/react-router";
+import { redirect } from "@tanstack/react-router";
 import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
 import {
+  AlertCircle,
   BarChart,
-  BookOpen,
   Bot,
-  ChevronDown,
   ChevronLeft,
-  ChevronRight,
-  ClipboardCheck,
   FileText,
-  Grid,
   Home,
   LayoutGrid,
-  LineChart,
-  PanelTop,
   Plus,
   Search,
   Settings,
-  Shield,
-  Store,
+  Settings2,
+  Star,
   Tag,
 } from "lucide-react";
-import { useState } from "react";
+import { cloneElement, Fragment, useState } from "react";
 import { Navbar } from "../components/navbar";
 import { Button } from "../components/ui/button";
+import { userQueryOptions } from "../lib/api";
+import {} from "./_layout";
+import { authClient } from "../../lib/auth-client";
 
 export const Route = createFileRoute("/_layout")({
+  beforeLoad: async ({ context }) => {
+    const queryClient = context.queryClient;
+    try {
+      await queryClient.fetchQuery(userQueryOptions);
+    } catch (error) {
+      throw redirect({ to: "/login" });
+    }
+  },
   component: RouteComponent,
 });
+
+function RouteComponent() {
+  return (
+    <Fragment>
+      <Navbar />
+      <main className="flex flex-1">
+        <DynamicSidebar />
+        <Outlet />
+      </main>
+    </Fragment>
+  );
+}
+
+const categories = [
+  {
+    slug: "seo",
+    id: "seo",
+    title: "SEO",
+    description:
+      "Optimiza tu contenido y mejora el posicionamiento de tu negocio en los buscadores.",
+    icon: <Search className="w-5 h-5" />,
+    color: "bg-blue-50 text-blue-600",
+  },
+  {
+    slug: "agents",
+    id: "agents",
+    title: "Agentes",
+    description:
+      "Automatiza la interacción con clientes con asistentes virtuales que responden en tiempo real.",
+    icon: <Bot className="w-5 h-5" />,
+    color: "bg-purple-50 text-purple-600",
+  },
+  {
+    slug: "retail",
+    id: "retail",
+    title: "Retail",
+    description:
+      "Descubre estrategias de precios inteligentes para maximizar tus ingresos y atraer más clientes.",
+    icon: <Tag className="w-5 h-5" />,
+    color: "bg-amber-50 text-amber-600",
+  },
+];
 
 function CollectionsSidebar({
   sidebarCollapsed,
@@ -173,10 +220,116 @@ function PricingSidebar({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
   );
 }
 
+function HomeSidebar({
+  sidebarCollapsed,
+  pathname,
+}: {
+  sidebarCollapsed: boolean;
+  pathname: string;
+}) {
+  const { data: session, isPending } = authClient.useSession();
+
+  console.log({ session });
+
+  return (
+    <Fragment>
+      <div
+        className={`p-5 border-b border-gray-100 ${sidebarCollapsed ? "items-center" : ""}`}
+      >
+        <div
+          className={`flex items-center justify-between mb-6 ${sidebarCollapsed ? "justify-center" : ""}`}
+        >
+          {!sidebarCollapsed && (
+            <h2 className="font-medium text-sm text-gray-500 uppercase tracking-wider">
+              Principal
+            </h2>
+          )}
+        </div>
+
+        <nav className="flex flex-col gap-1">
+          <Button
+            as="link"
+            to="/"
+            className={`flex items-center gap-3 bg-transparent px-3 py-2 hover:bg-transparent rounded-lg text-sm ${pathname === "/" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
+            icon={<Home className="w-4 h-4" />}
+          >
+            {!sidebarCollapsed && <span>Inicio</span>}
+          </Button>
+        </nav>
+      </div>
+
+      <div
+        className={`p-5 border-b border-gray-100 flex-1 ${sidebarCollapsed ? "items-center" : ""}`}
+      >
+        <div
+          className={`flex items-center justify-between mb-6 ${sidebarCollapsed ? "justify-center" : ""}`}
+        >
+          {!sidebarCollapsed && (
+            <h2 className="font-medium text-sm text-gray-500 uppercase tracking-wider">
+              Servicios
+            </h2>
+          )}
+        </div>
+
+        <nav className="flex flex-col gap-1">
+          {categories.map((category) => (
+            <Button
+              as="link"
+              to={category.slug}
+              key={category.id}
+              className={`flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-transparent bg-transparent text-sm ${pathname === `/${category.slug}` ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
+              title={category.title}
+              icon={cloneElement(category.icon, { className: "w-4 h-4" })}
+            >
+              {!sidebarCollapsed && <span>{category.title}</span>}
+            </Button>
+          ))}
+        </nav>
+      </div>
+
+      <div className={`p-5 ${sidebarCollapsed ? "items-center" : ""}`}>
+        <div
+          className={`flex items-center justify-between mb-6 ${sidebarCollapsed ? "justify-center" : ""}`}
+        >
+          {!sidebarCollapsed && (
+            <h2 className="font-medium text-sm text-gray-500 uppercase tracking-wider">
+              Cuenta
+            </h2>
+          )}
+        </div>
+
+        <nav className="flex flex-col gap-1">
+          <button
+            className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-50 ${sidebarCollapsed ? "justify-center" : ""}`}
+            title="Ajustes"
+          >
+            <Settings2 className="w-4 h-4" />
+            {!sidebarCollapsed && <span>Ajustes</span>}
+          </button>
+
+          <button
+            className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-50 ${sidebarCollapsed ? "justify-center" : ""}`}
+            title="Ayuda"
+          >
+            <AlertCircle className="w-4 h-4" />
+            {!sidebarCollapsed && <span>Ayuda</span>}
+          </button>
+        </nav>
+      </div>
+    </Fragment>
+  );
+}
+
 function DynamicSidebar() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const pathname = useLocation().pathname;
+
+  const isHome =
+    pathname === "/" ||
+    pathname === "/seo" ||
+    pathname === "/agents" ||
+    pathname === "/retail";
 
   return (
     <aside
@@ -185,262 +338,19 @@ function DynamicSidebar() {
       <div
         className={`relative bg-white h-full overflow-y-auto border-r border-gray-100 flex flex-col transition-all duration-300 ${sidebarCollapsed ? "w-16" : "w-64 max-w-xs"}`}
       >
-        <>
-          {pathname.startsWith("/collections") && (
-            <CollectionsSidebar sidebarCollapsed={sidebarCollapsed} />
-          )}
-          {pathname.startsWith("/pricing") && (
-            <PricingSidebar sidebarCollapsed={sidebarCollapsed} />
-          )}
-        </>
+        {isHome && (
+          <HomeSidebar
+            sidebarCollapsed={sidebarCollapsed}
+            pathname={pathname}
+          />
+        )}
+        {pathname.startsWith("/collections") && (
+          <CollectionsSidebar sidebarCollapsed={sidebarCollapsed} />
+        )}
+        {pathname.startsWith("/pricing") && (
+          <PricingSidebar sidebarCollapsed={sidebarCollapsed} />
+        )}
       </div>
-    </aside>
-  );
-}
-
-function RouteComponent() {
-  return (
-    <>
-      <Navbar />
-      <main className="flex flex-1">
-        <DynamicSidebar />
-        <Outlet />
-      </main>
-    </>
-  );
-}
-
-export function Sidebar() {
-  const location = useLocation();
-  const [expandedCategories, setExpandedCategories] = useState<{
-    [key: string]: boolean;
-  }>({
-    seo: true,
-    agents: true,
-    retail: true,
-    admin: true,
-  });
-
-  const isActive = (path: string) => {
-    return location.pathname === path;
-  };
-
-  const toggleCategory = (category: string) => {
-    setExpandedCategories((prev) => ({
-      ...prev,
-      [category]: !prev[category],
-    }));
-  };
-
-  return (
-    <aside className="w-64 bg-white border-gray-200 border-r overflow-y-auto pt-[3.5rem]">
-      <nav className="py-4">
-        <div className="px-4 mb-5">
-          <Link
-            to="/"
-            className={`flex items-center px-3 py-2 rounded-md ${
-              isActive("/")
-                ? "bg-gray-100 text-gray-900"
-                : "text-gray-600 hover:bg-gray-50"
-            }`}
-          >
-            <Home className="w-5 h-5 mr-3" />
-            Dashboard
-          </Link>
-        </div>
-
-        <div className="px-4 mb-4">
-          <div className="mb-1">
-            <button
-              onClick={() => toggleCategory("seo")}
-              className="w-full flex items-center justify-between px-3 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-50"
-            >
-              <div className="flex items-center">
-                <span className="flex items-center justify-center w-6 h-6 rounded-md bg-blue-50 text-blue-600 mr-2">
-                  <Search className="w-4 h-4" />
-                </span>
-                <span>SEO</span>
-              </div>
-              {expandedCategories.seo ? (
-                <ChevronDown className="w-4 h-4 text-gray-400" />
-              ) : (
-                <ChevronRight className="w-4 h-4 text-gray-400" />
-              )}
-            </button>
-          </div>
-
-          {expandedCategories.seo && (
-            <div className="ml-2 pl-5 border-l-2 border-gray-100 space-y-1">
-              <Link
-                to="/collections"
-                className={`flex items-center px-3 py-2 text-sm rounded-md ${
-                  isActive("/collections")
-                    ? "bg-blue-50 text-blue-600 font-medium"
-                    : "text-gray-600 hover:bg-gray-50"
-                }`}
-              >
-                <Grid className="w-4 h-4 mr-2" />
-                Colecciones
-              </Link>
-              <Link
-                to="/recipes"
-                className={`flex items-center px-3 py-2 text-sm rounded-md ${
-                  isActive("/recipes")
-                    ? "bg-blue-50 text-blue-600 font-medium"
-                    : "text-gray-600 hover:bg-gray-50"
-                }`}
-              >
-                <ClipboardCheck className="w-4 h-4 mr-2" />
-                Recetas
-              </Link>
-              <Link
-                to="/enriched-content"
-                className={`flex items-center px-3 py-2 text-sm rounded-md ${
-                  isActive("/enriched-content")
-                    ? "bg-blue-50 text-blue-600 font-medium"
-                    : "text-gray-600 hover:bg-gray-50"
-                }`}
-              >
-                <FileText className="w-4 h-4 mr-2" />
-                Contenido Enriquecido
-              </Link>
-              <Link
-                to="/on-page"
-                className={`flex items-center px-3 py-2 text-sm rounded-md ${
-                  isActive("/on-page-seo")
-                    ? "bg-blue-50 text-blue-600 font-medium"
-                    : "text-gray-600 hover:bg-gray-50"
-                }`}
-              >
-                <PanelTop className="w-4 h-4 mr-2" />
-                SEO On Page
-              </Link>
-              <Link
-                to="/blogs"
-                className={`flex items-center px-3 py-2 text-sm rounded-md ${
-                  isActive("/blogs")
-                    ? "bg-blue-50 text-blue-600 font-medium"
-                    : "text-gray-600 hover:bg-gray-50"
-                }`}
-              >
-                <BookOpen className="w-4 h-4 mr-2" />
-                Blogs
-              </Link>
-            </div>
-          )}
-        </div>
-
-        <div className="px-4 mb-4">
-          <div className="mb-1">
-            <button
-              onClick={() => toggleCategory("agents")}
-              className="w-full flex items-center justify-between px-3 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-50"
-            >
-              <div className="flex items-center">
-                <span className="flex items-center justify-center w-6 h-6 rounded-md bg-purple-50 text-purple-600 mr-2">
-                  <Bot className="w-4 h-4" />
-                </span>
-                <span>Agentes</span>
-              </div>
-              {expandedCategories.agents ? (
-                <ChevronDown className="w-4 h-4 text-gray-400" />
-              ) : (
-                <ChevronRight className="w-4 h-4 text-gray-400" />
-              )}
-            </button>
-          </div>
-
-          {expandedCategories.agents && (
-            <div className="ml-2 pl-5 border-l-2 border-gray-100 space-y-1">
-              <Link
-                to="/restaurants"
-                className={`flex items-center px-3 py-2 text-sm rounded-md ${
-                  isActive("/restaurants")
-                    ? "bg-purple-50 text-purple-600 font-medium"
-                    : "text-gray-600 hover:bg-gray-50"
-                }`}
-              >
-                <Store className="w-4 h-4 mr-2" />
-                Restaurantes
-              </Link>
-            </div>
-          )}
-        </div>
-
-        <div className="px-4 mb-4">
-          <div className="mb-1">
-            <button
-              onClick={() => toggleCategory("Retail")}
-              className="w-full flex items-center justify-between px-3 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-50"
-            >
-              <div className="flex items-center">
-                <span className="flex items-center justify-center w-6 h-6 rounded-md bg-amber-50 text-amber-600 mr-2">
-                  <Tag className="w-4 h-4" />
-                </span>
-                <span>Retail</span>
-              </div>
-              {expandedCategories.pricing ? (
-                <ChevronDown className="w-4 h-4 text-gray-400" />
-              ) : (
-                <ChevronRight className="w-4 h-4 text-gray-400" />
-              )}
-            </button>
-          </div>
-
-          {expandedCategories.pricing && (
-            <div className="ml-2 pl-5 border-l-2 border-gray-100 space-y-1">
-              <Link
-                to="/pricing"
-                className={`flex items-center px-3 py-2 text-sm rounded-md ${
-                  isActive("/price-comparator")
-                    ? "bg-amber-50 text-amber-600 font-medium"
-                    : "text-gray-600 hover:bg-gray-50"
-                }`}
-              >
-                <LineChart className="w-4 h-4 mr-2" />
-                Comparador de Precios
-              </Link>
-            </div>
-          )}
-        </div>
-
-        <div className="px-4 mb-4">
-          <div className="mb-1">
-            <button
-              onClick={() => toggleCategory("admin")}
-              className="w-full flex items-center justify-between px-3 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-50"
-            >
-              <div className="flex items-center">
-                <span className="flex items-center justify-center w-6 h-6 rounded-md bg-blue-50 text-blue-600 mr-2">
-                  <Shield className="w-4 h-4" />
-                </span>
-                <span>Administración</span>
-              </div>
-              {expandedCategories.admin ? (
-                <ChevronDown className="w-4 h-4 text-gray-400" />
-              ) : (
-                <ChevronRight className="w-4 h-4 text-gray-400" />
-              )}
-            </button>
-          </div>
-
-          {expandedCategories.admin && (
-            <div className="ml-2 pl-5 border-l-2 border-gray-100 space-y-1">
-              <Link
-                to="/settings"
-                className={`flex items-center px-3 py-2 text-sm rounded-md ${
-                  isActive("/collections")
-                    ? "bg-blue-50 text-blue-600 font-medium"
-                    : "text-gray-600 hover:bg-gray-50"
-                }`}
-              >
-                <Settings className="w-4 h-4 mr-2" />
-                Configuración
-              </Link>
-            </div>
-          )}
-        </div>
-      </nav>
     </aside>
   );
 }

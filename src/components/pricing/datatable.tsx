@@ -77,18 +77,20 @@ const DataTable = ({
         </div>
       )}
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-200">
+        <table className="w-full table-fixed divide-y divide-gray-200">
           <thead className="bg-gray-50">
             <tr>
               {columns.map((column, index) => (
                 <th
                   key={index}
                   scope="col"
-                  className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer"
+                  className={`px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wider cursor-pointer ${
+                    index === 0 ? "w-48" : "w-32"
+                  }`}
                   onClick={() => handleSort(column.accessor)}
                 >
                   <div className="flex items-center space-x-1">
-                    <span>{column.header}</span>
+                    <span className="text-xs">{column.header}</span>
                     {sortColumn === column.accessor && (
                       <span>
                         {sortDirection === "asc" ? (
@@ -110,7 +112,9 @@ const DataTable = ({
                   {columns.map((column, colIndex) => (
                     <td
                       key={colIndex}
-                      className="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                      className={`px-6 py-4 whitespace-nowrap text-sm text-gray-500 ${
+                        colIndex === 0 ? "line-clamp-1" : ""
+                      }`}
                     >
                       {column.cell
                         ? column.cell(row[column.accessor], row)

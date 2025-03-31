@@ -1,5 +1,6 @@
 import { Copy } from "lucide-react";
 import { Button } from "../../../components/ui/button";
+// import { useNavigate } from "@tanstack/react-router";
 
 interface Props {
   selectedProductIds: number[];

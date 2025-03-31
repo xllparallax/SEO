@@ -270,7 +270,7 @@ function Catalog() {
                       className="flex flex-col justify-evenly border-2 bg-white border-gray-200 rounded-xl p-4 hover:border-gray-300 transition-colors"
                     >
                       <div className="flex items-center gap-2 mb-2">
-                        <span className="p-2 rounded-lg bg-blue-50 text-blue-600">
+                        <span className="p-2 rounded-lg bg-purple-50 text-purple-600">
                           {automation.icon}
                         </span>
                         <h3 className="font-medium text-gray-800">

@@ -3,15 +3,14 @@ import DataTable from "../../../components/pricing/datatable";
 import { ShoppingBag } from "lucide-react";
 
 interface Props {
-  data: ProductBase[];
-  title: string;
+  data: any;
+  title?: string;
   selectedProductIds: number[];
   setSelectedProductIds: React.Dispatch<React.SetStateAction<number[]>>;
 }
 
 export function ComparisonDataTablePricing({
   data,
-  title,
   selectedProductIds,
   setSelectedProductIds,
 }: Props) {
@@ -34,12 +33,12 @@ export function ComparisonDataTablePricing({
   const productColumns: Column[] = [
     {
       header: "Producto",
-      accessor: "nombre",
-      cell: (value: string, row: ProductBase) => (
+      accessor: "name",
+      cell: (value: string, row: any) => (
         <div className="flex items-center">
-          {row.imagen ? (
+          {row.imageUrl ? (
             <img
-              src={row.imagen}
+              src={row.imageUrl}
               alt={value}
               className="w-10 h-10 object-cover rounded mr-3"
             />
@@ -48,11 +47,9 @@ export function ComparisonDataTablePricing({
               <ShoppingBag className="h-6 w-6 text-gray-400" />
             </div>
           )}
-          <div>
-            <div className="font-medium text-gray-900">{value}</div>
-            <div className="text-gray-500 text-xs">
-              {row.marca} {row.modelo && `- ${row.modelo}`}
-            </div>
+          <div className="flex flex-col gap-1 capitalize">
+            <div className="font-medium text-gray-700 text-xs">{value}</div>
+            <div className="text-gray-500 text-xs">{row.seller}</div>
           </div>
         </div>
       ),
@@ -60,67 +57,65 @@ export function ComparisonDataTablePricing({
     {
       header: "Precio más bajo",
       accessor: "variantes",
-      cell: (variantes: any) => {
-        if (!variantes || variantes.length === 0) return "No disponible";
-
-        // Encontrar el precio más bajo entre todas las variantes
-        const precioMasBajo = Math.min(...variantes.map((v: any) => v.precio));
-
+      cell: (value: number, row: any) => {
         return (
-          <div className="font-medium">{formatCurrency(precioMasBajo)}</div>
+          <div className="font-medium text-xs">
+            {formatCurrency(row?.price)}
+          </div>
         );
       },
     },
     {
       header: "Categoría",
       accessor: "categoria",
-    },
-    {
-      header: "Marketplaces disponibles",
-      accessor: "variantes",
-      cell: (variantes: any) => {
-        if (!variantes || variantes.length === 0) return "Ninguno";
-
-        const marketplaces = [
-          ...new Set(variantes.map((v: any) => v.marketplace)),
-        ];
+      cell: (value: string, row: any) => {
+        const normalizeText = (text: string) =>
+          text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 
         return (
+          <div className="font-medium text-xs capitalize">
+            {normalizeText(row.category)}
+          </div>
+        );
+      },
+    },
+    {
+      header: "Disponibilidad",
+      accessor: "marketplaces",
+      cell: (value: any, row: any) => {
+        return (
           <div className="flex flex-wrap gap-1">
-            {marketplaces.map((mp: string, idx: number) => (
+            <span className="px-2 py-1 rounded-full text-xs bg-gray-100 text-gray-800 capitalize">
+              {row.marketplace}
+            </span>
+            {/* {row.marketplaces?.map((mp: string, idx: number) => (
               <span
                 key={idx}
                 className="px-2 py-1 rounded-full text-xs bg-gray-100 text-gray-800"
               >
                 {mp}
               </span>
-            ))}
+            ))} */}
           </div>
         );
       },
     },
     {
-      header: "Características",
-      accessor: "caracteristicas",
-      cell: (caracteristicas: any) => {
-        if (!caracteristicas || caracteristicas.length === 0)
-          return "No disponible";
+      header: "Atributos",
+      accessor: "attributes",
+      cell: (value: any, row: any) => {
+        const attributes = row.attributes;
 
-        // Mostrar solo las primeras 2 características para no sobrecargar la UI
-        const caracteristicasMostradas = caracteristicas.slice(0, 2);
+        if (!attributes || attributes.length === 0) return "No disponible";
 
         return (
-          <div className="text-sm">
-            {caracteristicasMostradas.map((c: any, idx: number) => (
+          <div>
+            {attributes.map((attr: any, idx: number) => (
               <div key={idx}>
-                <span className="font-medium">{c.nombre}:</span> {c.valor}
+                <span className="font-medium text-xs">{attr.name}:</span>{" "}
+                {attr.value}
               </div>
             ))}
-            {caracteristicas.length > 2 && (
-              <span className="text-xs text-gray-500">
-                + {caracteristicas.length - 2} más
-              </span>
-            )}
           </div>
         );
       },
@@ -131,7 +126,7 @@ export function ComparisonDataTablePricing({
       cell: (value: number) => (
         <button
           onClick={() => toggleProductSelection(value)}
-          className={`px-3 py-1 rounded-md text-sm font-medium ${
+          className={`px-3 py-1 rounded-md font-medium text-xs ${
             selectedProductIds.includes(value)
               ? "bg-indigo-100 text-indigo-800"
               : "bg-gray-100 text-gray-800 hover:bg-gray-200"
@@ -143,5 +138,5 @@ export function ComparisonDataTablePricing({
     },
   ];
 
-  return <DataTable columns={productColumns} data={data} title={title} />;
+  return <DataTable columns={productColumns} data={data} searchable={false} />;
 }

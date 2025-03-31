@@ -213,16 +213,11 @@ function Catalog() {
                       className="flex flex-col justify-evenly border-2 bg-white border-gray-200 rounded p-4 hover:border-gray-300 transition-colors rounded-xl"
                     >
                       <div className="flex items-center mb-2">
-                        <span className="text-gray-600 mr-2">
+                        <span className="text-amber-600 mr-2 p-2 rounded bg-amber-50">
                           {automation.icon}
                         </span>
                         <h3 className="font-medium text-gray-800">
                           {automation.title}
-                          {automation.popular && (
-                            <span className="ml-2 px-1.5 py-0.5 bg-yellow-50 text-yellow-700 text-xs rounded-full">
-                              Popular
-                            </span>
-                          )}
                         </h3>
                       </div>
                       <p className="text-xs text-gray-600 mb-3">

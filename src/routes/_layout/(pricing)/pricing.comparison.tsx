@@ -1,14 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, useSearch } from "@tanstack/react-router";
+import { ShoppingBag } from "lucide-react";
 import { ComparisonTable } from "../../../pricing/comparison/components/comparision-table";
-import { Button } from "../../../components/ui/button";
-import { FileClock, Save } from "lucide-react";
-
-type ProductIds = string;
-
-type ProductSearch = {
-  ids: ProductIds;
-};
+import { useMemo, useState } from "react";
+import { ProductFilterOptions } from "../../../components/pricing/types";
+import { useGetComparisonProducts } from "../../../pricing/comparison/hooks/use-get-comparison-p";
+import { ProductIds, ProductSearch } from "../../../pricing/comparison/types";
+import { createFileRoute, useSearch } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_layout/(pricing)/pricing/comparison")({
   component: PricinComparisionPage,
@@ -19,47 +15,104 @@ export const Route = createFileRoute("/_layout/(pricing)/pricing/comparison")({
   },
 });
 
-const useComparisonProducts = (ids: ProductIds) => {
-  return useQuery({
-    queryKey: ["get-products-comparison", ids],
-    queryFn: async () => {
-      const params = new URLSearchParams({ ids });
-
-      const response = await fetch(
-        `http://localhost:3000/pricing/products/comparison?${params}`
-      );
-
-      if (!response.ok) {
-        throw new Error("Error fetching product comparison data");
-      }
-
-      const data = await response.json();
-      return data.data;
-    },
-  });
-};
-
 function PricinComparisionPage() {
   const search = useSearch({
     from: "/_layout/(pricing)/pricing/comparison",
   });
 
-  const { data, isLoading } = useComparisonProducts(search.ids);
+  const ids =
+    typeof search.ids === "string"
+      ? (search.ids as string).split(",")
+      : (search.ids as string[]);
+
+  const { data, isLoading } = useGetComparisonProducts(ids);
+
+  const availableMarketplaces = useMemo(
+    () => [
+      "Olímpica",
+      "Mercado Libre",
+      "Éxito",
+      "Falabella",
+      "Alkosto",
+      "Jumbo",
+    ],
+    []
+  );
+
+  const [filters, setFilters] = useState<ProductFilterOptions>({
+    marketplace: availableMarketplaces,
+  });
+
+  const sortedSelectedMarketplaces = useMemo(
+    () =>
+      availableMarketplaces.filter((mp) =>
+        filters.marketplace ? filters.marketplace.includes(mp) : false
+      ),
+    [availableMarketplaces, filters.marketplace]
+  );
 
   return (
-    <>
-      {!isLoading && (
-        <div className="flex flex-col gap-4 flex-1 justify-center items-center p-6">
-          <div className="w-full flex justify-between">
-            <h2 className="font-bold text-3xl">Comparación de productos</h2>
-            <div className="flex gap-2">
-              <Button icon={<FileClock size={16} />}>Mis Informes</Button>
-              <Button icon={<Save size={16} />}>Guardar Informe</Button>
-            </div>
+    <div className="flex flex-col w-full">
+      <div className="relative overflow-hidden h-44 bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
+        <p className="text-3xl font-bold text-white">
+          Comparación de Productos
+        </p>
+        <span className="text-sm text-white font-semibold tracking-wide">
+          Compara los precios de tus productos en diferentes marketplaces.
+        </span>
+        <ShoppingBag className="absolute -right-7 text-indigo-500" size={170} />
+      </div>
+
+      <div className="p-4">
+        <div className="bg-white rounded-lg p-4 mb-6">
+          <h3 className="text-xs mb-6 text-gray-600 font-semibold">
+            Marketplaces a comparar
+          </h3>
+          <div className="flex flex-wrap items-center gap-4">
+            {availableMarketplaces.map((mp) => (
+              <label
+                key={mp}
+                className="inline-flex items-center space-x-2 cursor-pointer p-2 rounded-md hover:bg-gray-100 transition-colors duration-200"
+              >
+                <input
+                  type="checkbox"
+                  className="form-checkbox h-4 w-4 text-indigo-600 transition-colors duration-200"
+                  checked={
+                    mp === "Olímpica" ||
+                    (filters.marketplace
+                      ? filters.marketplace.includes(mp)
+                      : false)
+                  }
+                  disabled={mp === "Olímpica"}
+                  onChange={(e) => {
+                    if (mp === "Olímpica") return;
+                    if (e.target.checked) {
+                      setFilters((prev) => ({
+                        ...prev,
+                        marketplace: [...(prev.marketplace || []), mp],
+                      }));
+                    } else {
+                      setFilters((prev) => ({
+                        ...prev,
+                        marketplace: (prev.marketplace || []).filter(
+                          (m) => m !== mp
+                        ),
+                      }));
+                    }
+                  }}
+                />
+                <span className="text-xs text-gray-600">{mp}</span>
+              </label>
+            ))}
           </div>
-          <ComparisonTable products={data} />
         </div>
-      )}
-    </>
+        {!isLoading && (
+          <ComparisonTable
+            products={data}
+            selectedMarketplaces={sortedSelectedMarketplaces}
+          />
+        )}
+      </div>
+    </div>
   );
 }

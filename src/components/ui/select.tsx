@@ -9,7 +9,7 @@ export interface SelectProps {
   absolute?: string;
   options: Option[];
   value: string;
-  onChange: any;
+  onChange: (value: string) => void;
   placeholder?: string;
   className?: string;
 }

@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 import { Label } from "../../../components/ui/input";
 import { Select } from "../../../components/ui/select";
@@ -5,12 +6,21 @@ import { Skeleton } from "../../../components/ui/skeleton";
 import { useRouter } from "@tanstack/react-router";
 import { useGetCategory } from "../hooks/use-get-category";
 import { useState, useEffect } from "react";
+import { Button } from "../../../components/ui/button";
+import { X } from "lucide-react";
 
 export function CategoryFilterPricing({ category }: { category: string }) {
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState(category);
 
   const { data, isLoading } = useGetCategory();
+
+  const options = data
+    ? data.map((item: { id: string; name: string }) => ({
+        value: item.id,
+        label: item.name,
+      }))
+    : [];
 
   const handleChange = (value: string) => {
     setSelectedCategory(value);
@@ -35,8 +45,9 @@ export function CategoryFilterPricing({ category }: { category: string }) {
     return () => clearTimeout(handler);
   }, [selectedCategory, router]);
 
+  // Solo sincronizamos si la prop "category" cambia a un valor no vacío y distinto
   useEffect(() => {
-    if (category !== selectedCategory) {
+    if (category && category !== selectedCategory) {
       setSelectedCategory(category);
     }
   }, [category]);
@@ -47,13 +58,25 @@ export function CategoryFilterPricing({ category }: { category: string }) {
       {isLoading ? (
         <Skeleton w="36" h="8" />
       ) : (
-        <Select
-          options={data}
-          value={selectedCategory}
-          onChange={handleChange}
-          placeholder="Seleccione una opción"
-          className="w-44 bg-gray-50 p-2"
-        />
+        <div className="relative">
+          <Select
+            options={options}
+            value={selectedCategory}
+            onChange={handleChange}
+            placeholder="Seleccione una opción"
+            className="w-44 bg-gray-50 p-2"
+          />
+          {selectedCategory !== "" && (
+            <Button
+              onClick={() => {
+                setSelectedCategory("");
+              }}
+              className="absolute right-8 rounded-full top-1/2 -translate-y-1/2 p-1 bg-transparent hover:bg-gray-200"
+            >
+              <X size={16} className="text-gray-400" />
+            </Button>
+          )}
+        </div>
       )}
     </div>
   );

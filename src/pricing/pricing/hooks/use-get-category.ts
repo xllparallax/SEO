@@ -1,15 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
+import { http } from "../../../http";
 
 export function useGetCategory() {
   return useQuery({
     queryKey: ["get-category"],
     queryFn: async () => {
-      const response = await fetch("http://localhost:3000/pricing/category", {
-        method: "GET",
-        headers: { "Content-Type": "application/json" },
-      });
-
-      const data = await response.json();
+      const data = await http("/pricing/category");
 
       return data.data;
     },

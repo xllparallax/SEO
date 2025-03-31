@@ -1,37 +1,41 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+/* eslint-disable react-hooks/exhaustive-deps */
+import { useRouter } from "@tanstack/react-router";
 import { InputText, Label } from "../../../components/ui/input";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export function MinPriceFilterPricing({ minPrice }: { minPrice: string }) {
-  // const router = useRouter();
+  const router = useRouter();
   const [value, setValue] = useState(minPrice);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setValue(event.target.value);
   };
 
-  // useEffect(() => {
-  //   const handler = setTimeout(() => {
-  //     router.navigate({
-  //       search: (prev) => {
-  //         const newSearch = { ...prev };
-  //         if (value) {
-  //           newSearch.minPrice = value;
-  //         } else {
-  //           delete newSearch.minPrice;
-  //         }
-  //         return newSearch;
-  //       },
-  //     });
-  //   }, 500);
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      router.navigate({
+        //@ts-ignore
+        search: (prev) => {
+          const newSearch = { ...prev };
+          if (value) {
+            newSearch.minPrice = value;
+          } else {
+            delete newSearch.minPrice;
+          }
+          return newSearch;
+        },
+      });
+    }, 500);
 
-  //   return () => clearTimeout(handler);
-  // }, [value, router]);
+    return () => clearTimeout(handler);
+  }, [value, router]);
 
-  // useEffect(() => {
-  //   if (minPrice !== value) {
-  //     setValue(minPrice);
-  //   }
-  // }, [minPrice]);
+  useEffect(() => {
+    if (minPrice !== value) {
+      setValue(minPrice);
+    }
+  }, [minPrice]);
 
   return (
     <div className="flex flex-col gap-1 w-auto items-start justify-start p-2">

@@ -58,7 +58,7 @@ function RouteComponent() {
   return (
     <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
       <div className="bg-linear-to-r rounded-xl from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
-        <div className="w-full">
+        <div className="w-full flex flex-col gap-3">
           <p className="text-3xl font-bold text-white">
             Comparación de Productos
           </p>
@@ -115,6 +115,7 @@ function RouteComponent() {
             name={filters.name}
             category={filters.category}
             page={filters.page}
+            marketplaces={filters.marketplace}
             minPrice={filters.minPrice}
             maxPrice={filters.maxPrice}
             quantity={quantityProducts}

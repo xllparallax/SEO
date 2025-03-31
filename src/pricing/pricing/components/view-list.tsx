@@ -7,6 +7,7 @@ interface Props {
   name: string;
   category: string;
   page: string;
+  marketplaces: string;
   minPrice: string;
   maxPrice: string;
   quantity: string;
@@ -19,6 +20,7 @@ export function ViewListPricing({
   name,
   category,
   page,
+  marketplaces,
   minPrice,
   maxPrice,
   quantity,
@@ -31,6 +33,7 @@ export function ViewListPricing({
     category,
     limit: quantity,
     page,
+    marketplaces,
     minPrice,
     maxPrice,
   });

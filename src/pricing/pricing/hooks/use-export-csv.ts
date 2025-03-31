@@ -3,6 +3,7 @@ import {
   AlertNotification,
   SuccessNotification,
 } from "../../../components/alerts";
+import { http } from "../../../http";
 
 export function useExportCsvPricing({
   selectedProductIds,
@@ -12,15 +13,11 @@ export function useExportCsvPricing({
   const handleExportCSV = useMutation({
     mutationKey: ["export-csv", selectedProductIds],
     mutationFn: async () => {
-      const response = await fetch("http://localhost:3000/pricing/export/csv", {
+      return await http<Blob>("/pricing/export/csv", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ selectedProductIds }),
+        responseType: "blob",
       });
-
-      if (!response.ok) throw new Error("Error al exportar CSV.");
-
-      return response.blob();
     },
     onSuccess: () => {
       SuccessNotification({ message: "CSV exportado correctamente." });

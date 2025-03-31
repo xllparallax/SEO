@@ -20,7 +20,6 @@ import { Navbar } from "../components/navbar";
 import { Button } from "../components/ui/button";
 import { userQueryOptions } from "../lib/api";
 import {} from "./_layout";
-// import { authClient } from "../../lib/auth-client";
 
 export const Route = createFileRoute("/_layout")({
   beforeLoad: async ({ context }) => {
@@ -171,19 +170,26 @@ function CollectionsSidebar({
   );
 }
 
-function PricingSidebar({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
+function PricingSidebar({
+  sidebarCollapsed,
+  pathname,
+}: {
+  sidebarCollapsed: boolean;
+  pathname: string;
+}) {
   return (
     <div className="flex flex-col h-full">
       <div
         className={`p-4 border-b border-gray-100 ${sidebarCollapsed ? "flex justify-center" : ""}`}
       >
-        <button
-          className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm ${sidebarCollapsed ? "justify-center" : ""}`}
-          title="Volver"
+        <Button
+          as="link"
+          to="/retail"
+          className={`flex items-center bg-transparent text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm ${sidebarCollapsed ? "justify-center" : ""}`}
+          icon={<ChevronLeft className="w-4 h-4" />}
         >
-          <ChevronLeft className="w-4 h-4" />
           {!sidebarCollapsed && <span className="ml-1">Volver</span>}
-        </button>
+        </Button>
       </div>
 
       <div
@@ -202,7 +208,7 @@ function PricingSidebar({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
             as="link"
             to="/pricing"
             icon={<LayoutGrid className="w-4 h-4" />}
-            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""}`}
+            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/pricing" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
           >
             {!sidebarCollapsed && <span className="ml-2">Dashboard</span>}
           </Button>
@@ -211,7 +217,7 @@ function PricingSidebar({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
             as="link"
             to="/pricing/comparison"
             icon={<BarChart className="w-4 h-4" />}
-            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""}`}
+            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname.startsWith("/pricing/comparison") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
           >
             {!sidebarCollapsed && <span className="ml-2">Comparación</span>}
           </Button>
@@ -345,7 +351,10 @@ function DynamicSidebar() {
           <CollectionsSidebar sidebarCollapsed={sidebarCollapsed} />
         )}
         {pathname.startsWith("/pricing") && (
-          <PricingSidebar sidebarCollapsed={sidebarCollapsed} />
+          <PricingSidebar
+            sidebarCollapsed={sidebarCollapsed}
+            pathname={pathname}
+          />
         )}
       </div>
     </aside>

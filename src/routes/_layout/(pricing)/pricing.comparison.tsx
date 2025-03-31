@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ShoppingBag } from "lucide-react";
 import { ComparisonTable } from "../../../pricing/comparison/components/comparision-table";
 import { useMemo, useState } from "react";
@@ -29,12 +30,12 @@ function PricinComparisionPage() {
 
   const availableMarketplaces = useMemo(
     () => [
-      "Olímpica",
-      "Mercado Libre",
-      "Éxito",
-      "Falabella",
-      "Alkosto",
-      "Jumbo",
+      "olimpica",
+      "mercadolibre",
+      "exito",
+      "falabella",
+      "alkosto",
+      "jumbo",
     ],
     []
   );
@@ -52,8 +53,8 @@ function PricinComparisionPage() {
   );
 
   return (
-    <div className="flex-1 flex flex-col h-full">
-      <div className="relative overflow-hidden h-44 bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
+    <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
+      <div className="relative rounded-xl overflow-hidden bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
         <p className="text-3xl font-bold text-white">
           Comparación de Productos
         </p>
@@ -63,7 +64,7 @@ function PricinComparisionPage() {
         <ShoppingBag className="absolute -right-7 text-indigo-500" size={170} />
       </div>
 
-      <div className="p-4">
+      <div className="flex flex-col flex-1">
         <div className="bg-white rounded-lg p-4 mb-6">
           <h3 className="text-xs mb-6 text-gray-600 font-semibold">
             Marketplaces a comparar

@@ -169,7 +169,7 @@ const DataTable = ({
             <button
               onClick={() => handlePageChange(meta.page - 1)}
               disabled={meta.page <= 1}
-              className="p-2 bg-gray-200 rounded-full disabled:opacity-50"
+              className="p-2 bg-gray-200 rounded-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
             >
               <ChevronLeft size={16} />
             </button>
@@ -179,7 +179,7 @@ const DataTable = ({
             <button
               onClick={() => handlePageChange(meta.page + 1)}
               disabled={meta.page >= meta.totalPages}
-              className="p-2 bg-gray-200 rounded-full disabled:opacity-50"
+              className="p-2 bg-gray-200 rounded-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
             >
               <ChevronRight size={16} />
             </button>

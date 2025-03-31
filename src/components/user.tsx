@@ -2,9 +2,10 @@
 import { ChevronDown, LogOut, Settings, User } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { authClient } from "../../lib/auth-client";
 
 interface NewUnifiedMenuProps {
-  organizations: any[];
+  // organizations: any[];
   currentOrganization: any | null;
   onSelectOrganization: (org: any) => void;
   user: {
@@ -15,12 +16,13 @@ interface NewUnifiedMenuProps {
 }
 
 export function NewUnifiedMenu({
-  organizations,
+  // organizations,
   currentOrganization,
-  onSelectOrganization,
-  user,
+  // onSelectOrganization,
+  // user,
   onLogout,
 }: NewUnifiedMenuProps) {
+  const { data } = authClient.useSession();
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
@@ -37,9 +39,7 @@ export function NewUnifiedMenu({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const filteredOrganizations = organizations.filter((org) =>
-    org.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  console.log({ data });
 
   return (
     <div className="relative" ref={menuRef}>
@@ -47,7 +47,6 @@ export function NewUnifiedMenu({
         onClick={() => setIsOpen(!isOpen)}
         className="group flex items-center gap-3 p-4 bg-white rounded-2xl border-gray-200 hover:border-gray-300 transition-all duration-200 cursor-pointer"
       >
-        {/* Organization Section */}
         <div className="flex items-center gap-2">
           <div className="flex items-center justify-center w-6 h-6 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 group-hover:from-blue-100 group-hover:to-indigo-100 transition-colors">
             <img
@@ -55,42 +54,32 @@ export function NewUnifiedMenu({
               alt=""
               className="rounded-full"
             />
-            {/* {currentOrganization ? (
-              <span className="text-base font-semibold text-indigo-700">
-                {currentOrganization.name.charAt(0).toUpperCase()}
-              </span>
-            ) : (
-              <Building className="w-5 h-5 text-indigo-600" />
-            )} */}
           </div>
           <span className="text-xs font-medium text-gray-700">
-            {currentOrganization?.name || "Seleccionar"}
+            {data?.user.organizations[0].name}
           </span>
         </div>
 
-        {/* Divider */}
         <div className="h-6 w-px bg-gray-200" />
 
-        {/* User Section */}
         <div className="flex items-center gap-3">
           <div className="w-6 h-6 overflow-hidden">
-            {user.image ? (
+            {data?.user.image ? (
               <img
-                src={user.image}
-                alt={user.name}
+                src={data?.user.image}
                 className="rounded-full object-cover"
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
                 <span className="text-base font-semibold text-purple-700">
-                  {user.name.charAt(0).toUpperCase()}
+                  {data?.user.name.charAt(0).toUpperCase()}
                 </span>
               </div>
             )}
           </div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-medium text-gray-700">
-              {user.name}
+              {data?.user.name}
             </span>
             <ChevronDown
               className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
@@ -108,9 +97,8 @@ export function NewUnifiedMenu({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute right-0 w-80 mt-2 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden"
+            className="absolute right-0 w-80 z-10 mt-2 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden"
           >
-            {/* Search Organizations */}
             <div className="p-3 border-b border-gray-100">
               <input
                 type="text"
@@ -121,44 +109,37 @@ export function NewUnifiedMenu({
               />
             </div>
 
-            {/* Organizations List */}
             <div className="max-h-64 overflow-y-auto">
-              {filteredOrganizations.length === 0 ? (
-                <div className="px-4 py-3 text-xs text-gray-500">
-                  No se encontraron organizaciones
-                </div>
-              ) : (
-                <div className="p-2">
-                  {filteredOrganizations.map((org) => (
-                    <button
-                      key={org.id}
-                      onClick={() => {
-                        onSelectOrganization(org);
-                        setIsOpen(false);
-                        setSearchTerm("");
-                      }}
-                      className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-colors ${
-                        currentOrganization?.id === org.id
-                          ? "bg-indigo-50 text-indigo-700"
-                          : "hover:bg-gray-50 text-gray-700"
-                      }`}
-                    >
-                      <div
-                        className={`flex items-center justify-center w-6 h-6 rounded-lg ${
-                          currentOrganization?.id === org.id
-                            ? "bg-indigo-100"
-                            : "bg-gray-100"
-                        }`}
-                      >
-                        <span className="text-xs font-medium">
-                          {org.name.charAt(0).toUpperCase()}
-                        </span>
-                      </div>
-                      <span className="text-xs font-medium">{org.name}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
+              {data?.user.organizations.map((organization) => (
+                <button
+                  key={organization.id}
+                  onClick={() => {
+                    // onSelectOrganization(org);
+                    // setIsOpen(false);
+                    // setSearchTerm("");
+                  }}
+                  className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-colors ${
+                    currentOrganization?.id === organization.id
+                      ? "bg-indigo-50 text-indigo-700"
+                      : "hover:bg-gray-50 text-gray-700"
+                  }`}
+                >
+                  <div
+                    className={`flex items-center justify-center w-6 h-6 rounded-lg ${
+                      currentOrganization?.id === organization.id
+                        ? "bg-indigo-100"
+                        : "bg-gray-100"
+                    }`}
+                  >
+                    <span className="text-xs font-medium">
+                      {organization.name.charAt(0).toUpperCase()}
+                    </span>
+                  </div>
+                  <span className="text-xs font-medium">
+                    {organization.name}
+                  </span>
+                </button>
+              ))}
             </div>
 
             <div className="border-t border-gray-100 p-2 text-xs">

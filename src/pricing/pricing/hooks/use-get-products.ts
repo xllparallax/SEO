@@ -1,10 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
+import { http } from "../../../http";
 
 export function useGetProductsComparison(filters: {
   name?: string;
   category?: string;
   quantity?: string;
   page?: string;
+  marketplaces?: string;
   minPrice?: string;
   maxPrice?: string;
   [key: string]: string | undefined;
@@ -14,26 +16,16 @@ export function useGetProductsComparison(filters: {
     queryFn: async () => {
       const searchParams = new URLSearchParams();
 
-      Object.entries(filters).forEach(([key, value]) => {
+      for (const [key, value] of Object.entries(filters)) {
         if (value) {
-          searchParams.append(key, String(value));
+          searchParams.append(key, value);
         }
-      });
+      }
 
-      const baseUrl = "http://localhost:3000/pricing/products";
+      const queryString = searchParams.toString();
+      const url = `/pricing/products${queryString ? `?${queryString}` : ""}`;
 
-      const url = searchParams.toString()
-        ? `${baseUrl}?${searchParams.toString()}`
-        : baseUrl;
-
-      const response = await fetch(url, {
-        method: "GET",
-        headers: { "Content-Type": "application/json" },
-      });
-
-      const data = await response.json();
-
-      return data;
+      return await http(url);
     },
   });
 }

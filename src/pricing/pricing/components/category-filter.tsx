@@ -53,12 +53,12 @@ export function CategoryFilterPricing({ category }: { category: string }) {
   }, [category]);
 
   return (
-    <div className="flex flex-col gap-1 w-auto items-start justify-start p-2">
+    <div className="flex flex-col flex-1 gap-1 w-auto items-start justify-start p-2">
       <Label>Categorías</Label>
       {isLoading ? (
         <Skeleton w="36" h="8" />
       ) : (
-        <div className="relative">
+        <div className="w-full relative">
           <Select
             options={options}
             value={selectedCategory}

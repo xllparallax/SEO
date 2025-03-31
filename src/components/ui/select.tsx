@@ -47,10 +47,10 @@ export function Select({
   };
 
   return (
-    <div className={`${absolute !== "" ? absolute : ""}`}>
+    <div className={`w-full ${absolute !== "" ? absolute : ""}`}>
       <div
         ref={selectRef}
-        className={`relative rounded-md inline-block border-none ${className}`}
+        className={`w-full relative rounded-md inline-block border-none ${className}`}
       >
         <div
           onClick={() => setOpen(!open)}

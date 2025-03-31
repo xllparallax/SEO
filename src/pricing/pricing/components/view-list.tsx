@@ -63,6 +63,19 @@ export function ViewListPricing({
           </div>
         </div>
       )}
+      <div className="w-full flex items-center justify-end">
+        <div className="flex items-center justify-center gap-4 bg-green-200 rounded-full px-3 py-1.5">
+          <span className="text-xs font-semibold text-green-800">
+            Total de Productos
+          </span>
+          <div className="flex items-center justify-center gap-1.5">
+            <div className="w-2 h-2 rounded-full bg-green-500"></div>
+            <span className="text-xs font-semibold text-green-800">
+              {data.meta.total}
+            </span>
+          </div>
+        </div>
+      </div>
       <ComparisonDataTablePricing
         data={data}
         selectedProductIds={selectedProductIds}

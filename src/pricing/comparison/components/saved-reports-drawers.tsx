@@ -1,7 +1,6 @@
 import { Button } from "../../../components/ui/button";
-import { ComparisonReport } from "../../../components/pricing/types";
-import React, { useState, useEffect } from "react";
-import { ChevronRight, FileClock, Clock, X, Search } from "lucide-react";
+import { useEffect } from "react";
+import { X } from "lucide-react";
 // import { fetchUserReports } from "../services/reportService";
 
 interface SavedReportsDrawerProps {
@@ -13,11 +12,11 @@ interface SavedReportsDrawerProps {
 const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
   isOpen,
   onClose,
-  onSelectReport,
+  // onSelectReport,
 }) => {
-  const [reports, setReports] = useState<ComparisonReport[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
+  // const [reports, setReports] = useState<ComparisonReport[]>([]);
+  // const [isLoading, setIsLoading] = useState(false);
+  // const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     if (isOpen) {
@@ -26,31 +25,31 @@ const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
   }, [isOpen]);
 
   const loadReports = async () => {
-    setIsLoading(true);
+    // setIsLoading(true);
     try {
       //   const userReports = await fetchUserReports();
       //   setReports(userReports);
     } catch (error) {
       console.error("Error loading user reports:", error);
     } finally {
-      setIsLoading(false);
+      // setIsLoading(false);
     }
   };
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return new Intl.DateTimeFormat("es-CO", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).format(date);
-  };
+  // const formatDate = (dateString: string) => {
+  //   const date = new Date(dateString);
+  //   return new Intl.DateTimeFormat("es-CO", {
+  //     year: "numeric",
+  //     month: "short",
+  //     day: "numeric",
+  //     hour: "2-digit",
+  //     minute: "2-digit",
+  //   }).format(date);
+  // };
 
-  const filteredReports = reports.filter((report) =>
-    report.nombre.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  // const filteredReports = reports.filter((report) =>
+  //   report.nombre.toLowerCase().includes(searchTerm.toLowerCase())
+  // );
 
   return (
     <>
@@ -79,7 +78,7 @@ const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
               <X size={17} className="text-gray-600" />
             </Button>
           </div>
-
+          {/* 
           {filteredReports.length > 0 && (
             <div className="p-3">
               <div className="relative">
@@ -95,10 +94,10 @@ const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
                 />
               </div>
             </div>
-          )}
+          )} */}
 
           <div className="flex-1 overflow-y-auto">
-            {isLoading ? (
+            {/* {isLoading ? (
               <div className="flex justify-center items-center h-full">
                 <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-500"></div>
               </div>
@@ -142,7 +141,7 @@ const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
                   Guarda tus comparaciones para acceder a ellas fácilmente
                 </p>
               </div>
-            )}
+            )} */}
           </div>
         </div>
       </div>

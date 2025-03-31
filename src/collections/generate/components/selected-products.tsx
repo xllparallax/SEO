@@ -110,21 +110,21 @@ export function SelectProducts({
     })
   );
 
-  const fetchProductsData = async (productIds: string[]) => {
-    try {
-      return productIds.map((id) => {
-        const existingProduct = selectedProductsData.find(
-          (p) => p.productId === id
-        );
-        if (existingProduct) {
-          return existingProduct;
-        }
-      });
-    } catch (error) {
-      console.error("Error fetching product data:", error);
-      return [];
-    }
-  };
+  // const fetchProductsData = async (productIds: string[]) => {
+  //   try {
+  //     return productIds.map((id) => {
+  //       const existingProduct = selectedProductsData.find(
+  //         (p) => p.productId === id
+  //       );
+  //       if (existingProduct) {
+  //         return existingProduct;
+  //       }
+  //     });
+  //   } catch (error) {
+  //     console.error("Error fetching product data:", error);
+  //     return [];
+  //   }
+  // };
 
   useEffect(() => {
     const loadProductsData = async () => {
@@ -132,10 +132,10 @@ export function SelectProducts({
         collection.selectedProducts &&
         collection.selectedProducts.length > 0
       ) {
-        const productsData: Product[] = await fetchProductsData(
-          collection.selectedProducts
-        );
-        return setSelectedProductsData(productsData);
+        // const productsData: Product[] = await fetchProductsData(
+        //   collection.selectedProducts
+        // );
+        // return setSelectedProductsData(productsData);
       } else {
         setSelectedProductsData([]);
       }

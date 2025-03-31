@@ -27,7 +27,7 @@ function CollectionsPage() {
     "todas" | "publicadas" | "pendientes"
   >("todas");
 
-  const [showHelpTip, setShowHelpTip] = useState(true);
+  // const [showHelpTip, setShowHelpTip] = useState(true);
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
   const [sortField, setSortField] = useState<"name" | "date" | "category">(
     "date"
@@ -67,14 +67,14 @@ function CollectionsPage() {
     console.log("Creating new collection");
   };
 
-  const handleScheduleCollection = () => {
-    // Logic for scheduling a collection
-    console.log("Scheduling collection");
-  };
+  // const handleScheduleCollection = () => {
+  //   // Logic for scheduling a collection
+  //   console.log("Scheduling collection");
+  // };
 
-  const dismissHelpTip = () => {
-    setShowHelpTip(false);
-  };
+  // const dismissHelpTip = () => {
+  //   setShowHelpTip(false);
+  // };
 
   return (
     <>

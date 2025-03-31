@@ -1,32 +1,32 @@
-import { useRouter } from "@tanstack/react-router";
+// import { useRouter } from "@tanstack/react-router";
 import { InputSearch } from "../../../components/ui/input-search";
 import { useState, useEffect } from "react";
 
 export function QueryFilterPricing({ name }: { name: string }) {
-  const router = useRouter();
+  // const router = useRouter();
   const [searchQuery, setSearchQuery] = useState(name);
 
   useEffect(() => {
     setSearchQuery(name);
   }, [name]);
 
-  useEffect(() => {
-    const handler = setTimeout(() => {
-      router.navigate({
-        search: (prev) => {
-          if (searchQuery) {
-            return { ...prev, name: searchQuery };
-          } else {
-            const newParams = { ...prev };
-            delete newParams.name;
-            return newParams;
-          }
-        },
-      });
-    }, 500);
+  // useEffect(() => {
+  //   const handler = setTimeout(() => {
+  //     router.navigate({
+  //       search: (prev) => {
+  //         if (searchQuery) {
+  //           return { ...prev, name: searchQuery };
+  //         } else {
+  //           const newParams = { ...prev };
+  //           delete newParams.name;
+  //           return newParams;
+  //         }
+  //       },
+  //     });
+  //   }, 500);
 
-    return () => clearTimeout(handler);
-  }, [searchQuery, router]);
+  //   return () => clearTimeout(handler);
+  // }, [searchQuery, router]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable react-hooks/exhaustive-deps */
 import { createFileRoute } from "@tanstack/react-router";
 import { verifyInvitation } from "../../../../lib/invitation";
@@ -39,7 +40,7 @@ function AcceptInvitation() {
       }
 
       return "✅ Invitación aceptada. Ya puedes iniciar sesión.";
-    } catch (error) {
+    } catch (error: any) {
       throw new Error(error.message || "❌ Error de conexión.");
     }
   };

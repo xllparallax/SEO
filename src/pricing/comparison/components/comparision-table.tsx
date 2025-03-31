@@ -62,7 +62,7 @@ export function ComparisonTable({
   return (
     <>
       <table className="w-full border-collapse bg-white rounded-lg shadow-sm">
-        <thead className="sticky top-13">
+        <thead className="sticky top-[-1.5rem]">
           <tr className="bg-gray-50">
             <th className="py-4 px-6 text-left text-xs font-normal text-gray-600 tracking-wider">
               Detalles del producto

@@ -64,7 +64,7 @@ export function CategoryFilterPricing({ category }: { category: string }) {
             value={selectedCategory}
             onChange={handleChange}
             placeholder="Seleccione una opción"
-            className="w-44 bg-gray-50 p-2"
+            className="w-full bg-gray-50 p-2"
           />
           {selectedCategory !== "" && (
             <Button

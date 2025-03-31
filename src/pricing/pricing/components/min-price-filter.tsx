@@ -38,13 +38,13 @@ export function MinPriceFilterPricing({ minPrice }: { minPrice: string }) {
   }, [minPrice]);
 
   return (
-    <div className="flex flex-col gap-1 w-auto items-start justify-start p-2">
+    <div className="flex flex-col flex-1 gap-1 w-auto items-start justify-start p-2">
       <Label>Precio Minimo</Label>
       <InputText
         value={value}
         type="number"
         onChange={handleChange}
-        className="w-44 p-3 bg-gray-50 border-none text-xs"
+        className="w-full p-3 bg-gray-50 border-none text-xs"
         placeholder="Ingrsar precio..."
       />
     </div>

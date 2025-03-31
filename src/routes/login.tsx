@@ -175,7 +175,7 @@ export const Route = createFileRoute("/login")({
     try {
       const data = await queryClient.fetchQuery(userQueryOptions);
 
-      if (data.user) {
+      if (data?.user) {
         throw new Error("User is already logged in");
       }
     } catch (error: any) {

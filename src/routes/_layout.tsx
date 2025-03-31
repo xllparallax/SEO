@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { redirect } from "@tanstack/react-router";
+// import { redirect } from "@tanstack/react-router";
 import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
 import {
   AlertCircle,
@@ -18,18 +18,18 @@ import {
 import { cloneElement, Fragment, useState } from "react";
 import { Navbar } from "../components/navbar";
 import { Button } from "../components/ui/button";
-import { userQueryOptions } from "../lib/api";
+// import { userQueryOptions } from "../lib/api";
 
 export const Route = createFileRoute("/_layout")({
-  beforeLoad: async ({ context }) => {
-    const queryClient = context.queryClient;
-    try {
-      await queryClient.fetchQuery(userQueryOptions);
-    } catch (error) {
-      console.log({ error });
-      throw redirect({ to: "/login" });
-    }
-  },
+  // beforeLoad: async ({ context }) => {
+  //   const queryClient = context.queryClient;
+  //   try {
+  //     await queryClient.fetchQuery(userQueryOptions);
+  //   } catch (error) {
+  //     console.log({ error });
+  //     throw redirect({ to: "/login" });
+  //   }
+  // },
   component: RouteComponent,
 });
 

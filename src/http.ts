@@ -4,7 +4,6 @@ export const BASE_URL =
 
 type HttpOptions = RequestInit & { responseType?: "json" | "blob" };
 
-
 export async function http<T = any>(
   path: string,
   options?: HttpOptions

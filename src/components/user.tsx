@@ -11,14 +11,10 @@ interface NewUnifiedMenuProps {
     name: string;
     image?: string;
   };
-  onLogout: () => void;
 }
 
-export function NewUnifiedMenu({
-  currentOrganization,
-  onLogout,
-}: NewUnifiedMenuProps) {
-  const { data } = authClient.useSession() as any;
+export function NewUnifiedMenu({ currentOrganization }: NewUnifiedMenuProps) {
+  const { data } = authClient.useSession();
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
@@ -148,7 +144,7 @@ export function NewUnifiedMenu({
                 <Settings size={14} /> Configuración
               </a>
               <button
-                onClick={onLogout}
+                onClick={() => authClient.signOut()}
                 className="w-full flex items-center gap-3 p-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors"
               >
                 <LogOut size={14} /> Cerrar sesión

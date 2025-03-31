@@ -38,6 +38,8 @@ export function ViewListPricing({
     maxPrice,
   });
 
+  console.log({ data });
+
   return isLoading ? (
     <div className="flex justify-center items-center h-64">
       <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-indigo-500"></div>
@@ -71,7 +73,7 @@ export function ViewListPricing({
           <div className="flex items-center justify-center gap-1.5">
             <div className="w-2 h-2 rounded-full bg-green-500"></div>
             <span className="text-xs font-semibold text-green-800">
-              {data.meta.total}
+              {data?.meta?.total}
             </span>
           </div>
         </div>

@@ -54,14 +54,14 @@ function PricinComparisionPage() {
 
   return (
     <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
-      <div className="relative rounded-xl overflow-hidden bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
+      <div className="rounded-xl bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
         <p className="text-3xl font-bold text-white">
           Comparación de Productos
         </p>
         <span className="text-sm text-white font-semibold tracking-wide">
           Compara los precios de tus productos en diferentes marketplaces.
         </span>
-        <ShoppingBag className="absolute -right-7 text-indigo-500" size={170} />
+        {/* <ShoppingBag className="absolute -right-7 text-indigo-500" size={170} /> */}
       </div>
 
       <div className="flex flex-col flex-1">

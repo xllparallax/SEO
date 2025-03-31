@@ -15,7 +15,7 @@ function Catalog() {
   const { data: service } = useQuery({
     queryKey: ["seo-automation"],
     queryFn: async () => {
-      const response = await http("/automations/seo");
+      const response = await http("/automations/retail");
 
       return response[0];
     },

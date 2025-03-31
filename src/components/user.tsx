@@ -52,7 +52,7 @@ export function NewUnifiedMenu({
             />
           </div>
           <span className="text-xs font-medium text-gray-700">
-            {data?.user.organizations[0].name}
+            {data?.user?.organizations?.[0].name}
           </span>
         </div>
 
@@ -60,22 +60,22 @@ export function NewUnifiedMenu({
 
         <div className="flex items-center gap-3">
           <div className="w-6 h-6 overflow-hidden">
-            {data?.user.image ? (
+            {data?.user?.image ? (
               <img
-                src={data?.user.image}
+                src={data?.user?.image}
                 className="rounded-full object-cover"
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
                 <span className="text-base font-semibold text-purple-700">
-                  {data?.user.name.charAt(0).toUpperCase()}
+                  {data?.user?.name?.charAt(0).toUpperCase()}
                 </span>
               </div>
             )}
           </div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-medium text-gray-700">
-              {data?.user.name}
+              {data?.user?.name}
             </span>
             <ChevronDown
               className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
@@ -106,7 +106,7 @@ export function NewUnifiedMenu({
             </div>
 
             <div className="max-h-64 overflow-y-auto">
-              {data?.user.organizations.map((organization: any) => (
+              {data?.user?.organizations?.map((organization: any) => (
                 <button
                   key={organization.id}
                   onClick={() => {}}

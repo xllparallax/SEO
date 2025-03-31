@@ -1,5 +1,5 @@
 import { Menu } from "lucide-react";
-import { Logo } from "../logo";
+// import { Logo } from "../logo";
 import { Button } from "../ui/button";
 import { useState } from "react";
 import { NewUnifiedMenu } from "../user";
@@ -34,7 +34,7 @@ export function Navbar() {
             variant="outline"
             className="flex items-center gap-2 border-none hover:bg-transparent"
           >
-            <Logo />
+            {/* <Logo /> */}
           </Button>
         </div>
 

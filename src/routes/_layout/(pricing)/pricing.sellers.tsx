@@ -1,6 +1,6 @@
 import { Tab } from "../../../components/ui/tab";
 import { Store } from "lucide-react";
-import { SellerData } from "../../../pricing/sellers/types";
+// import { SellerData } from "../../../pricing/sellers/types";
 import { useEffect, useState } from "react";
 import { createFileRoute, useLocation } from "@tanstack/react-router";
 
@@ -11,17 +11,17 @@ export const Route = createFileRoute("/_layout/(pricing)/pricing/sellers")({
 function RouteComponent() {
   const activeTab = useLocation();
 
-  const [sellers, setSellers] = useState<SellerData[]>([]);
+  // const [sellers, setSellers] = useState<SellerData[]>([]);
   const [selectedSellers, setSelectedSellers] = useState<number[]>([]);
-  const [comparisonData, setComparisonData] = useState<any[]>([]);
-  const [categories, setCategories] = useState<any[]>([]);
+  // const [comparisonData, setComparisonData] = useState<any[]>([]);
+  // const [categories, setCategories] = useState<any[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [comparisonLoading, setComparisonLoading] = useState(false);
-  const [activeMarketplace, setActiveMarketplace] = useState<string | null>(
-    null
-  );
-  const [marketplaces, setMarketplaces] = useState<string[]>([]);
+  // const [comparisonLoading, setComparisonLoading] = useState(false);
+  // const [activeMarketplace, setActiveMarketplace] = useState<string | null>(
+  //   null
+  // );
+  // const [marketplaces, setMarketplaces] = useState<string[]>([]);
 
   useEffect(() => {
     const loadData = async () => {
@@ -61,24 +61,24 @@ function RouteComponent() {
     loadData();
   }, []);
 
-  useEffect(() => {
-    if (selectedSellers.length >= 2 && selectedCategory) {
-      performComparison();
-    } else {
-      setComparisonData([]);
-    }
-  }, [selectedSellers, selectedCategory]);
+  // useEffect(() => {
+  //   if (selectedSellers.length >= 2 && selectedCategory) {
+  //     performComparison();
+  //   } else {
+  //     // setComparisonData([]);
+  //   }
+  // }, [selectedSellers, selectedCategory]);
 
-  const performComparison = async () => {
-    if (selectedSellers.length < 2 || !selectedCategory) return;
+  // const performComparison = async () => {
+  //   if (selectedSellers.length < 2 || !selectedCategory) return;
 
-    setComparisonLoading(true);
+  //   setComparisonLoading(true);
 
-    // const data = await compareSellersByCategory(selectedSellers, selectedCategory);
-    // setComparisonData(data);
+  //   // const data = await compareSellersByCategory(selectedSellers, selectedCategory);
+  //   // setComparisonData(data);
 
-    setComparisonLoading(false);
-  };
+  //   setComparisonLoading(false);
+  // };
 
   return (
     <div className="flex flex-col w-full">
@@ -104,7 +104,7 @@ function RouteComponent() {
         <Store className="absolute -right-7 text-indigo-500" size={170} />
       </div>
       <div className="flex flex-col w-full items-center justify-center gap-4">
-        {marketplaces.length > 0 && (
+        {/* {marketplaces.length > 0 && (
           <div className="mb-6">
             <div className="border-b border-gray-200">
               <nav className="-mb-px flex space-x-8">
@@ -124,7 +124,7 @@ function RouteComponent() {
               </nav>
             </div>
           </div>
-        )}
+        )} */}
         {selectedSellers.length > 0 && (
           <div className="bg-white p-4 rounded-lg shadow-sm mb-6">
             <div className="flex items-center justify-between mb-2">
@@ -140,7 +140,7 @@ function RouteComponent() {
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {selectedSellers.map((id) => {
+              {/* {selectedSellers.map((id) => {
                 const seller = sellers.find((s) => s.id === id);
                 return seller ? (
                   <div
@@ -156,7 +156,7 @@ function RouteComponent() {
                     </button>
                   </div>
                 ) : null;
-              })}
+              })} */}
             </div>
 
             {selectedSellers.length >= 2 && (
@@ -172,29 +172,29 @@ function RouteComponent() {
                       setSelectedCategory(Number(e.target.value))
                     }
                   >
-                    {categories.map((category) => (
+                    {/* {categories.map((category) => (
                       <option
                         key={category.id_categoria}
                         value={category.id_categoria}
                       >
                         {category.nombre_categoria}
                       </option>
-                    ))}
+                    ))} */}
                   </select>
                 </div>
               </div>
             )}
           </div>
         )}
-        {comparisonData.length > 0 && (
+        {/* {comparisonData.length > 0 && (
           <div className="mb-6">
-            {/* <DataTable
+            <DataTable
               columns={comparisonColumns}
               data={comparisonData}
               title="Comparación de Sellers"
-            /> */}
+            />
           </div>
-        )}
+        )} */}
         {isLoading ? (
           <div className="flex justify-center items-center h-64">
             <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-indigo-500"></div>

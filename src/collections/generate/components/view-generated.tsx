@@ -32,8 +32,8 @@ const GeneratedPreview: React.FC<GeneratedPreviewProps> = ({
   handleCloseDialog,
   generatedCollection,
   onChange,
-  metaMutation,
-  snippetMutation,
+  // metaMutation,
+  // snippetMutation,
   filter,
   setFilter,
 }) => {
@@ -154,7 +154,7 @@ const GeneratedPreview: React.FC<GeneratedPreviewProps> = ({
                   <Textarea
                     value={generatedCollection.snippetDescription}
                     name="snippetDescription"
-                    onChange={onChange}
+                    // onChange={onChange}
                     className="border-none bg-gray-100 text-xs h-56"
                     placeholder="Texto de referencia para una generación más precisa (opcional)..."
                   />

@@ -2,92 +2,92 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Search } from "lucide-react";
 import { useState } from "react";
 
-export const mockCollections = [
-  {
-    id: "1",
-    name: "Televisores LG",
-    searchIntent: "televisores lg",
-    status: "active",
-    views: 1245,
-    indexedPages: 18,
-    totalPages: 24,
-  },
-  {
-    id: "2",
-    name: "Laptops Gaming",
-    searchIntent: "laptops gaming",
-    status: "active",
-    views: 2356,
-    indexedPages: 32,
-    totalPages: 36,
-  },
-  {
-    id: "3",
-    name: "Smartphones Samsung",
-    searchIntent: "smartphones samsung",
-    status: "active",
-    views: 3421,
-    indexedPages: 28,
-    totalPages: 30,
-  },
-  {
-    id: "4",
-    name: "Auriculares Inalámbricos",
-    searchIntent: "auriculares inalambricos",
-    status: "draft",
-    views: 0,
-    indexedPages: 0,
-    totalPages: 18,
-  },
-  {
-    id: "5",
-    name: "Cámaras Digitales",
-    searchIntent: "camaras digitales",
-    status: "active",
-    views: 876,
-    indexedPages: 12,
-    totalPages: 15,
-  },
-  {
-    id: "6",
-    name: "Tablets Apple",
-    searchIntent: "tablets apple",
-    status: "active",
-    views: 1532,
-    indexedPages: 8,
-    totalPages: 10,
-  },
-];
+// export const mockCollections = [
+//   {
+//     id: "1",
+//     name: "Televisores LG",
+//     searchIntent: "televisores lg",
+//     status: "active",
+//     views: 1245,
+//     indexedPages: 18,
+//     totalPages: 24,
+//   },
+//   {
+//     id: "2",
+//     name: "Laptops Gaming",
+//     searchIntent: "laptops gaming",
+//     status: "active",
+//     views: 2356,
+//     indexedPages: 32,
+//     totalPages: 36,
+//   },
+//   {
+//     id: "3",
+//     name: "Smartphones Samsung",
+//     searchIntent: "smartphones samsung",
+//     status: "active",
+//     views: 3421,
+//     indexedPages: 28,
+//     totalPages: 30,
+//   },
+//   {
+//     id: "4",
+//     name: "Auriculares Inalámbricos",
+//     searchIntent: "auriculares inalambricos",
+//     status: "draft",
+//     views: 0,
+//     indexedPages: 0,
+//     totalPages: 18,
+//   },
+//   {
+//     id: "5",
+//     name: "Cámaras Digitales",
+//     searchIntent: "camaras digitales",
+//     status: "active",
+//     views: 876,
+//     indexedPages: 12,
+//     totalPages: 15,
+//   },
+//   {
+//     id: "6",
+//     name: "Tablets Apple",
+//     searchIntent: "tablets apple",
+//     status: "active",
+//     views: 1532,
+//     indexedPages: 8,
+//     totalPages: 10,
+//   },
+// ];
 
 function CollectionEventPage() {
-  const [name, setName] = useState("");
-  const [keyword, setKeyword] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
+  // const [name, setName] = useState("");
+  // const [keyword, setKeyword] = useState("");
+  // const [startDate, setStartDate] = useState("");
+  // const [endDate, setEndDate] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
+  // const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
   const navigate = useNavigate();
 
-  const filteredCollections = mockCollections.filter(
-    (collection) =>
-      collection.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      collection.searchIntent.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  // const filteredCollections = mockCollections.filter(
+  //   (collection) =>
+  //     collection.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+  //     collection.searchIntent.toLowerCase().includes(searchTerm.toLowerCase())
+  // );
 
-  const handleToggleCollection = (collectionId: string) => {
-    if (selectedCollections.includes(collectionId)) {
-      setSelectedCollections((prev) =>
-        prev.filter((id) => id !== collectionId)
-      );
-    } else {
-      setSelectedCollections((prev) => [...prev, collectionId]);
-    }
-  };
+  // const handleToggleCollection = (collectionId: string) => {
+  //   if (selectedCollections.includes(collectionId)) {
+  //     setSelectedCollections((prev) =>
+  //       prev.filter((id) => id !== collectionId)
+  //     );
+  //   } else {
+  //     setSelectedCollections((prev) => [...prev, collectionId]);
+  //   }
+  // };
 
-  const handleSave = () => {
-    // Save logic would go here
-    alert("Evento guardado");
-  };
+  // const handleSave = () => {
+  // Save logic would go here
+  // alert("Evento guardado");
+  // };
 
   return (
     <div className="w-full">
@@ -135,7 +135,7 @@ function CollectionEventPage() {
                   scope="col"
                   className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                 >
-                  <input
+                  {/* <input
                     type="checkbox"
                     className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
                     checked={
@@ -155,7 +155,7 @@ function CollectionEventPage() {
                         );
                       }
                     }}
-                  />
+                  /> */}
                 </th>
                 <th
                   scope="col"
@@ -178,7 +178,7 @@ function CollectionEventPage() {
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
-              {filteredCollections.map((collection) => (
+              {/* {filteredCollections.map((collection) => (
                 <tr key={collection.id} className="hover:bg-gray-50">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <input
@@ -221,13 +221,13 @@ function CollectionEventPage() {
                     No se encontraron colecciones
                   </td>
                 </tr>
-              )}
+              )} */}
             </tbody>
           </table>
         </div>
 
         <div className="mt-4 text-sm text-gray-500">
-          {selectedCollections.length} colecciones seleccionadas
+          {/* {selectedCollections.length} colecciones seleccionadas */}
         </div>
       </div>
 

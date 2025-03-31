@@ -1,8 +1,5 @@
 import { Tab } from "../../../components/ui/tab";
 import { Coins } from "lucide-react";
-import { ChartData } from "../../../components/pricing/types";
-import { ProductData } from "../../../pricing/price-history/types";
-import { useEffect, useState } from "react";
 import { createFileRoute, useLocation } from "@tanstack/react-router";
 
 export const Route = createFileRoute(
@@ -14,68 +11,68 @@ export const Route = createFileRoute(
 function RouteComponent() {
   const activeTab = useLocation();
 
-  const [products, setProducts] = useState<ProductData[]>([]);
-  const [selectedProduct, setSelectedProduct] = useState<number | null>(null);
-  const [priceHistory, setPriceHistory] = useState<ChartData[]>([]);
-  const [stockHistory, setStockHistory] = useState<any[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [productName, setProductName] = useState("");
+  // const [products, setProducts] = useState<ProductData[]>([]);
+  // const [selectedProduct, setSelectedProduct] = useState<number | null>(null);
+  // const [priceHistory, setPriceHistory] = useState<ChartData[]>([]);
+  // const [stockHistory, setStockHistory] = useState<any[]>([]);
+  // const [isLoading, setIsLoading] = useState(true);
+  // const [productName, setProductName] = useState("");
 
-  useEffect(() => {
-    const loadProducts = async () => {
-      setIsLoading(true);
-      // const data = await fetchProducts();
-      // setProducts(data);
+  // useEffect(() => {
+  //   const loadProducts = async () => {
+  //     setIsLoading(true);
+  //     // const data = await fetchProducts();
+  //     // setProducts(data);
 
-      // if (data.length > 0 && !selectedProduct) {
-      //   setSelectedProduct(data[0].id);
-      //   setProductName(data[0].nombre);
-      // }
+  //     // if (data.length > 0 && !selectedProduct) {
+  //     //   setSelectedProduct(data[0].id);
+  //     //   setProductName(data[0].nombre);
+  //     // }
 
-      setIsLoading(false);
-    };
+  //     setIsLoading(false);
+  //   };
 
-    loadProducts();
-  }, []);
+  //   loadProducts();
+  // }, []);
 
-  useEffect(() => {
-    const loadHistoryData = async () => {
-      if (!selectedProduct) return;
+  // useEffect(() => {
+  //   const loadHistoryData = async () => {
+  //     if (!selectedProduct) return;
 
-      setIsLoading(true);
+  //     setIsLoading(true);
 
-      const product = products.find((p) => p.id === selectedProduct);
-      if (product) {
-        setProductName(product.nombre);
-      }
+  //     const product = products.find((p) => p.id === selectedProduct);
+  //     if (product) {
+  //       setProductName(product.nombre);
+  //     }
 
-      // const priceData = await fetchPriceHistory(selectedProduct);
-      // setPriceHistory(priceData);
+  //     // const priceData = await fetchPriceHistory(selectedProduct);
+  //     // setPriceHistory(priceData);
 
-      // const stockData = await fetchStockHistory(selectedProduct);
-      // setStockHistory(stockData);
+  //     // const stockData = await fetchStockHistory(selectedProduct);
+  //     // setStockHistory(stockData);
 
-      setIsLoading(false);
-    };
+  //     setIsLoading(false);
+  //   };
 
-    loadHistoryData();
-  }, [selectedProduct]);
+  //   loadHistoryData();
+  // }, [selectedProduct]);
 
-  const getPriceChange = () => {
-    if (priceHistory.length < 2)
-      return { value: 0, percentage: 0, isUp: false };
+  // const getPriceChange = () => {
+  //   if (priceHistory.length < 2)
+  //     return { value: 0, percentage: 0, isUp: false };
 
-    const firstPrice = priceHistory[0].precio;
-    const lastPrice = priceHistory[priceHistory.length - 1].precio;
-    const change = lastPrice - firstPrice;
-    const percentage = (change / firstPrice) * 100;
+  //   const firstPrice = priceHistory[0].precio;
+  //   const lastPrice = priceHistory[priceHistory.length - 1].precio;
+  //   const change = lastPrice - firstPrice;
+  //   const percentage = (change / firstPrice) * 100;
 
-    return {
-      value: Math.abs(change),
-      percentage: Math.abs(percentage),
-      isUp: change >= 0,
-    };
-  };
+  //   return {
+  //     value: Math.abs(change),
+  //     percentage: Math.abs(percentage),
+  //     isUp: change >= 0,
+  //   };
+  // };
 
   return (
     <div>

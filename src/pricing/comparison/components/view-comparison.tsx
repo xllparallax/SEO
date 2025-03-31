@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { ProductFilterOptions } from "../../../components/pricing/types";
-import { useGetComparisonProducts } from "../hooks/use-get-comparison-p";
+// import { useGetComparisonProducts } from "../hooks/use-get-comparison-p";
 
 interface Props {
   viewMode: "list" | "comparison";
@@ -10,12 +10,12 @@ interface Props {
 }
 
 export function ViewComparisonPricing({
-  viewMode,
+  // viewMode,
   filters,
   setFilters,
-  selectedProductIds,
+  // selectedProductIds,
 }: Props) {
-  const { comparisonProducts } = useGetComparisonProducts([]);
+  // const { comparisonProducts } = useGetComparisonProducts([]);
 
   const marketplaces = useMemo(
     () => [

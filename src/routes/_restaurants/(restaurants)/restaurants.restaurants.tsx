@@ -5,9 +5,9 @@ import {
   LuFilter,
   LuSlidersHorizontal,
 } from "react-icons/lu";
-import { restaurants } from "../../../data/mockData";
-import RestaurantCard from "../../../components/restaurants/RestaurantCard";
-import { useState } from "react";
+// import { restaurants } from "../../../data/mockData";
+// import RestaurantCard from "../../../components/restaurants/RestaurantCard";
+// import { useState } from "react";
 import { Button } from "../../../components/ui/button";
 
 export const Route = createFileRoute(
@@ -17,22 +17,22 @@ export const Route = createFileRoute(
 });
 
 function RouteComponent() {
-  const [statusFilter, setStatusFilter] = useState<string>("all");
-  const [searchTerm, setSearchTerm] = useState("");
+  // const [statusFilter, setStatusFilter] = useState<string>("all");
+  // const [searchTerm, setSearchTerm] = useState("");
 
-  const filteredRestaurants = restaurants.filter((restaurant) => {
-    const matchesSearch =
-      restaurant.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      restaurant.address.toLowerCase().includes(searchTerm.toLowerCase());
+  // const filteredRestaurants = restaurants.filter((restaurant) => {
+  //   const matchesSearch =
+  //     restaurant.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+  //     restaurant.address.toLowerCase().includes(searchTerm.toLowerCase());
 
-    const matchesStatus =
-      statusFilter === "all" || restaurant.status === statusFilter;
-    restaurant.address.toLowerCase().includes(searchTerm.toLowerCase());
+  //   const matchesStatus =
+  //     statusFilter === "all" || restaurant.status === statusFilter;
+  //   restaurant.address.toLowerCase().includes(searchTerm.toLowerCase());
 
-    return matchesSearch && matchesStatus;
-  });
+  //   return matchesSearch && matchesStatus;
+  // });
 
-  const handleViewRestaurant = () => {};
+  // const handleViewRestaurant = () => {};
 
   return (
     <>
@@ -86,7 +86,7 @@ function RouteComponent() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredRestaurants.length === 0 ? (
+        {/* {filteredRestaurants.length === 0 ? (
           <div className="col-span-full text-center py-12">
             <p className="text-text-light">
               No se encontraron restaurantes que coincidan con tus criterios
@@ -100,7 +100,7 @@ function RouteComponent() {
               onView={handleViewRestaurant}
             />
           ))
-        )}
+        )} */}
       </div>
     </>
   );

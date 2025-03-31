@@ -11,7 +11,7 @@ interface RestaurantCardProps {
 
 const RestaurantCard: React.FC<RestaurantCardProps> = ({
   restaurant,
-  onView,
+  // onView,
 }) => {
   const getStatusBadge = (status: string) => {
     switch (status) {

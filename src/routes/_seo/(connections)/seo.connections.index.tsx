@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+// import { useState } from "react";
 import {
   ShoppingBag,
   Globe,
@@ -23,14 +23,14 @@ export const Route = createFileRoute("/_seo/(connections)/seo/connections/")({
   component: App,
 });
 
-type AutomationType =
-  | "product-sync"
-  | "order-sync"
-  | "inventory-sync"
-  | "price-sync"
-  | "category-sync";
+// type AutomationType =
+//   | "product-sync"
+//   | "order-sync"
+//   | "inventory-sync"
+//   | "price-sync"
+//   | "category-sync";
 
-type PlatformType = "vtex" | "wordpress" | "shopify" | "contentful";
+// type PlatformType = "vtex" | "wordpress" | "shopify" | "contentful";
 
 // type CmsConnection = {
 //   id: string;
@@ -51,19 +51,19 @@ type PlatformType = "vtex" | "wordpress" | "shopify" | "contentful";
 //   };
 // };
 
-type ConnectionFormData = {
-  name: string;
-  platform: PlatformType;
-  automationType: AutomationType;
-  apiKey: string;
-  apiSecret: string;
-  baseUrl: string;
-  customEndpoints: {
-    products: string;
-    categories: string;
-    orders: string;
-  };
-};
+// type ConnectionFormData = {
+//   name: string;
+//   platform: PlatformType;
+//   automationType: AutomationType;
+//   apiKey: string;
+//   apiSecret: string;
+//   baseUrl: string;
+//   customEndpoints: {
+//     products: string;
+//     categories: string;
+//     orders: string;
+//   };
+// };
 
 // Types based on the database schema
 type Automation = {
@@ -131,23 +131,23 @@ function App() {
   //   },
   // ]);
 
-  const [isCreating, setIsCreating] = useState(false);
-  const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
-  const [testingConnection, setTestingConnection] = useState(false);
-  const [connectionFormData, setConnectionFormData] =
-    useState<ConnectionFormData>({
-      name: "",
-      platform: "wordpress",
-      automationType: "product-sync",
-      apiKey: "",
-      apiSecret: "",
-      baseUrl: "",
-      customEndpoints: {
-        products: "",
-        categories: "",
-        orders: "",
-      },
-    });
+  // const [isCreating, setIsCreating] = useState(false);
+  // const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
+  // const [testingConnection, setTestingConnection] = useState(false);
+  // const [connectionFormData, setConnectionFormData] =
+  //   useState<ConnectionFormData>({
+  //     name: "",
+  //     platform: "wordpress",
+  //     automationType: "product-sync",
+  //     apiKey: "",
+  //     apiSecret: "",
+  //     baseUrl: "",
+  //     customEndpoints: {
+  //       products: "",
+  //       categories: "",
+  //       orders: "",
+  //     },
+  //   });
 
   // Simulated data - In a real app, this would come from your API
   const automations: Automation[] = [

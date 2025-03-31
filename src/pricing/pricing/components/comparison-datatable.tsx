@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Column } from "../../../components/pricing/types";
 import DataTable from "../../../components/pricing/datatable";
 import { ShoppingBag } from "lucide-react";

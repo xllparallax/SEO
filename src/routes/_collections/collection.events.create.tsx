@@ -13,108 +13,108 @@ export const Route = createFileRoute("/_collections/collection/events/create")({
   component: CreateEventPage,
 });
 
-export const mockCollections = [
-  {
-    id: "1",
-    name: "Televisores LG",
-    searchIntent: "televisores lg",
-    status: "active",
-    views: 1245,
-    indexedPages: 18,
-    totalPages: 24,
-  },
-  {
-    id: "2",
-    name: "Laptops Gaming",
-    searchIntent: "laptops gaming",
-    status: "active",
-    views: 2356,
-    indexedPages: 32,
-    totalPages: 36,
-  },
-  {
-    id: "3",
-    name: "Smartphones Samsung",
-    searchIntent: "smartphones samsung",
-    status: "active",
-    views: 3421,
-    indexedPages: 28,
-    totalPages: 30,
-  },
-  {
-    id: "4",
-    name: "Auriculares Inalámbricos",
-    searchIntent: "auriculares inalambricos",
-    status: "draft",
-    views: 0,
-    indexedPages: 0,
-    totalPages: 18,
-  },
-  {
-    id: "5",
-    name: "Cámaras Digitales",
-    searchIntent: "camaras digitales",
-    status: "active",
-    views: 876,
-    indexedPages: 12,
-    totalPages: 15,
-  },
-  {
-    id: "6",
-    name: "Tablets Apple",
-    searchIntent: "tablets apple",
-    status: "active",
-    views: 1532,
-    indexedPages: 8,
-    totalPages: 10,
-  },
-];
+// export const mockCollections = [
+//   {
+//     id: "1",
+//     name: "Televisores LG",
+//     searchIntent: "televisores lg",
+//     status: "active",
+//     views: 1245,
+//     indexedPages: 18,
+//     totalPages: 24,
+//   },
+//   {
+//     id: "2",
+//     name: "Laptops Gaming",
+//     searchIntent: "laptops gaming",
+//     status: "active",
+//     views: 2356,
+//     indexedPages: 32,
+//     totalPages: 36,
+//   },
+//   {
+//     id: "3",
+//     name: "Smartphones Samsung",
+//     searchIntent: "smartphones samsung",
+//     status: "active",
+//     views: 3421,
+//     indexedPages: 28,
+//     totalPages: 30,
+//   },
+//   {
+//     id: "4",
+//     name: "Auriculares Inalámbricos",
+//     searchIntent: "auriculares inalambricos",
+//     status: "draft",
+//     views: 0,
+//     indexedPages: 0,
+//     totalPages: 18,
+//   },
+//   {
+//     id: "5",
+//     name: "Cámaras Digitales",
+//     searchIntent: "camaras digitales",
+//     status: "active",
+//     views: 876,
+//     indexedPages: 12,
+//     totalPages: 15,
+//   },
+//   {
+//     id: "6",
+//     name: "Tablets Apple",
+//     searchIntent: "tablets apple",
+//     status: "active",
+//     views: 1532,
+//     indexedPages: 8,
+//     totalPages: 10,
+//   },
+// ];
 
 function CreateEventPage() {
   const [name, setName] = useState("");
-  const [keywords, setKeywords] = useState<string[]>([]);
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
+  // const [keywords, setKeywords] = useState<string[]>([]);
+  // const [startDate, setStartDate] = useState("");
+  // const [endDate, setEndDate] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
-  const [customMetaKeyword, setCustomMetaKeyword] = useState("");
-  const [metaKeywords, setMetaKeywords] = useState<string[]>([]);
+  // const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
+  // const [customMetaKeyword, setCustomMetaKeyword] = useState("");
+  // const [metaKeywords, setMetaKeywords] = useState<string[]>([]);
   const navigate = useNavigate();
 
-  const filteredCollections = mockCollections.filter(
-    (collection) =>
-      collection.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      collection.searchIntent.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  // const filteredCollections = mockCollections.filter(
+  //   (collection) =>
+  //     collection.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+  //     collection.searchIntent.toLowerCase().includes(searchQuery.toLowerCase())
+  // );
 
-  const handleToggleCollection = (collectionId: string) => {
-    if (selectedCollections.includes(collectionId)) {
-      setSelectedCollections((prev) =>
-        prev.filter((id) => id !== collectionId)
-      );
-    } else {
-      setSelectedCollections((prev) => [...prev, collectionId]);
-    }
-  };
+  // const handleToggleCollection = (collectionId: string) => {
+  //   if (selectedCollections.includes(collectionId)) {
+  //     setSelectedCollections((prev) =>
+  //       prev.filter((id) => id !== collectionId)
+  //     );
+  //   } else {
+  //     setSelectedCollections((prev) => [...prev, collectionId]);
+  //   }
+  // };
 
-  const handleAddKeyword = (type: "content" | "meta") => {
-    const keyword = type === "content" ? customKeyword : customMetaKeyword;
-    const currentKeywords = type === "content" ? keywords : metaKeywords;
-    const setKeywordsFn = type === "content" ? setKeywords : setMetaKeywords;
-    const setCustomKeywordFn =
-      type === "content" ? setCustomKeyword : setCustomMetaKeyword;
+  // const handleAddKeyword = (type: "content" | "meta") => {
+  //   const keyword = type === "content" ? customKeyword : customMetaKeyword;
+  //   const currentKeywords = type === "content" ? keywords : metaKeywords;
+  //   const setKeywordsFn = type === "content" ? setKeywords : setMetaKeywords;
+  //   const setCustomKeywordFn =
+  //     type === "content" ? setCustomKeyword : setCustomMetaKeyword;
 
-    if (keyword.trim() && !currentKeywords.includes(keyword.trim())) {
-      setKeywordsFn([...currentKeywords, keyword.trim()]);
-      setCustomKeywordFn("");
-    }
-  };
+  //   if (keyword.trim() && !currentKeywords.includes(keyword.trim())) {
+  //     setKeywordsFn([...currentKeywords, keyword.trim()]);
+  //     setCustomKeywordFn("");
+  //   }
+  // };
 
-  const handleRemoveKeyword = (keyword: string, type: "content" | "meta") => {
-    const setKeywordsFn = type === "content" ? setKeywords : setMetaKeywords;
-    const currentKeywords = type === "content" ? keywords : metaKeywords;
-    setKeywordsFn(currentKeywords.filter((k) => k !== keyword));
-  };
+  // const handleRemoveKeyword = (keyword: string, type: "content" | "meta") => {
+  //   const setKeywordsFn = type === "content" ? setKeywords : setMetaKeywords;
+  //   const currentKeywords = type === "content" ? keywords : metaKeywords;
+  //   setKeywordsFn(currentKeywords.filter((k) => k !== keyword));
+  // };
 
   return (
     <div className="w-full pb-6">
@@ -151,7 +151,7 @@ function CreateEventPage() {
               </div>
 
               <KeywordInput
-                keywords={metaKeywords}
+                // keywords={metaKeywords}
                 //@ts-ignore
                 onAddKeyword={{}}
                 //@ts-ignore
@@ -208,23 +208,23 @@ function CreateEventPage() {
                       <input
                         type="checkbox"
                         className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
-                        checked={
-                          selectedCollections.length ===
-                            filteredCollections.length &&
-                          filteredCollections.length > 0
-                        }
-                        onChange={() => {
-                          if (
-                            selectedCollections.length ===
-                            filteredCollections.length
-                          ) {
-                            setSelectedCollections([]);
-                          } else {
-                            setSelectedCollections(
-                              filteredCollections.map((c) => c.id)
-                            );
-                          }
-                        }}
+                        // checked={
+                        //   selectedCollections.length ===
+                        //     filteredCollections.length &&
+                        //   filteredCollections.length > 0
+                        // }
+                        // onChange={() => {
+                        //   if (
+                        //     selectedCollections.length ===
+                        //     filteredCollections.length
+                        //   ) {
+                        //     setSelectedCollections([]);
+                        //   } else {
+                        //     setSelectedCollections(
+                        //       filteredCollections.map((c) => c.id)
+                        //     );
+                        //   }
+                        // }}
                       />
                     </th>
                     <th
@@ -248,7 +248,7 @@ function CreateEventPage() {
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
-                  {filteredCollections.map((collection) => (
+                  {/* {filteredCollections.map((collection) => (
                     <tr key={collection.id} className="hover:bg-gray-50">
                       <td className="px-6 py-4 whitespace-nowrap">
                         <input
@@ -293,13 +293,13 @@ function CreateEventPage() {
                         No se encontraron colecciones
                       </td>
                     </tr>
-                  )}
+                  )} */}
                 </tbody>
               </table>
             </div>
 
             <div className="mt-4 text-sm text-gray-500">
-              {selectedCollections.length} colecciones seleccionadas
+              {/* {selectedCollections.length} colecciones seleccionadas */}
             </div>
           </div>
 

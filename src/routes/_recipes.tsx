@@ -59,7 +59,7 @@ function RouteComponent() {
 
                 {/* Dropdown menu for actions */}
                 {showActionMenu && (
-                  <div className="absolute z-10 right-0 mt-2 w-64 bg-white rounded-md shadow-lg z-10 py-1 border border-gray-200">
+                  <div className="absolute right-0 mt-2 w-64 bg-white rounded-md shadow-lg z-10 py-1 border border-gray-200">
                     <div className="px-4 py-2 text-xs text-gray-500 border-b border-gray-200">
                       GENERAR RECETA
                     </div>
@@ -68,7 +68,6 @@ function RouteComponent() {
                       to="/recipes/generate"
                       icon={<Plus className="w-4 h-4 mr-3 text-blue-600" />}
                       className="w-full px-4 py-3 text-left flex items-center hover:bg-gray-50 cursor-pointer"
-                      variant="outline border-none"
                     >
                       <div>
                         <div className="text-sm font-medium text-gray-800">

@@ -1,19 +1,20 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Bell, CheckCircle, XCircle } from "lucide-react";
+// import { Bell, CheckCircle, XCircle } from "lucide-react";
+import { Bell } from "lucide-react";
 import React, { useState, useEffect, useRef } from "react";
 
-interface Notification {
-  id: number;
-  message: string;
-  type: "success" | "error";
-  read: boolean;
-}
+// interface Notification {
+//   id: number;
+//   message: string;
+//   type: "success" | "error";
+//   read: boolean;
+// }
 
 export const Notifications: React.FC = () => {
   const menuRef = useRef<HTMLDivElement>(null);
 
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [notifications, setNotifications] = useState<Notification[]>([]);
+  // const [notifications, setNotifications] = useState<Notification[]>([]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -49,7 +50,7 @@ export const Notifications: React.FC = () => {
             className="absolute right-0 mt-6 w-72 bg-white border border-gray-200 rounded-lg shadow-md"
           >
             <div className="max-h-64 overflow-y-auto p-2">
-              {notifications.length > 0 ? (
+              {/* {notifications.length > 0 ? (
                 notifications.map((notification) => (
                   <div
                     key={notification.id}
@@ -71,7 +72,7 @@ export const Notifications: React.FC = () => {
                 <p className="px-4 py-2 text-sm text-gray-500">
                   No hay notificaciones
                 </p>
-              )}
+              )} */}
             </div>
           </motion.div>
         )}

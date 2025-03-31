@@ -92,7 +92,22 @@ function App() {
               {categories.map((category) => (
                 <Button
                   as="link"
-                  to={category.slug}
+                  to={
+                    category.slug as
+                      | "/"
+                      | "/about"
+                      | "/login"
+                      | "/agents"
+                      | "/pricing/history"
+                      | "/pricing"
+                      | "/recipes/generate"
+                      | "/admin"
+                      | "/retail"
+                      | "/seo"
+                      | "/on-page"
+                      | "/recipes"
+                      | "/restaurants"
+                  }
                   key={category.id}
                   className="bg-white/10 backdrop-blur-sm rounded-lg p-4 hover:bg-white/20 transition-colors text-left"
                 >

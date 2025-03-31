@@ -1,18 +1,5 @@
-import { Link } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  FileText,
-  BookOpen,
-  Search,
-  LayoutGrid,
-  ClipboardCheck,
-  PanelTop,
-  Store,
-  LineChart,
-  Link as Ranking,
-  ChevronRight,
-} from "lucide-react";
-import { ReactNode, useState } from "react";
+import { ReactNode } from "react";
 
 export const Route = createFileRoute("/_layout/seo/")({
   component: Catalog,
@@ -51,159 +38,159 @@ export interface CMSConnection {
   lastSync?: string;
 }
 
-export const categories: Category[] = [
-  {
-    id: "seo",
-    title: "SEO",
-    description:
-      "Optimiza tu contenido y mejora el posicionamiento de tu negocio en los buscadores con inteligencia artificial.",
-    icon: <Search className="w-5 h-5" />,
-    services: [
-      {
-        id: "collections",
-        title: "Colecciones",
-        description:
-          "Organiza y optimiza colecciones de productos para mejor visibilidad en buscadores.",
-        icon: <LayoutGrid className="w-4 h-4" />,
-      },
-      {
-        id: "recipes",
-        title: "Recetas",
-        description:
-          "Estructura y optimiza recetas para destacar en resultados de búsqueda.",
-        icon: <ClipboardCheck className="w-4 h-4" />,
-      },
-      {
-        id: "enriched-content",
-        title: "Contenido Enriquecido",
-        description:
-          "Mejora tu contenido con datos estructurados y elementos multimedia optimizados.",
-        icon: <FileText className="w-4 h-4" />,
-      },
-      {
-        id: "on-page",
-        title: "SEO On Page",
-        description:
-          "Optimiza elementos internos de tu sitio web para mejorar rankings.",
-        icon: <PanelTop className="w-4 h-4" />,
-      },
-      {
-        id: "blogs",
-        title: "Blogs",
-        description: "Crea y optimiza artículos de blog con enfoque SEO.",
-        icon: <BookOpen className="w-4 h-4" />,
-      },
-    ],
-  },
-];
+// export const categories: Category[] = [
+//   {
+//     id: "seo",
+//     title: "SEO",
+//     description:
+//       "Optimiza tu contenido y mejora el posicionamiento de tu negocio en los buscadores con inteligencia artificial.",
+//     icon: <Search className="w-5 h-5" />,
+//     services: [
+//       {
+//         id: "collections",
+//         title: "Colecciones",
+//         description:
+//           "Organiza y optimiza colecciones de productos para mejor visibilidad en buscadores.",
+//         icon: <LayoutGrid className="w-4 h-4" />,
+//       },
+//       {
+//         id: "recipes",
+//         title: "Recetas",
+//         description:
+//           "Estructura y optimiza recetas para destacar en resultados de búsqueda.",
+//         icon: <ClipboardCheck className="w-4 h-4" />,
+//       },
+//       {
+//         id: "enriched-content",
+//         title: "Contenido Enriquecido",
+//         description:
+//           "Mejora tu contenido con datos estructurados y elementos multimedia optimizados.",
+//         icon: <FileText className="w-4 h-4" />,
+//       },
+//       {
+//         id: "on-page",
+//         title: "SEO On Page",
+//         description:
+//           "Optimiza elementos internos de tu sitio web para mejorar rankings.",
+//         icon: <PanelTop className="w-4 h-4" />,
+//       },
+//       {
+//         id: "blogs",
+//         title: "Blogs",
+//         description: "Crea y optimiza artículos de blog con enfoque SEO.",
+//         icon: <BookOpen className="w-4 h-4" />,
+//       },
+//     ],
+//   },
+// ];
 
-export const automations: Automation[] = [
-  {
-    id: "auto-1",
-    title: "Generador de Meta Tags",
-    description: "Crea meta tags optimizados para SEO basados en tu contenido",
-    category: "seo",
-    service: "on-page-seo",
-    icon: <Ranking className="w-4 h-4" />,
-  },
-  {
-    id: "auto-2",
-    title: "Optimizador de Imágenes",
-    description:
-      "Mejora el rendimiento y SEO de las imágenes con ALT text y compresión",
-    category: "seo",
-    service: "enriched-content",
-    icon: <FileText className="w-4 h-4" />,
-  },
-  {
-    id: "auto-3",
-    title: "Estructura de Recetas Schema",
-    description: "Genera automáticamente schema markup para recetas",
-    category: "seo",
-    service: "recipes",
-    icon: <ClipboardCheck className="w-4 h-4" />,
-  },
-  {
-    id: "auto-4",
-    title: "Asistente de Reservas",
-    description: "Automatiza reservas y gestiona disponibilidad en tiempo real",
-    category: "agents",
-    service: "restaurants",
-    icon: <Store className="w-4 h-4" />,
-  },
-  {
-    id: "auto-5",
-    title: "Monitor de Competencia",
-    description: "Monitoriza precios de competidores y ajusta estrategias",
-    category: "pricing",
-    service: "price-comparator",
-    icon: <LineChart className="w-4 h-4" />,
-  },
-  {
-    id: "auto-6",
-    title: "Optimizador de Colecciones",
-    description: "Mejora la estructura y palabras clave de tus colecciones",
-    category: "seo",
-    service: "collections",
-    icon: <LayoutGrid className="w-4 h-4" />,
-  },
-  {
-    id: "auto-7",
-    title: "Creador de Outline para Blog",
-    description: "Genera estructuras de contenido SEO-friendly para blogs",
-    category: "seo",
-    service: "blogs",
-    icon: <BookOpen className="w-4 h-4" />,
-  },
-];
+// export const automations: Automation[] = [
+//   {
+//     id: "auto-1",
+//     title: "Generador de Meta Tags",
+//     description: "Crea meta tags optimizados para SEO basados en tu contenido",
+//     category: "seo",
+//     service: "on-page-seo",
+//     icon: <Ranking className="w-4 h-4" />,
+//   },
+//   {
+//     id: "auto-2",
+//     title: "Optimizador de Imágenes",
+//     description:
+//       "Mejora el rendimiento y SEO de las imágenes con ALT text y compresión",
+//     category: "seo",
+//     service: "enriched-content",
+//     icon: <FileText className="w-4 h-4" />,
+//   },
+//   {
+//     id: "auto-3",
+//     title: "Estructura de Recetas Schema",
+//     description: "Genera automáticamente schema markup para recetas",
+//     category: "seo",
+//     service: "recipes",
+//     icon: <ClipboardCheck className="w-4 h-4" />,
+//   },
+//   {
+//     id: "auto-4",
+//     title: "Asistente de Reservas",
+//     description: "Automatiza reservas y gestiona disponibilidad en tiempo real",
+//     category: "agents",
+//     service: "restaurants",
+//     icon: <Store className="w-4 h-4" />,
+//   },
+//   {
+//     id: "auto-5",
+//     title: "Monitor de Competencia",
+//     description: "Monitoriza precios de competidores y ajusta estrategias",
+//     category: "pricing",
+//     service: "price-comparator",
+//     icon: <LineChart className="w-4 h-4" />,
+//   },
+//   {
+//     id: "auto-6",
+//     title: "Optimizador de Colecciones",
+//     description: "Mejora la estructura y palabras clave de tus colecciones",
+//     category: "seo",
+//     service: "collections",
+//     icon: <LayoutGrid className="w-4 h-4" />,
+//   },
+//   {
+//     id: "auto-7",
+//     title: "Creador de Outline para Blog",
+//     description: "Genera estructuras de contenido SEO-friendly para blogs",
+//     category: "seo",
+//     service: "blogs",
+//     icon: <BookOpen className="w-4 h-4" />,
+//   },
+// ];
 
-export const cmsConnections: CMSConnection[] = [
-  {
-    id: "cms-1",
-    name: "Mi Tienda Shopify",
-    type: "shopify",
-    status: "connected",
-    lastSync: "2023-05-15T14:30:00Z",
-  },
-  {
-    id: "cms-2",
-    name: "Blog WordPress",
-    type: "wordpress",
-    status: "connected",
-    lastSync: "2023-05-10T09:15:00Z",
-  },
-  {
-    id: "cms-3",
-    name: "Tienda WooCommerce",
-    type: "woocommerce",
-    status: "disconnected",
-  },
-];
+// export const cmsConnections: CMSConnection[] = [
+//   {
+//     id: "cms-1",
+//     name: "Mi Tienda Shopify",
+//     type: "shopify",
+//     status: "connected",
+//     lastSync: "2023-05-15T14:30:00Z",
+//   },
+//   {
+//     id: "cms-2",
+//     name: "Blog WordPress",
+//     type: "wordpress",
+//     status: "connected",
+//     lastSync: "2023-05-10T09:15:00Z",
+//   },
+//   {
+//     id: "cms-3",
+//     name: "Tienda WooCommerce",
+//     type: "woocommerce",
+//     status: "disconnected",
+//   },
+// ];
 
 function Catalog() {
-  const [searchTerm, setSearchTerm] = useState<string>("");
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [selectedService, setSelectedService] = useState<string | null>(null);
+  // const [searchTerm, setSearchTerm] = useState<string>("");
+  // const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  // const [selectedService, setSelectedService] = useState<string | null>(null);
 
-  const getFilteredAutomations = (categoryId: string): Automation[] => {
-    return automations.filter((automation) => {
-      const matchesCategory = automation.category === categoryId;
+  // const getFilteredAutomations = (categoryId: string): Automation[] => {
+  //   return automations.filter((automation) => {
+  //     const matchesCategory = automation.category === categoryId;
 
-      const matchesService =
-        !selectedService || automation.service === selectedService;
+  //     const matchesService =
+  //       !selectedService || automation.service === selectedService;
 
-      const matchesSearch =
-        searchTerm === "" ||
-        automation.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        automation.description.toLowerCase().includes(searchTerm.toLowerCase());
+  //     const matchesSearch =
+  //       searchTerm === "" ||
+  //       automation.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+  //       automation.description.toLowerCase().includes(searchTerm.toLowerCase());
 
-      return matchesCategory && matchesService && matchesSearch;
-    });
-  };
+  //     return matchesCategory && matchesService && matchesSearch;
+  //   });
+  // };
 
-  const hasCategoryMatchingAutomations = (categoryId: string): boolean => {
-    return getFilteredAutomations(categoryId).length > 0;
-  };
+  // const hasCategoryMatchingAutomations = (categoryId: string): boolean => {
+  //   return getFilteredAutomations(categoryId).length > 0;
+  // };
 
   // const clearSearch = () => {
   //   setSearchTerm("");
@@ -218,13 +205,13 @@ function Catalog() {
   //   setSelectedService(null);
   // };
 
-  const getServiceById = (serviceId: string): Service | undefined => {
-    for (const category of categories) {
-      const service = category.services.find((s) => s.id === serviceId);
-      if (service) return service;
-    }
-    return undefined;
-  };
+  // const getServiceById = (serviceId: string): Service | undefined => {
+  //   for (const category of categories) {
+  //     const service = category.services.find((s) => s.id === serviceId);
+  //     if (service) return service;
+  //   }
+  //   return undefined;
+  // };
 
   // const resetFilters = () => {
   //   setSelectedCategory(null);
@@ -232,39 +219,40 @@ function Catalog() {
   //   setSearchTerm("");
   // };
 
-  const categoriesWithResults = categories.filter((category) =>
-    selectedCategory
-      ? category.id === selectedCategory
-      : hasCategoryMatchingAutomations(category.id)
-  );
+  // const categoriesWithResults = categories.filter((category) =>
+  //   selectedCategory
+  //     ? category.id === selectedCategory
+  //     : hasCategoryMatchingAutomations(category.id)
+  // );
 
-  const totalMatchingAutomations = categoriesWithResults.reduce(
-    (total, category) => total + getFilteredAutomations(category.id).length,
-    0
-  );
+  // const totalMatchingAutomations = categoriesWithResults.reduce(
+  //   (total, category) => total + getFilteredAutomations(category.id).length,
+  //   0
+  // );
 
-  const getAutomationDestination = (automation: Automation) => {
-    if (automation.category === "agents") {
-      if (automation.service === "restaurants") {
-        return `/restaurants`;
-      }
-      return `/automation/${automation.id}`;
-    }
+  // const getAutomationDestination = (automation: Automation) => {
+  //   if (automation.category === "agents") {
+  //     if (automation.service === "restaurants") {
+  //       return `/restaurants`;
+  //     }
+  //     return `/automation/${automation.id}`;
+  //   }
 
-    if (automation.category === "seo") {
-      if (automation.service === "collections") {
-        return `/collections`;
-      }
-      return `/automation/${automation.id}`;
-    }
+  //   if (automation.category === "seo") {
+  //     if (automation.service === "collections") {
+  //       return `/collections`;
+  //     }
+  //     return `/automation/${automation.id}`;
+  //   }
 
-    return `/automation/${automation.id}`;
-  };
+  //   return `/automation/${automation.id}`;
+  // };
 
   return (
     <div className="p-6">
       <div className="space-y-10">
-        {totalMatchingAutomations > 0 &&
+        seo
+        {/* {totalMatchingAutomations > 0 &&
           categoriesWithResults.map((category) => {
             const filteredCategoryAutomations = getFilteredAutomations(
               category.id
@@ -327,7 +315,7 @@ function Catalog() {
                 </div>
               </section>
             );
-          })}
+          })} */}
       </div>
     </div>
   );

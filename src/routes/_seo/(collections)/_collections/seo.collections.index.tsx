@@ -11,7 +11,7 @@ import { CategoryLabel } from "../../../../components/collections/category-label
 import { InputSearch } from "../../../../components/ui/input-search";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { MdCategory, MdPublish, MdVisibility } from "react-icons/md";
-import { ArrowUpRight, Plus, Calendar, Layers } from "lucide-react";
+import { ArrowUpRight, Plus, Calendar } from "lucide-react";
 import {
   EditButton,
   ViewButton,

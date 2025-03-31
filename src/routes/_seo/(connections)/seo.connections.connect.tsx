@@ -1,16 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import {
-  Globe,
-  ShoppingBag,
-  Database,
-  Box,
-  RefreshCw,
-  Layers,
-  Gauge,
-  Tag as PriceTag,
-} from "lucide-react";
-import { useQuery } from "@tanstack/react-query";
 import { InputText } from "../../../components/ui/input";
 import { Title } from "../../../components/ui/title";
 import { Text } from "../../../components/ui/text";
@@ -30,51 +19,51 @@ function RouteComponent() {
   const [selectedCMS, setSelectedCMS] = useState<string | null>(null);
   const navigate = useNavigate();
 
-  const { data: automations } = useQuery({
-    queryKey: ["automations"],
-    queryFn: async () => {
-      const response = await fetch(
-        "http://localhost:3000/automations/all-cms-integrations"
-      );
-      const automations = await response.json();
+  // const { data: automations } = useQuery({
+  //   queryKey: ["automations"],
+  //   queryFn: async () => {
+  //     const response = await fetch(
+  //       "http://localhost:3000/automations/all-cms-integrations"
+  //     );
+  //     const automations = await response.json();
 
-      return automations[0].automations;
-    },
-  });
+  //     return automations[0].automations;
+  //   },
+  // });
 
-  const getAutomationIcon = (name: string) => {
-    switch (name) {
-      case "Product Synchronization":
-        return RefreshCw;
-      case "Inventory Control":
-        return Gauge;
-      case "Price Updates":
-        return PriceTag;
-      case "Category Management":
-        return Layers;
-      default:
-        return Box;
-    }
-  };
+  // const getAutomationIcon = (name: string) => {
+  //   switch (name) {
+  //     case "Product Synchronization":
+  //       return RefreshCw;
+  //     case "Inventory Control":
+  //       return Gauge;
+  //     case "Price Updates":
+  //       return PriceTag;
+  //     case "Category Management":
+  //       return Layers;
+  //     default:
+  //       return Box;
+  //   }
+  // };
 
-  const getCMSIcon = (name: string) => {
-    switch (name) {
-      case "WordPress":
-        return Globe;
-      case "Shopify":
-        return ShoppingBag;
-      case "Contentful":
-        return Database;
-      default:
-        return Box;
-    }
-  };
+  // const getCMSIcon = (name: string) => {
+  //   switch (name) {
+  //     case "WordPress":
+  //       return Globe;
+  //     case "Shopify":
+  //       return ShoppingBag;
+  //     case "Contentful":
+  //       return Database;
+  //     default:
+  //       return Box;
+  //   }
+  // };
 
-  const getCompatibleCMS = (automationId: string) => {
-    return automations.filter(
-      (automatation) => automatation.id === automationId
-    )[0].cmsIntegrations;
-  };
+  // const getCompatibleCMS = (automationId: string) => {
+  //   return automations.filter(
+  //     (automatation) => automatation.id === automationId
+  //   )[0].cmsIntegrations;
+  // };
 
   return (
     <div className="flex h-screen bg-gray-50">
@@ -100,7 +89,7 @@ function RouteComponent() {
             <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
               <Title>Seleccionar Automatización</Title>
               <div className="grid md:grid-cols-2 gap-4">
-                {automations?.map((automation) => {
+                {/* {automations?.map((automation) => {
                   const Icon = getAutomationIcon(automation.name);
                   return (
                     <button
@@ -136,7 +125,7 @@ function RouteComponent() {
                       </div>
                     </button>
                   );
-                })}
+                })} */}
               </div>
             </div>
 
@@ -144,7 +133,7 @@ function RouteComponent() {
               <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
                 <Title>Seleccionar CMS Compatible</Title>
                 <div className="grid md:grid-cols-2 gap-4">
-                  {getCompatibleCMS(selectedAutomation).map((cms) => {
+                  {/* {getCompatibleCMS(selectedAutomation).map((cms) => {
                     const Icon = getCMSIcon(cms.name);
                     return (
                       <button
@@ -177,7 +166,7 @@ function RouteComponent() {
                         </div>
                       </button>
                     );
-                  })}
+                  })} */}
                 </div>
               </div>
             )}

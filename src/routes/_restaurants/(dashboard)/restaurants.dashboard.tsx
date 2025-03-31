@@ -1,40 +1,39 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
 import Card, {
   CardHeader,
   CardTitle,
   CardContent,
-} from '../../../components/ui/card'
-import StatCard from '../../../components/chart/StatCard'
-import ActivityChart from '../../../components/chart/ActivityChart'
-import { restaurants } from '../../../data/mockData'
-import { LuMessageSquare, LuStore, LuUser, LuTrendingUp } from 'react-icons/lu'
+} from "../../../components/ui/card";
+import StatCard from "../../../components/chart/StatCard";
+import ActivityChart from "../../../components/chart/ActivityChart";
+import { LuMessageSquare, LuStore, LuUser, LuTrendingUp } from "react-icons/lu";
 
 export const Route = createFileRoute(
-  '/_restaurants/(dashboard)/restaurants/dashboard',
+  "/_restaurants/(dashboard)/restaurants/dashboard"
 )({
   component: RouteComponent,
-})
+});
 
 function RouteComponent() {
   const activityData = {
-    labels: ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Dom'],
+    labels: ["Lun", "Mar", "Mie", "Jue", "Vie", "Sab", "Dom"],
     datasets: [
       {
-        label: 'Conversaciones',
+        label: "Conversaciones",
         data: [65, 78, 52, 91, 83, 56, 89],
-        borderColor: '#1E3A8A',
-        backgroundColor: 'rgba(30, 58, 138, 0.1)',
+        borderColor: "#1E3A8A",
+        backgroundColor: "rgba(30, 58, 138, 0.1)",
         fill: true,
       },
       {
-        label: 'Reservaciones',
+        label: "Reservaciones",
         data: [28, 35, 19, 43, 37, 25, 41],
-        borderColor: '#7E22CE',
-        backgroundColor: 'rgba(126, 34, 206, 0.1)',
+        borderColor: "#7E22CE",
+        backgroundColor: "rgba(126, 34, 206, 0.1)",
         fill: true,
       },
     ],
-  }
+  };
 
   return (
     <div className="">
@@ -48,7 +47,8 @@ function RouteComponent() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
         <StatCard
           title="Total de restaurantes"
-          value={restaurants.length}
+          value={0}
+          // value={restaurants.length}
           icon={<LuStore size={24} />}
           change={{ value: 12.5, isPositive: true }}
         />
@@ -85,7 +85,8 @@ function RouteComponent() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {restaurants.slice(0, 5).map((restaurant) => (
+              restaurantes
+              {/* {restaurants.slice(0, 5).map((restaurant) => (
                 <div key={restaurant.id} className="flex items-center">
                   {restaurant.logo ? (
                     <img
@@ -123,7 +124,7 @@ function RouteComponent() {
                     </div>
                   </div>
                 </div>
-              ))}
+              ))} */}
             </div>
           </CardContent>
         </Card>
@@ -225,5 +226,5 @@ function RouteComponent() {
         </Card>
       </div>
     </div>
-  )
+  );
 }

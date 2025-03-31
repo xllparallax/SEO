@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { redirect } from "@tanstack/react-router";
 import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
 import {
@@ -12,7 +13,6 @@ import {
   Search,
   Settings,
   Settings2,
-  Star,
   Tag,
 } from "lucide-react";
 import { cloneElement, Fragment, useState } from "react";
@@ -20,7 +20,7 @@ import { Navbar } from "../components/navbar";
 import { Button } from "../components/ui/button";
 import { userQueryOptions } from "../lib/api";
 import {} from "./_layout";
-import { authClient } from "../../lib/auth-client";
+// import { authClient } from "../../lib/auth-client";
 
 export const Route = createFileRoute("/_layout")({
   beforeLoad: async ({ context }) => {
@@ -28,6 +28,7 @@ export const Route = createFileRoute("/_layout")({
     try {
       await queryClient.fetchQuery(userQueryOptions);
     } catch (error) {
+      console.log({ error });
       throw redirect({ to: "/login" });
     }
   },
@@ -227,10 +228,6 @@ function HomeSidebar({
   sidebarCollapsed: boolean;
   pathname: string;
 }) {
-  const { data: session, isPending } = authClient.useSession();
-
-  console.log({ session });
-
   return (
     <Fragment>
       <div
@@ -275,6 +272,7 @@ function HomeSidebar({
           {categories.map((category) => (
             <Button
               as="link"
+              //@ts-ignore
               to={category.slug}
               key={category.id}
               className={`flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-transparent bg-transparent text-sm ${pathname === `/${category.slug}` ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
@@ -321,8 +319,7 @@ function HomeSidebar({
 }
 
 function DynamicSidebar() {
-  const [sidebarOpen, setSidebarOpen] = useState(true); // Lo dejamos abierto por defecto
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed] = useState(false);
   const pathname = useLocation().pathname;
 
   const isHome =
@@ -332,11 +329,7 @@ function DynamicSidebar() {
     pathname === "/retail";
 
   return (
-    <aside
-      className={`transition-all duration-300 ease-in-out ${
-        sidebarOpen ? "translate-x-0" : "-translate-x-full"
-      }`}
-    >
+    <aside className="transition-all duration-300 ease-in-out">
       <div
         className={`bg-white h-full overflow-y-auto border-r border-gray-100 flex flex-col transition-all duration-300 ${
           sidebarCollapsed ? "w-16" : "w-64"

@@ -6,6 +6,7 @@ import {
   Building2,
   AlertCircle,
 } from "lucide-react";
+import { useState } from "react";
 
 export interface BrandConfig {
   name: string;
@@ -46,14 +47,14 @@ interface PromptConfigurationProps {
   onClose: () => void;
 }
 
-const defaultLLMConfig: LLMConfig = {
-  model: "gpt-4",
-  temperature: 0.7,
-  maxTokens: 2000,
-  topP: 0.9,
-  frequencyPenalty: 0.5,
-  presencePenalty: 0.5,
-};
+// const defaultLLMConfig: LLMConfig = {
+//   model: "gpt-4",
+//   temperature: 0.7,
+//   maxTokens: 2000,
+//   topP: 0.9,
+//   frequencyPenalty: 0.5,
+//   presencePenalty: 0.5,
+// };
 
 const defaultBrandConfig: BrandConfig = {
   name: "Olímpica",
@@ -65,80 +66,80 @@ const defaultBrandConfig: BrandConfig = {
   avoidWords: [],
 };
 
-const defaultPrompts: PromptConfig[] = [
-  {
-    id: "speaker-query",
-    name: "Consulta por Voz",
-    description: "Optimiza el contenido para búsquedas por voz",
-    template: `Desarrolla un contenido claro y directo sobre {searchQuery} que incluya las palabras clave {keywords}. Es fundamental para la optimización en búsquedas por voz. Asegúrate de que el contenido no supere las {maxCount} palabras y esté adaptado a cómo las personas formulan preguntas verbalmente.`,
-    variables: [
-      {
-        id: "maxCount",
-        name: "Máximo de palabras",
-        description: "Número máximo de palabras en el contenido",
-        type: "number",
-        defaultValue: 45,
-      },
-    ],
-  },
-  {
-    id: "snippet-title",
-    name: "Título del Snippet",
-    description: "Genera títulos optimizados para SEO",
-    template: `Instrucciones para generar un título:
-1. Crea un título conciso y directo relacionado con {searchQuery}.
-2. Incorpora naturalmente las siguientes palabras clave: {keywords}.
-3. Optimiza el título para SEO de voz.
-4. El título debe tener entre 5 y 10 palabras.
-5. No uses comillas, asteriscos, ni ningún otro carácter especial o etiqueta.
-6. Proporciona solo el título, sin explicaciones ni texto adicional.`,
-    variables: [],
-  },
-];
+// const defaultPrompts: PromptConfig[] = [
+//   {
+//     id: "speaker-query",
+//     name: "Consulta por Voz",
+//     description: "Optimiza el contenido para búsquedas por voz",
+//     template: `Desarrolla un contenido claro y directo sobre {searchQuery} que incluya las palabras clave {keywords}. Es fundamental para la optimización en búsquedas por voz. Asegúrate de que el contenido no supere las {maxCount} palabras y esté adaptado a cómo las personas formulan preguntas verbalmente.`,
+//     variables: [
+//       {
+//         id: "maxCount",
+//         name: "Máximo de palabras",
+//         description: "Número máximo de palabras en el contenido",
+//         type: "number",
+//         defaultValue: 45,
+//       },
+//     ],
+//   },
+//   {
+//     id: "snippet-title",
+//     name: "Título del Snippet",
+//     description: "Genera títulos optimizados para SEO",
+//     template: `Instrucciones para generar un título:
+// 1. Crea un título conciso y directo relacionado con {searchQuery}.
+// 2. Incorpora naturalmente las siguientes palabras clave: {keywords}.
+// 3. Optimiza el título para SEO de voz.
+// 4. El título debe tener entre 5 y 10 palabras.
+// 5. No uses comillas, asteriscos, ni ningún otro carácter especial o etiqueta.
+// 6. Proporciona solo el título, sin explicaciones ni texto adicional.`,
+//     variables: [],
+//   },
+// ];
 
 export function PromptConfiguration({ onClose }: PromptConfigurationProps) {
   const [activeTab, setActiveTab] = useState<"brand">("brand");
-  const [prompts, setPrompts] = useState<PromptConfig[]>(defaultPrompts);
-  const [llmConfig, setLLMConfig] = useState<LLMConfig>(defaultLLMConfig);
+  // const [prompts, setPrompts] = useState<PromptConfig[]>(defaultPrompts);
+  // const [llmConfig, setLLMConfig] = useState<LLMConfig>(defaultLLMConfig);
   const [brandConfig, setBrandConfig] =
     useState<BrandConfig>(defaultBrandConfig);
-  const [selectedPromptId, setSelectedPromptId] = useState<string>(
-    prompts[0].id
-  );
+  // const [selectedPromptId, setSelectedPromptId] = useState<string>(
+  //   prompts[0].id
+  // );
 
   const handleSave = () => {
     // Aquí se implementaría la lógica para guardar la configuración
     onClose();
   };
 
-  const handlePromptChange = (
-    promptId: string,
-    field: keyof PromptConfig,
-    value: any
-  ) => {
-    setPrompts((prev) =>
-      prev.map((p) => (p.id === promptId ? { ...p, [field]: value } : p))
-    );
-  };
+  // const handlePromptChange = (
+  //   promptId: string,
+  //   field: keyof PromptConfig,
+  //   value: any
+  // ) => {
+  //   setPrompts((prev) =>
+  //     prev.map((p) => (p.id === promptId ? { ...p, [field]: value } : p))
+  //   );
+  // };
 
-  const handleVariableChange = (
-    promptId: string,
-    variableId: string,
-    value: any
-  ) => {
-    setPrompts((prev) =>
-      prev.map((p) =>
-        p.id === promptId
-          ? {
-              ...p,
-              variables: p.variables.map((v) =>
-                v.id === variableId ? { ...v, defaultValue: value } : v
-              ),
-            }
-          : p
-      )
-    );
-  };
+  // const handleVariableChange = (
+  //   promptId: string,
+  //   variableId: string,
+  //   value: any
+  // ) => {
+  //   setPrompts((prev) =>
+  //     prev.map((p) =>
+  //       p.id === promptId
+  //         ? {
+  //             ...p,
+  //             variables: p.variables.map((v) =>
+  //               v.id === variableId ? { ...v, defaultValue: value } : v
+  //             ),
+  //           }
+  //         : p
+  //     )
+  //   );
+  // };
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 ">

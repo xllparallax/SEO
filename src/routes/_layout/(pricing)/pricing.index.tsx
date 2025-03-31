@@ -11,6 +11,7 @@ import { QueryFilterPricing } from "../../../pricing/pricing/components/query-fi
 import { Filter } from "lucide-react";
 import { useCallback, useState } from "react";
 import { QuantityProductsPricing } from "../../../pricing/pricing/components/quantity-products";
+import { ProductIds } from "../../../pricing/comparison/types";
 
 type PricingFilterProps = {
   name: string;
@@ -49,8 +50,8 @@ function RouteComponent() {
     if (selectedProductIds.length === 0) return;
 
     navigate({
-      to: "./comparison",
-      search: { ids: selectedProductIds.join(",") },
+      to: "/pricing/comparison",
+      search: { ids: selectedProductIds.join(",") as unknown as ProductIds },
     });
   }, [selectedProductIds, navigate]);
 

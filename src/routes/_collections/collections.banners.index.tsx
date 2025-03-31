@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   Eye,
@@ -34,11 +34,11 @@ interface Banner {
 }
 
 function BannersPage() {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<
     "todas" | "activos" | "programados" | "expirados"
   >("todas");
-  const [showActionMenu, setShowActionMenu] = useState(false);
+  // const [showActionMenu, setShowActionMenu] = useState(false);
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
   const [sortField, setSortField] = useState<"name" | "date" | "type">("date");
   const [filterType, setFilterType] = useState<"all" | "sponsored" | "generic">(
@@ -119,13 +119,13 @@ function BannersPage() {
 
   const handleCreateBanner = () => {
     // Navigate to banner creation page
-    navigate("/banners/new");
+    // navigate("/banners/new");
   };
 
-  const handleEditBanner = (id: number) => {
-    // Navigate to banner edit page
-    navigate(`/banners/edit/${id}`);
-  };
+  // const handleEditBanner = (id: number) => {
+  // Navigate to banner edit page
+  // navigate(`/banners/edit/${id}`);
+  // };
 
   const handleTypeFilter = (type: "all" | "sponsored" | "generic") => {
     setFilterType(type);
@@ -326,13 +326,13 @@ function BannersPage() {
                   </span>
                   <div className="flex space-x-2">
                     <button
-                      onClick={() => handleEditBanner(banner.id)}
+                      // onClick={() => handleEditBanner(banner.id)}
                       className="text-gray-400 hover:text-amber-600 p-1 rounded-full hover:bg-amber-50"
                     >
                       <Eye className="w-4 h-4" />
                     </button>
                     <button
-                      onClick={() => handleEditBanner(banner.id)}
+                      // onClick={() => handleEditBanner(banner.id)}
                       className="text-gray-400 hover:text-amber-600 p-1 rounded-full hover:bg-amber-50"
                     >
                       <Pencil className="w-4 h-4" />
@@ -490,13 +490,13 @@ function BannersPage() {
               </div>
               <div className="col-span-1 flex justify-end space-x-2">
                 <button
-                  onClick={() => handleEditBanner(banner.id)}
+                  // onClick={() => handleEditBanner(banner.id)}
                   className="text-gray-400 hover:text-amber-600 p-1 rounded-full hover:bg-amber-50"
                 >
                   <Eye className="w-4 h-4" />
                 </button>
                 <button
-                  onClick={() => handleEditBanner(banner.id)}
+                  // onClick={() => handleEditBanner(banner.id)}
                   className="text-gray-400 hover:text-amber-600 p-1 rounded-full hover:bg-amber-50"
                 >
                   <Pencil className="w-4 h-4" />

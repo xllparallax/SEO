@@ -71,7 +71,7 @@ function SidebarContent({
   navItems,
   collapsed = false,
   setCollapsed,
-  isOpen,
+  // isOpen,
   setIsOpen,
 }: SidebarProps & {
   collapsed?: boolean;
@@ -79,41 +79,9 @@ function SidebarContent({
   isOpen: boolean;
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
-  // const navigate = useNavigate();
-
-  // const handleLogout = () => {
-  //   if (onLogout) {
-  //     onLogout();
-  //   } else {
-  //     console.log("Logout clicked");
-  //   }
-  // };
-
   return (
     <div className="flex flex-col h-full">
       <div className="flex items-center justify-between p-4 border-gray-200 gap-3">
-        {/* {!collapsed && (
-          <button
-            className="flex items-center gap-2 cursor-pointer"
-            onClick={() => navigate({ to: "/" })}
-          >
-            {organization.logoUrl ? (
-              <img
-                src={organization.logoUrl || "/placeholder.svg"}
-                alt={organization.name}
-                className="w-7 h-7 rounded-lg"
-              />
-            ) : (
-              <div className="w-7 h-7 bg-gradient-to-br from-teal-400 to-teal-600 rounded-lg" />
-            )}
-            <Span>{organization.name}</Span>
-          </button>
-        )} */}
-
-        {/* <button className="hidden lg:flex">
-          <ChevronRight size={15} />
-        </button> */}
-
         <button
           onClick={() => {
             if (window.innerWidth < 1024) {

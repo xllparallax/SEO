@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { Label } from "../../../components/ui/input";
 import { Select } from "../../../components/ui/select";
 import { Skeleton } from "../../../components/ui/skeleton";
@@ -18,6 +19,7 @@ export function CategoryFilterPricing({ category }: { category: string }) {
   useEffect(() => {
     const handler = setTimeout(() => {
       router.navigate({
+        //@ts-ignore
         search: (prev) => {
           const newSearch = { ...prev };
           if (selectedCategory) {

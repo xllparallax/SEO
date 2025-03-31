@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
+// import { Link } from "@tanstack/react-router";
+// import { ChevronRight } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Store, LineChart, ChevronRight } from "lucide-react";
-import { ReactNode, useState } from "react";
+import { ReactNode } from "react";
 
 export const Route = createFileRoute("/_layout/retail/")({
   component: Catalog,
@@ -41,84 +41,84 @@ export interface CMSConnection {
   lastSync?: string;
 }
 
-export const categories: Category[] = [
-  {
-    id: "retail",
-    title: "Retail",
-    description:
-      "Automatiza procesos claves del comercio como comparación de precios, gestión de inventario y más.",
-    icon: <Store className="w-5 h-5" />,
-    services: [
-      {
-        id: "price-comparator",
-        title: "Comparador de Precios",
-        description:
-          "Analiza precios de la competencia y mejora tu estrategia comercial.",
-        icon: <LineChart className="w-4 h-4" />,
-      },
-    ],
-  },
-];
+// export const categories: Category[] = [
+//   {
+//     id: "retail",
+//     title: "Retail",
+//     description:
+//       "Automatiza procesos claves del comercio como comparación de precios, gestión de inventario y más.",
+//     icon: <Store className="w-5 h-5" />,
+//     services: [
+//       {
+//         id: "price-comparator",
+//         title: "Comparador de Precios",
+//         description:
+//           "Analiza precios de la competencia y mejora tu estrategia comercial.",
+//         icon: <LineChart className="w-4 h-4" />,
+//       },
+//     ],
+//   },
+// ];
 
-export const automations: Automation[] = [
-  {
-    slug: "pricing",
-    id: "auto-5",
-    title: "Monitor de Competencia",
-    description: "Monitoriza precios de competidores y ajusta estrategias",
-    category: "retail",
-    service: "price-comparator",
-    icon: <LineChart className="w-4 h-4" />,
-  },
-];
+// export const automations: Automation[] = [
+//   {
+//     slug: "pricing",
+//     id: "auto-5",
+//     title: "Monitor de Competencia",
+//     description: "Monitoriza precios de competidores y ajusta estrategias",
+//     category: "retail",
+//     service: "price-comparator",
+//     icon: <LineChart className="w-4 h-4" />,
+//   },
+// ];
 
-export const cmsConnections: CMSConnection[] = [
-  {
-    id: "cms-1",
-    name: "Mi Tienda Shopify",
-    type: "shopify",
-    status: "connected",
-    lastSync: "2023-05-15T14:30:00Z",
-  },
-  {
-    id: "cms-2",
-    name: "Blog WordPress",
-    type: "wordpress",
-    status: "connected",
-    lastSync: "2023-05-10T09:15:00Z",
-  },
-  {
-    id: "cms-3",
-    name: "Tienda WooCommerce",
-    type: "woocommerce",
-    status: "disconnected",
-  },
-];
+// export const cmsConnections: CMSConnection[] = [
+//   {
+//     id: "cms-1",
+//     name: "Mi Tienda Shopify",
+//     type: "shopify",
+//     status: "connected",
+//     lastSync: "2023-05-15T14:30:00Z",
+//   },
+//   {
+//     id: "cms-2",
+//     name: "Blog WordPress",
+//     type: "wordpress",
+//     status: "connected",
+//     lastSync: "2023-05-10T09:15:00Z",
+//   },
+//   {
+//     id: "cms-3",
+//     name: "Tienda WooCommerce",
+//     type: "woocommerce",
+//     status: "disconnected",
+//   },
+// ];
 
 function Catalog() {
-  const [searchTerm, setSearchTerm] = useState<string>("");
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [selectedService, setSelectedService] = useState<string | null>(null);
+  // const [searchTerm, setSearchTerm] = useState<string>("");
+  // const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  // const [selectedService, setSelectedService] = useState<string | null>(null);
 
-  const getFilteredAutomations = (categoryId: string): Automation[] => {
-    return automations.filter((automation) => {
-      const matchesCategory = automation.category === categoryId;
+  // const getFilteredAutomations = (categoryId: string): Automation[] => {
+  //   return automations.filter((automation) => {
+  //     const matchesCategory = automation.category === categoryId;
 
-      const matchesService =
-        !selectedService || automation.service === selectedService;
+  //     const matchesService =
+  //       !selectedService || automation.service === selectedService;
 
-      const matchesSearch =
-        searchTerm === "" ||
-        automation.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        automation.description.toLowerCase().includes(searchTerm.toLowerCase());
+  //     const matchesSearch =
+  //       searchTerm === "" ||
+  //       automation.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+  //       automation.description.toLowerCase().includes(searchTerm.toLowerCase());
 
-      return matchesCategory && matchesService && matchesSearch;
-    });
-  };
+  //     return matchesCategory && matchesService && matchesSearch;
+  //   });
+  // };
 
-  const hasCategoryMatchingAutomations = (categoryId: string): boolean => {
-    return getFilteredAutomations(categoryId).length > 0;
-  };
+  // const hasCategoryMatchingAutomations = (categoryId: string): boolean => {
+  //   return getFilteredAutomations(categoryId).length > 0;
+  // };
 
   // const clearSearch = () => {
   //   setSearchTerm("");
@@ -133,13 +133,13 @@ function Catalog() {
   //   setSelectedService(null);
   // };
 
-  const getServiceById = (serviceId: string): Service | undefined => {
-    for (const category of categories) {
-      const service = category.services.find((s) => s.id === serviceId);
-      if (service) return service;
-    }
-    return undefined;
-  };
+  // const getServiceById = (serviceId: string): Service | undefined => {
+  //   for (const category of categories) {
+  //     const service = category.services.find((s) => s.id === serviceId);
+  //     if (service) return service;
+  //   }
+  //   return undefined;
+  // };
 
   // const resetFilters = () => {
   //   setSelectedCategory(null);
@@ -147,39 +147,39 @@ function Catalog() {
   //   setSearchTerm("");
   // };
 
-  const categoriesWithResults = categories.filter((category) =>
-    selectedCategory
-      ? category.id === selectedCategory
-      : hasCategoryMatchingAutomations(category.id)
-  );
+  // const categoriesWithResults = categories.filter((category) =>
+  //   selectedCategory
+  //     ? category.id === selectedCategory
+  //     : hasCategoryMatchingAutomations(category.id)
+  // );
 
-  const totalMatchingAutomations = categoriesWithResults.reduce(
-    (total, category) => total + getFilteredAutomations(category.id).length,
-    0
-  );
+  // const totalMatchingAutomations = categoriesWithResults.reduce(
+  //   (total, category) => total + getFilteredAutomations(category.id).length,
+  //   0
+  // );
 
-  const getAutomationDestination = (automation: Automation) => {
-    if (automation.category === "agents") {
-      if (automation.service === "restaurants") {
-        return `/restaurants`;
-      }
-      return `/automation/${automation.id}`;
-    }
+  // const getAutomationDestination = (automation: Automation) => {
+  //   if (automation.category === "agents") {
+  //     if (automation.service === "restaurants") {
+  //       return `/restaurants`;
+  //     }
+  //     return `/automation/${automation.id}`;
+  //   }
 
-    if (automation.category === "seo") {
-      if (automation.service === "collections") {
-        return `/collections`;
-      }
-      return `/automation/${automation.slug}`;
-    }
+  //   if (automation.category === "seo") {
+  //     if (automation.service === "collections") {
+  //       return `/collections`;
+  //     }
+  //     return `/automation/${automation.slug}`;
+  //   }
 
-    return `/${automation.slug}`;
-  };
+  //   return `/${automation.slug}`;
+  // };
 
   return (
     <div className="p-6">
       <div className="space-y-10">
-        {totalMatchingAutomations > 0 &&
+        {/* {totalMatchingAutomations > 0 &&
           categoriesWithResults.map((category) => {
             const filteredCategoryAutomations = getFilteredAutomations(
               category.id
@@ -236,7 +236,7 @@ function Catalog() {
                 </div>
               </section>
             );
-          })}
+          })} */}
       </div>
     </div>
   );

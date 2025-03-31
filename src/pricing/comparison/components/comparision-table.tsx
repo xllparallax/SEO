@@ -41,7 +41,9 @@ export function ComparisonTable({
     }).format(value);
   };
 
-  if (products.length === 0) {
+  console.log({ products });
+
+  if (products?.length === 0 || products === undefined) {
     return (
       <div className="flex flex-1 bg-white p-10 rounded-lg shadow-sm items-center justify-center">
         <div>
@@ -78,7 +80,7 @@ export function ComparisonTable({
           </tr>
         </thead>
         <tbody className="divide-y divide-gray-200">
-          {products.map((product, productIndex) => {
+          {products?.map((product, productIndex) => {
             const columnStyles: Record<string, string> = {};
             selectedMarketplaces.forEach((mp) => {
               const variant = product.offers.find(

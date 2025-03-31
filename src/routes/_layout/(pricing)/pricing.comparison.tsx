@@ -106,12 +106,10 @@ function PricinComparisionPage() {
             ))}
           </div>
         </div>
-        {!isLoading && (
-          <ComparisonTable
-            products={data}
-            selectedMarketplaces={sortedSelectedMarketplaces}
-          />
-        )}
+        <ComparisonTable
+          products={data}
+          selectedMarketplaces={sortedSelectedMarketplaces}
+        />
       </div>
     </div>
   );

@@ -1,22 +1,9 @@
 import { Menu } from "lucide-react";
-// import { Logo } from "../logo";
+import { Logo } from "../logo";
 import { Button } from "../ui/button";
-import { useState } from "react";
 import { NewUnifiedMenu } from "../user";
 
-const user = {
-  name: "John Doe",
-  image:
-    "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-};
-
 export function Navbar() {
-  const [currentOrganization, setCurrentOrganization] = useState(null);
-
-  const handleLogout = () => {
-    console.log("Logging out...");
-  };
-
   return (
     <header className="w-full bg-white px-4 border-b border-gray-200">
       <nav className="mx-auto flex items-center justify-between relative">
@@ -34,7 +21,7 @@ export function Navbar() {
             variant="outline"
             className="flex items-center gap-2 border-none hover:bg-transparent"
           >
-            {/* <Logo /> */}
+            <Logo />
           </Button>
         </div>
 
@@ -47,12 +34,7 @@ export function Navbar() {
             </span>
           </div>
 
-          <NewUnifiedMenu
-            currentOrganization={currentOrganization}
-            onSelectOrganization={setCurrentOrganization}
-            user={user}
-            onLogout={handleLogout}
-          />
+          <NewUnifiedMenu />
         </div>
       </nav>
     </header>

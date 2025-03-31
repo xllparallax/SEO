@@ -4,16 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { authClient } from "../../lib/auth-client";
 
-interface NewUnifiedMenuProps {
-  currentOrganization: any | null;
-  onSelectOrganization: (org: any) => void;
-  user: {
-    name: string;
-    image?: string;
-  };
-}
-
-export function NewUnifiedMenu({ currentOrganization }: NewUnifiedMenuProps) {
+export function NewUnifiedMenu() {
   const { data } = authClient.useSession();
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -102,7 +93,7 @@ export function NewUnifiedMenu({ currentOrganization }: NewUnifiedMenuProps) {
             </div>
 
             <div className="max-h-64 overflow-y-auto">
-              {data?.user?.organizations?.map((organization: any) => (
+              {/* {data?.user?.organizations?.map((organization: any) => (
                 <button
                   key={organization.id}
                   onClick={() => {}}
@@ -127,7 +118,7 @@ export function NewUnifiedMenu({ currentOrganization }: NewUnifiedMenuProps) {
                     {organization.name}
                   </span>
                 </button>
-              ))}
+              ))} */}
             </div>
 
             <div className="border-t border-gray-100 p-2 text-xs">

@@ -49,8 +49,12 @@ export function ComparisonDataTablePricing({
             </div>
           )}
           <div className="flex flex-col gap-1 capitalize">
-            <div className="font-medium text-gray-700 text-xs">{value}</div>
-            <div className="text-gray-500 text-xs">{row.seller}</div>
+            <div className="font-medium text-gray-700 text-xs line-clamp-1">
+              {value}
+            </div>
+            <div className="text-gray-500 text-xs line-clamp-1">
+              {row.seller}
+            </div>
           </div>
         </div>
       ),
@@ -85,18 +89,15 @@ export function ComparisonDataTablePricing({
       accessor: "marketplaces",
       cell: (_: any, row: any) => {
         return (
-          <div className="flex flex-wrap gap-1">
-            <span className="px-2 py-1 rounded-full text-xs bg-gray-100 text-gray-800 capitalize">
-              {row.marketplace}
-            </span>
-            {/* {row.marketplaces?.map((mp: string, idx: number) => (
+          <div className="flex flex-wrap gap-1.5">
+            {row.marketplaces?.map((mp: string, idx: number) => (
               <span
                 key={idx}
-                className="px-2 py-1 rounded-full text-xs bg-gray-100 text-gray-800"
+                className="px-2 py-1 rounded-full capitalize text-xs bg-gray-100 text-gray-600"
               >
                 {mp}
               </span>
-            ))} */}
+            ))}
           </div>
         );
       },

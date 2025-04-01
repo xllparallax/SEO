@@ -5,16 +5,17 @@ import {
   useNavigate,
   createFileRoute,
 } from "@tanstack/react-router";
+import { Filter } from "lucide-react";
 import { Button } from "../../../components/ui/button";
+import SavedReportsDrawer from "../../../pricing/comparison/components/saved-reports-drawers";
 import { ViewListPricing } from "../../../pricing/pricing/components/view-list";
 import { ExportCSVPricing } from "../../../pricing/pricing/components/export-csv";
+import { MyReportsPricing } from "../../../pricing/comparison/components/my-reports";
+import { ImportCSVPricing } from "../../../pricing/pricing/components/import-csv";
 import { FiltersMainPricing } from "../../../pricing/pricing/components/filters-main";
 import { QueryFilterPricing } from "../../../pricing/pricing/components/query-filter";
-import { Filter } from "lucide-react";
 import { useCallback, useState } from "react";
 import { QuantityProductsPricing } from "../../../pricing/pricing/components/quantity-products";
-import { MyReportsPricing } from "../../../pricing/comparison/components/my-reports";
-import SavedReportsDrawer from "../../../pricing/comparison/components/saved-reports-drawers";
 
 type PricingFilterProps = {
   name: string;
@@ -44,7 +45,7 @@ function RouteComponent() {
   const filters = useSearch({ from: "/_layout/(pricing)/pricing/" });
 
   const [selectedProductIds, setSelectedProductIds] = useState<number[]>([]);
-  const [quantityProducts, setQuantityProducts] = useState<string>("5");
+  const [quantityProducts, setQuantityProducts] = useState<string>("10");
   const [showFilters, setShowFilters] = useState<boolean>(false);
 
   const [isReportsDrawerOpen, setIsReportsDrawerOpen] = useState(false);
@@ -76,10 +77,6 @@ function RouteComponent() {
           <span className="text-sm text-white font-semibold tracking-wide">
             Compara los precios de tus productos en diferentes marketplaces.
           </span>
-          {/* <ShoppingBag
-            className="absolute -right-6 -top-15 text-indigo-500"
-            size={170}
-          /> */}
         </div>
       </div>
       <div className="w-full flex flex-col">
@@ -89,10 +86,9 @@ function RouteComponent() {
 
             <div className="flex gap-4 items-center">
               <MyReportsPricing onClick={() => setIsReportsDrawerOpen(true)} />
+              <ImportCSVPricing />
               {selectedProductIds.length > 0 && (
-                <>
-                  <ExportCSVPricing selectedProductIds={selectedProductIds} />
-                </>
+                <ExportCSVPricing selectedProductIds={selectedProductIds} />
               )}
               <QuantityProductsPricing
                 quantity={quantityProducts}
@@ -122,6 +118,7 @@ function RouteComponent() {
               category={filters.category}
               minPrice={filters.minPrice}
               maxPrice={filters.maxPrice}
+              marketplace={filters.marketplace}
             />
           )}
           <ViewListPricing

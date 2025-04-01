@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ComparisonTable } from "../../../pricing/comparison/components/comparision-table";
 import { useMemo, useState } from "react";
 import { ProductFilterOptions } from "../../../components/pricing/types";
@@ -11,6 +10,7 @@ export const Route = createFileRoute("/_layout/(pricing)/pricing/comparison")({
   validateSearch: (search: Record<string, unknown>): ProductSearch => {
     return {
       ids: search.ids as ProductIds,
+      urls: search.urls as ProductIds,
     };
   },
 });
@@ -25,7 +25,12 @@ function PricinComparisionPage() {
       ? (search.ids as string).split(",")
       : (search.ids as string[]);
 
-  const { data } = useGetComparisonProducts(ids);
+  const urls =
+    typeof search.urls === "string"
+      ? (search.urls as string).split(",")
+      : (search.urls as string[]);
+
+  const { data, isLoading } = useGetComparisonProducts({ ids, urls });
 
   const availableMarketplaces = useMemo(
     () => [
@@ -60,7 +65,6 @@ function PricinComparisionPage() {
         <span className="text-sm text-white font-semibold tracking-wide">
           Compara los precios de tus productos en diferentes marketplaces.
         </span>
-        {/* <ShoppingBag className="absolute -right-7 text-indigo-500" size={170} /> */}
       </div>
 
       <div className="flex flex-col flex-1">
@@ -101,13 +105,14 @@ function PricinComparisionPage() {
                     }
                   }}
                 />
-                <span className="text-xs text-gray-600">{mp}</span>
+                <span className="text-xs capitalize text-gray-600">{mp}</span>
               </label>
             ))}
           </div>
         </div>
         <ComparisonTable
           products={data}
+          isLoading={isLoading}
           selectedMarketplaces={sortedSelectedMarketplaces}
         />
       </div>

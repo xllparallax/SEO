@@ -1,17 +1,14 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { Fragment } from "react";
-import { Camera, ShoppingBag } from "lucide-react";
+import { Camera, ExternalLink, ShoppingBag } from "lucide-react";
 
 type ComparisionProductOffer = {
-  id_product: string;
   marketplace: string;
   price: number;
-  previous_price: number;
+  previous_price?: number;
   currency: string;
   stock_available: number;
   seller: string;
-  product_url: string;
-  image_url: string;
+  productUrl: string;
+  offerImage?: string;
   isLowest?: boolean;
   isHighest?: boolean;
 };
@@ -19,17 +16,19 @@ type ComparisionProductOffer = {
 export type ComparisonProduct = {
   id: string;
   name: string;
-  category_id: string;
+  imageUrl?: string;
   offers: ComparisionProductOffer[];
 };
 
 interface ComparisonTableProps {
   products: ComparisonProduct[];
+  isLoading: boolean;
   selectedMarketplaces: string[];
 }
 
 export function ComparisonTable({
   products,
+  isLoading,
   selectedMarketplaces,
 }: ComparisonTableProps) {
   const formatCurrency = (value: number | null) => {
@@ -41,213 +40,163 @@ export function ComparisonTable({
     }).format(value);
   };
 
-  console.log({ products });
+  const marketplaceColumnWidth =
+    selectedMarketplaces.length > 0
+      ? `${100 / (selectedMarketplaces.length + 1)}%`
+      : "auto";
 
-  if (products?.length === 0 || products === undefined) {
-    return (
-      <div className="flex flex-1 bg-white p-10 rounded-lg shadow-sm items-center justify-center">
-        <div>
-          <ShoppingBag size={26} className="text-gray-400 mx-auto mb-4" />
-          <h3 className="text-md font-medium text-gray-600 mb-2">
-            No hay productos seleccionados para comparar
-          </h3>
-          <p className="text-xs text-gray-500">
-            Selecciona al menos un producto para iniciar la comparación.
-          </p>
-        </div>
+  return isLoading ? (
+    <div className="flex justify-center items-center h-64">
+      <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-indigo-500"></div>
+    </div>
+  ) : products?.length === 0 || products === undefined ? (
+    <div className="flex flex-1 bg-white p-10 rounded-lg items-center justify-center">
+      <div>
+        <ShoppingBag size={26} className="text-gray-400 mx-auto mb-4" />
+        <h3 className="text-md font-medium text-gray-600 mb-2">
+          No hay productos seleccionados para comparar
+        </h3>
+        <p className="text-xs text-gray-500">
+          Selecciona al menos un producto para iniciar la comparación.
+        </p>
       </div>
-    );
-  }
-
-  return (
-    <>
-      <table className="w-full border-collapse bg-white rounded-lg shadow-sm">
-        <thead className="sticky top-[-1.5rem]">
+    </div>
+  ) : (
+    <div className="bg-white rounded-lg overflow-x-auto">
+      <table className="w-full border-collapse min-w-full table-fixed">
+        <colgroup>
+          <col width="25%" />
+          {selectedMarketplaces.map((marketplace, idx) => (
+            <col key={idx} width={marketplaceColumnWidth} />
+          ))}
+        </colgroup>
+        <thead>
           <tr className="bg-gray-50">
-            <th className="py-4 px-6 text-left text-xs font-normal text-gray-600 tracking-wider">
-              Detalles del producto
+            <th className="py-4 px-6 text-left text-xs font-medium text-gray-400">
+              Producto
             </th>
-            {selectedMarketplaces.map((mp, index) => (
+            {selectedMarketplaces.map((marketplace, index) => (
               <th
                 key={index}
-                className={`py-4 px-6 text-left text-xs font-normal capitalize text-gray-600 tracking-wider border-gray-100 border-b ${
-                  mp === "Olímpica" ? "bg-indigo-50" : ""
+                className={`py-4 px-6 text-center text-xs capitalize font-medium border-l  border-gray-200 ${
+                  marketplace === "olimpica"
+                    ? "bg-indigo-50 text-indigo-400"
+                    : "text-gray-400"
                 }`}
               >
-                {mp}
+                {marketplace}{" "}
+                {marketplace === "olimpica" && (
+                  <span className="text-xs bg-indigo-100 px-2 py-0.5 rounded-2xl ml-2 font-bold text-indigo-500">
+                    Destacado
+                  </span>
+                )}
               </th>
             ))}
           </tr>
         </thead>
         <tbody className="divide-y divide-gray-200">
-          {products?.map((product, productIndex) => {
-            const columnStyles: Record<string, string> = {};
-            selectedMarketplaces.forEach((mp) => {
-              const variant = product.offers.find(
-                (offer) => offer.marketplace.toLowerCase() === mp.toLowerCase()
-              );
-              if (variant) {
-                if (variant.isLowest && !variant.isHighest) {
-                  columnStyles[mp] = "bg-green-50";
-                } else if (variant.isHighest && !variant.isLowest) {
-                  columnStyles[mp] = "bg-red-50";
-                } else {
-                  columnStyles[mp] = "";
-                }
-              } else {
-                columnStyles[mp] = "";
-              }
-            });
+          {products.map((product, index) => (
+            <tr
+              key={index}
+              className={index % 2 === 0 ? "bg-white" : "bg-gray-50"}
+            >
+              <td className="py-4 px-6 text-sm text-gray-700 border-r border-gray-200">
+                <div className="flex flex-col">
+                  <div className="flex items-center mb-4">
+                    {product.imageUrl ? (
+                      <img
+                        src={product.imageUrl}
+                        alt={product.name}
+                        className="w-16 h-16 object-cover rounded mr-3"
+                      />
+                    ) : (
+                      <div className="w-16 h-16 bg-gray-200 flex items-center justify-center rounded mr-3">
+                        <Camera className="w-6 h-6 text-gray-300" />
+                      </div>
+                    )}
+                    <div>
+                      <h3 className="text-xs font-medium line-clamp-2">
+                        {product.name}
+                      </h3>
+                    </div>
+                  </div>
+                </div>
+              </td>
 
-            return (
-              <Fragment key={productIndex}>
-                <tr className="bg-gray-100">
+              {selectedMarketplaces.map((marketplace, idx) => {
+                const offer = product.offers.find(
+                  (offer) =>
+                    offer.marketplace.toLowerCase() ===
+                    marketplace.toLowerCase()
+                );
+
+                const isOlimpica = marketplace === "olimpica";
+
+                return (
                   <td
-                    colSpan={selectedMarketplaces.length + 1}
-                    className="py-3 px-6 text-left text-xs font-medium border-gray-100 border-b"
+                    key={idx}
+                    className={`py-4 px-6 text-center border-l border-gray-200 ${
+                      isOlimpica ? "bg-indigo-50 shadow-inner" : ""
+                    }`}
                   >
-                    {product.name}
-                  </td>
-                </tr>
+                    {offer ? (
+                      <div className="w-full flex flex-col items-start space-y-2">
+                        <div
+                          className={`w-full flex items-center justify-between text-md font-medium ${offer.isLowest && "text-green-500"} ${offer.isHighest && "text-red-500"}`}
+                        >
+                          <p>{formatCurrency(offer.price)}</p>
+                          {offer.isLowest && (
+                            <span className="text-[10px] bg-green-100 px-2 py-0.5 rounded-2xl font-semibold text-green-500">
+                              Mínimo
+                            </span>
+                          )}
+                          {offer.isHighest && (
+                            <span className="text-[10px] bg-red-100 px-2 py-0.5 rounded-2xl font-semibold text-red-500">
+                              Máximo
+                            </span>
+                          )}
+                        </div>
 
-                <tr>
-                  <td className="py-3 px-6 text-left text-xs text-gray-700 border-gray-100 border-b border-r font-medium">
-                    Imagen
-                  </td>
-                  {selectedMarketplaces.map((mp, index) => {
-                    const variant: any = product.offers.find(
-                      (offer) =>
-                        offer.marketplace.toLowerCase() === mp.toLowerCase()
-                    );
-                    return (
-                      <td
-                        key={index}
-                        className={`py-3 px-6 text-left text-sm border-gray-100 border-b ${mp === "Olímpica" ? "bg-indigo-50" : ""} ${
-                          columnStyles[mp]
-                        }`}
-                      >
-                        {variant?.offerImage ? (
-                          <img
-                            src={variant.offerImage}
-                            alt={product.name}
-                            className="w-20 h-20 object-cover rounded"
-                          />
-                        ) : (
-                          <div className="w-20 h-20 bg-gray-200 flex items-center justify-center rounded">
-                            <Camera className="w-6 h-6 text-gray-300" />
+                        <div className="flex flex-col items-start text-xs mt-2">
+                          <div className="font-medium mb-1 text-gray-600">
+                            Vendedor:
                           </div>
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-
-                <tr>
-                  <td className="py-3 px-6 text-left text-xs text-gray-700 border-gray-100 border-b border-r font-medium">
-                    Precio
-                  </td>
-                  {selectedMarketplaces.map((mp, index) => {
-                    const variant = product.offers.find(
-                      (offer) =>
-                        offer.marketplace.toLowerCase() === mp.toLowerCase()
-                    );
-                    return (
-                      <td
-                        key={index}
-                        className={`py-3 px-6 text-left text-xs border-b border-gray-100 ${
-                          mp === "Olímpica" ? "bg-indigo-50" : ""
-                        } ${columnStyles[mp]}`}
-                      >
-                        {variant ? (
-                          <div>
-                            <div className="font-medium">
-                              {formatCurrency(variant.price)}
-                            </div>
-                            {variant.previous_price && (
-                              <div className="text-xs text-gray-500 line-through">
-                                {formatCurrency(variant.previous_price)}
-                              </div>
-                            )}
+                          <div className="line-clamp-1 text-gray-500">
+                            {offer.seller || marketplace}
                           </div>
-                        ) : (
-                          <span className="text-xs text-gray-500">
-                            No hay datos
-                          </span>
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
+                        </div>
 
-                <tr>
-                  <td className="py-3 px-6 text-left text-xs text-gray-700 border-gray-100 border-b border-r font-medium">
-                    Seller
-                  </td>
-                  {selectedMarketplaces.map((mp, index) => {
-                    const variant = product.offers.find(
-                      (offer) =>
-                        offer.marketplace.toLowerCase() === mp.toLowerCase()
-                    );
-                    return (
-                      <td
-                        key={index}
-                        className={`py-3 px-6 text-left text-sm border-b border-gray-100 ${
-                          mp === "Olímpica" ? "bg-indigo-50" : ""
-                        } ${columnStyles[mp]}`}
-                      >
-                        {variant?.seller ? (
-                          <span className="text-xs line-clamp-1">
-                            {variant.seller}
-                          </span>
-                        ) : (
-                          <span className="text-xs text-gray-600">
-                            No hay datos
-                          </span>
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-
-                <tr>
-                  <td className="py-3 px-6 text-left text-xs text-gray-700 border-gray-100 border-b border-r font-medium">
-                    URL
-                  </td>
-                  {selectedMarketplaces.map((mp, index) => {
-                    const variant: any = product.offers.find(
-                      (offer) =>
-                        offer.marketplace.toLowerCase() === mp.toLowerCase()
-                    );
-                    return (
-                      <td
-                        key={index}
-                        className={`py-3 px-6 text-left text-sm border-b border-gray-100 ${
-                          mp === "Olímpica" ? "bg-indigo-50" : ""
-                        } ${columnStyles[mp]}`}
-                      >
-                        {variant?.productUrl ? (
+                        {offer.productUrl && (
                           <a
-                            href={variant.productUrl}
+                            href={offer.productUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-indigo-600 hover:text-indigo-800 text-xs"
+                            className={`text-xs mt-2 flex items-center gap-1 ${
+                              isOlimpica
+                                ? "text-indigo-600 hover:text-indigo-800"
+                                : "text-blue-600 hover:text-blue-800"
+                            }`}
                           >
-                            Ver producto
+                            Ver producto <ExternalLink size={12} />
                           </a>
-                        ) : (
-                          <span className="text-xs text-gray-500">
-                            No hay datos
-                          </span>
                         )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              </Fragment>
-            );
-          })}
+                      </div>
+                    ) : (
+                      <div className="flex flex-col items-center justify-center text-gray-400 gap-3 text-xs">
+                        <ShoppingBag size={20} />
+                        <div className="flex flex-col gap-2">
+                          <p className="font-medium">Producto no disponible</p>
+                          <span>No hay datos para este marketplace</span>
+                        </div>
+                      </div>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
         </tbody>
       </table>
-    </>
+    </div>
   );
 }

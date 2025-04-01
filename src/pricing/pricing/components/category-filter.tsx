@@ -45,7 +45,6 @@ export function CategoryFilterPricing({ category }: { category: string }) {
     return () => clearTimeout(handler);
   }, [selectedCategory, router]);
 
-  // Solo sincronizamos si la prop "category" cambia a un valor no vacío y distinto
   useEffect(() => {
     if (category && category !== selectedCategory) {
       setSelectedCategory(category);

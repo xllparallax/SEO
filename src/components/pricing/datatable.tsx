@@ -1,15 +1,15 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { Column } from "./types";
 import { useState } from "react";
+import { useRouter } from "@tanstack/react-router";
 import {
+  Search,
+  ChevronUp,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  ChevronUp,
-  Search,
 } from "lucide-react";
-import { Column } from "./types";
-import { useRouter } from "@tanstack/react-router";
 
 interface PaginationMeta {
   total: number;
@@ -47,7 +47,6 @@ const DataTable = ({
     }
   };
 
-  // Si data no es un array, se usa [] como fallback.
   const sortedData = Array.isArray(data)
     ? [...data].sort((a, b) => {
         if (!sortColumn) return 0;
@@ -79,6 +78,100 @@ const DataTable = ({
       //@ts-ignore
       search: (prev) => ({ ...prev, page: pageStr }),
     });
+  };
+
+  const renderPaginationButtons = () => {
+    if (!meta) return null;
+
+    const { page, totalPages } = meta;
+    const buttons = [];
+
+    buttons.push(
+      <button
+        key="first"
+        onClick={() => handlePageChange(1)}
+        className={`px-3 py-1.5 rounded-full text-xs cursor-pointer ${
+          page === 1
+            ? "bg-indigo-100 text-indigo-700 font-medium"
+            : "hover:bg-gray-100"
+        }`}
+      >
+        1
+      </button>
+    );
+
+    if (totalPages <= 7) {
+      for (let i = 2; i < totalPages; i++) {
+        buttons.push(
+          <button
+            key={i}
+            onClick={() => handlePageChange(i)}
+            className={`px-3 py-1.5 rounded-full text-xs cursor-pointer ${
+              page === i
+                ? "bg-indigo-100 text-indigo-700 font-medium"
+                : "hover:bg-gray-100"
+            }`}
+          >
+            {i}
+          </button>
+        );
+      }
+    } else {
+      if (page > 3) {
+        buttons.push(
+          <span key="dots1" className="px-3 py-1.5 text-gray-500 text-xs">
+            ...
+          </span>
+        );
+      }
+
+      const rangeStart = Math.max(2, page - 1);
+      const rangeEnd = Math.min(totalPages - 1, page + 1);
+
+      for (let i = rangeStart; i <= rangeEnd; i++) {
+        if (i < totalPages) {
+          buttons.push(
+            <button
+              key={i}
+              onClick={() => handlePageChange(i)}
+              className={`px-3 py-1.5 rounded-full text-xs cursor-pointer ${
+                page === i
+                  ? "bg-indigo-100 text-indigo-700 font-medium"
+                  : "hover:bg-gray-100"
+              }`}
+            >
+              {i}
+            </button>
+          );
+        }
+      }
+
+      if (page < totalPages - 2) {
+        buttons.push(
+          <span key="dots2" className="px-2 py-1 text-gray-500">
+            ...
+          </span>
+        );
+      }
+    }
+
+    if (totalPages > 1) {
+      buttons.push(
+        <button
+          key="last"
+          onClick={() => handlePageChange(totalPages)}
+          className={`px-3 py-1.5 rounded-full text-xs cursor-pointer ${
+            page === totalPages
+              ? "bg-indigo-100 text-indigo-700 font-medium"
+              : "hover:bg-gray-100"
+          }`}
+        >
+          {totalPages}
+        </button>
+      );
+    }
+
+    return buttons;
   };
 
   return (
@@ -162,26 +255,40 @@ const DataTable = ({
           </tbody>
         </table>
       </div>
-      {meta && (
-        <div className="w-full flex items-center justify-center">
-          <div className="w-1/2 flex items-center justify-between p-4">
-            <button
-              onClick={() => handlePageChange(meta.page - 1)}
-              disabled={meta.page <= 1}
-              className="p-2 bg-gray-200 rounded-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <ChevronLeft size={16} />
-            </button>
-            <span className="text-xs text-gray-700">
-              Página {meta.page} de <strong>{meta.totalPages}</strong>
-            </span>
-            <button
-              onClick={() => handlePageChange(meta.page + 1)}
-              disabled={meta.page >= meta.totalPages}
-              className="p-2 bg-gray-200 rounded-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <ChevronRight size={16} />
-            </button>
+      {meta && meta.totalPages > 1 && (
+        <div className="border-t border-gray-200 py-4 px-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center text-sm text-gray-500">
+              <span className="text-xs">
+                Mostrando {(meta.page - 1) * meta.limit + 1} a{" "}
+                {Math.min(meta.page * meta.limit, meta.total)} de{" "}
+                <strong>{meta.total} resultados</strong>
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1">
+              <button
+                onClick={() => handlePageChange(meta.page - 1)}
+                disabled={meta.page <= 1}
+                className="p-2 rounded-full text-gray-500 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+                aria-label="Página anterior"
+              >
+                <ChevronLeft size={16} />
+              </button>
+
+              <div className="flex gap-2 text-xs items-center ">
+                {renderPaginationButtons()}
+              </div>
+
+              <button
+                onClick={() => handlePageChange(meta.page + 1)}
+                disabled={meta.page >= meta.totalPages}
+                className="p-2 rounded-full text-gray-500 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+                aria-label="Página siguiente"
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
           </div>
         </div>
       )}

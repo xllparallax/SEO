@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { userQueryOptions } from "../lib/api";
+import { Navbar } from "../components/navbar";
 import {
   LuLayoutDashboard,
   LuMessagesSquare,
@@ -10,8 +11,13 @@ import {
   LuChartColumn,
 } from "react-icons/lu";
 import { RiRobot3Line } from "react-icons/ri";
-import { NavItem, Sidebar } from "../components/sidebar";
-import logoNebula from "../../public/logo-ligth.webp";
+
+interface NavItem {
+  path: string
+  label: string
+  icon: React.ReactNode
+  to?: string
+}
 
 const navItems: NavItem[] = [
   {
@@ -74,19 +80,19 @@ const navItems: NavItem[] = [
   // },
 ];
 
-const organization = {
-  name: "Nebula ",
-  description: "Purchase account management",
-  logoUrl: logoNebula,
-};
+// const organization = {
+//   name: "Nebula ",
+//   description: "Purchase account management",
+//   logoUrl: logoNebula,
+// };
 
-const user = {
-  name: "Jack Sparrow",
-  role: "Admin",
-  avatarUrl: "https://v0.dev/placeholder.svg?height=40&width=40",
-};
+// const user = {
+//   name: "Jack Sparrow",
+//   role: "Admin",
+//   avatarUrl: "https://v0.dev/placeholder.svg?height=40&width=40",
+// };
 
-export const Route = createFileRoute('/_restaurants')({
+export const Route = createFileRoute("/_restaurants")({
   beforeLoad: async ({ context }) => {
     const queryClient = context.queryClient;
 
@@ -102,8 +108,9 @@ export const Route = createFileRoute('/_restaurants')({
   component: () => {
     return (
       <main className="flex h-screen">
-        <Sidebar navItems={navItems} organization={organization} user={user} />
-        <section className="flex-1 overflow-y-auto p-6">
+        <Navbar />
+        {/* <Sidebar navItems={navItems} organization={organization} user={user} /> */}
+        <section className="flex-1 overflow-y-auto pt-[3.5rem]">
           <Outlet />
         </section>
       </main>

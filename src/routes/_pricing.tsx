@@ -1,5 +1,5 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { userQueryOptions } from "../lib/api";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_pricing")({
   beforeLoad: async ({ context }) => {
@@ -14,16 +14,15 @@ export const Route = createFileRoute("/_pricing")({
       });
     }
   },
-  component: () => {
-    return (
-      <main className="flex">
-        <aside>
-          <h1>hello from pricing</h1>
-        </aside>
-        <section>
-          <Outlet />
-        </section>
-      </main>
-    );
-  },
+  component: Pricing,
 });
+
+function Pricing() {
+  return (
+    <main className="flex h-screen">
+      <section className="flex-1 overflow-y-auto">
+        <Outlet />
+      </section>
+    </main>
+  );
+}

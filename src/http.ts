@@ -1,0 +1,29 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export const BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+
+type HttpOptions = RequestInit & { responseType?: "json" | "blob" };
+
+
+export async function http<T = any>(
+  path: string,
+  options?: HttpOptions
+): Promise<T> {
+  const res = await fetch(`${BASE_URL}${path}`, {
+    headers: {
+      "Content-Type": "application/json",
+      ...(options?.headers || {}),
+    },
+    ...options,
+  });
+
+  if (!res.ok) {
+    throw new Error(`HTTP error! status: ${res.status}`);
+  }
+
+  if (options?.responseType === "blob") {
+    return res.blob() as Promise<T>;
+  }
+
+  return res.json();
+}

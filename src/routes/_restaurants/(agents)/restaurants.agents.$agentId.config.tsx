@@ -3,7 +3,6 @@ import { createFileRoute, useMatch, useParams } from '@tanstack/react-router'
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   LuSave,
-  LuPlay,
   LuHistory,
   LuCode,
   LuSparkles,
@@ -29,10 +28,10 @@ import { AgentConfig } from '../../../types/agents'
 import axios from "axios";
 
 export const Route = createFileRoute(
-  '/_restaurants/(agents)/restaurants/agents/$agentId/config',
+  "/_restaurants/(agents)/restaurants/agents/$agentId/config"
 )({
   component: RouteComponent,
-})
+});
 
 type ChatMessage = {
   role: "user" | "assistant" | "system"
@@ -184,37 +183,37 @@ function RouteComponent() {
 
   const functionExamples = [
     {
-      name: 'check_reservation_availability',
+      name: "check_reservation_availability",
       description:
-        'Check if tables are available for reservation at a specific date and time',
+        "Check if tables are available for reservation at a specific date and time",
       parameters: {
-        date: 'YYYY-MM-DD format date',
-        time: 'HH:MM format time',
-        party_size: 'Number of guests',
+        date: "YYYY-MM-DD format date",
+        time: "HH:MM format time",
+        party_size: "Number of guests",
       },
     },
     {
-      name: 'create_reservation',
-      description: 'Create a new reservation',
+      name: "create_reservation",
+      description: "Create a new reservation",
       parameters: {
-        customer_name: 'Full name of the customer',
-        customer_phone: 'Phone number',
-        date: 'YYYY-MM-DD format date',
-        time: 'HH:MM format time',
-        party_size: 'Number of guests',
-        special_requests: 'Any special requests (optional)',
+        customer_name: "Full name of the customer",
+        customer_phone: "Phone number",
+        date: "YYYY-MM-DD format date",
+        time: "HH:MM format time",
+        party_size: "Number of guests",
+        special_requests: "Any special requests (optional)",
       },
     },
     {
-      name: 'get_menu_items',
-      description: 'Get menu items by category or dietary restrictions',
+      name: "get_menu_items",
+      description: "Get menu items by category or dietary restrictions",
       parameters: {
-        category: 'Category of food (e.g., appetizers, main, dessert)',
+        category: "Category of food (e.g., appetizers, main, dessert)",
         dietary_restrictions:
-          'Dietary restrictions (e.g., vegetarian, gluten-free)',
+          "Dietary restrictions (e.g., vegetarian, gluten-free)",
       },
     },
-  ]
+  ];
 
   const communicationStyles = [
     { id: 'formal', name: 'Formal' },

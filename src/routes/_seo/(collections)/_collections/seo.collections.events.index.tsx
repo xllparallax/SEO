@@ -1,70 +1,66 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { useState } from "react";
-import { Plus, Calendar, Tag } from "lucide-react";
+// import { useState } from "react";
+import { Plus } from "lucide-react";
 import { Title } from "../../../../components/ui/title";
 import { Text } from "../../../../components/ui/text";
 import { Button } from "../../../../components/ui/button";
-import { DataTable } from "../../../../components/ui/data-table";
-import { InputSearch } from "../../../../components/ui/input-search";
-import {
-  DeleteButton,
-  EditButton,
-  ViewButton,
-} from "../../../../components/ui/actions";
-import {
-  NextButton,
-  PreviousButton,
-} from "../../../../components/ui/pagination";
-import { Tab } from "../../../../components/ui/tab";
+// import { DataTable } from "../../../../components/ui/data-table";
+// import { InputSearch } from "../../../../components/ui/input-search";
+// import { DeleteButton, ViewButton } from "../../../../components/ui/actions";
+// import {
+//   NextButton,
+//   PreviousButton,
+// } from "../../../../components/ui/pagination";
+// import { Tab } from "../../../../components/ui/tab";
 
-export const mockEvents = [
-  {
-    id: "1",
-    name: "Black Friday 2025",
-    keyword: "black friday",
-    startDate: "2025-11-25",
-    endDate: "2025-11-30",
-    status: "scheduled",
-    collectionsCount: 12,
-  },
-  {
-    id: "2",
-    name: "Cyber Monday 2025",
-    keyword: "cyber monday",
-    startDate: "2025-12-01",
-    endDate: "2025-12-02",
-    status: "scheduled",
-    collectionsCount: 8,
-  },
-  {
-    id: "3",
-    name: "Día de la Madre 2025",
-    keyword: "día de la madre",
-    startDate: "2025-05-01",
-    endDate: "2025-05-10",
-    status: "finished",
-    collectionsCount: 6,
-  },
-  {
-    id: "4",
-    name: "Verano 2025",
-    keyword: "verano",
-    startDate: "2025-06-15",
-    endDate: "2025-08-31",
-    status: "active",
-    collectionsCount: 15,
-  },
-];
+// export const mockEvents = [
+//   {
+//     id: "1",
+//     name: "Black Friday 2025",
+//     keyword: "black friday",
+//     startDate: "2025-11-25",
+//     endDate: "2025-11-30",
+//     status: "scheduled",
+//     collectionsCount: 12,
+//   },
+//   {
+//     id: "2",
+//     name: "Cyber Monday 2025",
+//     keyword: "cyber monday",
+//     startDate: "2025-12-01",
+//     endDate: "2025-12-02",
+//     status: "scheduled",
+//     collectionsCount: 8,
+//   },
+//   {
+//     id: "3",
+//     name: "Día de la Madre 2025",
+//     keyword: "día de la madre",
+//     startDate: "2025-05-01",
+//     endDate: "2025-05-10",
+//     status: "finished",
+//     collectionsCount: 6,
+//   },
+//   {
+//     id: "4",
+//     name: "Verano 2025",
+//     keyword: "verano",
+//     startDate: "2025-06-15",
+//     endDate: "2025-08-31",
+//     status: "active",
+//     collectionsCount: 15,
+//   },
+// ];
 
 function EventsPage() {
-  const [searchQuery, setSearchQuery] = useState("");
+  // const [searchQuery, setSearchQuery] = useState("");
 
   return (
     <div className="p-6 pt-4 flex-1">
       <div className="flex justify-between items-center mb-6">
         <div>
-          <Title level="h1">Eventos</Title>
+          <Title>Eventos</Title>
           <Text>
             Duplica y adapta tus colecciones para eventos especiales,
             optimizando su contenido para SEO.
@@ -75,10 +71,10 @@ function EventsPage() {
           as="link"
           to="/seo/collections/events/create"
         >
-          Nuevo evento
+          Evento
         </Button>
       </div>
-      <DataTable
+      {/* <DataTable
         data={mockEvents}
         columns={[
           {
@@ -145,7 +141,6 @@ function EventsPage() {
           <div className="flex justify-end space-x-2">
             <div className="flex justify-end space-x-2">
               <ViewButton onClick={() => console.log("Ver")} />
-              <EditButton />
               <DeleteButton onClick={() => console.log("Eliminar")} />
             </div>
           </div>
@@ -167,7 +162,7 @@ function EventsPage() {
             />
           </div>
         }
-      />
+      /> */}
     </div>
   );
 }

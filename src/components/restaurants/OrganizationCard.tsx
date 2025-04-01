@@ -32,10 +32,10 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, onView }) => {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return new Intl.DateTimeFormat('es-ES', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
+    return new Intl.DateTimeFormat("es-ES", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
     }).format(date);
   };
 
@@ -61,8 +61,12 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, onView }) => {
         <div className="pt-10 px-4 pb-4">
           <div className="flex justify-between items-start">
             <div>
-              <h3 className="text-lg font-semibold text-text-dark">{agent.nameOrganization}</h3>
-              <p className="text-sm text-text-light">{agent.provider} - {agent.models}</p>
+              <h3 className="text-lg font-semibold text-text-dark">
+                {agent.nameOrganization}
+              </h3>
+              <p className="text-sm text-text-light">
+                {agent.provider} - {agent.models}
+              </p>
             </div>
             {getStatusBadge(agent.status)}
           </div>

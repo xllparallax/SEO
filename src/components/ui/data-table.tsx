@@ -31,10 +31,13 @@ export const DataTable = <T,>({
 }: DataTableProps<T>) => {
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-100 mb-6">
-      <div className="p-4 border-b border-gray-100 flex justify-between items-center">
-        {tabs && tabs}
-        {search && <div className="flex flex-1 justify-end">{search}</div>}
-      </div>
+      {tabs ||
+        (search && (
+          <div className="p-4 border-b border-gray-100 flex justify-between items-center">
+            {tabs && tabs}
+            {search && <div className="flex flex-1 justify-end">{search}</div>}
+          </div>
+        ))}
 
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-200">
@@ -43,13 +46,13 @@ export const DataTable = <T,>({
               {columns.map((col) => (
                 <th
                   key={col.key.toString()}
-                  className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer"
+                  className="px-6 py-3 text-left text-xs text-gray-500 tracking-wider cursor-pointer"
                 >
                   {col.header}{" "}
                 </th>
               ))}
               {actions && (
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 flex justify-end text-left text-xs text-gray-500 tracking-wider cursor-pointer">
                   Acciones
                 </th>
               )}

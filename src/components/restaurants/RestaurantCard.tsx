@@ -1,4 +1,4 @@
-import { LuExternalLink, LuMessageSquare, LuCheck, LuX } from "react-icons/lu";
+import { LuMessageSquare, LuCheck, LuX } from "react-icons/lu";
 import Card, { CardContent } from "../ui/card";
 import Badge from "../ui/badge";
 import { Button } from "../ui/button";
@@ -11,7 +11,7 @@ interface RestaurantCardProps {
 
 const RestaurantCard: React.FC<RestaurantCardProps> = ({
   restaurant,
-  onView,
+  // onView,
 }) => {
   const getStatusBadge = (status: string) => {
     switch (status) {

@@ -4,7 +4,7 @@ import { authClient } from "../../lib/auth-client";
 async function getCurrentUser() {
   const res = await authClient.getSession();
 
-  if (!res.data) {
+  if (res?.error?.status === 401 || res?.error?.status === 403) {
     throw new Error("Server error");
   }
 

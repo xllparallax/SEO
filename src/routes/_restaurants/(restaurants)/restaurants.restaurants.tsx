@@ -196,7 +196,7 @@ function RouteComponent() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredRestaurants.length === 0 ? (
+        {/* {filteredRestaurants.length === 0 ? (
           <div className="col-span-full text-center py-12">
             <p className="text-text-light">
               No se encontraron restaurantes que coincidan con tus criterios
@@ -210,7 +210,7 @@ function RouteComponent() {
               onView={handleViewRestaurant}
             />
           ))
-        )}
+        )} */}
       </div>
     </>
   );

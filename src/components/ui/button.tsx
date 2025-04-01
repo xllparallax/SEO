@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Link, LinkProps } from "@tanstack/react-router";
 import { cn } from "../../lib";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -16,12 +17,13 @@ const buttonVariants = cva(
       variant: {
         default: "bg-main text-white hover:bg-main-hover",
         secondary: "bg-secondary text-white hover:bg-secondary-hover",
-        outline: "border-2 border-main text-main hover:bg-main-light",
+        outline:
+          "border-2 border-main text-main hover:bg-main-light hover:text-white",
         disabled: "bg-disabled text-gray-200 cursor-not-allowed opacity-50",
         loading: "bg-main opacity-70",
       },
       size: {
-        sm: "px-3 py-1 text-xs",
+        sm: "px-3 py-2 text-xs",
         md: "px-4 py-2 text-sm",
         lg: "px-6 py-3 text-lg",
       },
@@ -60,9 +62,9 @@ export function Button<T extends ElementType = "button">({
     <Component
       className={cn(
         buttonVariants({
+          className,
           size,
           variant: isLoading ? "loading" : isDisabled ? "disabled" : variant,
-          className,
         }),
         isDisabled && "opacity-50"
       )}

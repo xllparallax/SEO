@@ -1,125 +1,125 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 
 import { useState } from "react";
-import { ArrowLeft, Hash, Plus, Save, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { InputText } from "../../../components/ui/input";
-import { KeywordInput } from "../../../components/ui/keyword";
+// import { KeywordInput } from "../../../components/ui/keyword";
+import { SaveButton } from "../../../components/ui/save-button";
+import { Title } from "../../../components/ui/title";
+import { GoBackButton } from "../../../components/ui/button-go-back";
 
-export const mockCollections = [
-  {
-    id: "1",
-    name: "Televisores LG",
-    searchIntent: "televisores lg",
-    status: "active",
-    views: 1245,
-    indexedPages: 18,
-    totalPages: 24,
-  },
-  {
-    id: "2",
-    name: "Laptops Gaming",
-    searchIntent: "laptops gaming",
-    status: "active",
-    views: 2356,
-    indexedPages: 32,
-    totalPages: 36,
-  },
-  {
-    id: "3",
-    name: "Smartphones Samsung",
-    searchIntent: "smartphones samsung",
-    status: "active",
-    views: 3421,
-    indexedPages: 28,
-    totalPages: 30,
-  },
-  {
-    id: "4",
-    name: "Auriculares Inalámbricos",
-    searchIntent: "auriculares inalambricos",
-    status: "draft",
-    views: 0,
-    indexedPages: 0,
-    totalPages: 18,
-  },
-  {
-    id: "5",
-    name: "Cámaras Digitales",
-    searchIntent: "camaras digitales",
-    status: "active",
-    views: 876,
-    indexedPages: 12,
-    totalPages: 15,
-  },
-  {
-    id: "6",
-    name: "Tablets Apple",
-    searchIntent: "tablets apple",
-    status: "active",
-    views: 1532,
-    indexedPages: 8,
-    totalPages: 10,
-  },
-];
+// export const mockCollections = [
+//   {
+//     id: "1",
+//     name: "Televisores LG",
+//     searchIntent: "televisores lg",
+//     status: "active",
+//     views: 1245,
+//     indexedPages: 18,
+//     totalPages: 24,
+//   },
+//   {
+//     id: "2",
+//     name: "Laptops Gaming",
+//     searchIntent: "laptops gaming",
+//     status: "active",
+//     views: 2356,
+//     indexedPages: 32,
+//     totalPages: 36,
+//   },
+//   {
+//     id: "3",
+//     name: "Smartphones Samsung",
+//     searchIntent: "smartphones samsung",
+//     status: "active",
+//     views: 3421,
+//     indexedPages: 28,
+//     totalPages: 30,
+//   },
+//   {
+//     id: "4",
+//     name: "Auriculares Inalámbricos",
+//     searchIntent: "auriculares inalambricos",
+//     status: "draft",
+//     views: 0,
+//     indexedPages: 0,
+//     totalPages: 18,
+//   },
+//   {
+//     id: "5",
+//     name: "Cámaras Digitales",
+//     searchIntent: "camaras digitales",
+//     status: "active",
+//     views: 876,
+//     indexedPages: 12,
+//     totalPages: 15,
+//   },
+//   {
+//     id: "6",
+//     name: "Tablets Apple",
+//     searchIntent: "tablets apple",
+//     status: "active",
+//     views: 1532,
+//     indexedPages: 8,
+//     totalPages: 10,
+//   },
+// ];
 
 function CreateEventPage() {
   const [name, setName] = useState("");
-  const [keywords, setKeywords] = useState<string[]>([]);
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
+  // const [keywords, setKeywords] = useState<string[]>([]);
+  // const [startDate, setStartDate] = useState("");
+  // const [endDate, setEndDate] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
-  const [customMetaKeyword, setCustomMetaKeyword] = useState("");
-  const [metaKeywords, setMetaKeywords] = useState<string[]>([]);
+  // const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
+  // const [customMetaKeyword, setCustomMetaKeyword] = useState("");
+  // const [metaKeywords, setMetaKeywords] = useState<string[]>([]);
   const navigate = useNavigate();
 
-  const filteredCollections = mockCollections.filter(
-    (collection) =>
-      collection.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      collection.searchIntent.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  // const filteredCollections = mockCollections.filter(
+  //   (collection) =>
+  //     collection.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+  //     collection.searchIntent.toLowerCase().includes(searchQuery.toLowerCase())
+  // );
 
-  const handleToggleCollection = (collectionId: string) => {
-    if (selectedCollections.includes(collectionId)) {
-      setSelectedCollections((prev) =>
-        prev.filter((id) => id !== collectionId)
-      );
-    } else {
-      setSelectedCollections((prev) => [...prev, collectionId]);
-    }
-  };
+  // const handleToggleCollection = (collectionId: string) => {
+  //   if (selectedCollections.includes(collectionId)) {
+  //     setSelectedCollections((prev) =>
+  //       prev.filter((id) => id !== collectionId)
+  //     );
+  //   } else {
+  //     setSelectedCollections((prev) => [...prev, collectionId]);
+  //   }
+  // };
 
-  const handleAddKeyword = (type: "content" | "meta") => {
-    const keyword = type === "content" ? customKeyword : customMetaKeyword;
-    const currentKeywords = type === "content" ? keywords : metaKeywords;
-    const setKeywordsFn = type === "content" ? setKeywords : setMetaKeywords;
-    const setCustomKeywordFn =
-      type === "content" ? setCustomKeyword : setCustomMetaKeyword;
+  // const handleAddKeyword = (type: "content" | "meta") => {
+  //   const keyword = type === "content" ? customKeyword : customMetaKeyword;
+  //   const currentKeywords = type === "content" ? keywords : metaKeywords;
+  //   const setKeywordsFn = type === "content" ? setKeywords : setMetaKeywords;
+  //   const setCustomKeywordFn =
+  //     type === "content" ? setCustomKeyword : setCustomMetaKeyword;
 
-    if (keyword.trim() && !currentKeywords.includes(keyword.trim())) {
-      setKeywordsFn([...currentKeywords, keyword.trim()]);
-      setCustomKeywordFn("");
-    }
-  };
+  //   if (keyword.trim() && !currentKeywords.includes(keyword.trim())) {
+  //     setKeywordsFn([...currentKeywords, keyword.trim()]);
+  //     setCustomKeywordFn("");
+  //   }
+  // };
 
-  const handleRemoveKeyword = (keyword: string, type: "content" | "meta") => {
-    const setKeywordsFn = type === "content" ? setKeywords : setMetaKeywords;
-    const currentKeywords = type === "content" ? keywords : metaKeywords;
-    setKeywordsFn(currentKeywords.filter((k) => k !== keyword));
-  };
+  // const handleRemoveKeyword = (keyword: string, type: "content" | "meta") => {
+  //   const setKeywordsFn = type === "content" ? setKeywords : setMetaKeywords;
+  //   const currentKeywords = type === "content" ? keywords : metaKeywords;
+  //   setKeywordsFn(currentKeywords.filter((k) => k !== keyword));
+  // };
 
   return (
     <div className="w-full pb-6">
-      <div className="flex items-center mb-6 px-6 pt-4">
-        <button
-          className="mr-4 p-2 rounded-full hover:bg-gray-100 cursor-pointer"
+      <div className="flex items-center gap-2 mb-6 px-6 pt-4">
+        <GoBackButton
           onClick={() => {
             navigate({ to: "/seo/collections/events" });
           }}
-        >
-          <ArrowLeft size={20} />
-        </button>
-        <h1 className="text-2xl font-bold text-gray-900">Nuevo Evento</h1>
+        />
+        <Title level="h1">Nuevo Evento</Title>
       </div>
 
       <div className="flex flex-col gap-6">
@@ -145,12 +145,12 @@ function CreateEventPage() {
                 />
               </div>
 
-              <KeywordInput
+              {/* <KeywordInput
                 keywords={metaKeywords}
                 onAddKeyword={{}}
                 onRemoveKeyword={{}}
                 placeholder="Agregar meta keyword"
-              />
+              /> */}
             </div>
           </div>
         </div>
@@ -198,7 +198,7 @@ function CreateEventPage() {
                       scope="col"
                       className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                     >
-                      <input
+                      {/* <input
                         type="checkbox"
                         className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
                         checked={
@@ -218,7 +218,7 @@ function CreateEventPage() {
                             );
                           }
                         }}
-                      />
+                      /> */}
                     </th>
                     <th
                       scope="col"
@@ -241,7 +241,7 @@ function CreateEventPage() {
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
-                  {filteredCollections.map((collection) => (
+                  {/* {filteredCollections.map((collection) => (
                     <tr key={collection.id} className="hover:bg-gray-50">
                       <td className="px-6 py-4 whitespace-nowrap">
                         <input
@@ -286,13 +286,13 @@ function CreateEventPage() {
                         No se encontraron colecciones
                       </td>
                     </tr>
-                  )}
+                  )} */}
                 </tbody>
               </table>
             </div>
 
             <div className="mt-4 text-sm text-gray-500">
-              {selectedCollections.length} colecciones seleccionadas
+              {/* {selectedCollections.length} colecciones seleccionadas */}
             </div>
           </div>
 
@@ -303,10 +303,7 @@ function CreateEventPage() {
             >
               Cancelar
             </Link>
-            <button className="px-4 py-2 bg-indigo-600 rounded-lg text-sm font-medium text-white hover:bg-indigo-700 flex items-center cursor-pointer">
-              <Save size={16} className="mr-2" />
-              Guardar
-            </button>
+            <SaveButton />
           </div>
         </div>
       </div>

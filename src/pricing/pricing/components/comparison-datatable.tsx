@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import DataTable from "../../../components/pricing/datatable";
+import OlimLogo from "../../../../public/olimpica-logo.webp";
 import { Column } from "../../../components/pricing/types";
+import DataTable from "../../../components/pricing/datatable";
 import { ShoppingBag } from "lucide-react";
 
 interface Props {
@@ -31,69 +32,86 @@ export function ComparisonDataTablePricing({
     );
   };
 
+  const hasOlimpica = (marketplaces: string[] | undefined) => {
+    if (!marketplaces || !Array.isArray(marketplaces)) return false;
+    return marketplaces.some(
+      (mp) => mp.toLowerCase() === "olimpica" || mp.toLowerCase() === "olímpica"
+    );
+  };
+
   const productColumns: Column[] = [
     {
       header: "Producto",
       accessor: "name",
-      cell: (value: string, row: any) => (
-        <div className="flex items-center">
-          {row.imageUrl ? (
-            <img
-              src={row.imageUrl}
-              alt={value}
-              className="w-10 h-10 object-cover rounded mr-3"
-            />
-          ) : (
-            <div className="w-10 h-10 bg-gray-200 rounded mr-3 flex items-center justify-center">
-              <ShoppingBag className="h-6 w-6 text-gray-400" />
-            </div>
-          )}
-          <div className="flex flex-col gap-1 capitalize">
-            <div className="font-medium text-gray-700 text-xs line-clamp-1">
-              {value}
-            </div>
-            <div className="text-gray-500 text-xs line-clamp-1">
-              {row.seller}
+      cell: (value: string, row: any) => {
+        const isOlimpica = hasOlimpica(row.marketplaces);
+
+        return (
+          <div className="relative flex items-center gap-4">
+            {isOlimpica && (
+              <img
+                src={OlimLogo}
+                alt="Olimpica"
+                className="absolute top-0 w-5 h-5 rounded-full border-2 border-white"
+              />
+            )}
+            {row.imageUrl ? (
+              <img
+                src={row.imageUrl}
+                alt={value}
+                className="w-10 h-10 object-contain"
+              />
+            ) : (
+              <div className="w-10 h-10 bg-gray-50 rounded-lg flex items-center justify-center">
+                <ShoppingBag className="h-8 w-8 text-gray-200" />
+              </div>
+            )}
+            <div className="flex flex-col gap-1 flex-1 min-w-0">
+              <h3 className="text-xs font-medium text-gray-600 line-clamp-1">
+                {value}
+              </h3>
+              <span className="text-xs text-gray-400">{row.seller}</span>
             </div>
           </div>
-        </div>
-      ),
+        );
+      },
+    },
+    {
+      header: "Referencia",
+      accessor: "model",
+      cell: (_: any, row: any) => {
+        return (
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-gray-500 bg-white px-2 py-1 rounded-md">
+              {row.model}
+            </span>
+          </div>
+        );
+      },
     },
     {
       header: "Precio",
-      accessor: "variantes",
+      accessor: "price",
       cell: (_: number, row: any) => {
         return (
-          <div className="font-medium text-xs">
-            {formatCurrency(row?.price)}
+          <div className="flex flex-col items-start gap-1">
+            <span className={`text-xs font-semibold `}>
+              {formatCurrency(row.price)}
+            </span>
           </div>
         );
       },
     },
     {
-      header: "Categoría",
-      accessor: "categoria",
-      cell: (_: string, row: any) => {
-        const normalizeText = (text: string) =>
-          text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
-
-        return (
-          <div className="font-medium text-xs capitalize">
-            {normalizeText(row.category)}
-          </div>
-        );
-      },
-    },
-    {
-      header: "Marketplaces",
+      header: "Marketplace",
       accessor: "marketplaces",
       cell: (_: any, row: any) => {
         return (
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {row.marketplaces?.map((mp: string, idx: number) => (
               <span
                 key={idx}
-                className="px-2 py-1 rounded-full capitalize text-xs bg-gray-100 text-gray-600"
+                className="inline-flex items-center capitalize px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-400"
               >
                 {mp}
               </span>
@@ -103,35 +121,18 @@ export function ComparisonDataTablePricing({
       },
     },
     {
-      header: "Referencia",
-      accessor: "model",
-      cell: (_: any, row: any) => {
-        const ref = row.model;
-
-        if (!ref || ref.length === 0) return "No disponible";
-
-        return (
-          <div>
-            <span className="text-xs text-gray-800 capitalize line-clamp-1">
-              {ref}
-            </span>
-          </div>
-        );
-      },
-    },
-    {
-      header: "Comparar",
+      header: "Acciones",
       accessor: "id",
       cell: (value: number) => (
         <button
           onClick={() => toggleProductSelection(value)}
-          className={`px-3 py-1 rounded-md font-medium text-xs ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
             selectedProductIds.includes(value)
-              ? "bg-indigo-100 text-indigo-800"
-              : "bg-gray-100 text-gray-800 hover:bg-gray-200"
+              ? "bg-blue-50 text-blue-600 hover:bg-blue-200"
+              : "bg-gray-50 text-gray-600 hover:bg-gray-200"
           }`}
         >
-          {selectedProductIds.includes(value) ? "Seleccionado" : "Seleccionar"}
+          {selectedProductIds.includes(value) ? "Seleccionado" : "Comparar"}
         </button>
       ),
     },

@@ -57,6 +57,11 @@ export function ImportCSVPricing() {
               <Button
                 icon={<Download size={16} />}
                 className="text-xs px-3 py-2"
+                onClick={() =>
+                  window.open(
+                    "https://docs.google.com/spreadsheets/d/1QjcdxfMvD13GDWJ1B10CRxNTfhKsX78-/export?format=xlsx"
+                  )
+                }
               >
                 Descargar
               </Button>

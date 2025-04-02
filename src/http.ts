@@ -1,3 +1,5 @@
+import { AlertNotification } from "./components/alerts";
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
@@ -8,6 +10,13 @@ export async function http<T = any>(
   path: string,
   options?: HttpOptions
 ): Promise<T> {
+  if (!navigator.onLine) {
+    AlertNotification({
+      message: "No tienes conexión a internet.",
+    });
+    throw new Error("No tienes conexión a internet.");
+  }
+
   const headers: HeadersInit = {};
 
   if (!(options?.body instanceof FormData)) {

@@ -2,13 +2,17 @@ import { Menu } from "lucide-react";
 import { Logo } from "../logo";
 import { Button } from "../ui/button";
 import { NewUnifiedMenu } from "../user";
+import { useSidebarStore } from "./store";
 
 export function Navbar() {
+  const toggleSidebar = useSidebarStore((state) => state.toggleSidebar);
+
   return (
-    <header className="w-full bg-white px-4 border-b border-gray-200">
+    <header className="w-full bg-white px-6">
       <nav className="mx-auto flex items-center justify-between relative">
         <div className="flex items-center gap-5 min-w-0 flex-1">
           <button
+            onClick={toggleSidebar}
             className="text-gray-400 cursor-pointer"
             aria-label="Abrir menú"
           >

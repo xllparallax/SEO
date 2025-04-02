@@ -6,6 +6,12 @@ import {
   MoreHorizontal,
   X,
 } from "lucide-react";
+// import ExitoLg from "../../../../public/exito-logo.webp";
+// import JumboLg from "../../../../public/jumbo-logo.webp";
+// import AlkotoLg from "../../../../public/alksoto-logo.webp";
+// import MercadoLg from "../../../../public/mercadol-logo.webp";
+import OlimpicaLg from "../../../../public/olimpica-logo.webp";
+// import FalabellaLg from "../../../../public/falabella-logo.webp";
 
 type ComparisionProductOffer = {
   marketplace: string;
@@ -139,12 +145,38 @@ export function ComparisonTable({
                         : "text-gray-400"
                     }`}
                   >
-                    {marketplace}{" "}
-                    {marketplace === "olimpica" && (
-                      <span className="text-xs bg-indigo-100 px-2 py-0.5 rounded-2xl ml-2 font-bold text-indigo-500">
-                        Destacado
-                      </span>
-                    )}
+                    <div className="flex items-center justify-center gap-3">
+                      {marketplace === "olimpica" && (
+                        <img
+                          src={OlimpicaLg}
+                          className="w-5 h-5 rounded-full"
+                        />
+                      )}
+                      {/* {marketplace === "alkosto" && (
+                        <img src={AlkotoLg} className="w-6 h-6 rounded-full" />
+                      )} */}
+                      {/* {marketplace === "mercadolibre" && (
+                        <img src={MercadoLg} className="w-5 h-5 rounded-full" />
+                      )}
+                      {marketplace === "exito" && (
+                        <img src={ExitoLg} className="w-5 h-5 rounded-full" />
+                      )}
+                      {marketplace === "falabella" && (
+                        <img
+                          src={FalabellaLg}
+                          className="w-5 h-5 rounded-full"
+                        />
+                      )}
+                      {marketplace === "jumbo" && (
+                        <img src={JumboLg} className="w-5 h-5 rounded-full" />
+                      )} */}
+                      {marketplace}{" "}
+                      {marketplace === "olimpica" && (
+                        <span className="text-xs bg-indigo-100 px-2 py-0.5 rounded-2xl ml-2 font-bold text-indigo-500">
+                          Destacado
+                        </span>
+                      )}
+                    </div>
                   </th>
                 ))}
               </tr>
@@ -310,7 +342,10 @@ export function ComparisonTable({
               </p>
             </div>
 
-            <div className="py-4 flex-1 overflow-y-auto">
+            <div
+              className="py-4 flex-1 overflow-y-auto"
+              style={{ scrollbarWidth: "none" }}
+            >
               {selectedOffers.mainOffer && (
                 <div className="mb-4">
                   <h4 className="text-xs font-medium text-gray-600 mb-2">

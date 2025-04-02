@@ -87,9 +87,9 @@ function PricinComparisionPage() {
                       ? filters.marketplace.includes(mp)
                       : false)
                   }
-                  disabled={mp === "Olímpica"}
+                  disabled={mp === "olimpica"}
                   onChange={(e) => {
-                    if (mp === "Olímpica") return;
+                    if (mp === "olimpica") return;
                     if (e.target.checked) {
                       setFilters((prev) => ({
                         ...prev,

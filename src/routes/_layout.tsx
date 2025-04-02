@@ -1,24 +1,25 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
+import { Navbar } from "../components/navbar";
+import { Button } from "../components/ui/button";
 import { redirect } from "@tanstack/react-router";
-import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
 import {
-  AlertCircle,
-  BarChart,
   Bot,
-  ChevronLeft,
-  FileText,
+  Tag,
   Home,
-  LayoutGrid,
   Plus,
   Search,
   Settings,
   Settings2,
-  Tag,
+  FileText,
+  BarChart,
+  LayoutGrid,
+  AlertCircle,
+  ChevronLeft,
 } from "lucide-react";
-import { cloneElement, Fragment, useState } from "react";
-import { Navbar } from "../components/navbar";
-import { Button } from "../components/ui/button";
+import { useSidebarStore } from "../components/navbar/store";
 import { userQueryOptions } from "../lib/api";
+import { cloneElement, Fragment } from "react";
+import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_layout")({
   beforeLoad: async ({ context }) => {
@@ -77,23 +78,24 @@ const categories = [
 
 function CollectionsSidebar({
   sidebarCollapsed,
+  pathname,
 }: {
   sidebarCollapsed: boolean;
+  pathname: string;
 }) {
   return (
     <div className="flex flex-col h-full">
-      {/* Botón de regreso */}
       <div
-        className={`p-4 border-b border-gray-100 ${sidebarCollapsed ? "flex justify-center" : ""}`}
+        className={`p-2 border-b border-gray-100 ${sidebarCollapsed ? "flex justify-center" : ""}`}
       >
-        <button
-          // onClick={goBack}
-          className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm ${sidebarCollapsed ? "justify-center" : ""}`}
-          title="Volver"
+        <Button
+          as="link"
+          to="/"
+          className={`flex items-center bg-transparent text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg ${sidebarCollapsed ? "justify-center" : ""}`}
+          icon={<ChevronLeft size={16} />}
         >
-          <ChevronLeft className="w-4 h-4" />
-          {!sidebarCollapsed && <span className="ml-1">Volver</span>}
-        </button>
+          {!sidebarCollapsed && <span className="ml-1 text-xs">Volver</span>}
+        </Button>
       </div>
 
       <div
@@ -103,34 +105,37 @@ function CollectionsSidebar({
           className={`flex items-center ${sidebarCollapsed ? "justify-center" : ""} mb-4`}
         >
           {!sidebarCollapsed && (
-            <h2 className="font-semibold text-gray-800 text-lg">Colecciones</h2>
+            <h2 className="font-semibold text-gray-700 text-sm">Colecciones</h2>
           )}
         </div>
 
         <nav className="flex flex-col gap-2">
-          <button
-            className={`flex items-center text-blue-600 px-3 py-2 bg-blue-50 rounded-lg font-medium text-sm ${sidebarCollapsed ? "justify-center" : ""}`}
-            title="Dashboard"
+          <Button
+            as="link"
+            to="/collections"
+            icon={<LayoutGrid size={15} />}
+            className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/collections" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
           >
-            <LayoutGrid className="w-4 h-4" />
             {!sidebarCollapsed && <span className="ml-2">Dashboard</span>}
-          </button>
+          </Button>
 
-          <button
-            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm ${sidebarCollapsed ? "justify-center" : ""}`}
-            title="Analíticas"
+          <Button
+            // as="link"
+            // to="/#"
+            icon={<BarChart size={15} />}
+            className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/analitics" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
           >
-            <BarChart className="w-4 h-4" />
             {!sidebarCollapsed && <span className="ml-2">Analíticas</span>}
-          </button>
+          </Button>
 
-          <button
-            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm ${sidebarCollapsed ? "justify-center" : ""}`}
-            title="Configuración"
+          <Button
+            // as="link"
+            // to="/#"
+            icon={<Settings size={15} />}
+            className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/settings" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
           >
-            <Settings className="w-4 h-4" />
             {!sidebarCollapsed && <span className="ml-2">Configuración</span>}
-          </button>
+          </Button>
         </nav>
       </div>
 
@@ -139,30 +144,30 @@ function CollectionsSidebar({
           className={`flex items-center ${sidebarCollapsed ? "justify-center" : ""} mb-4`}
         >
           {!sidebarCollapsed && (
-            <h2 className="font-medium text-sm text-gray-500 uppercase tracking-wider">
-              Acciones
-            </h2>
+            <h2 className="font-semibold text-gray-700 text-sm">Acciones</h2>
           )}
         </div>
 
         <nav className="flex flex-col gap-2">
-          <button
-            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm ${sidebarCollapsed ? "justify-center" : ""}`}
-            title="Nueva Colección"
+          <Button
+            // as="link"
+            // to="/#"
+            icon={<Plus size={15} />}
+            className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/collections/generate" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
           >
-            <Plus className="w-4 h-4" />
             {!sidebarCollapsed && (
               <span className="ml-2">Generar colección</span>
             )}
-          </button>
+          </Button>
 
-          <button
-            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm ${sidebarCollapsed ? "justify-center" : ""}`}
-            title="Importar datos"
+          <Button
+            // as="link"
+            // to="/#"
+            icon={<FileText size={15} />}
+            className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/collections/import" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
           >
-            <FileText className="w-4 h-4" />
             {!sidebarCollapsed && <span className="ml-2">Importar datos</span>}
-          </button>
+          </Button>
         </nav>
       </div>
     </div>
@@ -179,15 +184,15 @@ function PricingSidebar({
   return (
     <div className="flex flex-col h-full">
       <div
-        className={`p-4 border-b border-gray-100 ${sidebarCollapsed ? "flex justify-center" : ""}`}
+        className={`p-2 border-b border-gray-100 ${sidebarCollapsed ? "flex justify-center" : ""}`}
       >
         <Button
           as="link"
           to="/retail"
-          className={`flex items-center bg-transparent text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm ${sidebarCollapsed ? "justify-center" : ""}`}
-          icon={<ChevronLeft className="w-4 h-4" />}
+          className={`flex items-center bg-transparent text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg ${sidebarCollapsed ? "justify-center" : ""}`}
+          icon={<ChevronLeft size={16} />}
         >
-          {!sidebarCollapsed && <span className="ml-1">Volver</span>}
+          {!sidebarCollapsed && <span className="ml-1 text-xs">Volver</span>}
         </Button>
       </div>
 
@@ -198,7 +203,7 @@ function PricingSidebar({
           className={`flex items-center ${sidebarCollapsed ? "justify-center" : ""} mb-4`}
         >
           {!sidebarCollapsed && (
-            <h2 className="font-semibold text-gray-800 text-lg">Pricing</h2>
+            <h2 className="font-semibold text-gray-700 text-sm">Pricing</h2>
           )}
         </div>
 
@@ -206,19 +211,19 @@ function PricingSidebar({
           <Button
             as="link"
             to="/pricing"
-            icon={<LayoutGrid className="w-4 h-4" />}
-            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/pricing" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
+            icon={<LayoutGrid size={15} />}
+            className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center gap-0" : "gap-2"} ${pathname === "/pricing" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
           >
-            {!sidebarCollapsed && <span className="ml-2">Dashboard</span>}
+            {!sidebarCollapsed && <span>Dashboard</span>}
           </Button>
 
           <Button
             as="link"
             to="/pricing/comparison"
-            icon={<BarChart className="w-4 h-4" />}
-            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname.startsWith("/pricing/comparison") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
+            icon={<BarChart size={15} />}
+            className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center gap-0" : "gap-2"} ${pathname.startsWith("/pricing/comparison") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
           >
-            {!sidebarCollapsed && <span className="ml-2">Comparación</span>}
+            {!sidebarCollapsed && <span>Comparación</span>}
           </Button>
         </nav>
       </div>
@@ -239,12 +244,10 @@ function HomeSidebar({
         className={`p-5 border-b border-gray-100 ${sidebarCollapsed ? "items-center" : ""}`}
       >
         <div
-          className={`flex items-center justify-between mb-6 ${sidebarCollapsed ? "justify-center" : ""}`}
+          className={`flex items-center ${sidebarCollapsed ? "justify-center" : ""} mb-4`}
         >
           {!sidebarCollapsed && (
-            <h2 className="font-medium text-sm text-gray-500 uppercase tracking-wider">
-              Principal
-            </h2>
+            <h2 className="font-semibold text-gray-700 text-sm">Principal</h2>
           )}
         </div>
 
@@ -252,7 +255,7 @@ function HomeSidebar({
           <Button
             as="link"
             to="/"
-            className={`flex items-center gap-3 bg-transparent px-3 py-2 hover:bg-transparent rounded-lg text-sm ${pathname === "/" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
+            className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center gap-0" : "gap-2"} ${pathname === "/" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
             icon={<Home className="w-4 h-4" />}
           >
             {!sidebarCollapsed && <span>Inicio</span>}
@@ -264,12 +267,10 @@ function HomeSidebar({
         className={`p-5 border-b border-gray-100 flex-1 ${sidebarCollapsed ? "items-center" : ""}`}
       >
         <div
-          className={`flex items-center justify-between mb-6 ${sidebarCollapsed ? "justify-center" : ""}`}
+          className={`flex items-center ${sidebarCollapsed ? "justify-center" : ""} mb-4`}
         >
           {!sidebarCollapsed && (
-            <h2 className="font-medium text-sm text-gray-500 uppercase tracking-wider">
-              Servicios
-            </h2>
+            <h2 className="font-semibold text-gray-700 text-sm">Servicio</h2>
           )}
         </div>
 
@@ -280,7 +281,7 @@ function HomeSidebar({
               //@ts-ignore
               to={category.slug}
               key={category.id}
-              className={`flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-transparent bg-transparent text-sm ${pathname === `/${category.slug}` ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
+              className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center gap-0" : "gap-2"} ${pathname === `/${category.slug}` ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
               title={category.title}
               icon={cloneElement(category.icon, { className: "w-4 h-4" })}
             >
@@ -292,31 +293,31 @@ function HomeSidebar({
 
       <div className={`p-5 ${sidebarCollapsed ? "items-center" : ""}`}>
         <div
-          className={`flex items-center justify-between mb-6 ${sidebarCollapsed ? "justify-center" : ""}`}
+          className={`flex items-center ${sidebarCollapsed ? "justify-center" : ""} mb-4`}
         >
           {!sidebarCollapsed && (
-            <h2 className="font-medium text-sm text-gray-500 uppercase tracking-wider">
-              Cuenta
-            </h2>
+            <h2 className="font-semibold text-gray-700 text-sm">Cuenta</h2>
           )}
         </div>
 
         <nav className="flex flex-col gap-1">
-          <button
-            className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-50 ${sidebarCollapsed ? "justify-center" : ""}`}
-            title="Ajustes"
+          <Button
+            as="link"
+            // to="/help"
+            icon={<Settings2 size={15} />}
+            className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center gap-0" : "gap-2"} ${pathname.startsWith("/settings") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
           >
-            <Settings2 className="w-4 h-4" />
-            {!sidebarCollapsed && <span>Ajustes</span>}
-          </button>
+            {!sidebarCollapsed && <span>Ajuste</span>}
+          </Button>
 
-          <button
-            className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-50 ${sidebarCollapsed ? "justify-center" : ""}`}
-            title="Ayuda"
+          <Button
+            as="link"
+            // to="/help"
+            icon={<AlertCircle size={15} />}
+            className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center gap-0" : "gap-2"} ${pathname.startsWith("/help") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
           >
-            <AlertCircle className="w-4 h-4" />
             {!sidebarCollapsed && <span>Ayuda</span>}
-          </button>
+          </Button>
         </nav>
       </div>
     </Fragment>
@@ -324,8 +325,8 @@ function HomeSidebar({
 }
 
 function DynamicSidebar() {
-  const [sidebarCollapsed] = useState(false);
   const pathname = useLocation().pathname;
+  const isOpen = useSidebarStore((state) => state.isOpen);
 
   const isHome =
     pathname === "/" ||
@@ -336,24 +337,18 @@ function DynamicSidebar() {
   return (
     <aside className="transition-all duration-300 ease-in-out">
       <div
-        className={`bg-white h-full overflow-y-auto border-r border-gray-100 flex flex-col transition-all duration-300 ${
-          sidebarCollapsed ? "w-16" : "w-64"
+        className={`bg-white h-full overflow-y-auto flex flex-col transition-all duration-300 ${
+          isOpen ? "w-16" : "w-52"
         }`}
       >
         {isHome && (
-          <HomeSidebar
-            sidebarCollapsed={sidebarCollapsed}
-            pathname={pathname}
-          />
+          <HomeSidebar sidebarCollapsed={isOpen} pathname={pathname} />
         )}
         {pathname.startsWith("/collections") && (
-          <CollectionsSidebar sidebarCollapsed={sidebarCollapsed} />
+          <CollectionsSidebar sidebarCollapsed={isOpen} pathname={pathname} />
         )}
         {pathname.startsWith("/pricing") && (
-          <PricingSidebar
-            sidebarCollapsed={sidebarCollapsed}
-            pathname={pathname}
-          />
+          <PricingSidebar sidebarCollapsed={isOpen} pathname={pathname} />
         )}
       </div>
     </aside>

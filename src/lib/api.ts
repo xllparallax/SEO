@@ -1,13 +1,12 @@
 import { queryOptions } from "@tanstack/react-query";
-import axios from "axios";
+import { authClient } from "../../lib/auth-client";
 
 async function getCurrentUser() {
-  const res = await axios(
-    `${import.meta.env.VITE_API_BASE_URL}/api/auth/get-session`,
-    {
-      withCredentials: true,
-    }
-  );
+  const res = await authClient.getSession({
+    fetchOptions: {
+      credentials: "include",
+    },
+  });
 
   if (!res.data) {
     return null;

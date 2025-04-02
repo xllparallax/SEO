@@ -3,6 +3,7 @@ import { ChevronDown, LogOut, Settings, User } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { authClient } from "../../lib/auth-client";
+import { MdLaptopWindows } from "react-icons/md";
 
 export function NewUnifiedMenu() {
   const { data } = authClient.useSession();
@@ -21,8 +22,6 @@ export function NewUnifiedMenu() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  console.log({ data });
 
   return (
     <div className="relative" ref={menuRef}>
@@ -135,7 +134,11 @@ export function NewUnifiedMenu() {
                 <Settings size={14} /> Configuración
               </a>
               <button
-                onClick={() => authClient.signOut()}
+                onClick={() => {
+                  authClient.signOut().then(() => {
+                    window.location.reload();
+                  });
+                }}
                 className="w-full flex items-center gap-3 p-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors"
               >
                 <LogOut size={14} /> Cerrar sesión

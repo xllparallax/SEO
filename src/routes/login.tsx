@@ -199,20 +199,10 @@ export const Route = createFileRoute("/login")({
   beforeLoad: async ({ context }) => {
     const queryClient = context.queryClient;
 
-    try {
-      const data = await queryClient.fetchQuery(userQueryOptions);
+    const data = await queryClient.ensureQueryData(userQueryOptions);
 
-      if (data?.user) {
-        throw new Error("User is already logged in");
-      }
-    } catch (error: any) {
-      if (error.message === "User is already logged in") {
-        throw redirect({
-          to: "/",
-        });
-      }
-
-      return;
+    if (data?.user) {
+      throw redirect({ to: "/" });
     }
   },
   component: Login,

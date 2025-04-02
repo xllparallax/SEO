@@ -6,10 +6,8 @@ async function getCurrentUser() {
     fetchOptions: {},
   });
 
-  console.log({ res });
-
   if (!res.data) {
-    throw new Error("Server error");
+    return null;
   }
 
   return res.data;

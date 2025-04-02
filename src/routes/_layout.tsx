@@ -23,10 +23,8 @@ import { userQueryOptions } from "../lib/api";
 export const Route = createFileRoute("/_layout")({
   beforeLoad: async ({ context }) => {
     const queryClient = context.queryClient;
-    try {
-      await queryClient.ensureQueryData(userQueryOptions);
-    } catch (error) {
-      console.log({ error });
+    const user = await queryClient.ensureQueryData(userQueryOptions);
+    if (!user) {
       throw redirect({ to: "/login" });
     }
   },

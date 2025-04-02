@@ -2,7 +2,9 @@ import { queryOptions } from "@tanstack/react-query";
 import { authClient } from "../../lib/auth-client";
 
 async function getCurrentUser() {
-  const res = await authClient.getSession();
+  const res = await authClient.getSession({
+    fetchOptions: {},
+  });
 
   console.log({ res });
 
@@ -13,8 +15,9 @@ async function getCurrentUser() {
   return res.data;
 }
 
-export const userQueryOptions = queryOptions({
-  queryKey: ["get-current-user"],
-  queryFn: getCurrentUser,
-  staleTime: Infinity,
-});
+export const userQueryOptions = () =>
+  queryOptions({
+    queryKey: ["get-current-user"],
+    queryFn: getCurrentUser,
+    staleTime: Infinity,
+  });

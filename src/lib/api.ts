@@ -15,9 +15,8 @@ async function getCurrentUser() {
   return res.data;
 }
 
-export const userQueryOptions = () =>
-  queryOptions({
-    queryKey: ["get-current-user"],
-    queryFn: getCurrentUser,
-    staleTime: Infinity,
-  });
+export const userQueryOptions = queryOptions({
+  queryKey: ["get-current-user"],
+  queryFn: getCurrentUser,
+  staleTime: Infinity,
+});

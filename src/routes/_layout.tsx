@@ -24,7 +24,7 @@ export const Route = createFileRoute("/_layout")({
   beforeLoad: async ({ context }) => {
     const queryClient = context.queryClient;
     try {
-      await queryClient.ensureQueryData(userQueryOptions());
+      await queryClient.ensureQueryData(userQueryOptions);
     } catch (error) {
       console.log({ error });
       throw redirect({ to: "/login" });

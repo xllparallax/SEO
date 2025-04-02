@@ -10,12 +10,12 @@ function About() {
     <div className="p-2">
       <button
         onClick={async () => {
-          await authClient.signUp.email({
-            name: "jhinlmlz",
-            email: "jhinlmlz@gmail.com",
-            password: "password",
-            callbackURL: "/",
-          });
+          // await authClient.signUp.email({
+          //   name: "jhinlmlz",
+          //   email: "jhinlmlz@gmail.com",
+          //   password: "password",
+          //   callbackURL: "/",
+          // });
         }}
       >
         sign up

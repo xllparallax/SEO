@@ -17,6 +17,4 @@ export const userQueryOptions = queryOptions({
   queryKey: ["get-current-user"],
   queryFn: getCurrentUser,
   staleTime: Infinity,
-  retry: 3,
-  retryDelay: (attempt) => Math.min(1000 * 2 ** attempt, 30000),
 });

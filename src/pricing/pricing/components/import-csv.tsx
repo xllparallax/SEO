@@ -62,6 +62,7 @@ export function ImportCSVPricing() {
               </Button>
               <Button
                 variant={"outline"}
+                isLoading={handleExportCSV.isPending}
                 icon={<Import size={16} />}
                 className="text-xs px-3 py-2 border-green-500 text-green-500 hover:bg-green-500"
                 onClick={handleUploadClick}

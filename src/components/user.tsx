@@ -3,7 +3,6 @@ import { ChevronDown, LogOut, Settings, User } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { authClient } from "../../lib/auth-client";
-import { MdLaptopWindows } from "react-icons/md";
 
 export function NewUnifiedMenu() {
   const { data } = authClient.useSession();

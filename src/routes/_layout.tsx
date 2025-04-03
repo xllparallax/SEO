@@ -23,10 +23,8 @@ import { userQueryOptions } from "../lib/api";
 export const Route = createFileRoute("/_layout")({
   beforeLoad: async ({ context }) => {
     const queryClient = context.queryClient;
-    try {
-      await queryClient.fetchQuery(userQueryOptions);
-    } catch (error) {
-      console.log({ error });
+    const user = await queryClient.ensureQueryData(userQueryOptions);
+    if (!user) {
       throw redirect({ to: "/login" });
     }
   },
@@ -82,12 +80,10 @@ function CollectionsSidebar({
 }) {
   return (
     <div className="flex flex-col h-full">
-      {/* Botón de regreso */}
       <div
         className={`p-4 border-b border-gray-100 ${sidebarCollapsed ? "flex justify-center" : ""}`}
       >
         <button
-          // onClick={goBack}
           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm ${sidebarCollapsed ? "justify-center" : ""}`}
           title="Volver"
         >

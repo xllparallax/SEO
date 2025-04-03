@@ -2,10 +2,14 @@ import { queryOptions } from "@tanstack/react-query";
 import { authClient } from "../../lib/auth-client";
 
 async function getCurrentUser() {
-  const res = await authClient.getSession();
+  const res = await authClient.getSession({
+    fetchOptions: {
+      credentials: "include",
+    },
+  });
 
-  if (res?.error?.status === 401 || res?.error?.status === 403) {
-    throw new Error("Server error");
+  if (!res.data) {
+    return null;
   }
 
   console.log("res: ", res.data)

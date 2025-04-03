@@ -43,7 +43,7 @@ function Catalog() {
             <Link
               key={automation.id}
               //@ts-ignore
-              to={`/${automation.slug}`}
+              to={`/${automation.name}`}
               className="flex flex-col justify-evenly border-2 bg-white border-gray-200 p-4 hover:border-gray-300 transition-colors rounded-xl"
             >
               <div className="flex items-center mb-2">

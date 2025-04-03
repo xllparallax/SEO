@@ -12,19 +12,29 @@ export interface NavItem {
   isActive: boolean;
 }
 
+// interface SidebarProps {
+//   navItems: NavItem[];
+// }
+
+
 interface SidebarProps {
   navItems: NavItem[];
+  organization?: {
+    name: string;
+    description?: string;
+    logoUrl?: string;
+  };
+  user?: {
+    name: string;
+    role: string;
+    avatarUrl?: string;
+  };
+  onLogout?: () => void;
 }
 
-<<<<<<< HEAD
-export function Sidebar({ navItems, organization, user, onLogout }: SidebarProps) {
-  const [isOpen, setIsOpen] = useState(false)
-  const [collapsed, setCollapsed] = useState(false)
-=======
 export function Sidebar({ navItems }: SidebarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
->>>>>>> 7c565e624f921cb0712ce0eb4da83203680c66c4
 
   return (
     <>
@@ -87,27 +97,7 @@ function SidebarContent({
 }) {
   return (
     <div className="flex flex-col h-full">
-<<<<<<< HEAD
-      <div className="flex items-center justify-between p-3 border-b border-gray-200">
-        {!collapsed && (
-          <button className="flex items-center gap-2" onClick={() => navigate({ to: "/restaurants/dashboard" })}>
-            {organization.logoUrl ? (
-              <img
-                src={organization.logoUrl || "/placeholder.svg"}
-                alt={organization.name}
-                className="w-7 h-7 rounded-lg"
-              />
-            ) : (
-              <div className="w-7 h-7 bg-gradient-to-br from-teal-400 to-teal-600 rounded-lg" />
-            )}
-            <span className="text-base font-semibold text-gray-700">{organization.name}</span>
-          </button>
-        )}
-
-        {/* Mostrar MdClose en celulares y MdMenu en escritorio */}
-=======
       <div className="flex items-center justify-between p-4 border-gray-200 gap-3">
->>>>>>> 7c565e624f921cb0712ce0eb4da83203680c66c4
         <button
           onClick={() => {
             if (window.innerWidth < 1024) {

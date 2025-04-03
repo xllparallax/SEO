@@ -22,8 +22,6 @@ export function NewUnifiedMenu() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  console.log({ data });
-
   return (
     <div className="relative" ref={menuRef}>
       <button
@@ -135,7 +133,11 @@ export function NewUnifiedMenu() {
                 <Settings size={14} /> Configuración
               </a>
               <button
-                onClick={() => authClient.signOut()}
+                onClick={() => {
+                  authClient.signOut().then(() => {
+                    window.location.reload();
+                  });
+                }}
                 className="w-full flex items-center gap-3 p-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors"
               >
                 <LogOut size={14} /> Cerrar sesión

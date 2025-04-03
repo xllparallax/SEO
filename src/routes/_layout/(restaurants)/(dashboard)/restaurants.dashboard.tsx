@@ -1,42 +1,42 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from '@tanstack/react-router'
 import Card, {
   CardHeader,
   CardTitle,
   CardContent,
-} from "../../../components/ui/card";
-import StatCard from "../../../components/chart/StatCard";
-import ActivityChart from "../../../components/chart/ActivityChart";
-import { LuMessageSquare, LuStore, LuUser, LuTrendingUp } from "react-icons/lu";
+} from '../../../../components/ui/card'
+import StatCard from '../../../../components/chart/StatCard'
+import ActivityChart from '../../../../components/chart/ActivityChart'
+import { LuMessageSquare, LuStore, LuUser, LuTrendingUp } from 'react-icons/lu'
 
 export const Route = createFileRoute(
-  "/_restaurants/(dashboard)/restaurants/dashboard"
+  '/_layout/(restaurants)/(dashboard)/restaurants/dashboard',
 )({
   component: RouteComponent,
-});
+})
 
 function RouteComponent() {
   const activityData = {
-    labels: ["Lun", "Mar", "Mie", "Jue", "Vie", "Sab", "Dom"],
+    labels: ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Dom'],
     datasets: [
       {
-        label: "Conversaciones",
+        label: 'Conversaciones',
         data: [65, 78, 52, 91, 83, 56, 89],
-        borderColor: "#1E3A8A",
-        backgroundColor: "rgba(30, 58, 138, 0.1)",
+        borderColor: '#1E3A8A',
+        backgroundColor: 'rgba(30, 58, 138, 0.1)',
         fill: true,
       },
       {
-        label: "Reservaciones",
+        label: 'Reservaciones',
         data: [28, 35, 19, 43, 37, 25, 41],
-        borderColor: "#7E22CE",
-        backgroundColor: "rgba(126, 34, 206, 0.1)",
+        borderColor: '#7E22CE',
+        backgroundColor: 'rgba(126, 34, 206, 0.1)',
         fill: true,
       },
     ],
-  };
+  }
 
   return (
-    <div className="">
+    <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
       <div className="mb-6 flex flex-col items-center sm:flex-col sm:items-start">
         <h1 className="text-2xl font-semibold text-black">Dashboard</h1>
         <p className="text-gray-500 text-center">
@@ -226,5 +226,5 @@ function RouteComponent() {
         </Card>
       </div>
     </div>
-  );
+  )
 }

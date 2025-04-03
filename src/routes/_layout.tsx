@@ -9,16 +9,20 @@ import {
   FileText,
   Home,
   LayoutGrid,
+  Menu,
+  MessagesSquare,
   Plus,
   Search,
   Settings,
   Settings2,
+  Store,
   Tag,
 } from "lucide-react";
 import { cloneElement, Fragment, useState } from "react";
 import { Navbar } from "../components/navbar";
 import { Button } from "../components/ui/button";
 import { userQueryOptions } from "../lib/api";
+import { RiRobot3Line } from "react-icons/ri";
 
 export const Route = createFileRoute("/_layout")({
   beforeLoad: async ({ context }) => {
@@ -222,6 +226,91 @@ function PricingSidebar({
   );
 }
 
+function RestaurantSidebar({
+  sidebarCollapsed,
+  pathname,
+}: {
+  sidebarCollapsed: boolean;
+  pathname: string;
+}) {
+  return (
+    <div className="flex flex-col h-full">
+      <div
+        className={`p-4 border-b border-gray-100 ${sidebarCollapsed ? "flex justify-center" : ""}`}
+      >
+        <Button
+          as="link"
+          to="/"
+          className={`flex items-center bg-transparent text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm ${sidebarCollapsed ? "justify-center" : ""}`}
+          icon={<ChevronLeft className="w-4 h-4" />}
+        >
+          {!sidebarCollapsed && <span className="ml-1">Volver</span>}
+        </Button>
+      </div>
+
+      <div
+        className={`p-4 border-gray-100 ${sidebarCollapsed ? "items-center" : ""}`}
+      >
+        <div
+          className={`flex items-center ${sidebarCollapsed ? "justify-center" : ""} mb-4`}
+        >
+          {!sidebarCollapsed && (
+            <h2 className="font-semibold text-gray-800 text-lg">Restautantes</h2>
+          )}
+        </div>
+
+        <nav className="flex flex-col gap-2">
+          <Button
+            as="link"
+            to="/restaurants/dashboard"
+            icon={<LayoutGrid className="w-4 h-4" />}
+            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/pricing" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
+          >
+            {!sidebarCollapsed && <span className="ml-2">Dashboard</span>}
+          </Button>
+
+          <Button
+            as="link"
+            to="/restaurants/menu"
+            icon={<Menu className="w-4 h-4" />}
+            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/pricing" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
+          >
+            {!sidebarCollapsed && <span className="ml-2">Menú</span>}
+          </Button>
+
+          <Button
+            as="link"
+            to="/restaurants/restaurants"
+            icon={<Store className="w-4 h-4" />}
+            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname.startsWith("/pricing/comparison") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
+          >
+            {!sidebarCollapsed && <span className="ml-2">Restaurantes</span>}
+          </Button>
+
+          <Button
+            as="link"
+            to="/restaurants"
+            icon={<RiRobot3Line className="w-4 h-4" />}
+            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname.startsWith("/pricing/comparison") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
+          >
+            {!sidebarCollapsed && <span className="ml-2">Agentes</span>}
+          </Button>
+
+          <Button
+            as="link"
+            to="/restaurants/messages"
+            icon={<MessagesSquare className="w-4 h-4" />}
+            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname.startsWith("/pricing/comparison") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
+          >
+            {!sidebarCollapsed && <span className="ml-2">Mensajes</span>}
+          </Button>
+
+        </nav>
+      </div>
+    </div>
+  );
+}
+
 function HomeSidebar({
   sidebarCollapsed,
   pathname,
@@ -347,6 +436,12 @@ function DynamicSidebar() {
         )}
         {pathname.startsWith("/pricing") && (
           <PricingSidebar
+            sidebarCollapsed={sidebarCollapsed}
+            pathname={pathname}
+          />
+        )}
+        {pathname.startsWith("/restaurants") && (
+          <RestaurantSidebar
             sidebarCollapsed={sidebarCollapsed}
             pathname={pathname}
           />

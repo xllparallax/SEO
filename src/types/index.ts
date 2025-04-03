@@ -36,3 +36,30 @@ export interface Provider {
   models: string
 }
 
+export interface MenuRestaurant {
+  menuId: string;
+  nameMenu: string;
+  categories: Category[];
+}
+
+export interface Category {
+  id: string;
+  organizationRestaurantMenuId: string;
+  nameCategory: string;
+  parentCategoryId: string | null;
+  order: number;
+  items: Item[];
+}
+
+export interface Item {
+  id: string;
+  categoryId: string;
+  organizationRestaurantMenuCategoryId: string;
+  nameItem: string;
+  categoryName: string;
+  descriptionItem: string;
+  priceItem: number;
+  vegetarianItem: boolean;
+  image: string | null;
+  available: boolean;
+}

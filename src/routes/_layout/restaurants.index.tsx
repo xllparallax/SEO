@@ -1,139 +1,144 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import OrganizationCard from "../../components/restaurants/OrganizationCard";
-import { useEffect, useState } from "react";
-import { Agent, Provider, Restaurant } from "../../types";
-import axios from "axios";
-import { Button } from "../../components/ui/button";
-import { LuPlus, LuX } from "react-icons/lu";
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import OrganizationCard from '../../components/restaurants/OrganizationCard'
+import { useEffect, useState } from 'react'
+import { Agent, Provider, Restaurant } from '../../types'
+import axios from 'axios'
+import { Button } from '../../components/ui/button'
+import { LuPlus, LuX } from 'react-icons/lu'
 
-export const Route = createFileRoute("/_restaurants/restaurants/")({
+export const Route = createFileRoute('/_layout/restaurants/')({
   component: RouteComponent,
-});
+})
 
 function RouteComponent() {
-  const [agents, setAgents] = useState<Agent[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [isOpen, setIsOpen] = useState(false);
-  const [providers, setProviders] = useState<Provider[]>([]);
-  const [organizations, setOrganizations] = useState<Restaurant[]>([]);
-  const [selectedProvider, setSelectedProvider] = useState("");
-  const [selectedModel, setSelectedModel] = useState("");
-  const [selectedOrganization, setSelectedOrganization] = useState("");
-  const [isAddingProvider, setIsAddingProvider] = useState(false);
+  const [agents, setAgents] = useState<Agent[]>([])
+  const [loading, setLoading] = useState(true)
+  const [isOpen, setIsOpen] = useState(false)
+  const [providers, setProviders] = useState<Provider[]>([])
+  const [organizations, setOrganizations] = useState<Restaurant[]>([])
+  const [selectedProvider, setSelectedProvider] = useState('')
+  const [selectedModel, setSelectedModel] = useState('')
+  const [selectedOrganization, setSelectedOrganization] = useState('')
+  const [isAddingProvider, setIsAddingProvider] = useState(false)
   const [formData, setFormData] = useState({
-    provider: "",
-    model: ""
+    provider: '',
+    model: '',
   })
 
   const [formAngetData, setFormAgentData] = useState({
-    nameAgent: "",
-    organizationId: "",
-    provider: "",
-    model: "",
+    nameAgent: '',
+    organizationId: '',
+    provider: '',
+    model: '',
   })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     })
   }
 
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
-  const openModal = () => setIsOpen(true);
+  const openModal = () => setIsOpen(true)
   const closeModal = () => {
-    setIsOpen(false);
-    setIsAddingProvider(false);
-  };
+    setIsOpen(false)
+    setIsAddingProvider(false)
+  }
 
   const handleCreateProvider = async () => {
     if (!formData.provider || !formData.model) {
-      alert("Todos los campos son obligatorios");
-      return;
+      alert('Todos los campos son obligatorios')
+      return
     }
 
     try {
-      const response = await axios.post("http://localhost:3000/agents/create/provider", formData);
-      setProviders([...providers, response.data]);
-      setFormData({ provider: "", model: "" });
-      setIsAddingProvider(false);
+      const response = await axios.post(
+        'http://localhost:3000/agents/create/provider',
+        formData,
+      )
+      setProviders([...providers, response.data])
+      setFormData({ provider: '', model: '' })
+      setIsAddingProvider(false)
       console.log()
-      alert("Proveedor creado con éxito!");
+      alert('Proveedor creado con éxito!')
     } catch (error) {
-      console.error("Error al crear proveedor:", error);
+      console.error('Error al crear proveedor:', error)
     }
-  };
+  }
 
   const handleCreateAgent = async () => {
-    const { nameAgent, organizationId, provider, model } = formAngetData;
+    const { nameAgent, organizationId, provider, model } = formAngetData
 
     if (!nameAgent || !organizationId || !provider || !model) {
-      alert("Por favor, completa todos los campos obligatorios.");
-      return;
+      alert('Por favor, completa todos los campos obligatorios.')
+      return
     }
 
     try {
-      const response = await axios.post("http://localhost:3000/agents", formAngetData);
-      console.log("Agente creado:", response.data);
+      const response = await axios.post(
+        'http://localhost:3000/agents',
+        formAngetData,
+      )
+      console.log('Agente creado:', response.data)
 
-      setAgents([...agents, response.data]); // actualiza la lista
-      closeModal(); // cierra el modal
-      alert("Agente creado exitosamente 🎉");
+      setAgents([...agents, response.data]) // actualiza la lista
+      closeModal() // cierra el modal
+      alert('Agente creado exitosamente 🎉')
     } catch (error) {
-      console.error("Error al crear agente:", error);
-      alert("Hubo un error al crear el agente ❌");
+      console.error('Error al crear agente:', error)
+      alert('Hubo un error al crear el agente ❌')
     }
-  };
+  }
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const [agentsRes, providersRes, organizationRes] = await Promise.all([
-          axios.get("http://localhost:3000/agents"),
-          axios.get("http://localhost:3000/agents/all/provider"),
-          axios.get("http://localhost:3000/agents/all/restaurant"),
-        ]);
+          axios.get('http://localhost:3000/agents'),
+          axios.get('http://localhost:3000/agents/all/provider'),
+          axios.get('http://localhost:3000/agents/all/restaurant'),
+        ])
 
-        setAgents(agentsRes.data);
-        setProviders(providersRes.data);
+        setAgents(agentsRes.data)
+        setProviders(providersRes.data)
         console.log(providersRes.data)
-        setOrganizations(organizationRes.data);
+        setOrganizations(organizationRes.data)
       } catch (error) {
-        console.error("Error cargando datos:", error);
+        console.error('Error cargando datos:', error)
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
-    };
+    }
 
-    fetchData();
-  }, []);
+    fetchData()
+  }, [])
 
   const handleProviderChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const providerId = e.target.value;
-    setSelectedProvider(providerId);
+    const providerId = e.target.value
+    setSelectedProvider(providerId)
 
-    const selected = providers.find((p) => p.id === providerId);
-    const providerName = selected?.provider || "";
-    const modelName = selected?.models || "";
+    const selected = providers.find((p) => p.id === providerId)
+    const providerName = selected?.provider || ''
+    const modelName = selected?.models || ''
 
-    setSelectedModel(modelName);
+    setSelectedModel(modelName)
 
     setFormAgentData((prev) => ({
       ...prev,
       provider: providerName,
       model: modelName,
-    }));
-  };
-
+    }))
+  }
 
   const handleViewAgent = (agentId: string) => {
-    navigate({ to: `/restaurants/agents/${agentId}/config` });
-  };
+    navigate({ to: `/restaurants/agents/${agentId}/config` })
+  }
 
   return (
     <>
-      <div className="container mx-auto p-6">
+      <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
         <div className="flex flex-col items-center justify-center mb-6 lg:flex-row lg:justify-between">
           <div className="flex flex-col items-center sm:flex-col sm:items-start">
             <h1 className="text-2xl font-semibold">Configuración de Agentes</h1>
@@ -171,7 +176,12 @@ function RouteComponent() {
                 type="text"
                 name="nameAgent"
                 value={formAngetData.nameAgent}
-                onChange={(e) => setFormAgentData({ ...formAngetData, nameAgent: e.target.value })}
+                onChange={(e) =>
+                  setFormAgentData({
+                    ...formAngetData,
+                    nameAgent: e.target.value,
+                  })
+                }
                 placeholder="Nombre del agente"
                 className="w-full border border-gray-300 rounded-md p-2 mb-4 focus:ring-2 focus:ring-blue-500 outline-none"
               />
@@ -210,7 +220,7 @@ function RouteComponent() {
                     className="mt-2 w-full cursor-pointer bg-gray-200 hover:bg-[#3e235e] hover:text-white px-4 py-2 rounded-md"
                     onClick={() => setIsAddingProvider(!isAddingProvider)}
                   >
-                    {isAddingProvider ? "Cancelar" : "Crear Proveedor"}
+                    {isAddingProvider ? 'Cancelar' : 'Crear Proveedor'}
                   </button>
                 </div>
 
@@ -221,20 +231,25 @@ function RouteComponent() {
                   <select
                     value={selectedOrganization}
                     onChange={(e) => {
-                      const value = e.target.value;
-                      setSelectedOrganization(value);
-                      setFormAgentData((prev) => ({ ...prev, organizationId: value }));
+                      const value = e.target.value
+                      setSelectedOrganization(value)
+                      setFormAgentData((prev) => ({
+                        ...prev,
+                        organizationId: value,
+                      }))
                     }}
                     className="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-blue-500 outline-none"
                   >
                     <option value="">Seleccione una organización</option>
                     {organizations.map((org) => (
-                      <option key={org.organizationId} value={org.organizationId}>
+                      <option
+                        key={org.organizationId}
+                        value={org.organizationId}
+                      >
                         {org.nameOrganization}
                       </option>
                     ))}
                   </select>
-
                 </div>
               </div>
 
@@ -256,7 +271,10 @@ function RouteComponent() {
                     onChange={handleChange}
                     className="w-full border border-gray-300 rounded-md p-2 mb-2 outline-none"
                   />
-                  <button className="w-full bg-gray-200 hover:bg-[#3e235e] hover:text-white px-4 py-2 rounded-md" onClick={handleCreateProvider}>
+                  <button
+                    className="w-full bg-gray-200 hover:bg-[#3e235e] hover:text-white px-4 py-2 rounded-md"
+                    onClick={handleCreateProvider}
+                  >
                     Guardar Proveedor
                   </button>
                 </div>
@@ -303,5 +321,5 @@ function RouteComponent() {
         </div>
       </div>
     </>
-  );
+  )
 }

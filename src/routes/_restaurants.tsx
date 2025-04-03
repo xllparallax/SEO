@@ -120,7 +120,7 @@ export const Route = createFileRoute("/_restaurants")({
     return (
       <main className="flex h-screen">
         <Navbar />
-        <Sidebar navItems={navItems} organization={organization} user={user} />
+        {/* <Sidebar navItems={navItems} organization={organization} user={user} /> */}
         <section className="flex-1 overflow-y-auto pt-[3.5rem]">
           <Outlet />
         </section>

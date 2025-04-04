@@ -5,12 +5,15 @@ import { Agent, Provider, Restaurant } from '../../types'
 import axios from 'axios'
 import { Button } from '../../components/ui/button'
 import { LuPlus, LuX } from 'react-icons/lu'
+import { authClient } from '../../../lib/auth-client'
 
 export const Route = createFileRoute('/_layout/restaurants/')({
   component: RouteComponent,
 })
 
 function RouteComponent() {
+  const { data } = authClient.useSession()
+
   const [agents, setAgents] = useState<Agent[]>([])
   const [loading, setLoading] = useState(true)
   const [isOpen, setIsOpen] = useState(false)
@@ -31,6 +34,9 @@ function RouteComponent() {
     provider: '',
     model: '',
   })
+
+  const role = data?.user?.role
+  const agentId = data?.user?.agentId
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
@@ -136,8 +142,30 @@ function RouteComponent() {
     navigate({ to: `/restaurants/agents/${agentId}/config` })
   }
 
+  useEffect(() => {
+    if (role === 'user') {
+      if (agentId) {
+        navigate({ to: `/restaurants/agents/${agentId}/config` })
+      }
+    }
+  }, [role, agentId, navigate])
+
+  if (role === 'user' && !agentId) {
+    return (
+      <div className="w-full flex flex-col items-center justify-center h-[70vh] text-center px-4">
+        <h2 className="text-xl font-semibold text-text-dark mb-2">
+          Aún no tienes un agente asignado
+        </h2>
+        <p className="text-sm text-text-light">
+          Por favor, espera a que un administrador te asigne un agente para poder configurar y usar los servicios de IA.
+        </p>
+      </div>
+    )
+  }
+
   return (
     <>
+      {/* {data?.user?.agentId} */}
       <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
         <div className="flex flex-col items-center justify-center mb-6 lg:flex-row lg:justify-between">
           <div className="flex flex-col items-center sm:flex-col sm:items-start">

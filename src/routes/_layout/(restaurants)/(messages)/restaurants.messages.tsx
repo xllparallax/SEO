@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { LuClock, LuEarth, LuFilter, LuInstagram, LuMessageCircle, LuSearch } from 'react-icons/lu';
 import { Button } from '../../../../components/ui/button';
 import { RiFacebookCircleFill, RiWhatsappLine } from 'react-icons/ri';
+import { authClient } from '../../../../../lib/auth-client';
 // import { userQueryOptions } from '../../../lib/api';
 // import soundNotify from "../../../../public/sound/confident-543.mp3"
 
@@ -44,6 +45,7 @@ interface Conversation {
 
 function RouteComponent() {
   // const { data: userData, isLoading } = useQuery(userQueryOptions);
+  const { data } = authClient.useSession()
 
   const [messages, setMessages] = useState<{ username: string; message: string }[]>([]);
   const [input, setInput] = useState("");
@@ -59,6 +61,7 @@ function RouteComponent() {
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const conversationsRef = useRef<Conversation[]>([]);
+
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -116,15 +119,16 @@ function RouteComponent() {
   useEffect(() => {
     const fetchConversations = async () => {
       try {
-        // const agentId = userData?.memberships?.[0]?.agentId
-        const agentId = "ee3c08f8-50e3-4c9d-bac7-64014ac65bda"
+        // const agentId = "ee3c08f8-50e3-4c9d-bac7-64014ac65bda"
+        const agentId = data?.user?.agentId || undefined
+
         // console.log(agentId)
         if (!agentId) return
 
         const response = await fetch(`http://localhost:3000/agents/get/chat/context?agentId=${agentId}`);
-        const data = await response.json();
+        const dataContext = await response.json();
 
-        const mappedConversations: Conversation[] = data.map((conv: any) => {
+        const mappedConversations: Conversation[] = dataContext.map((conv: any) => {
           const messages: Message[] = conv.messages.map((msg: any) => ({
             id: msg.id,
             content: msg.message,
@@ -537,6 +541,9 @@ function RouteComponent() {
                           <div className="relative mr-3">
                             <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600">
                               {conversation.username.charAt(0)}
+                              {/* <img src="https://wiftucmoxgpvkxbyhrmk.supabase.co/storage/v1/object/public/tucan-img/tucan-marketing-digital/avatar-whatsapp-user.avif"
+                                alt="avatar-whatsapp"
+                              /> */}
                             </div>
                             {conversation.isUnread && (
                               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-600 rounded-full border border-white shadow-sm"></span>
@@ -584,6 +591,9 @@ function RouteComponent() {
                   <div className="flex items-center">
                     <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 mr-3">
                       {selectedConversation.username.charAt(0)}
+                      {/* <img src="https://wiftucmoxgpvkxbyhrmk.supabase.co/storage/v1/object/public/tucan-img/tucan-marketing-digital/avatar-whatsapp-user.avif"
+                        alt="avatar-whatsapp"
+                      /> */}
                     </div>
                     <div>
                       <h3 className="font-medium text-lg">{selectedConversation.username}</h3>
@@ -623,6 +633,9 @@ function RouteComponent() {
                       {message.sender === "user" && (
                         <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 mr-2">
                           {selectedConversation.username.charAt(0)}
+                          {/* <img src="https://wiftucmoxgpvkxbyhrmk.supabase.co/storage/v1/object/public/tucan-img/tucan-marketing-digital/avatar-whatsapp-user.avif"
+                            alt="avatar-whatsapp"
+                          /> */}
                         </div>
                       )}
                       <div className={`max-w-[70%] ${message.sender === "agent" ? "order-1" : "order-2"}`}>

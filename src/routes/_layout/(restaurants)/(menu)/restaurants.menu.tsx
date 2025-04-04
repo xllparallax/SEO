@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 import { Button } from '../../../../components/ui/button'
 import { LuArrowLeft, LuArrowRight, LuClock, LuFilter, LuPlus, LuSearch, LuTrash2, LuX } from 'react-icons/lu'
 // import Badge from '../../../components/ui/badge'
@@ -8,6 +8,8 @@ import { Camera, LucideEdit } from 'lucide-react';
 import { MenuRestaurant, Category, Item } from '../../../../types';
 import MenuModal from '../../../../components/restaurants/MenuModal';
 import axios from "axios";
+import { userQueryOptions } from '../../../../lib/api';
+import { authClient } from '../../../../../lib/auth-client';
 
 export const Route = createFileRoute(
   '/_layout/(restaurants)/(menu)/restaurants/menu',
@@ -16,6 +18,7 @@ export const Route = createFileRoute(
 })
 
 function RouteComponent() {
+  const { data } = authClient.useSession()
   const [isOpen, setIsOpen] = useState(false);
   const [itemMenu, setItemMenu] = useState<MenuRestaurant | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -32,7 +35,9 @@ function RouteComponent() {
   const [editType, setEditType] = useState<'category' | 'item'>('item');
 
   const fetchData = async () => {
-    const organizationId = '4c9fc8a1-cbc1-4385-b1e6-0f6ddaead4c6';
+    // console.log("User session: ", data?.user?.organizationId )
+    // const organizationId = '4c9fc8a1-cbc1-4385-b1e6-0f6ddaead4c6';
+    const organizationId = data?.user?.organizationId || undefined
     try {
       const response = await axios.get(
         `http://localhost:3000/agents/get/menu/restaurant/dashboard/${organizationId}`
@@ -383,6 +388,7 @@ function RouteComponent() {
             <div className="flex justify-center mt-6 gap-4">
               <Button
                 onClick={() => handlePagination(currentPage - 1)}
+                className='px-3 py-1.5 text-xs'
                 disabled={currentPage === 1}
                 icon={<LuArrowLeft size={16} />}
               >
@@ -393,6 +399,7 @@ function RouteComponent() {
               </span>
               <Button
                 onClick={() => handlePagination(currentPage + 1)}
+                className='px-3 py-1.5 text-xs'
                 disabled={currentPage === totalPages}
                 icon={<LuArrowRight size={16} />}
               >

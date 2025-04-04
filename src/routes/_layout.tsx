@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { redirect } from "@tanstack/react-router";
+import { redirect, useNavigate } from "@tanstack/react-router";
 import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
 import {
   AlertCircle,
@@ -23,6 +23,8 @@ import { Navbar } from "../components/navbar";
 import { Button } from "../components/ui/button";
 import { userQueryOptions } from "../lib/api";
 import { RiRobot3Line } from "react-icons/ri";
+import { Can } from "../components/auth/can";
+import { authClient } from "../../lib/auth-client";
 
 export const Route = createFileRoute("/_layout")({
   beforeLoad: async ({ context }) => {
@@ -233,6 +235,11 @@ function RestaurantSidebar({
   sidebarCollapsed: boolean;
   pathname: string;
 }) {
+
+  const { data } = authClient.useSession()
+  const agentId = data?.user?.agentId;
+  const navigate = useNavigate();
+
   return (
     <div className="flex flex-col h-full">
       <div
@@ -260,50 +267,86 @@ function RestaurantSidebar({
         </div>
 
         <nav className="flex flex-col gap-2">
-          <Button
-            as="link"
-            to="/restaurants/dashboard"
-            icon={<LayoutGrid className="w-4 h-4" />}
-            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/pricing" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
-          >
-            {!sidebarCollapsed && <span className="ml-2">Dashboard</span>}
-          </Button>
 
-          <Button
-            as="link"
-            to="/restaurants/menu"
-            icon={<Menu className="w-4 h-4" />}
-            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/pricing" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
-          >
-            {!sidebarCollapsed && <span className="ml-2">Menú</span>}
-          </Button>
+          <Can role="user">
+            <Button
+              as="link"
+              to="/restaurants/restaurants-dashboard"
+              icon={<LayoutGrid className="w-4 h-4" />}
+              className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/pricing" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
+            >
+              {!sidebarCollapsed && <span className="ml-2">Dashboard</span>}
+            </Button>
+          </Can>
 
-          <Button
-            as="link"
-            to="/restaurants/restaurants"
-            icon={<Store className="w-4 h-4" />}
-            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname.startsWith("/pricing/comparison") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
-          >
-            {!sidebarCollapsed && <span className="ml-2">Restaurantes</span>}
-          </Button>
+          <Can role="super_admin">
+            <Button
+              as="link"
+              to="/restaurants/dashboard"
+              icon={<LayoutGrid className="w-4 h-4" />}
+              className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/pricing" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
+            >
+              {!sidebarCollapsed && <span className="ml-2">Dashboard</span>}
+            </Button>
+          </Can>
 
-          <Button
-            as="link"
-            to="/restaurants"
-            icon={<RiRobot3Line className="w-4 h-4" />}
-            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname.startsWith("/pricing/comparison") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
-          >
-            {!sidebarCollapsed && <span className="ml-2">Agentes</span>}
-          </Button>
+          <Can role="user">
+            <Button
+              as="link"
+              to="/restaurants/menu"
+              icon={<Menu className="w-4 h-4" />}
+              className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/pricing" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
+            >
+              {!sidebarCollapsed && <span className="ml-2">Menú</span>}
+            </Button>
+          </Can>
 
-          <Button
-            as="link"
-            to="/restaurants/messages"
-            icon={<MessagesSquare className="w-4 h-4" />}
-            className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname.startsWith("/pricing/comparison") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
-          >
-            {!sidebarCollapsed && <span className="ml-2">Mensajes</span>}
-          </Button>
+          <Can role="super_admin">
+            <Button
+              as="link"
+              to="/restaurants/restaurants"
+              icon={<Store className="w-4 h-4" />}
+              className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname.startsWith("/pricing/comparison") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
+            >
+              {!sidebarCollapsed && <span className="ml-2">Restaurantes</span>}
+            </Button>
+          </Can>
+
+          {/* {agentId && ( */}
+            <Can role="user">
+              <Button
+                onClick={() => navigate({ to: `/restaurants/agents/${agentId}/config` })}
+                // to={`/restaurants/agents/${agentId}/config`}
+                icon={<RiRobot3Line className="w-4 h-4" />}
+                className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""
+                  } ${pathname.includes("/agents") ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+              >
+                {!sidebarCollapsed && <span className="ml-2">Agente</span>}
+              </Button>
+            </Can>
+          {/* // )} */}
+
+          <Can role="super_admin">
+            <Button
+              as="link"
+              to="/restaurants"
+              icon={<RiRobot3Line className="w-4 h-4" />}
+              className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname.startsWith("/pricing/comparison") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
+            >
+              {!sidebarCollapsed && <span className="ml-2">Agentes</span>}
+            </Button>
+          </Can>
+
+          <Can role="user">
+            <Button
+              as="link"
+              to="/restaurants/messages"
+              icon={<MessagesSquare className="w-4 h-4" />}
+              className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname.startsWith("/pricing/comparison") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
+            >
+              {!sidebarCollapsed && <span className="ml-2">Mensajes</span>}
+            </Button>
+          </Can>
 
         </nav>
       </div>
@@ -421,9 +464,8 @@ function DynamicSidebar() {
   return (
     <aside className="transition-all duration-300 ease-in-out">
       <div
-        className={`bg-white h-full overflow-y-auto border-r border-gray-100 flex flex-col transition-all duration-300 ${
-          sidebarCollapsed ? "w-16" : "w-64"
-        }`}
+        className={`bg-white h-full overflow-y-auto border-r border-gray-100 flex flex-col transition-all duration-300 ${sidebarCollapsed ? "w-16" : "w-64"
+          }`}
       >
         {isHome && (
           <HomeSidebar

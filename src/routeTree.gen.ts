@@ -64,6 +64,7 @@ import { Route as SeoconnectionsSeoConnectionsConnectImport } from './routes/_se
 import { Route as SeocollectionsSeoCollectionsProgramImport } from './routes/_seo/(collections)/seo.collections.program'
 import { Route as SeocollectionsSeoCollectionsGenerateImport } from './routes/_seo/(collections)/seo.collections.generate'
 import { Route as LayoutrestaurantsrestaurantsRestaurantsRestaurantsImport } from './routes/_layout/(restaurants)/(restaurants)/restaurants.restaurants'
+import { Route as Layoutrestaurantsn8nRestaurantsN8nImport } from './routes/_layout/(restaurants)/(n8n)/restaurants.n8n'
 import { Route as LayoutrestaurantsmessagesRestaurantsMessagesImport } from './routes/_layout/(restaurants)/(messages)/restaurants.messages'
 import { Route as LayoutrestaurantsmenuRestaurantsMenuImport } from './routes/_layout/(restaurants)/(menu)/restaurants.menu'
 import { Route as LayoutrestaurantsdashboardRestaurantsRestaurantsDashboardImport } from './routes/_layout/(restaurants)/(dashboard)/restaurants.restaurants-dashboard'
@@ -404,6 +405,13 @@ const LayoutrestaurantsrestaurantsRestaurantsRestaurantsRoute =
   LayoutrestaurantsrestaurantsRestaurantsRestaurantsImport.update({
     id: '/(restaurants)/(restaurants)/restaurants/restaurants',
     path: '/restaurants/restaurants',
+    getParentRoute: () => LayoutRoute,
+  } as any)
+
+const Layoutrestaurantsn8nRestaurantsN8nRoute =
+  Layoutrestaurantsn8nRestaurantsN8nImport.update({
+    id: '/(restaurants)/(n8n)/restaurants/n8n',
+    path: '/restaurants/n8n',
     getParentRoute: () => LayoutRoute,
   } as any)
 
@@ -824,6 +832,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutrestaurantsmessagesRestaurantsMessagesImport
       parentRoute: typeof LayoutImport
     }
+    '/_layout/(restaurants)/(n8n)/restaurants/n8n': {
+      id: '/_layout/(restaurants)/(n8n)/restaurants/n8n'
+      path: '/restaurants/n8n'
+      fullPath: '/restaurants/n8n'
+      preLoaderRoute: typeof Layoutrestaurantsn8nRestaurantsN8nImport
+      parentRoute: typeof LayoutImport
+    }
     '/_layout/(restaurants)/(restaurants)/restaurants/restaurants': {
       id: '/_layout/(restaurants)/(restaurants)/restaurants/restaurants'
       path: '/restaurants/restaurants'
@@ -992,6 +1007,7 @@ interface LayoutRouteChildren {
   LayoutrestaurantsdashboardRestaurantsRestaurantsDashboardRoute: typeof LayoutrestaurantsdashboardRestaurantsRestaurantsDashboardRoute
   LayoutrestaurantsmenuRestaurantsMenuRoute: typeof LayoutrestaurantsmenuRestaurantsMenuRoute
   LayoutrestaurantsmessagesRestaurantsMessagesRoute: typeof LayoutrestaurantsmessagesRestaurantsMessagesRoute
+  Layoutrestaurantsn8nRestaurantsN8nRoute: typeof Layoutrestaurantsn8nRestaurantsN8nRoute
   LayoutrestaurantsrestaurantsRestaurantsRestaurantsRoute: typeof LayoutrestaurantsrestaurantsRestaurantsRestaurantsRoute
   LayoutrestaurantsagentsRestaurantsAgentsAgentIdConfigRoute: typeof LayoutrestaurantsagentsRestaurantsAgentsAgentIdConfigRoute
 }
@@ -1022,6 +1038,8 @@ const LayoutRouteChildren: LayoutRouteChildren = {
     LayoutrestaurantsmenuRestaurantsMenuRoute,
   LayoutrestaurantsmessagesRestaurantsMessagesRoute:
     LayoutrestaurantsmessagesRestaurantsMessagesRoute,
+  Layoutrestaurantsn8nRestaurantsN8nRoute:
+    Layoutrestaurantsn8nRestaurantsN8nRoute,
   LayoutrestaurantsrestaurantsRestaurantsRestaurantsRoute:
     LayoutrestaurantsrestaurantsRestaurantsRestaurantsRoute,
   LayoutrestaurantsagentsRestaurantsAgentsAgentIdConfigRoute:
@@ -1189,6 +1207,7 @@ export interface FileRoutesByFullPath {
   '/restaurants/restaurants-dashboard': typeof LayoutrestaurantsdashboardRestaurantsRestaurantsDashboardRoute
   '/restaurants/menu': typeof LayoutrestaurantsmenuRestaurantsMenuRoute
   '/restaurants/messages': typeof LayoutrestaurantsmessagesRestaurantsMessagesRoute
+  '/restaurants/n8n': typeof Layoutrestaurantsn8nRestaurantsN8nRoute
   '/restaurants/restaurants': typeof LayoutrestaurantsrestaurantsRestaurantsRestaurantsRoute
   '/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
   '/seo/collections/program': typeof SeocollectionsSeoCollectionsProgramRoute
@@ -1246,6 +1265,7 @@ export interface FileRoutesByTo {
   '/restaurants/restaurants-dashboard': typeof LayoutrestaurantsdashboardRestaurantsRestaurantsDashboardRoute
   '/restaurants/menu': typeof LayoutrestaurantsmenuRestaurantsMenuRoute
   '/restaurants/messages': typeof LayoutrestaurantsmessagesRestaurantsMessagesRoute
+  '/restaurants/n8n': typeof Layoutrestaurantsn8nRestaurantsN8nRoute
   '/restaurants/restaurants': typeof LayoutrestaurantsrestaurantsRestaurantsRestaurantsRoute
   '/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
   '/seo/collections/program': typeof SeocollectionsSeoCollectionsProgramRoute
@@ -1313,6 +1333,7 @@ export interface FileRoutesById {
   '/_layout/(restaurants)/(dashboard)/restaurants/restaurants-dashboard': typeof LayoutrestaurantsdashboardRestaurantsRestaurantsDashboardRoute
   '/_layout/(restaurants)/(menu)/restaurants/menu': typeof LayoutrestaurantsmenuRestaurantsMenuRoute
   '/_layout/(restaurants)/(messages)/restaurants/messages': typeof LayoutrestaurantsmessagesRestaurantsMessagesRoute
+  '/_layout/(restaurants)/(n8n)/restaurants/n8n': typeof Layoutrestaurantsn8nRestaurantsN8nRoute
   '/_layout/(restaurants)/(restaurants)/restaurants/restaurants': typeof LayoutrestaurantsrestaurantsRestaurantsRestaurantsRoute
   '/_seo/(collections)/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
   '/_seo/(collections)/seo/collections/program': typeof SeocollectionsSeoCollectionsProgramRoute
@@ -1372,6 +1393,7 @@ export interface FileRouteTypes {
     | '/restaurants/restaurants-dashboard'
     | '/restaurants/menu'
     | '/restaurants/messages'
+    | '/restaurants/n8n'
     | '/restaurants/restaurants'
     | '/seo/collections/generate'
     | '/seo/collections/program'
@@ -1428,6 +1450,7 @@ export interface FileRouteTypes {
     | '/restaurants/restaurants-dashboard'
     | '/restaurants/menu'
     | '/restaurants/messages'
+    | '/restaurants/n8n'
     | '/restaurants/restaurants'
     | '/seo/collections/generate'
     | '/seo/collections/program'
@@ -1493,6 +1516,7 @@ export interface FileRouteTypes {
     | '/_layout/(restaurants)/(dashboard)/restaurants/restaurants-dashboard'
     | '/_layout/(restaurants)/(menu)/restaurants/menu'
     | '/_layout/(restaurants)/(messages)/restaurants/messages'
+    | '/_layout/(restaurants)/(n8n)/restaurants/n8n'
     | '/_layout/(restaurants)/(restaurants)/restaurants/restaurants'
     | '/_seo/(collections)/seo/collections/generate'
     | '/_seo/(collections)/seo/collections/program'
@@ -1604,6 +1628,7 @@ export const routeTree = rootRoute
         "/_layout/(restaurants)/(dashboard)/restaurants/restaurants-dashboard",
         "/_layout/(restaurants)/(menu)/restaurants/menu",
         "/_layout/(restaurants)/(messages)/restaurants/messages",
+        "/_layout/(restaurants)/(n8n)/restaurants/n8n",
         "/_layout/(restaurants)/(restaurants)/restaurants/restaurants",
         "/_layout/(restaurants)/(agents)/restaurants/agents/$agentId/config"
       ]
@@ -1812,6 +1837,10 @@ export const routeTree = rootRoute
     },
     "/_layout/(restaurants)/(messages)/restaurants/messages": {
       "filePath": "_layout/(restaurants)/(messages)/restaurants.messages.tsx",
+      "parent": "/_layout"
+    },
+    "/_layout/(restaurants)/(n8n)/restaurants/n8n": {
+      "filePath": "_layout/(restaurants)/(n8n)/restaurants.n8n.tsx",
       "parent": "/_layout"
     },
     "/_layout/(restaurants)/(restaurants)/restaurants/restaurants": {

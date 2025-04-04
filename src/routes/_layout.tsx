@@ -17,6 +17,7 @@ import {
   Settings2,
   Store,
   Tag,
+  Workflow,
 } from "lucide-react";
 import { cloneElement, Fragment, useState } from "react";
 import { Navbar } from "../components/navbar";
@@ -334,6 +335,17 @@ function RestaurantSidebar({
               className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname.startsWith("/pricing/comparison") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
             >
               {!sidebarCollapsed && <span className="ml-2">Agentes</span>}
+            </Button>
+          </Can>
+          
+          <Can role="super_admin">
+            <Button
+              as="link"
+              to="/restaurants/n8n"
+              icon={<Workflow className="w-4 h-4" />}
+              className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname.startsWith("/pricing/comparison") ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-700 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""}`}
+            >
+              {!sidebarCollapsed && <span className="ml-2">N8N</span>}
             </Button>
           </Can>
 

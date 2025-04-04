@@ -207,33 +207,39 @@ function RouteComponent() {
       greetingMessage: formData.greetingMessage,
       farewellMessage: formData.farewellMessage,
       communicationStyle: formData.communicationStyle,
-      // Add restaurant information fields
-      restaurantConcept: formData?.restaurantConcept,
-      restaurantLocation: formData?.restaurantLocation,
-      contactRestaurant: formData?.contactRestaurant,
-      headChef: formData?.headChef,
-      culinaryPhilosophy: formData?.culinaryPhilosophy,
-      environmentDescription: formData?.environmentDescription,
-      dressCode: formData?.dressCode,
-      petPolicy: formData?.petPolicy,
-      childrenPolicy: formData?.childrenPolicy,
-      homeDelivery: formData?.homeDelivery,
-      cateringService: formData?.cateringService,
-      specialAgreements: formData?.specialAgreements,
-      paymentMethods: formData?.paymentMethods,
-      giftCards: formData?.giftCards,
-      entertainmentDays: formData?.entertainmentDays,
-      entertainmentSchedules: formData?.entertainmentSchedules,
-      typesEntertainment: formData?.typesEntertainment,
-      kitchenType: formData?.kitchenType,
-      iconicDishes: formData?.iconicDishes,
-      specialDrinks: formData?.specialDrinks,
-      featuredIngredients: formData?.featuredIngredients,
-      socialNetworks: formData?.socialNetworks,
-      promotionsAllowed: formData?.promotionsAllowed,
-      specialEvents: formData?.specialEvents,
-    };
+    
+      restaurantConfig: {
+        restaurantConcept: formData?.restaurantConcept,
+        restaurantLocation: formData?.restaurantLocation,
+        contactRestaurant: formData?.contactRestaurant,
+        headChef: formData?.headChef,
+        culinaryPhilosophy: formData?.culinaryPhilosophy,
+        environmentDescription: formData?.environmentDescription,
+        dressCode: formData?.dressCode,
+        petPolicy: formData?.petPolicy,
+        childrenPolicy: formData?.childrenPolicy,
+        homeDelivery: formData?.homeDelivery,
+        cateringservice: formData?.cateringService,
+        specialAgreements: formData?.specialAgreements,
+        paymentMethods: formData?.paymentMethods,
+        giftCards: formData?.giftCards,
+        entertainmentDays: formData?.entertainmentDays,
+        entertainmentSchedules: formData?.entertainmentSchedules,
+        typesEntertainment: formData?.typesEntertainment,
+        kitchenType: formData?.kitchenType,
+        iconicDishes: formData?.iconicDishes,
+        specialDrinks: formData?.specialDrinks,
+        featuredIngredients: formData?.featuredIngredients,
+        socialNetworks: formData?.socialNetworks,
+        promotionsAllowed: formData?.promotionsAllowed,
+        specialEvents: formData?.specialEvents,
+      },
 
+      // restaurantSchedule: {
+
+      // }
+    };
+    
     updateAgentMutation.mutate(updatedData);
   };
 
@@ -889,7 +895,7 @@ function RouteComponent() {
         className={clsx(
           // 'w-full',
           userRole !== 'user' && 'grid grid-cols-1 lg:grid-cols-3 gap-6',
-          userRole === 'user' && 'flex justify-center' // <-- esto centra y expande
+          userRole === 'user' && 'flex justify-center'
         )}
       >
         {getConfigAgent ? (

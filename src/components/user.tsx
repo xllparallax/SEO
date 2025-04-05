@@ -26,7 +26,7 @@ export function NewUnifiedMenu() {
     <div className="relative" ref={menuRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="group flex items-center gap-3 p-4 bg-white rounded-2xl border-gray-200 hover:border-gray-300 transition-all duration-200 cursor-pointer"
+        className="group flex items-center gap-3 p-4 rounded-2xl border-gray-200 hover:border-gray-300 transition-all duration-200 cursor-pointer"
       >
         <div className="flex items-center gap-2">
           <div className="flex items-center justify-center w-6 h-6 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 group-hover:from-blue-100 group-hover:to-indigo-100 transition-colors">

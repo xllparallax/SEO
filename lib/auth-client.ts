@@ -15,6 +15,9 @@ export const authClient = createAuthClient({
         scopes: {
           type: "string[]",
         },
+        role: {
+          type: "string",
+        },
       },
     }),
   ],

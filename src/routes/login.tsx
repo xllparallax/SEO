@@ -2,7 +2,7 @@
 import { Link, redirect } from "@tanstack/react-router";
 import { authClient } from "../../lib/auth-client";
 import { createFileRoute } from "@tanstack/react-router";
-import { userQueryOptions } from "../lib/api";
+import { userQueryOptions } from "../../lib/api";
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "../components/logo";

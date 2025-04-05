@@ -1,4 +1,4 @@
-import { cn } from "../../lib";
+import { cn } from "../../../lib";
 import ReactDOM from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import React, { ReactNode, useEffect, useState } from "react";

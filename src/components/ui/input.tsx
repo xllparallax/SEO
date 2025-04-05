@@ -1,6 +1,6 @@
 import React, { ComponentProps, PropsWithChildren } from "react";
 import { cva } from "class-variance-authority";
-import { cn } from "../../lib";
+import { cn } from "../../../lib";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;

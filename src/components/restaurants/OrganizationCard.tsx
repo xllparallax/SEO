@@ -18,7 +18,7 @@ interface AgentCardProps {
   onView: (id: string) => void;
 }
 
-const AgentCard: React.FC<AgentCardProps> = ({ agent, onView }) => {
+export function OrganizationCard({ agent, onView }: AgentCardProps) {
   const getStatusBadge = (status?: string | null) => {
     switch (status) {
       case "active":
@@ -95,6 +95,4 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, onView }) => {
       </CardContent>
     </Card>
   );
-};
-
-export default AgentCard;
+}

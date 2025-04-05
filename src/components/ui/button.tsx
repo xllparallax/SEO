@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Link, LinkProps } from "@tanstack/react-router";
-import { cn } from "../../lib";
+import { cn } from "../../../lib";
 import { cva, type VariantProps } from "class-variance-authority";
 import {
   ComponentProps,

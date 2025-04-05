@@ -1,6 +1,6 @@
 import { CheckCircle, Clock, Globe } from "lucide-react";
 import { cva } from "class-variance-authority";
-import { cn } from "../../lib";
+import { cn } from "../../../lib";
 
 const statusVariants = cva(
   "px-3 py-1 inline-flex gap-2 text-xs leading-5 items-center font-semibold rounded-full",

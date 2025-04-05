@@ -1,5 +1,5 @@
 import { cva } from "class-variance-authority";
-import { cn } from "../../lib";
+import { cn } from "../../../lib";
 import { PropsWithChildren, ComponentProps } from "react";
 
 const spanVariants = cva("font-primary font-span text-span text-span", {

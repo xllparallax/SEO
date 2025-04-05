@@ -1,5 +1,5 @@
 import { LinkProps, Link as LinkTanstack } from "@tanstack/react-router";
-import { cn } from "../../lib";
+import { cn } from "../../../lib";
 import { cva, type VariantProps } from "class-variance-authority";
 import { ComponentProps, PropsWithChildren } from "react";
 

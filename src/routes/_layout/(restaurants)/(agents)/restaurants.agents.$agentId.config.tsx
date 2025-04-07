@@ -32,6 +32,7 @@ import axios from "axios";
 import { Can } from '../../../../components/auth/can';
 import { authClient } from '../../../../../lib/auth-client';
 import clsx from 'clsx';
+import ScheduleSelectorList from '../../../../components/restaurants/ScheduleSelectorList';
 
 export const Route = createFileRoute(
   '/_layout/(restaurants)/(agents)/restaurants/agents/$agentId/config',
@@ -53,6 +54,33 @@ type Provider = {
   provider: string;
   models: string;
 };
+
+type ScheduleEntry = {
+  dayOfWeek: string;
+  openTime: string;
+  closeTime: string;
+  specialDate?: string;
+  descriptionSpecialDate?: string;
+  id?: string;
+};
+
+interface FullAgentFormData extends RestaurantInfoFormData {
+  provider: string;
+  models: string;
+  nameAgent: string;
+  languageAgent: string;
+  temperature: string;
+  apiKey: string;
+  context: string;
+  cost: string;
+  instruction: string;
+  personality: string;
+  greetingMessage: string;
+  farewellMessage: string;
+  communicationStyle: string;
+  restaurantSchedule: ScheduleEntry[];
+}
+
 
 interface RestaurantInfoFormData {
   restaurantConcept: string | null
@@ -109,7 +137,7 @@ function RouteComponent() {
 
   const userRole = (data?.user?.role || "default") as string;
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<FullAgentFormData>({
     provider: "",
     models: "",
     nameAgent: "",
@@ -123,7 +151,6 @@ function RouteComponent() {
     greetingMessage: "",
     farewellMessage: "",
     communicationStyle: "",
-    // Add restaurant information fields
     restaurantConcept: "",
     restaurantLocation: "",
     contactRestaurant: "",
@@ -148,8 +175,8 @@ function RouteComponent() {
     socialNetworks: "",
     promotionsAllowed: "",
     specialEvents: "",
+    restaurantSchedule: [],
   });
-
 
   const { data: getConfigAgent, error: agentError, isLoading: agentLoading } = useQuery({
     queryKey: ["agentConfig", agentId], // Caché basada en el agentId
@@ -207,7 +234,7 @@ function RouteComponent() {
       greetingMessage: formData.greetingMessage,
       farewellMessage: formData.farewellMessage,
       communicationStyle: formData.communicationStyle,
-    
+
       restaurantConfig: {
         restaurantConcept: formData?.restaurantConcept,
         restaurantLocation: formData?.restaurantLocation,
@@ -234,12 +261,9 @@ function RouteComponent() {
         promotionsAllowed: formData?.promotionsAllowed,
         specialEvents: formData?.specialEvents,
       },
-
-      // restaurantSchedule: {
-
-      // }
+      restaurantSchedule: formData.restaurantSchedule || [],
     };
-    
+
     updateAgentMutation.mutate(updatedData);
   };
 
@@ -296,6 +320,8 @@ function RouteComponent() {
         socialNetworks: getConfigAgent?.socialNetworks || "",
         promotionsAllowed: getConfigAgent?.promotionsAllowed || "",
         specialEvents: getConfigAgent?.specialEvents || "",
+        // add restaurantSchedule
+        restaurantSchedule: getConfigAgent?.restaurantSchedule || [],
       });
     }
   }, [getConfigAgent]);
@@ -591,6 +617,20 @@ function RouteComponent() {
               </div>
             </div>
 
+            {/* Horarios */}
+            <div className="pb-4 border-b border-gray-200">
+              <h3 className="text-md font-medium text-text-dark mb-3">Horarios</h3>
+              <p className="text-sm text-text-light mb-4">
+                Agrega los horarios de apertura, días de cierre o fechas especiales del restaurante.
+              </p>
+
+              <ScheduleSelectorList
+                value={formData.restaurantSchedule || []}
+                onChange={(val) => setFormData({ ...formData, restaurantSchedule: val })}
+              />
+            </div>
+
+
             {/* Información culinaria */}
             <div className="pb-4 border-b border-gray-200">
               <h3 className="text-md font-medium text-text-dark mb-3">Información culinaria</h3>
@@ -885,7 +925,7 @@ function RouteComponent() {
       </div>
     )
   }
-  
+
   return (
     <div className='w-full p-6 max-h-screen overflow-y-auto'>
       {agentLoading && <p>Cargando configuración...</p>}

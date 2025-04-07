@@ -45,7 +45,11 @@ interface Conversation {
 
 function RouteComponent() {
   // const { data: userData, isLoading } = useQuery(userQueryOptions);
-  const { data } = authClient.useSession()
+  const { data: sessionData } = authClient.useSession()
+  const agentId = sessionData?.user?.agentId;
+  console.log("Id del agente: ", agentId)
+
+  // const organizationId = sessionData?.organizationId || undef
 
   const [messages, setMessages] = useState<{ username: string; message: string }[]>([]);
   const [input, setInput] = useState("");
@@ -61,7 +65,7 @@ function RouteComponent() {
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const conversationsRef = useRef<Conversation[]>([]);
-
+  const agentIdRef = useRef<string | null>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -76,6 +80,10 @@ function RouteComponent() {
   }
 
   const sendMessage = async () => {
+
+    const organizationId = sessionData?.user?.organizationId || undefined
+    // console.log(organizationId)
+
     if (!selectedConversation) return;
 
     // No permitir enviar si no está en estado "human"
@@ -100,6 +108,7 @@ function RouteComponent() {
           message: msgToSend,
           senderId: selectedConversation.senderId,
           channelConfigId: selectedConversation.channelConfigId,
+          organzationId: organizationId,
         }),
       });
       console.log(res)
@@ -115,12 +124,19 @@ function RouteComponent() {
 
   };
 
+  useEffect(() => {
+    if (sessionData?.user?.agentId) {
+      agentIdRef.current = sessionData.user.agentId;
+      console.log("✅ Agent ID guardado en ref:", agentIdRef.current);
+    }
+  }, [sessionData]);
+
 
   useEffect(() => {
     const fetchConversations = async () => {
       try {
         // const agentId = "ee3c08f8-50e3-4c9d-bac7-64014ac65bda"
-        const agentId = data?.user?.agentId || undefined
+        // const agentId = data?.user?.agentId || undefined
 
         // console.log(agentId)
         if (!agentId) return
@@ -289,15 +305,85 @@ function RouteComponent() {
     const ws = new WebSocket("ws://localhost:3000");
 
     ws.onopen = () => {
-      console.log("✅ Conectado al WebSocket");
+      console.log("Conectado al WebSocket");
     };
 
-    ws.onmessage = (event) => {
+    ws.onmessage = async (event) => {
       const data = JSON.parse(event.data);
       const timestamp = new Date().toLocaleTimeString([], {
         hour: "2-digit",
         minute: "2-digit",
       });
+
+      //* Capturar un mensaje de entrada de un usuario nuevo 
+      const exists = conversationsRef.current.some(
+        (conv) => conv.id === data.conversationId
+      );
+
+      if (!exists) {
+        try {
+          // const agentId = data?.user?.agentId || undefined
+          // console.log(agentId)
+          const agentId = agentIdRef.current;
+
+          if (!agentId) {
+            console.warn("Agent ID aún no disponible en WebSocket");
+            return;
+          }
+
+          const response = await fetch(`http://localhost:3000/agents/get/chat/context?agentId=${agentId}`);
+          const dataContext = await response.json()
+
+          const mappedConversations: Conversation[] = dataContext.map((conv: any) => {
+            const messages: Message[] = conv.messages.map((msg: any) => ({
+              id: msg.id,
+              content: msg.message,
+              sender: msg.sender,
+              timestamp: msg.createdAt,
+              channelConfigId: msg.channelConfigId,
+            }));
+
+            return {
+              id: conv.conversationId,
+              senderId: conv.senderId,
+              username: conv.nameUser,
+              avatar: "",
+              lastMessage: messages[messages.length - 1]?.content || "",
+              messageCount: messages.length,
+              numberUser: conv.numberUser,
+              topic: "Sin tema",
+              status: conv.statu === "human"
+                ? "Transferred"
+                : conv.statu === "pending"
+                  ? "Pending"
+                  : "Active",
+              statusConversation: conv.statu,
+              channel: "WhatsApp",
+              channelConfigId: conv.channelConfigId || messages[0]?.channelConfigId,
+              started: new Date(conv?.started || Date.now()).toLocaleString('es-CO', {
+                hour: '2-digit',
+                minute: '2-digit',
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour12: false,
+              }),
+              startTime: new Date(messages[0]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              lastUpdated: new Date(messages[messages.length - 1]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              messages
+            };
+          });
+
+          setConversations(mappedConversations);
+          conversationsRef.current = mappedConversations;
+          playNotificationSound();
+
+        } catch (error) {
+          console.error("Error recargando conversaciones:", error);
+        }
+
+        return
+      }
 
       if (data.type === "status-update") {
         const newStatus =
@@ -377,7 +463,7 @@ function RouteComponent() {
       if (data.sender === "user") {
         const found = conversationsRef.current.find(conv => conv.id === data.conversationId);
 
-        // 🔊 Solo reproducir si no estamos viendo esa conversación (opcional)
+        //Solo reproducir si no estamos viendo esa conversación (opcional)
         const isDifferentConversation = selectedConversation?.id !== data.conversationId;
 
         if (
@@ -436,11 +522,11 @@ function RouteComponent() {
     };
 
     ws.onerror = (error) => {
-      console.error("❌ Error en WebSocket:", error);
+      console.error("Error en WebSocket:", error);
     };
 
     ws.onclose = () => {
-      console.log("🔌 Conexión cerrada");
+      console.log("Conexión cerrada");
     };
 
     setSocket(ws);
@@ -555,7 +641,10 @@ function RouteComponent() {
                             <div className="flex items-center text-sm text-gray-500">
                               <span className="mr-2">{conversation.messageCount} messages</span>
                               <span>•</span>
-                              <span className="ml-2">{conversation.topic}</span>
+                              <span className="ml-2">
+                                {/* {conversation.topic} */}
+                                {getChannelIcon(conversation.channel)}
+                              </span>
                             </div>
                           </div>
                         </div>

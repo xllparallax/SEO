@@ -6,7 +6,12 @@ import {
   MoreHorizontal,
   X,
 } from "lucide-react";
-// import OlimpicaLg from "../../../../public/olimpica-logo.webp";
+// import ExitoLg from "../../../../public/exito-logo.webp";
+// import JumboLg from "../../../../public/jumbo-logo.webp";
+// import AlkotoLg from "../../../../public/alksoto-logo.webp";
+// import MercadoLg from "../../../../public/mercadol-logo.webp";
+import OlimpicaLg from "../../../../public/olimpica-logo.webp";
+// import FalabellaLg from "../../../../public/falabella-logo.webp";
 
 type ComparisionProductOffer = {
   marketplace: string;
@@ -122,7 +127,7 @@ export function ComparisonTable({
           <table className="w-full border-collapse min-w-full table-fixed">
             <colgroup>
               <col width="25%" />
-              {selectedMarketplaces.map((marketplace, idx) => (
+              {selectedMarketplaces.map((_, idx) => (
                 <col key={idx} width={marketplaceColumnWidth} />
               ))}
             </colgroup>
@@ -141,12 +146,12 @@ export function ComparisonTable({
                     }`}
                   >
                     <div className="flex items-center justify-center gap-3">
-                      {/* {marketplace === "olimpica" && (
+                      {marketplace === "olimpica" && (
                         <img
                           src={OlimpicaLg}
                           className="w-5 h-5 rounded-full"
                         />
-                      )} */}
+                      )}
                       {/* {marketplace === "alkosto" && (
                         <img src={AlkotoLg} className="w-6 h-6 rounded-full" />
                       )} */}

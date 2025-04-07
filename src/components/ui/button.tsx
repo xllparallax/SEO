@@ -11,7 +11,7 @@ import {
 import { Loader } from "lucide-react";
 
 const buttonVariants = cva(
-  "inline-flex items-center px-4 py-2 font-semibold rounded-lg transition-all duration-300 text-xs group relative cursor-pointer",
+  "inline-flex items-center px-4 py-3 font-semibold rounded-lg transition-all duration-300 text-xs group relative cursor-pointer gap-2",
   {
     variants: {
       variant: {
@@ -76,9 +76,7 @@ export function Button<T extends ElementType = "button">({
           <Loader className="animate-spin w-4 h-4" />
         </span>
       )}
-      {!isLoading && icon && (
-        <span className="mr-2 flex items-center">{icon}</span>
-      )}
+      {!isLoading && icon && <span className="flex items-center">{icon}</span>}
       <span className={isLoading ? "invisible" : ""}>{children}</span>
     </Component>
   );

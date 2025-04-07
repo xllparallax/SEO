@@ -156,7 +156,7 @@ export function Generator() {
   };
 
   const goBack = () => {
-    navigate({ to: "/seo/collections" });
+    navigate({ to: "/collections" });
   };
 
   return (

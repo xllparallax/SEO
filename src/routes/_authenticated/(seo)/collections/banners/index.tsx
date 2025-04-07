@@ -1,5 +1,5 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   Eye,
   Pencil,
@@ -15,186 +15,217 @@ import {
   SortAsc,
   Star,
   Megaphone,
-} from 'lucide-react'
+  ArrowLeft,
+} from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute(
-  '/_authenticated/(seo)/collecions/banners/',
+  "/_authenticated/(seo)/collections/banners/"
 )({
   component: BannersPage,
-})
+});
 
 interface Banner {
-  id: number
-  name: string
-  type: 'sponsored' | 'generic'
-  startDate: string
-  endDate: string
-  collectionType: 'category' | 'manual'
-  collections: string[]
-  image: string
-  status: 'active' | 'scheduled' | 'expired'
+  id: number;
+  name: string;
+  type: "sponsored" | "generic";
+  startDate: string;
+  endDate: string;
+  collectionType: "category" | "manual";
+  collections: string[];
+  image: string;
+  status: "active" | "scheduled" | "expired";
 }
 
 function BannersPage() {
   // const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<
-    'todas' | 'activos' | 'programados' | 'expirados'
-  >('todas')
+    "todas" | "activos" | "programados" | "expirados"
+  >("todas");
   // const [showActionMenu, setShowActionMenu] = useState(false);
-  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc')
-  const [sortField, setSortField] = useState<'name' | 'date' | 'type'>('date')
-  const [filterType, setFilterType] = useState<'all' | 'sponsored' | 'generic'>(
-    'all',
-  )
-  const [showFilterDropdown, setShowFilterDropdown] = useState(false)
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
+  const [sortField, setSortField] = useState<"name" | "date" | "type">("date");
+  const [filterType, setFilterType] = useState<"all" | "sponsored" | "generic">(
+    "all"
+  );
+  const [showFilterDropdown, setShowFilterDropdown] = useState(false);
 
   // Mock data for banners
   const banners: Banner[] = [
     {
       id: 1,
-      name: 'Promoción Verano 2025',
-      type: 'generic',
-      startDate: '2025-06-01',
-      endDate: '2025-08-31',
-      collectionType: 'category',
-      collections: ['Moda Verano', 'Accesorios Playa'],
+      name: "Promoción Verano 2025",
+      type: "generic",
+      startDate: "2025-06-01",
+      endDate: "2025-08-31",
+      collectionType: "category",
+      collections: ["Moda Verano", "Accesorios Playa"],
       image:
-        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60',
-      status: 'scheduled',
+        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60",
+      status: "scheduled",
     },
     {
       id: 2,
-      name: 'Especial Marcas Premium',
-      type: 'sponsored',
-      startDate: '2025-04-15',
-      endDate: '2025-05-15',
-      collectionType: 'manual',
-      collections: ['Marcas Premium', 'Relojes', 'Joyas'],
+      name: "Especial Marcas Premium",
+      type: "sponsored",
+      startDate: "2025-04-15",
+      endDate: "2025-05-15",
+      collectionType: "manual",
+      collections: ["Marcas Premium", "Relojes", "Joyas"],
       image:
-        'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60',
-      status: 'active',
+        "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60",
+      status: "active",
     },
     {
       id: 3,
-      name: 'Semana Santa Ofertas',
-      type: 'generic',
-      startDate: '2025-03-20',
-      endDate: '2025-03-27',
-      collectionType: 'category',
-      collections: ['Viajes', 'Hogar'],
+      name: "Semana Santa Ofertas",
+      type: "generic",
+      startDate: "2025-03-20",
+      endDate: "2025-03-27",
+      collectionType: "category",
+      collections: ["Viajes", "Hogar"],
       image:
-        'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60',
-      status: 'expired',
+        "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60",
+      status: "expired",
     },
     {
       id: 4,
-      name: 'Prime Days Tecnología',
-      type: 'sponsored',
-      startDate: '2025-07-10',
-      endDate: '2025-07-12',
-      collectionType: 'manual',
-      collections: ['Smartphones', 'Portátiles', 'Smart Home'],
+      name: "Prime Days Tecnología",
+      type: "sponsored",
+      startDate: "2025-07-10",
+      endDate: "2025-07-12",
+      collectionType: "manual",
+      collections: ["Smartphones", "Portátiles", "Smart Home"],
       image:
-        'https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60',
-      status: 'scheduled',
+        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60",
+      status: "scheduled",
     },
-  ]
+  ];
 
   const handleTabChange = (
-    tab: 'todas' | 'activos' | 'programados' | 'expirados',
+    tab: "todas" | "activos" | "programados" | "expirados"
   ) => {
-    setActiveTab(tab)
-  }
+    setActiveTab(tab);
+  };
 
   const toggleSortDirection = () => {
-    setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc')
-  }
+    setSortDirection(sortDirection === "asc" ? "desc" : "asc");
+  };
 
-  const handleSort = (field: 'name' | 'date' | 'type') => {
+  const handleSort = (field: "name" | "date" | "type") => {
     if (sortField === field) {
-      toggleSortDirection()
+      toggleSortDirection();
     } else {
-      setSortField(field)
-      setSortDirection('asc')
+      setSortField(field);
+      setSortDirection("asc");
     }
-  }
+  };
 
   const handleCreateBanner = () => {
     // Navigate to banner creation page
     // navigate("/banners/new");
-  }
+  };
 
   // const handleEditBanner = (id: number) => {
   // Navigate to banner edit page
   // navigate(`/banners/edit/${id}`);
   // };
 
-  const handleTypeFilter = (type: 'all' | 'sponsored' | 'generic') => {
-    setFilterType(type)
-    setShowFilterDropdown(false)
-  }
+  const handleTypeFilter = (type: "all" | "sponsored" | "generic") => {
+    setFilterType(type);
+    setShowFilterDropdown(false);
+  };
 
   const toggleFilterDropdown = () => {
-    setShowFilterDropdown(!showFilterDropdown)
-  }
+    setShowFilterDropdown(!showFilterDropdown);
+  };
 
   // Filter banners based on the active tab and type filter
   const filteredBanners = banners.filter((banner) => {
-    let matchesTab = true
-    if (activeTab === 'activos') matchesTab = banner.status === 'active'
-    if (activeTab === 'programados') matchesTab = banner.status === 'scheduled'
-    if (activeTab === 'expirados') matchesTab = banner.status === 'expired'
+    let matchesTab = true;
+    if (activeTab === "activos") matchesTab = banner.status === "active";
+    if (activeTab === "programados") matchesTab = banner.status === "scheduled";
+    if (activeTab === "expirados") matchesTab = banner.status === "expired";
 
-    let matchesType = true
-    if (filterType === 'sponsored') matchesType = banner.type === 'sponsored'
-    if (filterType === 'generic') matchesType = banner.type === 'generic'
+    let matchesType = true;
+    if (filterType === "sponsored") matchesType = banner.type === "sponsored";
+    if (filterType === "generic") matchesType = banner.type === "generic";
 
-    return matchesTab && matchesType
-  })
+    return matchesTab && matchesType;
+  });
 
   // Format date range
   const formatDateRange = (startDate: string, endDate: string) => {
-    return `${startDate} - ${endDate}`
-  }
+    return `${startDate} - ${endDate}`;
+  };
 
   // Get status badge class
-  const getStatusBadge = (status: 'active' | 'scheduled' | 'expired') => {
-    if (status === 'active') return 'bg-green-100 text-green-800'
-    if (status === 'scheduled') return 'bg-blue-100 text-blue-800'
-    if (status === 'expired') return 'bg-gray-100 text-gray-800'
-    return ''
-  }
+  const getStatusBadge = (status: "active" | "scheduled" | "expired") => {
+    if (status === "active") return "bg-green-100 text-green-800";
+    if (status === "scheduled") return "bg-blue-100 text-blue-800";
+    if (status === "expired") return "bg-gray-100 text-gray-800";
+    return "";
+  };
 
   // Get status text
-  const getStatusText = (status: 'active' | 'scheduled' | 'expired') => {
-    if (status === 'active') return 'Activo'
-    if (status === 'scheduled') return 'Programado'
-    if (status === 'expired') return 'Expirado'
-    return ''
-  }
+  const getStatusText = (status: "active" | "scheduled" | "expired") => {
+    if (status === "active") return "Activo";
+    if (status === "scheduled") return "Programado";
+    if (status === "expired") return "Expirado";
+    return "";
+  };
 
   // Get banner type badge
-  const getTypeBadge = (type: 'sponsored' | 'generic') => {
-    if (type === 'sponsored') return 'bg-amber-100 text-amber-800'
-    return 'bg-blue-100 text-blue-800'
-  }
+  const getTypeBadge = (type: "sponsored" | "generic") => {
+    if (type === "sponsored") return "bg-amber-100 text-amber-800";
+    return "bg-blue-100 text-blue-800";
+  };
 
   // Get banner type text
-  const getTypeText = (type: 'sponsored' | 'generic') => {
-    if (type === 'sponsored') return 'Patrocinado'
-    return 'Genérico'
-  }
+  const getTypeText = (type: "sponsored" | "generic") => {
+    if (type === "sponsored") return "Patrocinado";
+    return "Genérico";
+  };
 
   // Get banner type icon
-  const getTypeIcon = (type: 'sponsored' | 'generic') => {
-    if (type === 'sponsored') return <Star className="w-4 h-4 text-amber-500" />
-    return <Image className="w-4 h-4 text-blue-500" />
-  }
+  const getTypeIcon = (type: "sponsored" | "generic") => {
+    if (type === "sponsored")
+      return <Star className="w-4 h-4 text-amber-500" />;
+    return <Image className="w-4 h-4 text-blue-500" />;
+  };
 
   return (
     <>
       {/* Main content area */}
       <section className="flex-1 py-6 px-6">
+        <div className="bg-amber-600 py-8 px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="flex items-start justify-between">
+              <div>
+                <div className="flex items-center mb-1">
+                  <Link to="/" className="text-amber-100 hover:text-white mr-3">
+                    <ArrowLeft className="w-5 h-5" />
+                  </Link>
+                  <h1 className="text-3xl font-bold text-white">Banners</h1>
+                </div>
+                <p className="text-amber-100 max-w-xl">
+                  Gestiona banners promocionales para tus colecciones, mejorando
+                  la visibilidad de tus productos.
+                </p>
+              </div>
+
+              <Link
+                to="/collections/banners/program"
+                // onClick={handleCreateBanner}
+                className="bg-white text-amber-600 rounded-md px-4 py-2 flex items-center hover:bg-amber-50 shadow-sm"
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                Nuevo Banner
+              </Link>
+            </div>
+          </div>
+        </div>
+
         {/* Stats cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm relative overflow-hidden">
@@ -209,7 +240,7 @@ function BannersPage() {
             <div className="absolute top-0 right-0 h-full w-1 bg-green-500"></div>
             <h3 className="text-sm text-gray-500 mb-2">Activos</h3>
             <p className="text-3xl font-bold">
-              {banners.filter((b) => b.status === 'active').length}
+              {banners.filter((b) => b.status === "active").length}
             </p>
             <div className="mt-4 flex justify-end">
               <Eye className="w-5 h-5 text-gray-400" />
@@ -219,7 +250,7 @@ function BannersPage() {
             <div className="absolute top-0 right-0 h-full w-1 bg-blue-500"></div>
             <h3 className="text-sm text-gray-500 mb-2">Programados</h3>
             <p className="text-3xl font-bold">
-              {banners.filter((b) => b.status === 'scheduled').length}
+              {banners.filter((b) => b.status === "scheduled").length}
             </p>
             <div className="mt-4 flex justify-end">
               <Clock className="w-5 h-5 text-gray-400" />
@@ -229,7 +260,7 @@ function BannersPage() {
             <div className="absolute top-0 right-0 h-full w-1 bg-amber-500"></div>
             <h3 className="text-sm text-gray-500 mb-2">Patrocinados</h3>
             <p className="text-3xl font-bold">
-              {banners.filter((b) => b.type === 'sponsored').length}
+              {banners.filter((b) => b.type === "sponsored").length}
             </p>
             <div className="mt-4 flex justify-end">
               <Megaphone className="w-5 h-5 text-gray-400" />
@@ -255,29 +286,29 @@ function BannersPage() {
                 className="border border-gray-200 text-gray-700 px-3 py-2 rounded-md text-sm flex items-center hover:bg-gray-50"
               >
                 <Filter className="w-4 h-4 mr-2" />
-                {filterType === 'all'
-                  ? 'Todos los tipos'
-                  : filterType === 'sponsored'
-                    ? 'Patrocinados'
-                    : 'Genéricos'}
+                {filterType === "all"
+                  ? "Todos los tipos"
+                  : filterType === "sponsored"
+                    ? "Patrocinados"
+                    : "Genéricos"}
                 <ChevronDown className="w-4 h-4 ml-1" />
               </button>
               {showFilterDropdown && (
                 <div className="absolute right-0 mt-1 w-48 bg-white rounded-md shadow-lg z-10 py-1 border border-gray-200">
                   <button
-                    onClick={() => handleTypeFilter('all')}
+                    onClick={() => handleTypeFilter("all")}
                     className="w-full px-4 py-2 text-left text-sm hover:bg-gray-50"
                   >
                     Todos los tipos
                   </button>
                   <button
-                    onClick={() => handleTypeFilter('sponsored')}
+                    onClick={() => handleTypeFilter("sponsored")}
                     className="w-full px-4 py-2 text-left text-sm hover:bg-gray-50"
                   >
                     Patrocinados
                   </button>
                   <button
-                    onClick={() => handleTypeFilter('generic')}
+                    onClick={() => handleTypeFilter("generic")}
                     className="w-full px-4 py-2 text-left text-sm hover:bg-gray-50"
                   >
                     Genéricos
@@ -353,41 +384,41 @@ function BannersPage() {
           {/* Tab filters */}
           <div className="flex border-b border-gray-200">
             <button
-              onClick={() => handleTabChange('todas')}
+              onClick={() => handleTabChange("todas")}
               className={`px-4 py-3 border-gray-200 text-sm font-medium ${
-                activeTab === 'todas'
-                  ? 'border-b-2 border-amber-600 text-amber-600'
-                  : 'text-gray-500 hover:text-gray-700'
+                activeTab === "todas"
+                  ? "border-b-2 border-amber-600 text-amber-600"
+                  : "text-gray-500 hover:text-gray-700"
               }`}
             >
               Todos
             </button>
             <button
-              onClick={() => handleTabChange('activos')}
+              onClick={() => handleTabChange("activos")}
               className={`px-4 py-3 border-gray-200 text-sm font-medium ${
-                activeTab === 'activos'
-                  ? 'border-b-2 border-amber-600 text-amber-600'
-                  : 'text-gray-500 hover:text-gray-700'
+                activeTab === "activos"
+                  ? "border-b-2 border-amber-600 text-amber-600"
+                  : "text-gray-500 hover:text-gray-700"
               }`}
             >
               Activos
             </button>
             <button
-              onClick={() => handleTabChange('programados')}
+              onClick={() => handleTabChange("programados")}
               className={`px-4 py-3 border-gray-200 text-sm font-medium ${
-                activeTab === 'programados'
-                  ? 'border-b-2 border-amber-600 text-amber-600'
-                  : 'text-gray-500 hover:text-gray-700'
+                activeTab === "programados"
+                  ? "border-b-2 border-amber-600 text-amber-600"
+                  : "text-gray-500 hover:text-gray-700"
               }`}
             >
               Programados
             </button>
             <button
-              onClick={() => handleTabChange('expirados')}
+              onClick={() => handleTabChange("expirados")}
               className={`px-4 py-3 border-gray-200 text-sm font-medium ${
-                activeTab === 'expirados'
-                  ? 'border-b-2 border-amber-600 text-amber-600'
-                  : 'text-gray-500 hover:text-gray-700'
+                activeTab === "expirados"
+                  ? "border-b-2 border-amber-600 text-amber-600"
+                  : "text-gray-500 hover:text-gray-700"
               }`}
             >
               Expirados
@@ -399,34 +430,34 @@ function BannersPage() {
             <div className="col-span-1">Imagen</div>
             <button
               className="col-span-3 flex items-center cursor-pointer"
-              onClick={() => handleSort('name')}
+              onClick={() => handleSort("name")}
             >
               Nombre
-              {sortField === 'name' && (
+              {sortField === "name" && (
                 <ChevronDown
-                  className={`w-4 h-4 ml-1 transition-transform ${sortDirection === 'desc' ? 'rotate-180' : ''}`}
+                  className={`w-4 h-4 ml-1 transition-transform ${sortDirection === "desc" ? "rotate-180" : ""}`}
                 />
               )}
             </button>
             <button
               className="col-span-2 flex items-center cursor-pointer"
-              onClick={() => handleSort('type')}
+              onClick={() => handleSort("type")}
             >
               Tipo
-              {sortField === 'type' && (
+              {sortField === "type" && (
                 <ChevronDown
-                  className={`w-4 h-4 ml-1 transition-transform ${sortDirection === 'desc' ? 'rotate-180' : ''}`}
+                  className={`w-4 h-4 ml-1 transition-transform ${sortDirection === "desc" ? "rotate-180" : ""}`}
                 />
               )}
             </button>
             <button
               className="col-span-2 flex items-center cursor-pointer"
-              onClick={() => handleSort('date')}
+              onClick={() => handleSort("date")}
             >
               Fechas
-              {sortField === 'date' && (
+              {sortField === "date" && (
                 <ChevronDown
-                  className={`w-4 h-4 ml-1 transition-transform ${sortDirection === 'desc' ? 'rotate-180' : ''}`}
+                  className={`w-4 h-4 ml-1 transition-transform ${sortDirection === "desc" ? "rotate-180" : ""}`}
                 />
               )}
             </button>
@@ -575,5 +606,5 @@ function BannersPage() {
         </div>
       </section>
     </>
-  )
+  );
 }

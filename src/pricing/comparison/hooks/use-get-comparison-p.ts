@@ -1,11 +1,17 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { http } from "../../../http";
 import { useQuery } from "@tanstack/react-query";
 import { ProductIds } from "../types";
-import { http } from "../../../http";
 
-export function useGetComparisonProducts(ids: ProductIds) {
+export function useGetComparisonProducts({
+  ids,
+  urls,
+}: {
+  ids?: ProductIds;
+  urls?: ProductIds;
+}) {
   return useQuery({
-    queryKey: ["get-products-comparison", ids],
+    queryKey: ["get-products-comparison", ids, urls],
     queryFn: async () => {
       const params = new URLSearchParams();
 
@@ -13,6 +19,12 @@ export function useGetComparisonProducts(ids: ProductIds) {
         ids.forEach((id) => params.append("ids", id.toString()));
       } else if (ids) {
         params.append("ids", ids);
+      }
+
+      if (Array.isArray(urls)) {
+        urls.forEach((url) => params.append("urls", url.toString()));
+      } else if (urls) {
+        params.append("urls", urls);
       }
 
       const url = `/pricing/products/comparison?${params.toString()}`;

@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap");
 
 @theme {
   /* 🎨 Color Base */
@@ -43,7 +42,8 @@
   --color-tooltip-bg: oklch(0.15 0.1 276.966);
 
   /* 🖋 Fuente Base */
-  --font-primary: "Inter", sans-serif;
+  --font-primary: "Roboto", sans-serif;
+  /* --font-primary: "Inter", sans-serif; */
   --font-secondary: "Lexend", sans-serif;
   /* --font-secondary: "Roboto", sans-serif; */
   /* --font-monospace: "Fira Code", monospace; */

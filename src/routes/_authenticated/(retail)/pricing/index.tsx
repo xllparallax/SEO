@@ -5,13 +5,14 @@ import {
   useNavigate,
   createFileRoute,
 } from "@tanstack/react-router";
+import { Filter } from "lucide-react";
 import { useCallback, useState } from "react";
 import { QueryFilterPricing } from "../../../../pricing/pricing/components/query-filter";
 import { MyReportsPricing } from "../../../../pricing/comparison/components/my-reports";
-import { ExportCSVPricing } from "../../../../pricing/pricing/components/export-csv";
+import { ImportCSVPricing } from "../../../../pricing/pricing/components/import-csv";
+// import { ExportCSVPricing } from "../../../../pricing/pricing/components/export-csv";
 import { QuantityProductsPricing } from "../../../../pricing/pricing/components/quantity-products";
 import { Button } from "../../../../components/ui/button";
-import { Filter } from "lucide-react";
 import { FiltersMainPricing } from "../../../../pricing/pricing/components/filters-main";
 import { ViewListPricing } from "../../../../pricing/pricing/components/view-list";
 import SavedReportsDrawer from "../../../../pricing/comparison/components/saved-reports-drawers";
@@ -41,12 +42,10 @@ export const Route = createFileRoute("/_authenticated/(retail)/pricing/")({
 
 function RouteComponent() {
   const navigate = useNavigate();
-  const filters = useSearch({
-    from: "/_authenticated/(retail)/pricing/",
-  });
+  const filters = useSearch({ from: "/_authenticated/(retail)/pricing/" });
 
   const [selectedProductIds, setSelectedProductIds] = useState<number[]>([]);
-  const [quantityProducts, setQuantityProducts] = useState<string>("5");
+  const [quantityProducts, setQuantityProducts] = useState<string>("10");
   const [showFilters, setShowFilters] = useState<boolean>(false);
 
   const [isReportsDrawerOpen, setIsReportsDrawerOpen] = useState(false);
@@ -69,7 +68,7 @@ function RouteComponent() {
   };
 
   return (
-    <div className="p-6 flex flex-col gap-4">
+    <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
       <div className="bg-linear-to-r rounded-xl from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
         <div className="w-full flex flex-col gap-3">
           <p className="text-3xl font-bold text-white">
@@ -87,11 +86,8 @@ function RouteComponent() {
 
             <div className="flex gap-4 items-center">
               <MyReportsPricing onClick={() => setIsReportsDrawerOpen(true)} />
-              {selectedProductIds.length > 0 && (
-                <>
-                  <ExportCSVPricing selectedProductIds={selectedProductIds} />
-                </>
-              )}
+              <ImportCSVPricing />
+              {/* {selectedProductIds.length > 0 && <ExportCSVPricing />} */}
               <QuantityProductsPricing
                 quantity={quantityProducts}
                 setQuantity={setQuantityProducts}
@@ -120,6 +116,7 @@ function RouteComponent() {
               category={filters.category}
               minPrice={filters.minPrice}
               maxPrice={filters.maxPrice}
+              marketplace={filters.marketplace}
             />
           )}
           <ViewListPricing

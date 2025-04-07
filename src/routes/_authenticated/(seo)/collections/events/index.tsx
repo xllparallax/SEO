@@ -1,80 +1,86 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
 
-// import { useState } from "react";
-import { Plus } from 'lucide-react'
-import { Title } from '../../../../components/ui/title'
-import { Text } from '../../../../components/ui/text'
-import { Button } from '../../../../components/ui/button'
-// import { DataTable } from "../../../../components/ui/data-table";
-// import { InputSearch } from "../../../../components/ui/input-search";
-// import { DeleteButton, ViewButton } from "../../../../components/ui/actions";
-// import {
-//   NextButton,
-//   PreviousButton,
-// } from "../../../../components/ui/pagination";
-// import { Tab } from "../../../../components/ui/tab";
+import { useState } from "react";
+import { Calendar, Plus, Tag } from "lucide-react";
+import { DataTable } from "../../../../../components/ui/data-table";
+import { InputSearch } from "../../../../../components/ui/input-search";
+import { DeleteButton, ViewButton } from "../../../../../components/ui/actions";
+import {
+  NextButton,
+  PreviousButton,
+} from "../../../../../components/ui/pagination";
+import { Tab } from "../../../../../components/ui/tab";
+import { Button } from "../../../../../components/ui/button";
 
-// export const mockEvents = [
-//   {
-//     id: "1",
-//     name: "Black Friday 2025",
-//     keyword: "black friday",
-//     startDate: "2025-11-25",
-//     endDate: "2025-11-30",
-//     status: "scheduled",
-//     collectionsCount: 12,
-//   },
-//   {
-//     id: "2",
-//     name: "Cyber Monday 2025",
-//     keyword: "cyber monday",
-//     startDate: "2025-12-01",
-//     endDate: "2025-12-02",
-//     status: "scheduled",
-//     collectionsCount: 8,
-//   },
-//   {
-//     id: "3",
-//     name: "Día de la Madre 2025",
-//     keyword: "día de la madre",
-//     startDate: "2025-05-01",
-//     endDate: "2025-05-10",
-//     status: "finished",
-//     collectionsCount: 6,
-//   },
-//   {
-//     id: "4",
-//     name: "Verano 2025",
-//     keyword: "verano",
-//     startDate: "2025-06-15",
-//     endDate: "2025-08-31",
-//     status: "active",
-//     collectionsCount: 15,
-//   },
-// ];
+export const mockEvents = [
+  {
+    id: "1",
+    name: "Black Friday 2025",
+    keyword: "black friday",
+    startDate: "2025-11-25",
+    endDate: "2025-11-30",
+    status: "scheduled",
+    collectionsCount: 12,
+  },
+  {
+    id: "2",
+    name: "Cyber Monday 2025",
+    keyword: "cyber monday",
+    startDate: "2025-12-01",
+    endDate: "2025-12-02",
+    status: "scheduled",
+    collectionsCount: 8,
+  },
+  {
+    id: "3",
+    name: "Día de la Madre 2025",
+    keyword: "día de la madre",
+    startDate: "2025-05-01",
+    endDate: "2025-05-10",
+    status: "finished",
+    collectionsCount: 6,
+  },
+  {
+    id: "4",
+    name: "Verano 2025",
+    keyword: "verano",
+    startDate: "2025-06-15",
+    endDate: "2025-08-31",
+    status: "active",
+    collectionsCount: 15,
+  },
+];
 
 function EventsPage() {
-  // const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
 
   return (
     <div className="p-6 pt-4 flex-1">
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <Title>Eventos</Title>
-          <Text>
-            Duplica y adapta tus colecciones para eventos especiales,
-            optimizando su contenido para SEO.
-          </Text>
+      <div className="bg-purple-600 py-8 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="flex items-center mb-1">
+                <h1 className="text-3xl font-bold text-white">Eventos</h1>
+              </div>
+              <p className="text-purple-100 max-w-xl">
+                Duplica y adapta tus colecciones para eventos especiales,
+                optimizando su contenido para SEO.
+              </p>
+            </div>
+
+            <Button
+              as="link"
+              to="/collections/events/create"
+              className="font-light bg-white text-purple-600 rounded-md px-4 py-2 flex items-center hover:bg-purple-50 shadow-sm"
+              icon={<Plus className="w-4 h-4" />}
+            >
+              Evento
+            </Button>
+          </div>
         </div>
-        <Button
-          icon={<Plus size={16} />}
-          as="link"
-          to="/seo/collections/events/create"
-        >
-          Evento
-        </Button>
       </div>
-      {/* <DataTable
+      <DataTable
         data={mockEvents}
         columns={[
           {
@@ -162,13 +168,13 @@ function EventsPage() {
             />
           </div>
         }
-      /> */}
+      />
     </div>
-  )
+  );
 }
 
 export const Route = createFileRoute(
-  '/_authenticated/(seo)/collecions/events/',
+  "/_authenticated/(seo)/collections/events/"
 )({
   component: EventsPage,
-})
+});

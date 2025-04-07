@@ -1,103 +1,103 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { useState } from 'react'
-import { GoBackButton } from '../../../../components/ui/button-go-back'
-import { Title } from '../../../../components/ui/title'
-import { InputText } from '../../../../components/ui/input'
-import { KeywordInput } from '../../../../components/ui/keyword'
-import { Search, X } from 'lucide-react'
-import { SaveButton } from '../../../../components/ui/save-button'
-import { Button } from '../../../../components/ui/button'
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { GoBackButton } from "../../../../../components/ui/button-go-back";
+import { Title } from "../../../../../components/ui/title";
+import { InputText } from "../../../../../components/ui/input";
+import { KeywordInput } from "../../../../../components/ui/keyword";
+import { Search, X } from "lucide-react";
+import { Button } from "../../../../../components/ui/button";
+import { SaveButton } from "../../../../../components/ui/save-button";
 
 export const Route = createFileRoute(
-  '/_authenticated/(seo)/collecions/events/create',
+  "/_authenticated/(seo)/collections/events/create"
 )({
   component: CreateEventPage,
-})
+});
 
-// export const mockCollections = [
-//   {
-//     id: "1",
-//     name: "Televisores LG",
-//     searchIntent: "televisores lg",
-//     status: "active",
-//     views: 1245,
-//     indexedPages: 18,
-//     totalPages: 24,
-//   },
-//   {
-//     id: "2",
-//     name: "Laptops Gaming",
-//     searchIntent: "laptops gaming",
-//     status: "active",
-//     views: 2356,
-//     indexedPages: 32,
-//     totalPages: 36,
-//   },
-//   {
-//     id: "3",
-//     name: "Smartphones Samsung",
-//     searchIntent: "smartphones samsung",
-//     status: "active",
-//     views: 3421,
-//     indexedPages: 28,
-//     totalPages: 30,
-//   },
-//   {
-//     id: "4",
-//     name: "Auriculares Inalámbricos",
-//     searchIntent: "auriculares inalambricos",
-//     status: "draft",
-//     views: 0,
-//     indexedPages: 0,
-//     totalPages: 18,
-//   },
-//   {
-//     id: "5",
-//     name: "Cámaras Digitales",
-//     searchIntent: "camaras digitales",
-//     status: "active",
-//     views: 876,
-//     indexedPages: 12,
-//     totalPages: 15,
-//   },
-//   {
-//     id: "6",
-//     name: "Tablets Apple",
-//     searchIntent: "tablets apple",
-//     status: "active",
-//     views: 1532,
-//     indexedPages: 8,
-//     totalPages: 10,
-//   },
-// ];
+export const mockCollections = [
+  {
+    id: "1",
+    name: "Televisores LG",
+    searchIntent: "televisores lg",
+    status: "active",
+    views: 1245,
+    indexedPages: 18,
+    totalPages: 24,
+  },
+  {
+    id: "2",
+    name: "Laptops Gaming",
+    searchIntent: "laptops gaming",
+    status: "active",
+    views: 2356,
+    indexedPages: 32,
+    totalPages: 36,
+  },
+  {
+    id: "3",
+    name: "Smartphones Samsung",
+    searchIntent: "smartphones samsung",
+    status: "active",
+    views: 3421,
+    indexedPages: 28,
+    totalPages: 30,
+  },
+  {
+    id: "4",
+    name: "Auriculares Inalámbricos",
+    searchIntent: "auriculares inalambricos",
+    status: "draft",
+    views: 0,
+    indexedPages: 0,
+    totalPages: 18,
+  },
+  {
+    id: "5",
+    name: "Cámaras Digitales",
+    searchIntent: "camaras digitales",
+    status: "active",
+    views: 876,
+    indexedPages: 12,
+    totalPages: 15,
+  },
+  {
+    id: "6",
+    name: "Tablets Apple",
+    searchIntent: "tablets apple",
+    status: "active",
+    views: 1532,
+    indexedPages: 8,
+    totalPages: 10,
+  },
+];
 
 function CreateEventPage() {
-  const [name, setName] = useState('')
+  const [name, setName] = useState("");
   // const [keywords, setKeywords] = useState<string[]>([]);
   // const [startDate, setStartDate] = useState("");
   // const [endDate, setEndDate] = useState("");
-  const [searchQuery, setSearchQuery] = useState('')
-  // const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
   // const [customMetaKeyword, setCustomMetaKeyword] = useState("");
   // const [metaKeywords, setMetaKeywords] = useState<string[]>([]);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  // const filteredCollections = mockCollections.filter(
-  //   (collection) =>
-  //     collection.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-  //     collection.searchIntent.toLowerCase().includes(searchQuery.toLowerCase())
-  // );
+  const filteredCollections = mockCollections.filter(
+    (collection) =>
+      collection.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      collection.searchIntent.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
-  // const handleToggleCollection = (collectionId: string) => {
-  //   if (selectedCollections.includes(collectionId)) {
-  //     setSelectedCollections((prev) =>
-  //       prev.filter((id) => id !== collectionId)
-  //     );
-  //   } else {
-  //     setSelectedCollections((prev) => [...prev, collectionId]);
-  //   }
-  // };
+  const handleToggleCollection = (collectionId: string) => {
+    if (selectedCollections.includes(collectionId)) {
+      setSelectedCollections((prev) =>
+        prev.filter((id) => id !== collectionId)
+      );
+    } else {
+      setSelectedCollections((prev) => [...prev, collectionId]);
+    }
+  };
 
   // const handleAddKeyword = (type: "content" | "meta") => {
   //   const keyword = type === "content" ? customKeyword : customMetaKeyword;
@@ -122,9 +122,9 @@ function CreateEventPage() {
     <div className="w-full pb-6">
       <div className="flex items-center gap-2 mb-6 px-6 pt-4">
         <GoBackButton
-        // onClick={() => {
-        //   navigate({ to: '/_authentica' })
-        // }}
+          onClick={() => {
+            navigate({ to: "/collections/events" });
+          }}
         />
         <Title level="h1">Nuevo Evento</Title>
       </div>
@@ -153,7 +153,7 @@ function CreateEventPage() {
               </div>
 
               <KeywordInput
-                // keywords={metaKeywords}
+                keywords={[]}
                 //@ts-ignore
                 onAddKeyword={{}}
                 //@ts-ignore
@@ -190,7 +190,7 @@ function CreateEventPage() {
                 />
                 {searchQuery && (
                   <button
-                    onClick={() => setSearchQuery('')}
+                    onClick={() => setSearchQuery("")}
                     className="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600"
                   >
                     <X size={16} />
@@ -250,7 +250,7 @@ function CreateEventPage() {
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
-                  {/* {filteredCollections.map((collection) => (
+                  {filteredCollections.map((collection) => (
                     <tr key={collection.id} className="hover:bg-gray-50">
                       <td className="px-6 py-4 whitespace-nowrap">
                         <input
@@ -295,7 +295,7 @@ function CreateEventPage() {
                         No se encontraron colecciones
                       </td>
                     </tr>
-                  )} */}
+                  )}
                 </tbody>
               </table>
             </div>
@@ -308,7 +308,7 @@ function CreateEventPage() {
           <div className="flex gap-2 justify-end">
             <Button
               as="link"
-              to="/seo/collections/events"
+              to="/collections/events"
               className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50"
             >
               Cancelar
@@ -318,5 +318,5 @@ function CreateEventPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }

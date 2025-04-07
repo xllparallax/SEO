@@ -1,31 +1,42 @@
-import { useMutation } from "@tanstack/react-query";
-import {
-  AlertNotification,
-  SuccessNotification,
-} from "../../../components/alerts";
 import { http } from "../../../http";
+import { useMutation } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import { AlertNotification } from "../../../components/alerts";
 
-export function useExportCsvPricing({
-  selectedProductIds,
-}: {
-  selectedProductIds: number[];
-}) {
+export function useExportCsvPricing() {
+  const navigate = useNavigate();
+
   const handleExportCSV = useMutation({
-    mutationKey: ["export-csv", selectedProductIds],
-    mutationFn: async () => {
-      return await http<Blob>("/pricing/export/csv", {
+    mutationKey: ["export-csv"],
+    mutationFn: async ({ file }: { file: File }) => {
+      if (!file) {
+        AlertNotification({ message: "No se ha seleccionado un archivo." });
+      }
+
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const response = await http("/pricing/upload-csv", {
         method: "POST",
-        body: JSON.stringify({ selectedProductIds }),
-        responseType: "blob",
+        body: formData,
+      });
+
+      return response;
+    },
+    onSuccess: (data) => {
+      navigate({
+        to: "/pricing/comparison",
+        search: { urls: data.data.join(",") as string[] },
       });
     },
-    onSuccess: () => {
-      SuccessNotification({ message: "CSV exportado correctamente." });
-    },
-    onError: () => {
+    onError: (err) => {
+      console.log(err);
       AlertNotification({ message: "Error al exportar CSV." });
     },
   });
 
-  return handleExportCSV;
+  return {
+    exportCsv: handleExportCSV.mutateAsync,
+    isPending: handleExportCSV.isPending,
+  };
 }

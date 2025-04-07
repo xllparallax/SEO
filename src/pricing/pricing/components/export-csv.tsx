@@ -2,29 +2,25 @@ import { Button } from "../../../components/ui/button";
 import { Download } from "lucide-react";
 import { useExportCsvPricing } from "../hooks/use-export-csv";
 
-export function ExportCSVPricing({
-  selectedProductIds,
-}: {
-  selectedProductIds: number[];
-}) {
-  const { mutateAsync: handleExportCSV, isPending } = useExportCsvPricing({
-    selectedProductIds,
-  });
+export function ExportCSVPricing({ file }: { file?: File }) {
+  const { exportCsv, isPending } = useExportCsvPricing();
 
   const handleDownloadCSV = async () => {
     try {
-      const blob = await handleExportCSV();
-      const url = URL.createObjectURL(blob);
+      if (file) {
+        const blob = await exportCsv({ file });
+        const url = URL.createObjectURL(blob);
 
-      const link = document.createElement("a");
+        const link = document.createElement("a");
 
-      link.href = url;
-      link.download = "products.csv";
+        link.href = url;
+        link.download = "products.csv";
 
-      link.click();
-      link.remove();
+        link.click();
+        link.remove();
 
-      URL.revokeObjectURL(url);
+        URL.revokeObjectURL(url);
+      }
     } catch (error) {
       console.error("Error downloading CSV:", error);
     }

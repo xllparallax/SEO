@@ -1,6 +1,6 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { ArrowLeft, Search } from 'lucide-react'
-import { useState } from 'react'
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowLeft, Search } from "lucide-react";
+import { useState } from "react";
 
 // export const mockCollections = [
 //   {
@@ -64,9 +64,9 @@ function CollectionEventPage() {
   // const [keyword, setKeyword] = useState("");
   // const [startDate, setStartDate] = useState("");
   // const [endDate, setEndDate] = useState("");
-  const [searchTerm, setSearchTerm] = useState('')
+  const [searchTerm, setSearchTerm] = useState("");
   // const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
-  const navigate = useNavigate()
+  // const navigate = useNavigate()
 
   // const filteredCollections = mockCollections.filter(
   //   (collection) =>
@@ -244,11 +244,11 @@ function CollectionEventPage() {
         </button>
       </div> */}
     </div>
-  )
+  );
 }
 
 export const Route = createFileRoute(
-  '/_authenticated/(seo)/collecions/event/$eventId',
+  "/_authenticated/(seo)/collections/event/$eventId"
 )({
   component: CollectionEventPage,
-})
+});

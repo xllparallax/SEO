@@ -1,23 +1,23 @@
-import { useState } from 'react'
-import { Filter, ShoppingBag } from 'lucide-react'
-import { createFileRoute, useSearch } from '@tanstack/react-router'
-import { QueryFilterPricing } from '../../../../pricing/pricing/components/query-filter'
-import { QuantityProductsPricing } from '../../../../pricing/pricing/components/quantity-products'
-import { Button } from '../../../../components/ui/button'
-import { FiltersMainPricing } from '../../../../pricing/pricing/components/filters-main'
-import { ViewProdductListPricing } from '../../../../pricing/mapping/components/view-product-list'
+import { useState } from "react";
+import { Filter, ShoppingBag } from "lucide-react";
+import { createFileRoute, useSearch } from "@tanstack/react-router";
+import { QueryFilterPricing } from "../../../../pricing/pricing/components/query-filter";
+import { QuantityProductsPricing } from "../../../../pricing/pricing/components/quantity-products";
+import { Button } from "../../../../components/ui/button";
+import { FiltersMainPricing } from "../../../../pricing/pricing/components/filters-main";
+import { ViewProdductListPricing } from "../../../../pricing/mapping/components/view-product-list";
 
 type PricingFilterProps = {
-  name: string
-  category: string
-  marketplace: string
-  page: string
-  minPrice: string
-  maxPrice: string
-}
+  name: string;
+  category: string;
+  marketplace: string;
+  page: string;
+  minPrice: string;
+  maxPrice: string;
+};
 
 export const Route = createFileRoute(
-  '/_authenticated/(retail)/pricing/product-mapping',
+  "/_authenticated/(retail)/pricing/product-mapping"
 )({
   component: RouteComponent,
   validateSearch: (search: Record<string, unknown>): PricingFilterProps => {
@@ -28,20 +28,20 @@ export const Route = createFileRoute(
       page: search.page as string,
       minPrice: search.minPrice as string,
       maxPrice: search.maxPrice as string,
-    }
+    };
   },
-})
+});
 
 function RouteComponent() {
   const filters = useSearch({
-    from: '/_layout/(pricing)/pricing/product-mapping',
-  })
+    from: "/_authenticated/(retail)/pricing/product-mapping",
+  });
 
-  const [selectedProductIds, setSelectedProductIds] = useState<number[]>([])
-  const [quantityProducts, setQuantityProducts] = useState<string>('5')
-  const [showFilters, setShowFilters] = useState<boolean>(false)
+  const [selectedProductIds, setSelectedProductIds] = useState<number[]>([]);
+  const [quantityProducts, setQuantityProducts] = useState<string>("5");
+  const [showFilters, setShowFilters] = useState<boolean>(false);
 
-  const handleShowFilters = () => setShowFilters((prev) => !prev)
+  const handleShowFilters = () => setShowFilters((prev) => !prev);
 
   return (
     <div className="flex flex-col w-full">
@@ -66,16 +66,16 @@ function RouteComponent() {
                 onClick={handleShowFilters}
                 className={`group p-2.5 ${
                   showFilters
-                    ? 'bg-indigo-500'
-                    : 'bg-white border border-indigo-500'
+                    ? "bg-indigo-500"
+                    : "bg-white border border-indigo-500"
                 }`}
               >
                 <Filter
                   size={14}
                   className={`${
                     showFilters
-                      ? 'text-white'
-                      : 'text-indigo-500 group-hover:text-white'
+                      ? "text-white"
+                      : "text-indigo-500 group-hover:text-white"
                   }`}
                 />
               </Button>
@@ -86,6 +86,7 @@ function RouteComponent() {
               category={filters.category}
               minPrice={filters.minPrice}
               maxPrice={filters.maxPrice}
+              marketplace={filters.marketplace}
             />
           )}
           <ViewProdductListPricing
@@ -102,5 +103,5 @@ function RouteComponent() {
         </div>
       </div>
     </div>
-  )
+  );
 }

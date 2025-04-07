@@ -5,9 +5,10 @@ import { userQueryOptions } from "../../lib/api";
 import {
   BarChart,
   Bell,
+  Calendar,
   ChevronLeft,
-  CreditCard,
   Home,
+  Image,
   LayoutGrid,
   Search,
   Shield,
@@ -19,12 +20,16 @@ import { Link } from "../components/ui/link";
 import { Can } from "../components/can";
 import { Button } from "../components/ui/button";
 import { Logo } from "../components/logo";
+import { ReactNode } from "react";
 
 export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ context }) => {
     const queryClient = context.queryClient;
     try {
-      await queryClient.fetchQuery(userQueryOptions);
+      const user = await queryClient.fetchQuery(userQueryOptions);
+      if (!user) {
+        throw new Error("Not credentials");
+      }
     } catch (error) {
       console.log({ error });
       throw redirect({ to: "/login" });
@@ -35,7 +40,7 @@ export const Route = createFileRoute("/_authenticated")({
       <Sidebar />
       <main className="flex flex-col flex-1">
         <Navbar />
-        <section className="h-[calc(100vh-3.5rem)]">
+        <section className="h-[calc(100vh-3.5rem)] overflow-y-auto">
           <Outlet />
         </section>
       </main>
@@ -53,16 +58,71 @@ function Navbar() {
       </div>
 
       <div className="flex items-center space-x-4">
-        <div className="flex items-center bg-white rounded-full px-3 py-1.5 borderhover:shadow-md transition-shadow">
-          <CreditCard size={16} className="text-amber-500" />
-          <span className="mx-2 text-sm font-medium">120</span>
-          <button className="text-sm text-blue-600 hover:text-blue-800 font-medium">
-            + Recargar
-          </button>
-        </div>
         <NewUnifiedMenu />
       </div>
     </header>
+  );
+}
+
+type SidebarLink = {
+  label: string;
+  to: string;
+  icon: ReactNode;
+  active: boolean;
+};
+
+type Props = {
+  backTo: string;
+  backLabel?: string;
+  title?: string;
+  links: SidebarLink[];
+};
+
+export function SidebarSection({
+  backTo,
+  backLabel = "Volver",
+  title,
+  links,
+}: Props) {
+  return (
+    <div className="flex flex-col">
+      <div className="p-2 border-b border-gray-100">
+        <Button
+          as="link"
+          //@ts-ignore
+          to={backTo}
+          className="w-full font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group"
+          icon={<ChevronLeft size={16} />}
+        >
+          <span className="ml-1">{backLabel}</span>
+        </Button>
+      </div>
+
+      <div className="p-4 border-gray-100">
+        {title && (
+          <div className="flex items-center mb-4">
+            <h2 className="font-semibold text-gray-700 text-sm">{title}</h2>
+          </div>
+        )}
+
+        <nav className="flex flex-col gap-2">
+          {links.map(({ to, icon, label, active }) => (
+            <Button
+              key={to}
+              as="link"
+              //@ts-ignore
+              to={to}
+              icon={icon}
+              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+                active ? "bg-blue-50 text-blue-600" : ""
+              }`}
+            >
+              <span>{label}</span>
+            </Button>
+          ))}
+        </nav>
+      </div>
+    </div>
   );
 }
 
@@ -153,8 +213,7 @@ function Sidebar() {
   const isSeo = pathname === "/seo";
   const isAgents = pathname === "/agents";
   const isRetail = pathname === "/retail";
-
-  const isSidebarHome = isHome || isAgents || isRetail || isSeo;
+  const isSidebarHome = isHome || isSeo || isAgents || isRetail;
 
   return (
     <aside className="h-screen w-64 bg-white border-r border-gray-200">
@@ -170,115 +229,186 @@ function Sidebar() {
           </Button>
         </div>
       </div>
+
       {isSidebarHome && <SidebarHome />}
+
       {pathname.startsWith("/pricing") && (
-        <div className="flex flex-col">
-          <div
-            className={`p-2 border-b border-gray-100 ${false ? "flex justify-center" : ""}`}
-          >
-            <Button
-              as="link"
-              to="/retail"
-              className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm ${pathname === "/admin" ? "bg-blue-50 text-blue-600" : ""}`}
-              icon={<ChevronLeft size={16} />}
-            >
-              {!false && <span className="ml-1">Volver</span>}
-            </Button>
-          </div>
-
-          <div className={`p-4 border-gray-100 ${false ? "items-center" : ""}`}>
-            <div
-              className={`flex items-center ${false ? "justify-center" : ""} mb-4`}
-            >
-              {!false && (
-                <h2 className="font-semibold text-gray-700 text-sm">
-                  Administración
-                </h2>
-              )}
-            </div>
-
-            <nav className="flex flex-col gap-2">
-              <Button
-                as="link"
-                to="/pricing"
-                icon={<LayoutGrid size={15} />}
-                className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm ${pathname === "/admin" ? "bg-blue-50 text-blue-600" : ""}`}
-              >
-                {!false && <span>Dashboard</span>}
-              </Button>
-
-              <Button
-                as="link"
-                to="/pricing/comparison"
-                icon={<BarChart size={15} />}
-                className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm ${pathname === "/admin" ? "bg-blue-50 text-blue-600" : ""}`}
-              >
-                {!false && <span>Comparación</span>}
-              </Button>
-            </nav>
-          </div>
-        </div>
+        <SidebarSection
+          backTo="/retail"
+          title="Pricing"
+          links={[
+            {
+              to: "/pricing",
+              label: "Dashboard",
+              icon: (
+                <LayoutGrid
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/pricing",
+            },
+            {
+              to: "/pricing/comparison",
+              label: "Comparación",
+              icon: (
+                <BarChart
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/pricing/comparison",
+            },
+          ]}
+        />
       )}
+
+      {pathname.startsWith("/collections") && (
+        <SidebarSection
+          backTo="/seo"
+          title="Colecciones"
+          links={[
+            {
+              to: "/collections",
+              label: "Dashboard",
+              icon: (
+                <LayoutGrid
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/collections",
+            },
+            {
+              to: "/collections/events",
+              label: "Eventos",
+              icon: (
+                <Calendar
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/collections/events",
+            },
+            {
+              to: "/collections/banners",
+              label: "Banners",
+              icon: (
+                <Image
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/collections/banners",
+            },
+          ]}
+        />
+      )}
+
       {pathname.startsWith("/admin") && (
-        <div>
-          <div className="flex flex-col">
-            <div
-              className={`p-2 border-b border-gray-100 ${false ? "flex justify-center" : ""}`}
-            >
-              <Button
-                as="link"
-                to="/"
-                className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm`}
-                icon={<ChevronLeft size={16} />}
-              >
-                {!false && <span className="ml-1">Volver</span>}
-              </Button>
-            </div>
+        <SidebarSection
+          backTo="/"
+          title="Administración"
+          links={[
+            {
+              to: "/admin",
+              label: "Dashboard",
+              icon: (
+                <LayoutGrid
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/admin",
+            },
+            {
+              to: "/admin/organizations",
+              label: "Organizaciones",
+              icon: (
+                <BarChart
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/admin/organizations",
+            },
+            {
+              to: "/admin/users",
+              label: "Usuarios",
+              icon: (
+                <BarChart
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/admin/users",
+            },
+          ]}
+        />
+      )}
 
-            <div
-              className={`p-4 border-gray-100 ${false ? "items-center" : ""}`}
-            >
-              <div
-                className={`flex items-center ${false ? "justify-center" : ""} mb-4`}
-              >
-                {!false && (
-                  <h2 className="font-semibold text-gray-700 text-sm">
-                    Administración
-                  </h2>
-                )}
-              </div>
-
-              <nav className="flex flex-col gap-2">
-                <Button
-                  as="link"
-                  to="/admin"
-                  icon={<LayoutGrid size={15} />}
-                  className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm ${pathname === "/admin" ? "bg-blue-50 text-blue-600" : ""}`}
-                >
-                  {!false && <span>Dashboard</span>}
-                </Button>
-
-                <Button
-                  as="link"
-                  to="/admin/organizations"
-                  icon={<BarChart size={15} />}
-                  className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm ${pathname === "/admin/organizations" ? "bg-blue-50 text-blue-600" : ""}`}
-                >
-                  {!false && <span>Organizaciones</span>}
-                </Button>
-
-                <Button
-                  as="link"
-                  to="/admin/users"
-                  icon={<BarChart size={15} />}
-                  className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm ${pathname === "/admin/users" ? "bg-blue-50 text-blue-600" : ""}`}
-                >
-                  {!false && <span>Usuarios</span>}
-                </Button>
-              </nav>
-            </div>
-          </div>
-        </div>
+      {pathname.startsWith("/restaurants") && (
+        <SidebarSection
+          backTo="/agents"
+          title="Restaurantes"
+          links={[
+            {
+              to: "/restaurants/agents/cf37deaa-76d5-4a64-993c-e29d07654f7e/config",
+              label: "Agentes",
+              icon: (
+                <BarChart
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/admin/organizations",
+            },
+            {
+              to: "/restaurants/messages",
+              label: "Mensajes",
+              icon: (
+                <LayoutGrid
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/restaurants/messages",
+            },
+            {
+              to: "/restaurants/analytics",
+              label: "Analitica",
+              icon: (
+                <BarChart
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/admin/users",
+            },
+            {
+              to: "/restaurants/reports",
+              label: "Reportes",
+              icon: (
+                <BarChart
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/admin/users",
+            },
+            {
+              to: "/restaurants/settings",
+              label: "Configuración",
+              icon: (
+                <BarChart
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/admin/users",
+            },
+          ]}
+        />
       )}
     </aside>
   );

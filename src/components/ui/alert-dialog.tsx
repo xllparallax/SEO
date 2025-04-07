@@ -11,12 +11,12 @@ interface ExpandableDescriptionProps {
 export const AlertDialogTitle: React.FC<{ children: ReactNode }> = ({
   children,
 }) => (
-  <h3 className="text-sm font-semibold text-gray-900 text-left">{children}</h3>
+  <h3 className="text-sm font-semibold text-gray-700 text-left">{children}</h3>
 );
 
 export const AlertDialogDescription: React.FC<{ children: ReactNode }> = ({
   children,
-}) => <p className="mt-4 text-gray-700">{children}</p>;
+}) => <p className="text-xs mt-4 text-gray-600">{children}</p>;
 
 export const ExpandableDescription: React.FC<ExpandableDescriptionProps> = ({
   primary,

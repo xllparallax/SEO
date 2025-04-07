@@ -1,7 +1,6 @@
 import React from "react";
 import { Textarea } from "../../../components/ui/text-area";
 import AlertDialog, {
-  AlertDialogTitle,
   ExpandableDescription,
   AlertDialogDescription,
 } from "../../../components/ui/alert-dialog";
@@ -44,7 +43,7 @@ const GeneratedPreview: React.FC<GeneratedPreviewProps> = ({
       open={open}
       onClose={handleCloseDialog}
       className="max-h-[90%] w-[1000px]"
-      title={<AlertDialogTitle>Resultado de la generación</AlertDialogTitle>}
+      title={"Resultado de la generación"}
       description={
         <AlertDialogDescription>
           <ExpandableDescription

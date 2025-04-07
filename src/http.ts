@@ -1,5 +1,6 @@
 import { AlertNotification } from "./components/alerts";
 
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";

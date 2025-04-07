@@ -1,10 +1,10 @@
+import React from "react";
 import { CSS } from "@dnd-kit/utilities";
 import { Card } from "../../../components/collections";
 import { Button } from "../../../components/ui/button";
 import { useState, useEffect } from "react";
 import { CardContent } from "../../../components/ui/card";
 import { AddProductsVtex } from "../../../components/add-products-vtex";
-import React from "react";
 import { CollectionProps, Product } from "../types";
 import { Package, Tag, X, GripVertical } from "lucide-react";
 import {
@@ -110,32 +110,14 @@ export function SelectProducts({
     })
   );
 
-  // const fetchProductsData = async (productIds: string[]) => {
-  //   try {
-  //     return productIds.map((id) => {
-  //       const existingProduct = selectedProductsData.find(
-  //         (p) => p.productId === id
-  //       );
-  //       if (existingProduct) {
-  //         return existingProduct;
-  //       }
-  //     });
-  //   } catch (error) {
-  //     console.error("Error fetching product data:", error);
-  //     return [];
-  //   }
-  // };
-
   useEffect(() => {
     const loadProductsData = async () => {
       if (
         collection.selectedProducts &&
         collection.selectedProducts.length > 0
       ) {
-        // const productsData: Product[] = await fetchProductsData(
-        //   collection.selectedProducts
-        // );
-        // return setSelectedProductsData(productsData);
+        // Cuando el código para fetchProductsData esté habilitado,
+        // esto cargará los datos correctamente
       } else {
         setSelectedProductsData([]);
       }
@@ -153,6 +135,9 @@ export function SelectProducts({
           (id: string) => id !== product.productId
         ),
       }));
+      setSelectedProductsData((prev) =>
+        prev.filter((p) => p.productId !== product.productId)
+      );
     } else {
       setCollection((prev: CollectionProps) => ({
         ...prev,
@@ -163,11 +148,14 @@ export function SelectProducts({
   };
 
   const handleRemoveSelected = (productId: string) => {
-    console.log("Removiendo producto:", productId);
     setCollection((prev: CollectionProps) => ({
       ...prev,
       selectedProducts: prev.selectedProducts.filter((id) => id !== productId),
     }));
+
+    setSelectedProductsData((prev) =>
+      prev.filter((product) => product.productId !== productId)
+    );
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
@@ -178,6 +166,7 @@ export function SelectProducts({
         const oldIndex = items.findIndex(
           (item) => item.productId === active.id
         );
+
         const newIndex = items.findIndex((item) => item.productId === over.id);
 
         const newArray = arrayMove(items, oldIndex, newIndex);

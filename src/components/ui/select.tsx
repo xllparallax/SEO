@@ -1,3 +1,5 @@
+import { X } from "lucide-react";
+import { Button } from "./button";
 import { useState, useRef, useEffect } from "react";
 
 export interface Option {
@@ -12,6 +14,7 @@ export interface SelectProps {
   onChange: (value: string) => void;
   placeholder?: string;
   className?: string;
+  maxHeight?: string;
 }
 
 export function Select({
@@ -21,10 +24,10 @@ export function Select({
   onChange,
   placeholder = "Seleccione una opción",
   className = "",
+  maxHeight = "400px",
 }: SelectProps) {
   const [open, setOpen] = useState(false);
-  const selectRef = useRef<HTMLDivElement>(null);
-
+  const selectRef = useRef(null);
   const selectedOption = options.find((opt) => opt.value === value);
 
   useEffect(() => {
@@ -46,40 +49,63 @@ export function Select({
     return onChange(option.value);
   };
 
+  const handleClearSelection = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onChange("");
+  };
+
   return (
-    <div className={`w-full ${absolute !== "" ? absolute : ""}`}>
+    <div className={`${absolute !== "" ? absolute : ""}`}>
       <div
         ref={selectRef}
-        className={`w-full relative rounded-md inline-block border-none ${className}`}
+        className={`relative rounded-md inline-block border-none ${className}`}
       >
         <div
           onClick={() => setOpen(!open)}
-          className="rounded p-1 cursor-pointer flex justify-between items-center"
+          className="rounded p-1.5 cursor-pointer flex justify-between items-center text-gray-400 line-clamp-1"
         >
-          <span className="text-[11px] font-semibold text-gray-600 line-clamp-1">
+          <span className="line-clamp-1">
             {selectedOption ? selectedOption.label : placeholder}
           </span>
-          <svg
-            className={`w-4 h-4 transition-transform text-gray-400 duration-200 ${open ? "rotate-180" : ""}`}
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
+          <div className="flex items-center space-x-1">
+            {selectedOption && (
+              <Button
+                onClick={handleClearSelection}
+                className="p-1 text-gray-400 bg-transparent hover:bg-gray-100 leading-none cursor-pointer rounded-full"
+                aria-label="Remover producto"
+              >
+                <X size={16} />
+              </Button>
+            )}
+            <svg
+              className={`w-4 h-4 transition-transform text-gray-400 duration-200 ${
+                open ? "rotate-180" : ""
+              }`}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </div>
         </div>
+
         {open && (
-          <div className="absolute left-0 right-0 mt-3 rounded-md bg-white border border-gray-200 z-10">
+          <div
+            className="absolute z-20 w-52 mt-1 bg-white border border-gray-200 rounded-md shadow-lg"
+            style={{ maxHeight, overflowY: "auto", scrollbarWidth: "none" }}
+          >
             {options.map((option) => (
               <div
                 key={option.value}
                 onClick={() => handleOptionClick(option)}
-                className={`p-2 text-xs text-gray-600 cursor-pointer hover:bg-gray-100 ${
+                className={`p-2 text-xs text-gray-500 cursor-pointer capitalize hover:bg-gray-50 ${
                   option.value === value ? "bg-gray-100" : ""
                 }`}
               >

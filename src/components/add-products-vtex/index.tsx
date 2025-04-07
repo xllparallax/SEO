@@ -4,21 +4,45 @@ import {
   AddProductsVtexProps,
 } from "../../collections/generate/types";
 import { Button } from "../ui/button";
-import { Skeleton } from "../ui/skeleton";
-import AlertDialog from "../ui/alert-dialog";
-import { useState } from "react";
-import { InputText } from "../ui/input";
-import { useGetProducts } from "../../collections/generate/hooks/use-get-products";
-import { ChevronLeft, ChevronRight, CircleCheck, Search } from "lucide-react";
 import { Select } from "../ui/select";
-// import { useGetSellers } from "../../collections/generate/hooks/use-get-sellers";
+import AlertDialog from "../ui/alert-dialog";
+import { Skeleton } from "../ui/skeleton";
+import { InputText } from "../ui/input";
+import { useGetBrands } from "../../collections/generate/hooks/use-get-brands";
+import { CategoryTree } from "../collections/category-tree";
+import { useGetSellers } from "../../collections/generate/hooks/use-get-sellers";
+import { useGetProducts } from "../../collections/generate/hooks/use-get-products";
+import { InfiniteSelect } from "../ui/infinty-select";
+import { useEffect, useState } from "react";
+import {
+  Filter,
+  Search,
+  ChevronLeft,
+  CircleCheck,
+  ChevronRight,
+} from "lucide-react";
 
-interface QuerysProps {
+export interface QuerysProps {
   searchQuery: string;
   optionQuery: "" | "name" | "productId" | "sku" | "productClusterId";
   from: number;
   to: number;
   sellers: string;
+  brands: string;
+  priceMin: string;
+  priceMax: string;
+  category1: string;
+  category2: string;
+  category3: string;
+}
+
+export interface SelectedProps {
+  optionQuery: string;
+  sellers: string;
+  brands: string;
+  category1: string;
+  category2: string;
+  category3: string;
 }
 
 interface PaginationVtexProps {
@@ -132,10 +156,15 @@ export function AddProductsVtex({
     { value: "sku", label: "Sku" },
     { value: "productClusterId", label: "ClusterID" },
   ];
+  const [showFilters, setShowFilters] = useState<boolean>(false);
 
-  const [selected, setSelected] = useState({
+  const [selected, setSelected] = useState<SelectedProps>({
     optionQuery: "",
     sellers: "",
+    brands: "",
+    category1: "",
+    category2: "",
+    category3: "",
   });
 
   const [querys, setQuerys] = useState<QuerysProps>({
@@ -144,6 +173,12 @@ export function AddProductsVtex({
     from: 0,
     to: 11,
     sellers: "",
+    brands: "",
+    priceMin: "",
+    priceMax: "",
+    category1: "",
+    category2: "",
+    category3: "",
   });
 
   const { data, isLoading } = useGetProducts({
@@ -152,15 +187,43 @@ export function AddProductsVtex({
     optionQuery: querys.optionQuery,
     from: querys.from,
     to: querys.to,
+    sellers: querys.sellers,
+    brands: querys.brands,
+    priceMin: querys.priceMin,
+    priceMax: querys.priceMax,
+    category1: querys.category1,
+    category2: querys.category2,
+    category3: querys.category3,
   });
 
-  // const { data: sellers, isLoading: isLoadingSellers } = useGetSellers({
-  //   open,
-  // });
+  const { data: sellers, isLoading: isLoadingSellers } = useGetSellers({
+    open,
+  });
+
+  const [pageBrands, setPageBrands] = useState<number>(1);
+
+  const { data: brands } = useGetBrands({
+    open,
+    page: pageBrands,
+  });
+
+  const [allBrands, setAllBrands] = useState([]);
+
+  useEffect(() => {
+    if (brands) {
+      // @ts-ignore
+      setAllBrands((prev) => [...prev, ...brands]);
+    }
+  }, [brands]);
 
   const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+
     setQuerys((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCloseModal = () => {
+    setShowFilters(!showFilters);
   };
 
   return (
@@ -171,13 +234,13 @@ export function AddProductsVtex({
       title={"Agregar productos"}
       description={
         <div className="flex flex-col w-full gap-7 justify-center items-center">
-          <div className="flex flex-col justify-center items-start w-full gap-4">
+          <div className="flex justify-between items-center w-full gap-4">
             <div className="relative">
               <InputText
                 value={querys.searchQuery}
                 name="searchQuery"
                 onChange={handleOnChange}
-                className="pl-36 border-none bg-gray-50 text-xs w-96"
+                className="pl-36 border-none bg-gray-50 text-xs w-72"
                 placeholder={`Buscar por ${selected.optionQuery === "name" ? "nombre" : selected.optionQuery === "sku" ? "sku" : selected.optionQuery === "productId" ? "productId" : "clusterId"}...`}
               />
               <Search
@@ -199,20 +262,74 @@ export function AddProductsVtex({
                 }}
                 placeholder="Buscar por..."
                 absolute="absolute left-10 top-1/2 -translate-y-1/2"
-                className="w-24 text-xs bg-gray-100"
+                className="text-xs bg-gray-100 w-24"
               />
             </div>
-            <div className="flex items-center justify-start gap-4 w-full">
-              {/* <Select
-                options={sellers}
-                value={selected.sellers}
-                onChange={(val: QuerysProps["sellers"]) => {
-                  setSelected((prev) => ({ ...prev, sellers: val }));
-                  setQuerys((prev) => ({ ...prev, sellers: val }));
+            <div className="flex items-center justify-end gap-4 w-full">
+              {isLoadingSellers ? (
+                <Skeleton h="2.5rem" w="6rem" className="rounded-2xl" />
+              ) : (
+                <Select
+                  // @ts-ignore
+                  options={sellers}
+                  value={selected.sellers}
+                  onChange={(val: QuerysProps["sellers"]) => {
+                    setSelected((prev) => ({ ...prev, sellers: val }));
+                    setQuerys((prev) => ({ ...prev, sellers: val }));
+                  }}
+                  placeholder="Seller"
+                  className="w-24 bg-gray-100 text-xs"
+                />
+              )}
+              <InfiniteSelect
+                // @ts-ignore
+                options={allBrands}
+                value={selected.brands}
+                onChange={(val: QuerysProps["brands"]) => {
+                  setSelected((prev) => ({ ...prev, brands: val }));
+                  setQuerys((prev) => ({ ...prev, brands: val }));
                 }}
-                placeholder="Seller"
-                className="w-24 bg-gray-100 text-xs"
-              /> */}
+                placeholder="Brands"
+                onLoadMore={() => setPageBrands((prev) => prev + 1)}
+                className="w-24 bg-gray-100 text-xs rounded-md"
+              />
+              <Button
+                onClick={handleCloseModal}
+                className="relative px-3 py-1.5 bg-gray-100 hover:bg-gray-100"
+              >
+                <Filter size={16} className="text-gray-400" />
+              </Button>
+              {showFilters && (
+                <div
+                  className="absolute flex flex-col gap-4 z-50 top-26 right-6 w-64 bg-white border border-gray-200 rounded-md p-4 transition-all duration-300 animate-fade-in"
+                  style={{ animation: "fadeIn 0.3s ease-in-out" }}
+                >
+                  <p className="text-xs font-semibold text-gray-700">
+                    Filtros Avanzados
+                  </p>
+                  <CategoryTree
+                    selected={selected}
+                    setSelected={setSelected}
+                    setQuery={setQuerys}
+                  />
+                  <div className="flex flex-col gap-3">
+                    <InputText
+                      name="priceMin"
+                      type="number"
+                      placeholder="Precio mínimo..."
+                      onChange={handleOnChange}
+                      className="bg-gray-50 text-xs border-none"
+                    />
+                    <InputText
+                      name="priceMax"
+                      type="number"
+                      placeholder="Precio máximo..."
+                      onChange={handleOnChange}
+                      className="bg-gray-50 text-xs border-none"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
           </div>
           <div

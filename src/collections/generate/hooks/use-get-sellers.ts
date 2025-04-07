@@ -1,7 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 
-interface ProductProps {
+export interface ProductProps {
   open: boolean;
+}
+
+export interface Seller {
+  SellerId: string;
+  Name: string;
 }
 
 export function useGetSellers({ open }: ProductProps) {
@@ -16,7 +21,14 @@ export function useGetSellers({ open }: ProductProps) {
         }
       );
 
-      return response.json();
+      const sellers: Seller[] = await response.json();
+
+      return sellers
+        .filter((s) => s.SellerId && s.Name)
+        .map((s) => ({
+          value: s.SellerId,
+          label: s.Name,
+        }));
     },
     enabled: open,
   });

@@ -2,6 +2,7 @@ import { useGetProductsComparison } from "../hooks/use-get-products";
 import { ComparisonDataTablePricing } from "./comparison-datatable";
 import { ClearSelectionProductsPricing } from "./clear-selection-products";
 import { CompareSelectedProductsPricing } from "./compare-selected-products";
+import { SellersFilterPricing } from "./sellers-filter";
 
 interface Props {
   name: string;
@@ -11,6 +12,7 @@ interface Props {
   minPrice: string;
   maxPrice: string;
   quantity: string;
+  officialSeller: boolean;
   selectedProductIds: number[];
   setSelectedProductIds: React.Dispatch<React.SetStateAction<number[]>>;
   handleStartComparison: () => void;
@@ -24,6 +26,7 @@ export function ViewListPricing({
   minPrice,
   maxPrice,
   quantity,
+  officialSeller,
   selectedProductIds,
   setSelectedProductIds,
   handleStartComparison,
@@ -36,6 +39,7 @@ export function ViewListPricing({
     marketplaces,
     minPrice,
     maxPrice,
+    officialSeller,
   });
 
   return isLoading ? (
@@ -63,14 +67,15 @@ export function ViewListPricing({
           </div>
         </div>
       )}
-      <div className="w-full flex items-center justify-end">
-        <div className="flex items-center justify-center gap-4 bg-green-200 rounded-full px-3 py-1.5">
-          <span className="text-xs font-semibold text-green-800">
+      <div className="w-full flex items-center justify-end gap-5">
+        <SellersFilterPricing officialSeller={officialSeller} />
+        <div className="flex items-center justify-center gap-4 bg-green-100 rounded-full px-3 py-1.5">
+          <span className="text-xs font-semibold text-green-600">
             Total de Productos
           </span>
           <div className="flex items-center justify-center gap-1.5">
-            <div className="w-2 h-2 rounded-full bg-green-500"></div>
-            <span className="text-xs font-semibold text-green-800">
+            <div className="w-1.5 h-1.5 rounded-full bg-green-500"></div>
+            <span className="text-xs font-semibold text-green-600">
               {data?.meta?.total}
             </span>
           </div>

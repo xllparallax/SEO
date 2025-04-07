@@ -1,21 +1,23 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from "react";
-import { Search, X } from "lucide-react";
+import { Hash, Plus, Search, X } from "lucide-react";
 import InfoTooltip from "../../../components/ui/tooltip";
-import { Skeleton } from "../../../components/ui/skeleton";
+// import { Skeleton } from "../../../components/ui/skeleton";
 import { Textarea } from "../../../components/ui/text-area";
 import { KeywordInput } from "../../../components/ui/keyword";
-import { Select, Option } from "../../../components/ui/select";
+// import { Select, Option } from "../../../components/ui/select";
 import { InputText, Label } from "../../../components/ui/input";
-import { useGetCategories } from "../hooks/use-get-categories";
+// import { useGetCategories } from "../hooks/use-get-categories";
 import { CollectionProps } from "../types";
 import { Button } from "../../../components/ui/button";
+import { Hyperlink } from "../../../components/ui/hyperlinks";
+// import { Button } from "../../../components/ui/button";
 
-interface Category {
-  id: string;
-  name: string;
-  subcategories?: Category[];
-}
+// interface Category {
+//   id: string;
+//   name: string;
+//   subcategories?: Category[];
+// }
 
 interface CollectionFormProps {
   collection: CollectionProps;
@@ -36,61 +38,61 @@ export function GenerateCollectionForm({
   handleAddMetaKeyword,
   handleRemoveMetaKeyword,
 }: CollectionFormProps): JSX.Element {
-  const { data: categories, isLoading: isLoadingCategories } =
-    useGetCategories();
+  // const { data: categories, isLoading: isLoadingCategories } =
+  //   useGetCategories();
 
-  const [selectedCategory1, setSelectedCategory1] = useState<string>("");
-  const [selectedCategory2, setSelectedCategory2] = useState<string>("");
-  const [selectedCategory3, setSelectedCategory3] = useState<string>("");
+  // const [selectedCategory1, setSelectedCategory1] = useState<string>("");
+  // const [selectedCategory2, setSelectedCategory2] = useState<string>("");
+  // const [selectedCategory3, setSelectedCategory3] = useState<string>("");
 
-  const topLevelOptions: Option[] =
-    categories?.map((cat: Category) => ({
-      value: cat.id,
-      label: cat.name,
-    })) ?? [];
+  // const topLevelOptions: Option[] =
+  //   categories?.map((cat: Category) => ({
+  //     value: cat.id,
+  //     label: cat.name,
+  //   })) ?? [];
 
-  let level2Options: Option[] = [];
-  if (selectedCategory1 && categories) {
-    const selectedCat1 = categories.find(
-      (cat: Category) => cat.id === selectedCategory1
-    );
-    if (selectedCat1?.subcategories) {
-      level2Options = selectedCat1.subcategories.map((sub: Category) => ({
-        value: sub.id,
-        label: sub.name,
-      }));
-    }
-  }
+  // let level2Options: Option[] = [];
+  // if (selectedCategory1 && categories) {
+  //   const selectedCat1 = categories.find(
+  //     (cat: Category) => cat.id === selectedCategory1
+  //   );
+  //   if (selectedCat1?.subcategories) {
+  //     level2Options = selectedCat1.subcategories.map((sub: Category) => ({
+  //       value: sub.id,
+  //       label: sub.name,
+  //     }));
+  //   }
+  // }
 
-  let level3Options: Option[] = [];
-  if (selectedCategory2 && categories) {
-    const selectedCat1 = categories.find(
-      (cat: Category) => cat.id === selectedCategory1
-    );
-    if (selectedCat1?.subcategories) {
-      const selectedCat2 = selectedCat1.subcategories.find(
-        (sub: Category) => sub.id === selectedCategory2
-      );
-      if (selectedCat2?.subcategories) {
-        level3Options = selectedCat2.subcategories.map((sub: Category) => ({
-          value: sub.id,
-          label: sub.name,
-        }));
-      }
-    }
-  }
+  // let level3Options: Option[] = [];
+  // if (selectedCategory2 && categories) {
+  //   const selectedCat1 = categories.find(
+  //     (cat: Category) => cat.id === selectedCategory1
+  //   );
+  //   if (selectedCat1?.subcategories) {
+  //     const selectedCat2 = selectedCat1.subcategories.find(
+  //       (sub: Category) => sub.id === selectedCategory2
+  //     );
+  //     if (selectedCat2?.subcategories) {
+  //       level3Options = selectedCat2.subcategories.map((sub: Category) => ({
+  //         value: sub.id,
+  //         label: sub.name,
+  //       }));
+  //     }
+  //   }
+  // }
 
-  const updateCategories = (cat1: string, cat2: string, cat3: string) => {
-    setSelectedCategory1(cat1);
-    setSelectedCategory2(cat2);
-    setSelectedCategory3(cat3);
-    setCollection((prev: CollectionProps) => ({
-      ...prev,
-      category1: cat1,
-      category2: cat2,
-      category3: cat3,
-    }));
-  };
+  // const updateCategories = (cat1: string, cat2: string, cat3: string) => {
+  //   setSelectedCategory1(cat1);
+  //   setSelectedCategory2(cat2);
+  //   setSelectedCategory3(cat3);
+  //   setCollection((prev: CollectionProps) => ({
+  //     ...prev,
+  //     category1: cat1,
+  //     category2: cat2,
+  //     category3: cat3,
+  //   }));
+  // };
 
   return (
     <div className="flex flex-col gap-10">
@@ -201,16 +203,7 @@ export function GenerateCollectionForm({
             <Label className="text-xs">Links</Label>
             <InfoTooltip message="Agrega uno o más enlaces relacionados con la colección. Estos pueden ser hipervínculos a productos, páginas de referencia o cualquier recurso adicional que complemente la información de la colección (opcional)." />
           </div>
-          <div className="flex items-center justify-center gap-3">
-            <InputText
-              className="border-none bg-gray-100 text-xs"
-              placeholder="Agregar hyperlink..."
-            />
-            <InputText
-              className="border-none bg-gray-100 text-xs"
-              placeholder="Aregar link..."
-            />
-          </div>
+          <Hyperlink collection={collection} setCollection={setCollection} />
         </div>
 
         <div className="w-full">
@@ -218,7 +211,7 @@ export function GenerateCollectionForm({
             <Label className="text-xs">Árbol de Categorías *</Label>
             <InfoTooltip message="Seleccione la categoría principal y, si corresponde, la subcategoría y sub-subcategoría para clasificar su colección de manera precisa." />
           </div>
-          <div className="flex flex-col items-start justify-start md:flex-row md:items-center md:justify-start gap-4">
+          {/* <div className="flex flex-col items-start justify-start md:flex-row md:items-center md:justify-start gap-4">
             {isLoadingCategories ? (
               <Skeleton w="24" h="8" />
             ) : (
@@ -298,7 +291,7 @@ export function GenerateCollectionForm({
                 )}
               </>
             )}
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

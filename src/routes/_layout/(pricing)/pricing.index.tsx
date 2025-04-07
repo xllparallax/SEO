@@ -24,6 +24,7 @@ type PricingFilterProps = {
   page: string;
   minPrice: string;
   maxPrice: string;
+  officialSeller: boolean;
 };
 
 export const Route = createFileRoute("/_layout/(pricing)/pricing/")({
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/_layout/(pricing)/pricing/")({
       page: search.page as string,
       minPrice: search.minPrice as string,
       maxPrice: search.maxPrice as string,
+      officialSeller: search.officialSeller as boolean,
     };
   },
 });
@@ -129,6 +131,7 @@ function RouteComponent() {
             minPrice={filters.minPrice}
             maxPrice={filters.maxPrice}
             quantity={quantityProducts}
+            officialSeller={filters.officialSeller}
             selectedProductIds={selectedProductIds}
             setSelectedProductIds={setSelectedProductIds}
             handleStartComparison={handleStartComparison}

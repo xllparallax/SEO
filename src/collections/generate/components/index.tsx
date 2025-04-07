@@ -1,7 +1,7 @@
-import { useNavigate } from "@tanstack/react-router";
-import { GoBackButton } from "../../../components/ui/button-go-back";
-import ContentTypesPanel from "./content-types-panel";
+import { Eye, Wand2 } from "lucide-react";
+// import { useNavigate } from "@tanstack/react-router";
 import GeneratedPreview from "./view-generated";
+import ContentTypesPanel from "./content-types-panel";
 import { SelectProducts } from "./selected-products";
 import React, { useState } from "react";
 import { GenerateIaButton } from "../../../components/ui/generate-ia-button";
@@ -9,12 +9,11 @@ import { GenerateIaButton } from "../../../components/ui/generate-ia-button";
 import { useGenerateCollection } from "../hooks/use-generate-collection";
 import { BannersCollectionForm } from "./banners-form";
 import { GenerateCollectionForm } from "./generate-form";
-import { BrainCircuit, Eye, Wand2 } from "lucide-react";
 import { CollectionSchema, slugify } from "../validations";
 import { CollectionProps, GeneratedCollection } from "../types";
 
 export function Generator() {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const { metaMutation, snippetMutation } = useGenerateCollection();
 
   const [open, setOpen] = useState(false);
@@ -155,31 +154,16 @@ export function Generator() {
     }
   };
 
-  const goBack = () => {
-    navigate({ to: "/seo/collections" });
-  };
-
   return (
     <div className="w-full flex flex-col">
-      <div className="flex items-center justify-start bg-white gap-2 px-6 h-14">
-        <GoBackButton
-          onClick={() => {
-            goBack();
-          }}
-        />
-        <p className="text-xs font-semibold text-gray-700">Colecciones</p>
-      </div>
-
-      <div className="relative overflow-hidden h-44 bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
-        <p className="text-3xl font-bold text-white">Crear colecciones</p>
-        <span className="text-sm text-white font-semibold tracking-wide">
-          Transforma cada colección en una experiencia única: fusiona
-          creatividad y estrategia SEO para cautivar a tus clientes.
-        </span>
-        <BrainCircuit
-          className="absolute -right-7 text-indigo-500"
-          size={170}
-        />
+      <div className="bg-linear-to-r rounded-xl from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
+        <div className="w-full flex flex-col gap-3">
+          <p className="text-3xl font-bold text-white">Crear colecciones</p>
+          <span className="text-sm text-white font-semibold tracking-wide">
+            Transforma cada colección en una experiencia única: fusiona
+            creatividad y estrategia SEO para cautivar a tus clientes.
+          </span>
+        </div>
       </div>
 
       <div className="w-full flex flex-col-reverse md:flex-row justify-center gap-6 pt-4 px-6 pb-6">

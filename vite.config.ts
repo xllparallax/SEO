@@ -9,5 +9,6 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5173,
+    allowedHosts: ['nebula-client-restaurants-843813356799.us-central1.run.app']
   }
 });

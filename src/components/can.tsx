@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { authClient } from "../../lib/auth-client";
 
-const ROLES = ["super_admin", "admin", "editor", "viewer"] as const;
+const ROLES = ["super_admin", "user", "admin", "editor", "viewer"] as const;
 
 const SCOPES = [
   "read:users",

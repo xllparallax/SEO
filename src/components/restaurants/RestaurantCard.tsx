@@ -26,14 +26,14 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
     }
   };
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return new Intl.DateTimeFormat("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    }).format(date);
-  };
+  // const formatDate = (dateString: string) => {
+  //   const date = new Date(dateString);
+  //   return new Intl.DateTimeFormat("en-US", {
+  //     year: "numeric",
+  //     month: "short",
+  //     day: "numeric",
+  //   }).format(date);
+  // };
 
   return (
     <Card className="h-full">
@@ -43,12 +43,12 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
             {restaurant.logo ? (
               <img
                 src={restaurant.logo}
-                alt={restaurant.name}
+                alt={restaurant.nameOrganization}
                 className="w-16 h-16 rounded-md border-2 border-white bg-white object-cover"
               />
             ) : (
               <div className="w-16 h-16 rounded-md border-2 border-white bg-white flex items-center justify-center text-primary font-bold text-xl">
-                {restaurant.name.charAt(0)}
+                {restaurant.nameOrganization.charAt(0)}
               </div>
             )}
           </div>
@@ -58,7 +58,7 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
           <div className="flex justify-between items-start">
             <div>
               <h3 className="text-lg font-semibold text-text-dark">
-                {restaurant.name}
+                {restaurant.nameOrganization}
               </h3>
               <p className="text-sm text-text-light">{restaurant.address}</p>
             </div>
@@ -68,21 +68,27 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
           <div className="mt-4 grid grid-cols-2 gap-2 text-sm">
             <div>
               <p className="text-text-light">Created</p>
-              <p className="font-medium">{formatDate(restaurant.createdAt)}</p>
+              <p className="font-medium">
+                {new Date(restaurant.createdAt).toLocaleDateString("es-ES", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                })}
+              </p>
             </div>
-            <div>
+            {/* <div>
               <p className="text-text-light">Interactions</p>
               <p className="font-medium">
                 {restaurant.totalInteractions.toLocaleString()}
               </p>
-            </div>
-            <div>
+            </div> */}
+            {/* <div>
               <p className="text-text-light">Resolution Rate</p>
               <p className="font-medium">
                 {(restaurant.resolutionRate * 100).toFixed(1)}%
               </p>
-            </div>
-            <div>
+            </div> */}
+            {/* <div>
               <p className="text-text-light">Channels</p>
               <div className="flex space-x-1 mt-1">
                 {Object.entries(restaurant.channels).map(
@@ -106,20 +112,20 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
                     )
                 )}
               </div>
-            </div>
+            </div> */}
           </div>
 
           <div className="mt-4 flex justify-between items-center">
-            <div className="flex items-center text-sm text-text-light">
+            {/* <div className="flex items-center text-sm text-text-light">
               <LuMessageSquare size={16} className="mr-1" />
               <span>{restaurant.totalInteractions} interactions</span>
-            </div>
+            </div> */}
             <Button
               variant="outline"
-              className="cursor-pointer hover:bg-[#3e235e] hover:text-white"
-              // size="sm"
-              // rightIcon={<LuExternalLink size={14} />}
-              // onClick={() => onView(restaurant.id)}
+              className="cursor-pointer"
+            // size="sm"
+            // rightIcon={<LuExternalLink size={14} />}
+            // onClick={() => onView(restaurant.id)}
             >
               Ver
             </Button>

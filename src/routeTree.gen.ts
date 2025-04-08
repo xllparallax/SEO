@@ -42,8 +42,8 @@ import { Route as AuthenticatedseoCollectionsEventsIndexImport } from './routes/
 import { Route as AuthenticatedseoCollectionsBannersIndexImport } from './routes/_authenticated/(seo)/collections/banners/index'
 import { Route as AuthenticatedagentsRestaurantsSettingsIndexImport } from './routes/_authenticated/(agents)/restaurants/settings/index'
 import { Route as AuthenticatedagentsRestaurantsRestaurantsIndexImport } from './routes/_authenticated/(agents)/restaurants/restaurants/index'
-import { Route as AuthenticatedagentsRestaurantsReportsIndexImport } from './routes/_authenticated/(agents)/restaurants/reports/index'
 import { Route as AuthenticatedagentsRestaurantsMessagesIndexImport } from './routes/_authenticated/(agents)/restaurants/messages/index'
+import { Route as AuthenticatedagentsRestaurantsMenuIndexImport } from './routes/_authenticated/(agents)/restaurants/menu/index'
 import { Route as AuthenticatedagentsRestaurantsDashboardIndexImport } from './routes/_authenticated/(agents)/restaurants/dashboard/index'
 import { Route as AuthenticatedagentsRestaurantsAnalyticsIndexImport } from './routes/_authenticated/(agents)/restaurants/analytics/index'
 import { Route as AuthenticatedseoCollectionsEventsCreateImport } from './routes/_authenticated/(seo)/collections/events/create'
@@ -265,17 +265,17 @@ const AuthenticatedagentsRestaurantsRestaurantsIndexRoute =
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
-const AuthenticatedagentsRestaurantsReportsIndexRoute =
-  AuthenticatedagentsRestaurantsReportsIndexImport.update({
-    id: '/(agents)/restaurants/reports/',
-    path: '/restaurants/reports/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
 const AuthenticatedagentsRestaurantsMessagesIndexRoute =
   AuthenticatedagentsRestaurantsMessagesIndexImport.update({
     id: '/(agents)/restaurants/messages/',
     path: '/restaurants/messages/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedagentsRestaurantsMenuIndexRoute =
+  AuthenticatedagentsRestaurantsMenuIndexImport.update({
+    id: '/(agents)/restaurants/menu/',
+    path: '/restaurants/menu/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
@@ -563,18 +563,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedagentsRestaurantsDashboardIndexImport
       parentRoute: typeof AuthenticatedImport
     }
+    '/_authenticated/(agents)/restaurants/menu/': {
+      id: '/_authenticated/(agents)/restaurants/menu/'
+      path: '/restaurants/menu'
+      fullPath: '/restaurants/menu'
+      preLoaderRoute: typeof AuthenticatedagentsRestaurantsMenuIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
     '/_authenticated/(agents)/restaurants/messages/': {
       id: '/_authenticated/(agents)/restaurants/messages/'
       path: '/restaurants/messages'
       fullPath: '/restaurants/messages'
       preLoaderRoute: typeof AuthenticatedagentsRestaurantsMessagesIndexImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(agents)/restaurants/reports/': {
-      id: '/_authenticated/(agents)/restaurants/reports/'
-      path: '/restaurants/reports'
-      fullPath: '/restaurants/reports'
-      preLoaderRoute: typeof AuthenticatedagentsRestaurantsReportsIndexImport
       parentRoute: typeof AuthenticatedImport
     }
     '/_authenticated/(agents)/restaurants/restaurants/': {
@@ -648,8 +648,8 @@ interface AuthenticatedRouteChildren {
   AuthenticatedseoCollectionsEventsCreateRoute: typeof AuthenticatedseoCollectionsEventsCreateRoute
   AuthenticatedagentsRestaurantsAnalyticsIndexRoute: typeof AuthenticatedagentsRestaurantsAnalyticsIndexRoute
   AuthenticatedagentsRestaurantsDashboardIndexRoute: typeof AuthenticatedagentsRestaurantsDashboardIndexRoute
+  AuthenticatedagentsRestaurantsMenuIndexRoute: typeof AuthenticatedagentsRestaurantsMenuIndexRoute
   AuthenticatedagentsRestaurantsMessagesIndexRoute: typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
-  AuthenticatedagentsRestaurantsReportsIndexRoute: typeof AuthenticatedagentsRestaurantsReportsIndexRoute
   AuthenticatedagentsRestaurantsRestaurantsIndexRoute: typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
   AuthenticatedagentsRestaurantsSettingsIndexRoute: typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
   AuthenticatedseoCollectionsBannersIndexRoute: typeof AuthenticatedseoCollectionsBannersIndexRoute
@@ -705,10 +705,10 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
     AuthenticatedagentsRestaurantsAnalyticsIndexRoute,
   AuthenticatedagentsRestaurantsDashboardIndexRoute:
     AuthenticatedagentsRestaurantsDashboardIndexRoute,
+  AuthenticatedagentsRestaurantsMenuIndexRoute:
+    AuthenticatedagentsRestaurantsMenuIndexRoute,
   AuthenticatedagentsRestaurantsMessagesIndexRoute:
     AuthenticatedagentsRestaurantsMessagesIndexRoute,
-  AuthenticatedagentsRestaurantsReportsIndexRoute:
-    AuthenticatedagentsRestaurantsReportsIndexRoute,
   AuthenticatedagentsRestaurantsRestaurantsIndexRoute:
     AuthenticatedagentsRestaurantsRestaurantsIndexRoute,
   AuthenticatedagentsRestaurantsSettingsIndexRoute:
@@ -759,8 +759,8 @@ export interface FileRoutesByFullPath {
   '/collections/events/create': typeof AuthenticatedseoCollectionsEventsCreateRoute
   '/restaurants/analytics': typeof AuthenticatedagentsRestaurantsAnalyticsIndexRoute
   '/restaurants/dashboard': typeof AuthenticatedagentsRestaurantsDashboardIndexRoute
+  '/restaurants/menu': typeof AuthenticatedagentsRestaurantsMenuIndexRoute
   '/restaurants/messages': typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
-  '/restaurants/reports': typeof AuthenticatedagentsRestaurantsReportsIndexRoute
   '/restaurants/restaurants': typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
   '/restaurants/settings': typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
   '/collections/banners': typeof AuthenticatedseoCollectionsBannersIndexRoute
@@ -801,8 +801,8 @@ export interface FileRoutesByTo {
   '/collections/events/create': typeof AuthenticatedseoCollectionsEventsCreateRoute
   '/restaurants/analytics': typeof AuthenticatedagentsRestaurantsAnalyticsIndexRoute
   '/restaurants/dashboard': typeof AuthenticatedagentsRestaurantsDashboardIndexRoute
+  '/restaurants/menu': typeof AuthenticatedagentsRestaurantsMenuIndexRoute
   '/restaurants/messages': typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
-  '/restaurants/reports': typeof AuthenticatedagentsRestaurantsReportsIndexRoute
   '/restaurants/restaurants': typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
   '/restaurants/settings': typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
   '/collections/banners': typeof AuthenticatedseoCollectionsBannersIndexRoute
@@ -845,8 +845,8 @@ export interface FileRoutesById {
   '/_authenticated/(seo)/collections/events/create': typeof AuthenticatedseoCollectionsEventsCreateRoute
   '/_authenticated/(agents)/restaurants/analytics/': typeof AuthenticatedagentsRestaurantsAnalyticsIndexRoute
   '/_authenticated/(agents)/restaurants/dashboard/': typeof AuthenticatedagentsRestaurantsDashboardIndexRoute
+  '/_authenticated/(agents)/restaurants/menu/': typeof AuthenticatedagentsRestaurantsMenuIndexRoute
   '/_authenticated/(agents)/restaurants/messages/': typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
-  '/_authenticated/(agents)/restaurants/reports/': typeof AuthenticatedagentsRestaurantsReportsIndexRoute
   '/_authenticated/(agents)/restaurants/restaurants/': typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
   '/_authenticated/(agents)/restaurants/settings/': typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
   '/_authenticated/(seo)/collections/banners/': typeof AuthenticatedseoCollectionsBannersIndexRoute
@@ -890,8 +890,8 @@ export interface FileRouteTypes {
     | '/collections/events/create'
     | '/restaurants/analytics'
     | '/restaurants/dashboard'
+    | '/restaurants/menu'
     | '/restaurants/messages'
-    | '/restaurants/reports'
     | '/restaurants/restaurants'
     | '/restaurants/settings'
     | '/collections/banners'
@@ -931,8 +931,8 @@ export interface FileRouteTypes {
     | '/collections/events/create'
     | '/restaurants/analytics'
     | '/restaurants/dashboard'
+    | '/restaurants/menu'
     | '/restaurants/messages'
-    | '/restaurants/reports'
     | '/restaurants/restaurants'
     | '/restaurants/settings'
     | '/collections/banners'
@@ -973,8 +973,8 @@ export interface FileRouteTypes {
     | '/_authenticated/(seo)/collections/events/create'
     | '/_authenticated/(agents)/restaurants/analytics/'
     | '/_authenticated/(agents)/restaurants/dashboard/'
+    | '/_authenticated/(agents)/restaurants/menu/'
     | '/_authenticated/(agents)/restaurants/messages/'
-    | '/_authenticated/(agents)/restaurants/reports/'
     | '/_authenticated/(agents)/restaurants/restaurants/'
     | '/_authenticated/(agents)/restaurants/settings/'
     | '/_authenticated/(seo)/collections/banners/'
@@ -1043,8 +1043,8 @@ export const routeTree = rootRoute
         "/_authenticated/(seo)/collections/events/create",
         "/_authenticated/(agents)/restaurants/analytics/",
         "/_authenticated/(agents)/restaurants/dashboard/",
+        "/_authenticated/(agents)/restaurants/menu/",
         "/_authenticated/(agents)/restaurants/messages/",
-        "/_authenticated/(agents)/restaurants/reports/",
         "/_authenticated/(agents)/restaurants/restaurants/",
         "/_authenticated/(agents)/restaurants/settings/",
         "/_authenticated/(seo)/collections/banners/",
@@ -1178,12 +1178,12 @@ export const routeTree = rootRoute
       "filePath": "_authenticated/(agents)/restaurants/dashboard/index.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/(agents)/restaurants/messages/": {
-      "filePath": "_authenticated/(agents)/restaurants/messages/index.tsx",
+    "/_authenticated/(agents)/restaurants/menu/": {
+      "filePath": "_authenticated/(agents)/restaurants/menu/index.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/(agents)/restaurants/reports/": {
-      "filePath": "_authenticated/(agents)/restaurants/reports/index.tsx",
+    "/_authenticated/(agents)/restaurants/messages/": {
+      "filePath": "_authenticated/(agents)/restaurants/messages/index.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/(agents)/restaurants/restaurants/": {

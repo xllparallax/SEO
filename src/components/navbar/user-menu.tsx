@@ -7,6 +7,7 @@ import { LogOut, Settings, User, ChevronDown } from "lucide-react";
 
 export function UserMenu() {
   const { data: session, isPending } = authClient.useSession();
+  console.log("session: ", session)
   const menuRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState<boolean>(false);
 

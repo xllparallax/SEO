@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LuMessageSquare, LuStore, LuUser, LuTrendingUp } from "react-icons/lu";
 import StatCard from "../../../../../components/chart/StatCard";
+import { LuMessageSquare, LuStore, LuTrendingUp, LuUser } from "react-icons/lu";
 import ActivityChart from "../../../../../components/chart/ActivityChart";
-import Card, {
+import { Card } from "../../../../../components/collections";
+import {
   CardContent,
   CardHeader,
   CardTitle,
@@ -36,7 +37,7 @@ function RouteComponent() {
   };
 
   return (
-    <div className="">
+    <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
       <div className="mb-6 flex flex-col items-center sm:flex-col sm:items-start">
         <h1 className="text-2xl font-semibold text-black">Dashboard</h1>
         <p className="text-gray-500 text-center">

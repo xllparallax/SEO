@@ -1,5 +1,10 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { redirect, Outlet, useLocation } from "@tanstack/react-router";
+import {
+  redirect,
+  Outlet,
+  useLocation,
+  useNavigate,
+} from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
 import { userQueryOptions } from "../../lib/api";
 import {
@@ -10,10 +15,14 @@ import {
   Home,
   Image,
   LayoutGrid,
+  Menu,
+  MessagesSquare,
   Search,
   Shield,
   ShoppingBag,
+  Store,
   Users,
+  Workflow,
 } from "lucide-react";
 import { NewUnifiedMenu } from "../components/user";
 import { Link } from "../components/ui/link";
@@ -21,6 +30,8 @@ import { Can } from "../components/can";
 import { Button } from "../components/ui/button";
 import { Logo } from "../components/logo";
 import { ReactNode } from "react";
+import { RiRobot3Line } from "react-icons/ri";
+import { authClient } from "../../lib/auth-client";
 
 export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ context }) => {
@@ -208,6 +219,9 @@ function SidebarHome() {
 
 function Sidebar() {
   const pathname = useLocation().pathname;
+  const navigate = useNavigate();
+  const { data } = authClient.useSession();
+  const agentId = data?.user?.agentId;
 
   const isHome = pathname === "/";
   const isSeo = pathname === "/seo";
@@ -348,67 +362,119 @@ function Sidebar() {
       )}
 
       {pathname.startsWith("/restaurants") && (
-        <SidebarSection
-          backTo="/agents"
-          title="Restaurantes"
-          links={[
-            {
-              to: "/restaurants/agents/cf37deaa-76d5-4a64-993c-e29d07654f7e/config",
-              label: "Agentes",
-              icon: (
-                <BarChart
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/admin/organizations",
-            },
-            {
-              to: "/restaurants/messages",
-              label: "Mensajes",
-              icon: (
-                <LayoutGrid
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/restaurants/messages",
-            },
-            {
-              to: "/restaurants/analytics",
-              label: "Analitica",
-              icon: (
-                <BarChart
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/admin/users",
-            },
-            {
-              to: "/restaurants/reports",
-              label: "Reportes",
-              icon: (
-                <BarChart
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/admin/users",
-            },
-            {
-              to: "/restaurants/settings",
-              label: "Configuración",
-              icon: (
-                <BarChart
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/admin/users",
-            },
-          ]}
-        />
+        <div className="flex flex-col h-full">
+          <div className="p-4 border-b border-gray-100">
+            <Button
+              as="link"
+              to="/agents"
+              className="flex items-center bg-transparent text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm"
+              icon={<ChevronLeft className="w-4 h-4" />}
+            >
+              <span className="ml-1">Volver</span>
+            </Button>
+          </div>
+
+          <div className="p-4 border-gray-100">
+            <div className="flex items-center mb-4">
+              <h2 className="font-semibold text-gray-800 text-lg">
+                Restaurantes
+              </h2>
+            </div>
+
+            <nav className="flex flex-col gap-2">
+              <Can role="user">
+                <Button
+                  as="link"
+                  // to="/restaurants/restaurants-dashboard"
+                  icon={<LayoutGrid className="w-4 h-4" />}
+                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/restaurants-dashboard" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+                >
+                  <span className="ml-2">Dashboard</span>
+                </Button>
+              </Can>
+
+              <Can role="super_admin">
+                <Button
+                  as="link"
+                  to="/restaurants/dashboard"
+                  icon={<LayoutGrid className="w-4 h-4" />}
+                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/dashboard" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+                >
+                  <span className="ml-2">Dashboard</span>
+                </Button>
+              </Can>
+
+              <Can role="user">
+                <Button
+                  as="link"
+                  to="/restaurants/menu"
+                  icon={<Menu className="w-4 h-4" />}
+                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/menu" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+                >
+                  <span className="ml-2">Menú</span>
+                </Button>
+              </Can>
+
+              <Can role="super_admin">
+                <Button
+                  as="link"
+                  to="/restaurants/restaurants"
+                  icon={<Store className="w-4 h-4" />}
+                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/restaurants" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+                >
+                  <span className="ml-2">Restaurantes</span>
+                </Button>
+              </Can>
+
+              <Can role="user">
+                <Button
+                  onClick={() => {
+                    navigate({
+                      to: `/restaurants/agents/${agentId}/config`,
+                    });
+                  }}
+                  icon={<RiRobot3Line className="w-4 h-4" />}
+                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname.includes("/agents") ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+                >
+                  <span className="ml-2">Agente</span>
+                </Button>
+              </Can>
+
+              <Can role="super_admin">
+                <Button
+                  as="link"
+                  to="/restaurants"
+                  icon={<RiRobot3Line className="w-4 h-4" />}
+                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+                >
+                  <span className="ml-2">Agentes</span>
+                </Button>
+              </Can>
+
+              <Can role="super_admin">
+                <Button
+                  as="link"
+                  // to="/restaurants/n8n"
+                  icon={<Workflow className="w-4 h-4" />}
+                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/n8n" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+                >
+                  <span className="ml-2">N8N</span>
+                </Button>
+              </Can>
+
+              <Can role="user">
+                <Button
+                  as="link"
+                  to="/restaurants/messages"
+                  icon={<MessagesSquare className="w-4 h-4" />}
+                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/messages" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+                >
+                  <span className="ml-2">Mensajes</span>
+                </Button>
+              </Can>
+            </nav>
+          </div>
+        </div>
       )}
     </aside>
   );

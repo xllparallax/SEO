@@ -12,10 +12,17 @@ export const authClient = createAuthClient({
     organizationClient(),
     inferAdditionalFields({
       user: {
+        role: {
+          type: "string",
+          enum: ["super_admin", "admin", "editor", "viewer", "user"],
+        },
         scopes: {
           type: "string[]",
         },
-        role: {
+        organizationId: {
+          type: "string",
+        },
+        agentId: {
           type: "string",
         },
       },

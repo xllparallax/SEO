@@ -12,8 +12,24 @@ export interface NavItem {
   isActive: boolean;
 }
 
+// interface SidebarProps {
+//   navItems: NavItem[];
+// }
+
+
 interface SidebarProps {
   navItems: NavItem[];
+  organization?: {
+    name: string;
+    description?: string;
+    logoUrl?: string;
+  };
+  user?: {
+    name: string;
+    role: string;
+    avatarUrl?: string;
+  };
+  onLogout?: () => void;
 }
 
 export function Sidebar({ navItems }: SidebarProps) {

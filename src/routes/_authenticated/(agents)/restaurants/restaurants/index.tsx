@@ -19,22 +19,25 @@ export const Route = createFileRoute(
 });
 
 function RouteComponent() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [restaurant, setRestaurant] = useState<Restaurant[]>([]);
-  const [statusFilter, setStatusFilter] = useState<string>("all");
+   
+  const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+  
+  const [searchTerm, setSearchTerm] = useState('')
+  const [restaurant, setRestaurant] = useState<Restaurant[]>([])
+  const [statusFilter, setStatusFilter] = useState<string>('all')
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [formData, setFormData] = useState({
     nameOrganization: "",
-    address: "",
-  });
+    address: ""
+  })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+      [e.target.name]: e.target.value
+    })
+  }
 
   const handleCreateRestaurant = async () => {
     if (!formData.nameOrganization || !formData.address) {
@@ -43,19 +46,16 @@ function RouteComponent() {
     }
 
     try {
-      const response = await axios.post(
-        "http://localhost:3000/agents/create/restaurant",
-        formData
-      );
+      const response = await axios.post(`${URL}/agents/create/restaurant`, formData);
       setRestaurant([...restaurant, response.data]);
       setFormData({ nameOrganization: "", address: "" });
       // setIsAddingProvider(false);
-      console.log();
+      console.log()
       alert("Proveedor creado con éxito!");
     } catch (error) {
       console.error("Error al crear proveedor:", error);
     }
-  };
+  }
 
   const openModal = () => setIsOpen(true);
   const closeModal = () => {
@@ -67,11 +67,11 @@ function RouteComponent() {
     const fetchData = async () => {
       try {
         const [restRes] = await Promise.all([
-          axios.get("http://localhost:3000/agents/all/restaurant"),
+          axios.get(`${URL}/agents/all/restaurant`),
           // axios.get("http://localhost:3000/agents/all/provider"),
         ]);
 
-        console.log(restRes.data);
+        console.log(restRes.data)
         setRestaurant(restRes.data);
         // setProviders(providersRes.data);
       } catch (error) {
@@ -86,22 +86,22 @@ function RouteComponent() {
 
   const filteredRestaurants = (restaurant || []).filter((restaurant) => {
     const matchesSearch =
-      restaurant.nameOrganization
-        ?.toLowerCase()
-        .includes(searchTerm.toLowerCase()) ||
-      restaurant.address?.toLowerCase().includes(searchTerm.toLowerCase());
+      restaurant.nameOrganization?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      restaurant.address?.toLowerCase().includes(searchTerm.toLowerCase())
 
     const matchesStatus =
-      statusFilter === "all" || restaurant.status === statusFilter;
+      statusFilter === 'all' || restaurant.status === statusFilter
 
-    return matchesSearch && matchesStatus;
-  });
+    return matchesSearch && matchesStatus
+  })
 
-  const handleViewRestaurant = () => {};
+
+  const handleViewRestaurant = () => { }
 
   return (
     <>
       <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
+
         <div className="flex flex-col items-center justify-center mb-6 lg:flex-row lg:justify-between">
           <div className="flex flex-col items-center sm:flex-col sm:items-start">
             <h1 className="text-2xl font-semibold">Restaurantes</h1>
@@ -111,8 +111,7 @@ function RouteComponent() {
           </div>
           <Button
             onClick={openModal}
-            className="group inline-block rounded-lg bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 p-[2px] focus:ring-3 focus:outline-none mt-4 sm:mt-0"
-          >
+            className="group inline-block rounded-lg bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 p-[2px] focus:ring-3 focus:outline-none mt-4 sm:mt-0">
             <span className="flex items-center justify-center gap-2 rounded-md bg-white px-8 py-2 text-sm font-semibold text-black group-hover:bg-transparent hover:text-white leading-none">
               <LuPlus size={16} className="inline-block" />
               Crear Restaurante
@@ -167,6 +166,7 @@ function RouteComponent() {
                   Crear
                 </Button>
               </div>
+
             </div>
           </div>
         )}
@@ -222,6 +222,7 @@ function RouteComponent() {
             ))
           )}
         </div>
+
       </div>
     </>
   );

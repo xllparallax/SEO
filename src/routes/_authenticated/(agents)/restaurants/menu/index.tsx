@@ -23,21 +23,23 @@ export const Route = createFileRoute(
 })
 
 function RouteComponent() {
+  const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+
   const { data } = authClient.useSession()
-  const [isOpen, setIsOpen] = useState(false)
-  const [itemMenu, setItemMenu] = useState<MenuRestaurant | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
-  const [allItems, setAllItems] = useState<Item[]>([])
-  const [currentPage, setCurrentPage] = useState(1)
-  const [itemsPerPage] = useState(10)
-  const [totalItems, setTotalItems] = useState(0)
-  const [displayedItems, setDisplayedItems] = useState<Item[]>([])
-  const [searchTerm, setSearchTerm] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('all')
-  const [showUnavailable, setShowUnavailable] = useState(true)
-  const [editMode, setEditMode] = useState(false)
-  const [editItemData, setEditItemData] = useState<Item | Category | null>(null)
-  const [editType, setEditType] = useState<'category' | 'item'>('item')
+  const [isOpen, setIsOpen] = useState(false);
+  const [itemMenu, setItemMenu] = useState<MenuRestaurant | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [allItems, setAllItems] = useState<Item[]>([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage] = useState(10);
+  const [totalItems, setTotalItems] = useState(0);
+  const [displayedItems, setDisplayedItems] = useState<Item[]>([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [showUnavailable, setShowUnavailable] = useState(true);
+  const [editMode, setEditMode] = useState(false);
+  const [editItemData, setEditItemData] = useState<Item | Category | null>(null);
+  const [editType, setEditType] = useState<'category' | 'item'>('item');
 
   const fetchData = async () => {
     // console.log("User session: ", data?.user?.organizationId )
@@ -45,167 +47,144 @@ function RouteComponent() {
     const organizationId = data?.user?.organizationId || undefined
     try {
       const response = await axios.get(
-        `http://localhost:3000/agents/get/menu/restaurant/dashboard/${organizationId}`,
-      )
-      setItemMenu(response.data)
+        `${URL}/agents/get/menu/restaurant/dashboard/${organizationId}`
+      );
+      setItemMenu(response.data);
 
-      const allMenuItems = response.data.categories.flatMap(
-        (category: Category) =>
-          category.items.map((item: Item) => ({
-            ...item,
-            categoryName: category.nameCategory,
-            categoryId: category.id,
-          })),
-      )
+      const allMenuItems = response.data.categories.flatMap((category: Category) =>
+        category.items.map((item: Item) => ({
+          ...item,
+          categoryName: category.nameCategory,
+          categoryId: category.id
+        }))
+      );
 
-      setAllItems(allMenuItems)
-      setTotalItems(allMenuItems.length)
-      setIsLoading(false)
+      setAllItems(allMenuItems);
+      setTotalItems(allMenuItems.length);
+      setIsLoading(false);
     } catch (error) {
-      console.error('Error fetching menu data:', error)
-      setIsLoading(false)
+      console.error('Error fetching menu data:', error);
+      setIsLoading(false);
     }
-  }
+  };
 
   useEffect(() => {
-    fetchData()
-  }, [])
+    fetchData();
+  }, []);
 
   useEffect(() => {
-    if (!allItems.length) return
+    if (!allItems.length) return;
 
-    let filteredItems = [...allItems]
+    let filteredItems = [...allItems];
 
     if (searchTerm) {
-      filteredItems = filteredItems.filter(
-        (item) =>
-          item.nameItem.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          item.descriptionItem
-            ?.toLowerCase()
-            .includes(searchTerm.toLowerCase()),
-      )
+      filteredItems = filteredItems.filter(item =>
+        item.nameItem.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        item.descriptionItem?.toLowerCase().includes(searchTerm.toLowerCase())
+      );
     }
 
-    if (selectedCategory !== 'all') {
-      filteredItems = filteredItems.filter(
-        (item) => item.categoryId === selectedCategory,
-      )
+    if (selectedCategory !== "all") {
+      filteredItems = filteredItems.filter(item => item.categoryId === selectedCategory);
     }
 
     if (!showUnavailable) {
-      filteredItems = filteredItems.filter((item) => item.available)
+      filteredItems = filteredItems.filter(item => item.available);
     }
 
-    setTotalItems(filteredItems.length)
+    setTotalItems(filteredItems.length);
 
-    const startIndex = (currentPage - 1) * itemsPerPage
-    const endIndex = startIndex + itemsPerPage
-    setDisplayedItems(filteredItems.slice(startIndex, endIndex))
-  }, [
-    allItems,
-    searchTerm,
-    selectedCategory,
-    showUnavailable,
-    currentPage,
-    itemsPerPage,
-  ])
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    setDisplayedItems(filteredItems.slice(startIndex, endIndex));
 
-  const openModal = (
-    mode: 'create' | 'edit' = 'create',
-    type: 'category' | 'item' = 'category',
-    data: Item | Category | null = null,
-  ) => {
+  }, [allItems, searchTerm, selectedCategory, showUnavailable, currentPage, itemsPerPage]);
+
+  const openModal = (mode: 'create' | 'edit' = 'create', type: 'category' | 'item' = 'category', data: Item | Category | null = null) => {
     if (mode === 'edit') {
-      setEditMode(true)
-      setEditItemData(data)
-      setEditType(type)
+      setEditMode(true);
+      setEditItemData(data);
+      setEditType(type);
     } else {
-      setEditMode(false)
-      setEditItemData(null)
-      setEditType('category')
+      setEditMode(false);
+      setEditItemData(null);
+      setEditType('category');
     }
-    setIsOpen(true)
-  }
+    setIsOpen(true);
+  };
 
   const closeModal = () => {
-    setIsOpen(false)
-    setEditMode(false)
-    setEditItemData(null)
-  }
+    setIsOpen(false);
+    setEditMode(false);
+    setEditItemData(null);
+  };
 
   const handleSuccess = () => {
-    fetchData()
-    closeModal()
-  }
+    fetchData();
+    closeModal();
+  };
 
   const handlePagination = (page: number) => {
-    setCurrentPage(page)
-  }
+    setCurrentPage(page);
+  };
 
-  const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage))
+  const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
 
-  const handleToggleAvailability = async (
-    itemId: string,
-    currentAvailability: boolean,
-  ) => {
+  const handleToggleAvailability = async (itemId: string, currentAvailability: boolean) => {
     try {
-      const formData = new FormData()
-      formData.append('available', String(!currentAvailability))
+      const formData = new FormData();
+      formData.append('available', String(!currentAvailability));
 
       await axios.put(
-        `http://localhost:3000/agents/update/menu/item/restaurant/${itemId}`,
+        `${URL}/agents/update/menu/item/restaurant/${itemId}`,
         formData,
         {
           headers: {
             'Content-Type': 'multipart/form-data',
           },
-        },
-      )
+        }
+      );
 
-      console.log(
-        `Toggling availability for item ${itemId} to ${!currentAvailability}`,
-      )
-      fetchData()
+      console.log(`Toggling availability for item ${itemId} to ${!currentAvailability}`);
+      fetchData();
     } catch (error) {
-      console.error('Error updating item availability:', error)
+      console.error("Error updating item availability:", error);
     }
-  }
+  };
 
   const handleDeleteItem = async (itemId: string) => {
-    if (confirm('¿Estás seguro de que deseas eliminar este elemento?')) {
+    if (confirm("¿Estás seguro de que deseas eliminar este elemento?")) {
       try {
-        console.log(`Deleting item ${itemId}`)
-        fetchData()
+        console.log(`Deleting item ${itemId}`);
+        fetchData();
       } catch (error) {
-        console.error('Error deleting item:', error)
+        console.error("Error deleting item:", error);
       }
     }
-  }
+  };
 
   const handleEditItem = (item: Item) => {
-    openModal('edit', 'item', item)
-  }
+    openModal('edit', 'item', item);
+  };
 
   const handleEditCategory = (category: Category) => {
-    openModal('edit', 'category', category)
-  }
+    openModal('edit', 'category', category);
+  };
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(e.target.value)
-    setCurrentPage(1)
-  }
+    setSearchTerm(e.target.value);
+    setCurrentPage(1);
+  };
 
   const handleCategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSelectedCategory(e.target.value)
-    setCurrentPage(1)
-  }
+    setSelectedCategory(e.target.value);
+    setCurrentPage(1);
+  };
 
-  const handleShowUnavailableChange = (
-    e: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    setShowUnavailable(e.target.checked)
-    setCurrentPage(1)
-  }
+  const handleShowUnavailableChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setShowUnavailable(e.target.checked);
+    setCurrentPage(1);
+  };
 
   // if (isLoading) {
   //   return <div className="flex justify-center items-center h-64">Cargando menú...</div>;
@@ -215,27 +194,20 @@ function RouteComponent() {
     <>
       {isLoading ? (
         <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
-          <div className="flex justify-center items-center h-64">
-            Cargando menú...
-          </div>
+          <div className="flex justify-center items-center h-64">Cargando menú...</div>
         </div>
       ) : (
         <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
+
           <div className="flex justify-between items-center mb-6">
             <div>
-              <h1 className="text-2xl font-semibold text-text-dark">
-                Gestión de menús
-              </h1>
-              <p className="text-text-light">
-                Gestiona los elementos del menú de tu restaurante
-              </p>
+              <h1 className="text-2xl font-semibold text-text-dark">Gestión de menús</h1>
+              <p className="text-text-light">Gestiona los elementos del menú de tu restaurante</p>
             </div>
             <Button
               icon={<LuPlus size={18} />}
               onClick={() => openModal('create', 'item')}
-            >
-              Agregar elemento de menú
-            </Button>
+            >Agregar elemento de menú</Button>
           </div>
 
           {isOpen && itemMenu && (
@@ -288,16 +260,10 @@ function RouteComponent() {
               </div>
 
               {/* Botón de editar categoría */}
-              {selectedCategory !== 'all' && (
+              {selectedCategory !== "all" && (
                 <Button
                   variant="outline"
-                  //   onClick={() =>
-                  //     handleEditCategory(
-                  //       itemMenu?.categories.find(
-                  //         (c) => c.id === selectedCategory
-                  //       )!
-                  //     )
-                  //   }
+                  onClick={() => handleEditCategory(itemMenu?.categories.find(c => c.id === selectedCategory)!)}
                   className="px-3 py-1.5 text-xs"
                   icon={<LucideEdit size={14} />}
                 >
@@ -306,10 +272,7 @@ function RouteComponent() {
               )}
 
               <div className="flex items-center ml-auto">
-                <label
-                  htmlFor="toggle-show"
-                  className="text-sm font-medium text-text-dark mr-2"
-                >
+                <label htmlFor="toggle-show" className="text-sm font-medium text-text-dark mr-2">
                   Mostrar no disponibles
                 </label>
 
@@ -321,28 +284,23 @@ function RouteComponent() {
                     checked={showUnavailable}
                     onChange={handleShowUnavailableChange}
                   />
-                  <div
-                    className="w-11 h-6 bg-slate-300 rounded-full transition-colors duration-300 
+                  <div className="w-11 h-6 bg-slate-300 rounded-full transition-colors duration-300 
                     peer-checked:bg-indigo-500
-                    group-hover:brightness-95"
-                  />
-                  <div
-                    className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-md 
+                    group-hover:brightness-95" />
+                  <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-md 
                     transition-transform duration-300 
                     peer-checked:translate-x-5 
-                    group-hover:brightness-105"
-                  />
+                    group-hover:brightness-105" />
                 </label>
               </div>
+
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {!displayedItems || displayedItems.length === 0 ? (
+            {(!displayedItems || displayedItems.length === 0) ? (
               <div className="col-span-full text-center py-12">
-                <p className="text-text-light">
-                  No hay elementos en el menú que coincidan con los filtros
-                </p>
+                <p className="text-text-light">No hay elementos en el menú que coincidan con los filtros</p>
               </div>
             ) : (
               displayedItems.map((item) => (
@@ -356,37 +314,29 @@ function RouteComponent() {
                         draggable="false"
                       />
                     ) : (
-                      <div className="w-full h-full bg-gray-200 flex items-center justify-center rounded-lg">
-                        <Camera size={35} className="text-gray-300" />
+                      <div className='w-full h-full bg-gray-200 flex items-center justify-center rounded-lg'>
+                        <Camera size={35} className='text-gray-300' />
                       </div>
                     )}
                     {!item.available && (
                       <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-                        <span className="text-white font-medium text-lg">
-                          No disponible
-                        </span>
+                        <span className="text-white font-medium text-lg">No disponible</span>
                       </div>
                     )}
                   </div>
 
                   <CardContent className="flex flex-col gap-4 p-1">
                     <div className="flex justify-between items-start">
-                      <div className="flex flex-col gap-1">
-                        <h3 className="text-xs text-gray-700 line-clamp-1">
-                          {item.nameItem}
-                        </h3>
-                        <p className="text-[11px] text-gray-500">
-                          {item.categoryName}
-                        </p>
+                      <div className='flex flex-col gap-1'>
+                        <h3 className="text-xs text-gray-700 line-clamp-1">{item.nameItem}</h3>
+                        <p className="text-[11px] text-gray-500">{item.categoryName}</p>
                       </div>
                       <div className="flex items-center text-xs font-semibold text-gray-500">
                         ${item.priceItem.toFixed()}
                       </div>
                     </div>
 
-                    <p className="text-xs text-gray-500 line-clamp-2">
-                      {item.descriptionItem}
-                    </p>
+                    <p className="text-xs text-gray-500 line-clamp-2">{item.descriptionItem}</p>
 
                     <div className="flex flex-col sm:flex-row sm:justify-between gap-2">
                       <Button
@@ -394,7 +344,7 @@ function RouteComponent() {
                         size="sm"
                         icon={<LucideEdit size={14} />}
                         onClick={() => handleEditItem(item)}
-                        className="px-3 py-1.5 text-xs"
+                        className='px-3 py-1.5 text-xs'
                       >
                         Editar
                       </Button>
@@ -423,16 +373,17 @@ function RouteComponent() {
 
                       <div className="flex gap-2">
                         <select
-                          value={item.available ? 'available' : 'unavailable'}
-                          onChange={() =>
-                            handleToggleAvailability(item.id, item.available)
-                          }
+                          value={item.available ? "available" : "unavailable"}
+                          onChange={() => handleToggleAvailability(item.id, item.available)}
                           className="bg-white border border-gray-300 text-gray-700 rounded-full px-4 py-1 text-xs shadow-sm transition-all duration-200 ease-in-out hover:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400"
                         >
                           <option value="available">Disponible</option>
                           <option value="unavailable">No disponible</option>
                         </select>
                       </div>
+
+
+
                     </div>
                   </CardContent>
                 </Card>
@@ -444,7 +395,7 @@ function RouteComponent() {
             <div className="flex justify-center mt-6 gap-4">
               <Button
                 onClick={() => handlePagination(currentPage - 1)}
-                className="px-3 py-1.5 text-xs"
+                className='px-3 py-1.5 text-xs'
                 disabled={currentPage === 1}
                 icon={<LuArrowLeft size={16} />}
               >
@@ -455,7 +406,7 @@ function RouteComponent() {
               </span>
               <Button
                 onClick={() => handlePagination(currentPage + 1)}
-                className="px-3 py-1.5 text-xs"
+                className='px-3 py-1.5 text-xs'
                 disabled={currentPage === totalPages}
                 icon={<LuArrowRight size={16} />}
               >
@@ -463,8 +414,10 @@ function RouteComponent() {
               </Button>
             </div>
           )}
+
         </div>
       )}
+
     </>
-  )
+  );
 }

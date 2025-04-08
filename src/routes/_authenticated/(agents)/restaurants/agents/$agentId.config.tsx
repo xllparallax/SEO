@@ -121,35 +121,33 @@ interface RestaurantInfoFormData {
 }
 
 function RouteComponent() {
+  
+  const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+
   const { agentId } = useParams({
     from: "/_authenticated/(agents)/restaurants/agents/$agentId/config",
   });
 
-  const { data } = authClient.useSession();
+  const { data } = authClient.useSession()
 
-  const [activeTab, setActiveTab] = useState("instructions");
-  const [selectedModel, setSelectedModel] = useState<string | null>(null);
-  const [customAgent, setCustomAgent] = useState();
+  const [activeTab, setActiveTab] = useState('instructions')
+  const [selectedModel, setSelectedModel] = useState<string | null>(null)
+  const [customAgent, setCustomAgent] = useState()
   const [showKey, setShowKey] = useState(false);
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([
-    {
-      role: "user",
-      content:
-        "Hello, I'd like to make a reservation for 4 people tomorrow at 8pm.",
-    },
+    { role: "user", content: "Hello, I'd like to make a reservation for 4 people tomorrow at 8pm." },
     {
       role: "assistant",
       content:
         "I'd be happy to help you with a reservation for 4 people tomorrow at 8:00 PM. Let me check if we have availability for that time.",
-      functionCall:
-        'check_reservation_availability(date: "2023-07-16", time: "20:00", party_size: 4)',
+      functionCall: 'check_reservation_availability(date: "2023-07-16", time: "20:00", party_size: 4)',
       additionalContent:
         "Great news! We do have availability for 4 people tomorrow at 8:00 PM. Would you like me to make this reservation for you? I'll just need your name and contact number.",
     },
-  ]);
-  const [message, setMessage] = useState("");
-  const chatContainerRef = useRef<HTMLDivElement | null>(null);
-  const queryClient = useQueryClient();
+  ])
+  const [message, setMessage] = useState("")
+  const chatContainerRef = useRef<HTMLDivElement | null>(null)
+  const queryClient = useQueryClient()
 
   const userRole = (data?.user?.role || "default") as string;
 
@@ -194,34 +192,22 @@ function RouteComponent() {
     restaurantSchedule: [],
   });
 
-  const {
-    data: getConfigAgent,
-    error: agentError,
-    isLoading: agentLoading,
-  } = useQuery({
+  const { data: getConfigAgent, error: agentError, isLoading: agentLoading } = useQuery({
     queryKey: ["agentConfig", agentId], // Caché basada en el agentId
     queryFn: async () => {
       if (!agentId) throw new Error("No hay agentId");
-      const response = await axios.get(
-        `http://localhost:3000/agents/${agentId}`
-      );
-      console.log(response.data);
+      const response = await axios.get(`${URL}/agents/${agentId}`);
+      console.log(response.data)
       return response.data;
     },
     enabled: !!agentId,
     retry: 2,
   });
 
-  const {
-    data: providers,
-    error: providersError,
-    isLoading: providersLoading,
-  } = useQuery<Provider[]>({
+  const { data: providers, error: providersError, isLoading: providersLoading } = useQuery<Provider[]>({
     queryKey: ["providersList"],
     queryFn: async () => {
-      const response = await axios.get(
-        "http://localhost:3000/agents/all/provider"
-      );
+      const response = await axios.get(`${URL}/agents/all/provider`);
       return response.data;
     },
     retry: 2,
@@ -229,24 +215,21 @@ function RouteComponent() {
 
   const updateAgentMutation = useMutation({
     mutationFn: async (updatedData: Partial<AgentConfig>) => {
-      if (!agentId) throw new Error("No agent Id");
+      if (!agentId) throw new Error("No agent Id")
 
-      const response = await axios.put(
-        `http://localhost:3000/agents/${agentId}`,
-        updatedData
-      );
-      console.log(response.data);
-      return response.data;
+      const response = await axios.put(`${URL}/agents/${agentId}`, updatedData)
+      console.log(response.data)
+      return response.data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["agentConfig", agentId] });
+      queryClient.invalidateQueries({ queryKey: ["agentConfig", agentId] })
       alert("Configuración actualizada correctamente 🎉");
     },
     onError: (error) => {
       console.error("Error actualizando el agente:", error);
       alert("Hubo un error al actualizar la configuración ❌");
-    },
-  });
+    }
+  })
 
   const handleSaveConfig = () => {
     if (!getConfigAgent) return;
@@ -300,10 +283,9 @@ function RouteComponent() {
 
   useEffect(() => {
     if (chatContainerRef.current) {
-      chatContainerRef.current.scrollTop =
-        chatContainerRef.current.scrollHeight;
+      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight
     }
-  }, [chatHistory]);
+  }, [chatHistory])
 
   useEffect(() => {
     if (getConfigAgent?.models) {
@@ -358,55 +340,56 @@ function RouteComponent() {
     }
   }, [getConfigAgent]);
 
+
   const functionExamples = [
     {
-      name: "check_reservation_availability",
+      name: 'check_reservation_availability',
       description:
-        "Check if tables are available for reservation at a specific date and time",
+        'Check if tables are available for reservation at a specific date and time',
       parameters: {
-        date: "YYYY-MM-DD format date",
-        time: "HH:MM format time",
-        party_size: "Number of guests",
+        date: 'YYYY-MM-DD format date',
+        time: 'HH:MM format time',
+        party_size: 'Number of guests',
       },
     },
     {
-      name: "create_reservation",
-      description: "Create a new reservation",
+      name: 'create_reservation',
+      description: 'Create a new reservation',
       parameters: {
-        customer_name: "Full name of the customer",
-        customer_phone: "Phone number",
-        date: "YYYY-MM-DD format date",
-        time: "HH:MM format time",
-        party_size: "Number of guests",
-        special_requests: "Any special requests (optional)",
+        customer_name: 'Full name of the customer',
+        customer_phone: 'Phone number',
+        date: 'YYYY-MM-DD format date',
+        time: 'HH:MM format time',
+        party_size: 'Number of guests',
+        special_requests: 'Any special requests (optional)',
       },
     },
     {
-      name: "get_menu_items",
-      description: "Get menu items by category or dietary restrictions",
+      name: 'get_menu_items',
+      description: 'Get menu items by category or dietary restrictions',
       parameters: {
-        category: "Category of food (e.g., appetizers, main, dessert)",
+        category: 'Category of food (e.g., appetizers, main, dessert)',
         dietary_restrictions:
-          "Dietary restrictions (e.g., vegetarian, gluten-free)",
+          'Dietary restrictions (e.g., vegetarian, gluten-free)',
       },
     },
-  ];
+  ]
 
   const communicationStyles = [
-    { id: "formal", name: "Formal" },
-    { id: "friendly", name: "Friendly" },
-    { id: "casual", name: "Casual" },
-    { id: "enthusiastic", name: "Enthusiastic" },
-    { id: "professional", name: "Professional" },
+    { id: 'formal', name: 'Formal' },
+    { id: 'friendly', name: 'Friendly' },
+    { id: 'casual', name: 'Casual' },
+    { id: 'enthusiastic', name: 'Enthusiastic' },
+    { id: 'professional', name: 'Professional' }
   ];
 
   const sendMessageMutation = useMutation({
     mutationFn: async (newMessage: string) => {
-      const response = await axios.post("http://localhost:3000/agents/chat", {
+      const response = await axios.post(`${URL}/agents/chat`, {
         message: newMessage,
         agentId: agentId,
-      });
-      return response.data;
+      })
+      return response.data
     },
     onSuccess: (data) => {
       // Add the assistant's response to chat history
@@ -417,53 +400,50 @@ function RouteComponent() {
           content: data.response.content,
           timestamp: new Date(),
         },
-      ]);
+      ])
 
       // Invalidate and refetch any relevant queries
-      queryClient.invalidateQueries({ queryKey: ["chat"] });
+      queryClient.invalidateQueries({ queryKey: ["chat"] })
     },
     onError: (error) => {
-      console.error("Error sending message:", error);
+      console.error("Error sending message:", error)
       // Add error message to chat
       setChatHistory((prev) => [
         ...prev,
         {
           role: "system",
-          content:
-            "Lo siento, hubo un error al procesar tu mensaje. Por favor, intenta de nuevo.",
+          content: "Lo siento, hubo un error al procesar tu mensaje. Por favor, intenta de nuevo.",
           timestamp: new Date(),
           isError: true,
         },
-      ]);
+      ])
     },
-  });
+  })
 
   const handleSendMessage = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!message.trim()) return;
+    e.preventDefault()
+    if (!message.trim()) return
 
     // Add user message to chat history
     const userMessage: ChatMessage = {
       role: "user",
       content: message,
       timestamp: new Date(),
-    };
+    }
 
-    setChatHistory((prev) => [...prev, userMessage]);
+    setChatHistory((prev) => [...prev, userMessage])
 
-    sendMessageMutation.mutate(message);
+    sendMessageMutation.mutate(message)
 
-    setMessage("");
-  };
+    setMessage("")
+  }
 
   const renderPersonalityTab = () => (
-    <div className="p-6 max-h-screen overflow-y-auto">
+    <div className='p-6 max-h-screen overflow-y-auto'>
       {getConfigAgent ? (
         <>
           <p className="text-sm text-text-light mb-4">
-            Configure los ajustes de personalidad del agente de este
-            restaurante. Estos ajustes afectan la forma en que el agente
-            interactúa con los clientes.
+            Configure los ajustes de personalidad del agente de este restaurante. Estos ajustes afectan la forma en que el agente interactúa con los clientes.
           </p>
 
           <div className="space-y-6">
@@ -473,15 +453,12 @@ function RouteComponent() {
               </label>
               <InputText
                 type="text"
-                value={formData.nameAgent || ""}
-                onChange={(e) =>
-                  setFormData({ ...formData, nameAgent: e.target.value })
-                }
+                value={formData.nameAgent || ''}
+                onChange={(e) => setFormData({ ...formData, nameAgent: e.target.value })}
                 placeholder="Enter a name for the AI assistant"
               />
               <p className="text-xs text-text-light mt-1">
-                Este nombre se mostrará a los clientes cuando interactúen con el
-                agente.
+                Este nombre se mostrará a los clientes cuando interactúen con el agente.
               </p>
             </div>
 
@@ -490,14 +467,11 @@ function RouteComponent() {
                 Personalidad del restaurante
               </label>
               <p className="text-xs text-text-light mb-2">
-                Describe la atmósfera y el estilo de servicio de tu restaurante
-                para ayudar al asistente de IA a adaptarse a la voz de tu marca.
+                Describe la atmósfera y el estilo de servicio de tu restaurante para ayudar al asistente de IA a adaptarse a la voz de tu marca.
               </p>
               <textarea
-                value={formData.personality || ""}
-                onChange={(e) =>
-                  setFormData({ ...formData, personality: e.target.value })
-                }
+                value={formData.personality || ''}
+                onChange={(e) => setFormData({ ...formData, personality: e.target.value })}
                 className="w-full h-32 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
               />
             </div>
@@ -507,14 +481,11 @@ function RouteComponent() {
                 Mensaje de saludo
               </label>
               <p className="text-xs text-text-light mb-2">
-                Este es el primer mensaje que verán los clientes cuando inicien
-                una conversación.
+                Este es el primer mensaje que verán los clientes cuando inicien una conversación.
               </p>
               <textarea
-                value={formData.greetingMessage || ""}
-                onChange={(e) =>
-                  setFormData({ ...formData, greetingMessage: e.target.value })
-                }
+                value={formData.greetingMessage || ''}
+                onChange={(e) => setFormData({ ...formData, greetingMessage: e.target.value })}
                 className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
               />
             </div>
@@ -527,10 +498,8 @@ function RouteComponent() {
                 Este mensaje se enviará cuando finalice una conversación.
               </p>
               <textarea
-                value={formData.farewellMessage || ""}
-                onChange={(e) =>
-                  setFormData({ ...formData, farewellMessage: e.target.value })
-                }
+                value={formData.farewellMessage || ''}
+                onChange={(e) => setFormData({ ...formData, farewellMessage: e.target.value })}
                 className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
               />
             </div>
@@ -540,24 +509,16 @@ function RouteComponent() {
                 Estilo de comunicación
               </label>
               <select
-                value={formData.communicationStyle || "friendly"}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    communicationStyle: e.target.value,
-                  })
-                }
+                value={formData.communicationStyle || 'friendly'}
+                onChange={(e) => setFormData({ ...formData, communicationStyle: e.target.value })}
                 className="w-full p-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
               >
-                {communicationStyles.map((style) => (
-                  <option key={style.id} value={style.id}>
-                    {style.name}
-                  </option>
+                {communicationStyles.map(style => (
+                  <option key={style.id} value={style.id}>{style.name}</option>
                 ))}
               </select>
               <p className="text-xs text-text-light mt-1">
-                El tono general que utilizará el asistente de IA durante las
-                conversaciones.
+                El tono general que utilizará el asistente de IA durante las conversaciones.
               </p>
             </div>
 
@@ -585,10 +546,8 @@ function RouteComponent() {
                 Lenguaje
               </label>
               <select
-                value={getConfigAgent.languageAgent || "español"}
-                onChange={(e) =>
-                  setFormData({ ...formData, languageAgent: e.target.value })
-                }
+                value={getConfigAgent.languageAgent || 'español'}
+                onChange={(e) => setFormData({ ...formData, languageAgent: e.target.value })}
                 className="w-full p-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
               >
                 <option value="español">Español</option>
@@ -618,77 +577,53 @@ function RouteComponent() {
         <p>Error al cargar la pagina</p>
       )}
     </div>
-  );
+  )
 
   const renderRestaurantInfoTab = () => (
-    <div className="p-6 max-h-screen overflow-y-auto">
+    <div className='p-6 max-h-screen overflow-y-auto'>
       {getConfigAgent ? (
         <>
           {/* <div className='p-6 max-h-screen overflow-y-auto'> */}
           <p className="text-sm text-text-light mb-4">
-            Configure la información de su restaurante. Estos detalles ayudarán
-            al agente a proporcionar información precisa a los clientes.
+            Configure la información de su restaurante. Estos detalles ayudarán al agente a proporcionar información
+            precisa a los clientes.
           </p>
 
           <div className="space-y-6">
             {/* Información básica del restaurante */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-text-dark mb-3">
-                Información básica
-              </h3>
+              <h3 className="text-md font-medium text-text-dark mb-3">Información básica</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Concepto del restaurante
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Concepto del restaurante</label>
                   <textarea
                     value={formData.restaurantConcept || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        restaurantConcept: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, restaurantConcept: e.target.value })}
                     className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
                     placeholder="Describa el concepto de su restaurante"
                   />
                   <p className="text-xs text-text-light mt-1">
-                    Una descripción general del concepto y tema de su
-                    restaurante.
+                    Una descripción general del concepto y tema de su restaurante.
                   </p>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Ubicación
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Ubicación</label>
                   <InputText
                     type="text"
                     value={formData.restaurantLocation || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        restaurantLocation: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, restaurantLocation: e.target.value })}
                     placeholder="Dirección completa del restaurante"
                     className="w-full"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Información de contacto
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Información de contacto</label>
                   <textarea
                     value={formData.contactRestaurant || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        contactRestaurant: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, contactRestaurant: e.target.value })}
                     className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
                     placeholder="Teléfono, email, sitio web, etc."
                   />
@@ -697,120 +632,81 @@ function RouteComponent() {
             </div>
 
             {/* Horarios */}
-            <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-text-dark mb-3">
-                Horarios
-              </h3>
+            {/* <div className="pb-4 border-b border-gray-200">
+              <h3 className="text-md font-medium text-text-dark mb-3">Horarios</h3>
               <p className="text-sm text-text-light mb-4">
-                Agrega los horarios de apertura, días de cierre o fechas
-                especiales del restaurante.
+                Agrega los horarios de apertura, días de cierre o fechas especiales del restaurante.
               </p>
 
-              {/* <ScheduleSelectorList
+              <ScheduleSelectorList
                 value={formData.restaurantSchedule || []}
-                onChange={(val) =>
-                  setFormData({ ...formData, restaurantSchedule: val })
-                }
-              /> */}
-            </div>
+                onChange={(val) => setFormData({ ...formData, restaurantSchedule: val })}
+              />
+            </div> */}
+
 
             {/* Información culinaria */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-text-dark mb-3">
-                Información culinaria
-              </h3>
+              <h3 className="text-md font-medium text-text-dark mb-3">Información culinaria</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Chef principal
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Chef principal</label>
                   <InputText
                     type="text"
                     value={formData.headChef || ""}
-                    onChange={(e) =>
-                      setFormData({ ...formData, headChef: e.target.value })
-                    }
+                    onChange={(e) => setFormData({ ...formData, headChef: e.target.value })}
                     placeholder="Nombre del chef principal"
                     className="w-full"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Filosofía culinaria
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Filosofía culinaria</label>
                   <textarea
                     value={formData.culinaryPhilosophy || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        culinaryPhilosophy: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, culinaryPhilosophy: e.target.value })}
                     className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
                     placeholder="Describa la filosofía culinaria del restaurante"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Tipo de cocina
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Tipo de cocina</label>
                   <InputText
                     type="text"
                     value={formData.kitchenType || ""}
-                    onChange={(e) =>
-                      setFormData({ ...formData, kitchenType: e.target.value })
-                    }
+                    onChange={(e) => setFormData({ ...formData, kitchenType: e.target.value })}
                     placeholder="Ej: Italiana, Mediterránea, Fusión, etc."
                     className="w-full"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Platos emblemáticos
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Platos emblemáticos</label>
                   <textarea
                     value={formData.iconicDishes || ""}
-                    onChange={(e) =>
-                      setFormData({ ...formData, iconicDishes: e.target.value })
-                    }
+                    onChange={(e) => setFormData({ ...formData, iconicDishes: e.target.value })}
                     className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
                     placeholder="Liste los platos más representativos"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Bebidas especiales
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Bebidas especiales</label>
                   <textarea
                     value={formData.specialDrinks || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        specialDrinks: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, specialDrinks: e.target.value })}
                     className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
                     placeholder="Cócteles o bebidas especiales del restaurante"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Ingredientes destacados
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Ingredientes destacados</label>
                   <textarea
                     value={formData.featuredIngredients || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        featuredIngredients: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, featuredIngredients: e.target.value })}
                     className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
                     placeholder="Ingredientes especiales o de origen local"
                   />
@@ -820,71 +716,47 @@ function RouteComponent() {
 
             {/* Ambiente y políticas */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-text-dark mb-3">
-                Ambiente y políticas
-              </h3>
+              <h3 className="text-md font-medium text-text-dark mb-3">Ambiente y políticas</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Descripción del ambiente
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Descripción del ambiente</label>
                   <textarea
                     value={formData.environmentDescription || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        environmentDescription: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, environmentDescription: e.target.value })}
                     className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
                     placeholder="Describa el ambiente y decoración del restaurante"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Código de vestimenta
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Código de vestimenta</label>
                   <InputText
                     type="text"
                     value={formData.dressCode || ""}
-                    onChange={(e) =>
-                      setFormData({ ...formData, dressCode: e.target.value })
-                    }
+                    onChange={(e) => setFormData({ ...formData, dressCode: e.target.value })}
                     placeholder="Ej: Casual, Formal, Elegante casual, etc."
                     className="w-full"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Política de mascotas
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Política de mascotas</label>
                   <InputText
                     type="text"
                     value={formData.petPolicy || ""}
-                    onChange={(e) =>
-                      setFormData({ ...formData, petPolicy: e.target.value })
-                    }
+                    onChange={(e) => setFormData({ ...formData, petPolicy: e.target.value })}
                     placeholder="¿Se permiten mascotas? ¿Bajo qué condiciones?"
                     className="w-full"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Política para niños
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Política para niños</label>
                   <InputText
                     type="text"
                     value={formData.childrenPolicy || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        childrenPolicy: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, childrenPolicy: e.target.value })}
                     placeholder="¿Hay menú infantil? ¿Áreas para niños?"
                     className="w-full"
                   />
@@ -894,56 +766,36 @@ function RouteComponent() {
 
             {/* Servicios */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-text-dark mb-3">
-                Servicios
-              </h3>
+              <h3 className="text-md font-medium text-text-dark mb-3">Servicios</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Entrega a domicilio
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Entrega a domicilio</label>
                   <InputText
                     type="text"
                     value={formData.homeDelivery || ""}
-                    onChange={(e) =>
-                      setFormData({ ...formData, homeDelivery: e.target.value })
-                    }
+                    onChange={(e) => setFormData({ ...formData, homeDelivery: e.target.value })}
                     placeholder="Detalles sobre servicio a domicilio"
                     className="w-full"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Servicio de catering
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Servicio de catering</label>
                   <InputText
                     type="text"
                     value={formData.cateringService || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        cateringService: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, cateringService: e.target.value })}
                     placeholder="¿Ofrece servicio de catering? Detalles"
                     className="w-full"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Acuerdos especiales
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Acuerdos especiales</label>
                   <textarea
                     value={formData.specialAgreements || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        specialAgreements: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, specialAgreements: e.target.value })}
                     className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
                     placeholder="Acuerdos especiales para grupos, eventos, etc."
                   />
@@ -957,33 +809,22 @@ function RouteComponent() {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Métodos de pago
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Métodos de pago</label>
                   <InputText
                     type="text"
                     value={formData.paymentMethods || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        paymentMethods: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, paymentMethods: e.target.value })}
                     placeholder="Efectivo, tarjetas, transferencias, etc."
                     className="w-full"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Tarjetas regalo
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Tarjetas regalo</label>
                   <InputText
                     type="text"
                     value={formData.giftCards || ""}
-                    onChange={(e) =>
-                      setFormData({ ...formData, giftCards: e.target.value })
-                    }
+                    onChange={(e) => setFormData({ ...formData, giftCards: e.target.value })}
                     placeholder="¿Ofrece tarjetas regalo? Detalles"
                     className="w-full"
                   />
@@ -993,59 +834,36 @@ function RouteComponent() {
 
             {/* Entretenimiento */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-text-dark mb-3">
-                Entretenimiento
-              </h3>
+              <h3 className="text-md font-medium text-text-dark mb-3">Entretenimiento</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Días de entretenimiento
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Días de entretenimiento</label>
                   <InputText
                     type="text"
                     value={formData.entertainmentDays || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        entertainmentDays: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, entertainmentDays: e.target.value })}
                     placeholder="Ej: Viernes, Sábados, etc."
                     className="w-full"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Horarios de entretenimiento
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Horarios de entretenimiento</label>
                   <InputText
                     type="text"
                     value={formData.entertainmentSchedules || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        entertainmentSchedules: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, entertainmentSchedules: e.target.value })}
                     placeholder="Ej: 20:00 - 23:00"
                     className="w-full"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Tipos de entretenimiento
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Tipos de entretenimiento</label>
                   <textarea
                     value={formData.typesEntertainment || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        typesEntertainment: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, typesEntertainment: e.target.value })}
                     className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
                     placeholder="Música en vivo, DJ, espectáculos, etc."
                   />
@@ -1055,57 +873,34 @@ function RouteComponent() {
 
             {/* Marketing y promociones */}
             <div>
-              <h3 className="text-md font-medium text-text-dark mb-3">
-                Marketing y eventos
-              </h3>
+              <h3 className="text-md font-medium text-text-dark mb-3">Marketing y eventos</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Redes sociales
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Redes sociales</label>
                   <textarea
                     value={formData.socialNetworks || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        socialNetworks: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, socialNetworks: e.target.value })}
                     className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
                     placeholder="Enlaces a perfiles de redes sociales"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Promociones permitidas
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Promociones permitidas</label>
                   <textarea
                     value={formData.promotionsAllowed || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        promotionsAllowed: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, promotionsAllowed: e.target.value })}
                     className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
                     placeholder="Tipos de promociones que ofrece el restaurante"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">
-                    Eventos especiales
-                  </label>
+                  <label className="block text-sm font-medium text-text-dark mb-1">Eventos especiales</label>
                   <textarea
                     value={formData.specialEvents || ""}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        specialEvents: e.target.value,
-                      })
-                    }
+                    onChange={(e) => setFormData({ ...formData, specialEvents: e.target.value })}
                     className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
                     placeholder="Eventos especiales, cenas temáticas, etc."
                   />
@@ -1130,53 +925,46 @@ function RouteComponent() {
         <p>Error al cargar la página</p>
       )}
     </div>
-  );
+  )
 
-  if (
-    (!agentId || agentId === "undefined" || agentId === "null") &&
-    userRole === "user"
-  ) {
+  if ((!agentId || agentId === 'undefined' || agentId === 'null') && userRole === 'user') {
     return (
       <div className="w-full flex flex-col items-center justify-center h-[70vh] text-center px-4">
         <h2 className="text-xl font-semibold text-text-dark mb-2">
           Aún no tienes un agente asignado
         </h2>
         <p className="text-sm text-text-light">
-          Por favor, espera a que un administrador te asigne un agente para
-          poder configurar y usar los servicios de IA.
+          Por favor, espera a que un administrador te asigne un agente para poder configurar y usar los servicios de IA.
         </p>
       </div>
-    );
+    )
   }
 
   return (
-    <div className="w-full p-6 max-h-screen overflow-y-auto">
+    <div className='w-full p-6 max-h-screen overflow-y-auto'>
       {agentLoading && <p>Cargando configuración...</p>}
       {agentError && <p>Error al cargar datos</p>}
 
       <div
         className={clsx(
           // 'w-full',
-          userRole !== "user" && "grid grid-cols-1 lg:grid-cols-3 gap-6",
-          userRole === "user" && "flex justify-center"
+          userRole !== 'user' && 'grid grid-cols-1 lg:grid-cols-3 gap-6',
+          userRole === 'user' && 'flex justify-center'
         )}
       >
         {getConfigAgent ? (
           <>
             <div
               className={clsx(
-                "space-y-6",
-                userRole === "user"
-                  ? "w-full max-w-6xl mx-auto"
-                  : "lg:col-span-2"
+                'space-y-6',
+                userRole === 'user' ? 'w-full max-w-6xl mx-auto' : 'lg:col-span-2'
               )}
             >
               <Card>
                 <CardHeader>
                   <div className="flex justify-between items-center">
                     <CardTitle>
-                      Configuración del agente para{" "}
-                      <span>{getConfigAgent.nameOrganization}</span>
+                      Configuración del agente para <span>{getConfigAgent.nameOrganization}</span>
                     </CardTitle>
                     <div className="flex justify-center items-center space-x-2">
                       {/* <Button
@@ -1195,9 +983,7 @@ function RouteComponent() {
                       >
                         <LuSave size={16} className="inline-block" />
                         <span className="leading-none ml-1">
-                          {updateAgentMutation.isPending
-                            ? "Guardando..."
-                            : "Guardar"}
+                          {updateAgentMutation.isPending ? "Guardando..." : "Guardar"}
                         </span>
                       </Button>
                     </div>
@@ -1208,40 +994,40 @@ function RouteComponent() {
                     <nav className="flex space-x-8">
                       {[
                         {
-                          id: "instructions",
-                          label: "Instructions",
+                          id: 'instructions',
+                          label: 'Instructions',
                           icon: <LuMessageSquare size={16} />,
-                          allowedRoles: ["super_admin", "admin", "user"],
+                          allowedRoles: ['super_admin', 'admin', 'user']
                         },
                         {
-                          id: "personality",
-                          label: "Personality",
+                          id: 'personality',
+                          label: 'Personality',
                           icon: <LuPalette size={16} />,
-                          allowedRoles: ["super_admin", "admin", "user"],
+                          allowedRoles: ['super_admin', 'admin', 'user']
                         },
                         {
-                          id: "information",
-                          label: "Information",
+                          id: 'information',
+                          label: 'Information',
                           icon: <LuFilePen size={16} />,
-                          allowedRoles: ["super_admin", "admin", "user"],
+                          allowedRoles: ['super_admin', 'admin', 'user']
                         },
                         {
-                          id: "functions",
-                          label: "Functions",
+                          id: 'functions',
+                          label: 'Functions',
                           icon: <LuCode size={16} />,
-                          allowedRoles: ["super_admin", "admin"],
+                          allowedRoles: ['super_admin', 'admin']
                         },
                         {
-                          id: "parameters",
-                          label: "Parameters",
+                          id: 'parameters',
+                          label: 'Parameters',
                           icon: <LuSparkles size={16} />,
-                          allowedRoles: ["super_admin", "admin"],
+                          allowedRoles: ['super_admin', 'admin']
                         },
                         {
-                          id: "apikeys",
-                          label: "API Keys",
+                          id: 'apikeys',
+                          label: 'API Keys',
                           icon: <LuKey size={16} />,
-                          allowedRoles: ["super_admin", "admin"],
+                          allowedRoles: ['super_admin', 'admin']
                         },
                       ]
                         .filter((tab) => tab.allowedRoles.includes(userRole))
@@ -1249,11 +1035,10 @@ function RouteComponent() {
                           <button
                             key={tab.id}
                             onClick={() => setActiveTab(tab.id)}
-                            className={`flex items-center py-3 px-1 border-b-2 font-medium text-sm ${
-                              activeTab === tab.id
-                                ? "border-primary text-primary"
-                                : "border-transparent text-text-light hover:text-text-dark hover:border-gray-300"
-                            }`}
+                            className={`flex items-center py-3 px-1 border-b-2 font-medium text-sm ${activeTab === tab.id
+                              ? 'border-primary text-primary'
+                              : 'border-transparent text-text-light hover:text-text-dark hover:border-gray-300'
+                              }`}
                           >
                             <span className="mr-2">{tab.icon}</span>
                             {tab.label}
@@ -1263,34 +1048,28 @@ function RouteComponent() {
                   </div>
 
                   <div className="mt-4">
-                    {activeTab === "instructions" && (
+                    {activeTab === 'instructions' && (
                       <div>
                         <p className="text-sm text-text-light mb-2">
-                          Define las instrucciones básicas para todos los
-                          agentes del restaurante. Estas instrucciones se
-                          aplicarán a todos los agentes y se pueden personalizar
-                          para cada restaurante.
+                          Define las instrucciones básicas para todos los agentes del
+                          restaurante. Estas instrucciones se aplicarán a todos los
+                          agentes y se pueden personalizar para cada restaurante.
                         </p>
                         <textarea
                           value={formData.instruction}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              instruction: e.target.value,
-                            })
-                          }
+                          onChange={(e) => setFormData({ ...formData, instruction: e.target.value })}
                           className="w-full h-80 p-3 border border-gray-300 rounded-md font-mono text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
                         />
                       </div>
                     )}
 
-                    {activeTab === "personality" && renderPersonalityTab()}
+                    {activeTab === 'personality' && renderPersonalityTab()}
 
-                    {activeTab === "functions" && (
+                    {activeTab === 'functions' && (
                       <div>
                         <p className="text-sm text-text-light mb-4">
-                          Configure llamadas de función que los agentes pueden
-                          usar para interactuar con sus servicios de backend.
+                          Configure llamadas de función que los agentes pueden usar
+                          para interactuar con sus servicios de backend.
                         </p>
 
                         <div className="space-y-4">
@@ -1354,9 +1133,9 @@ function RouteComponent() {
                       </div>
                     )}
 
-                    {activeTab === "information" && renderRestaurantInfoTab()}
+                    {activeTab === 'information' && renderRestaurantInfoTab()}
 
-                    {activeTab === "parameters" && (
+                    {activeTab === 'parameters' && (
                       <div>
                         <p className="text-sm text-text-light mb-4">
                           Configurar parámetros globales para todos los agentes.
@@ -1376,16 +1155,14 @@ function RouteComponent() {
                                 defaultValue="0.7"
                                 className="w-full mr-3"
                               />
-                              <span className="text-sm font-medium w-10">
-                                0.7
-                              </span>
+                              <span className="text-sm font-medium w-10">0.7</span>
                             </div>
                             <p className="text-xs text-text-light mt-1">
                               <span className="font-bold">
                                 Controla la aleatoriedad:
-                              </span>{" "}
-                              los valores más bajos son más deterministas, los
-                              valores más altos son más creativos.
+                              </span>{' '}
+                              los valores más bajos son más deterministas, los valores
+                              más altos son más creativos.
                             </p>
                           </div>
 
@@ -1399,8 +1176,7 @@ function RouteComponent() {
                               className="w-full"
                             />
                             <p className="text-xs text-text-light mt-1">
-                              Número máximo de tokens en la respuesta del
-                              agente.
+                              Número máximo de tokens en la respuesta del agente.
                             </p>
                           </div>
 
@@ -1417,9 +1193,7 @@ function RouteComponent() {
                                 defaultValue="0.35"
                                 className="w-full mr-3"
                               />
-                              <span className="text-sm font-medium w-10">
-                                0.35
-                              </span>
+                              <span className="text-sm font-medium w-10">0.35</span>
                             </div>
                             <p className="text-xs text-text-light mt-1">
                               Umbral de confianza por debajo del cual el agente
@@ -1430,17 +1204,17 @@ function RouteComponent() {
                       </div>
                     )}
 
-                    {activeTab === "apikeys" && (
+                    {activeTab === 'apikeys' && (
                       <Card>
                         <CardHeader>
-                          <CardTitle>API Key Configuration</CardTitle>
+                          <CardTitle>
+                            API Key Configuration
+                          </CardTitle>
                         </CardHeader>
                         <CardContent>
                           <p className="text-sm text-text-light mb-4">
-                            Configura las claves API para diferentes proveedores
-                            de IA en cada restaurante. Cada restaurante puede
-                            tener sus propias claves API para el seguimiento del
-                            uso y la facturación.
+                            Configura las claves API para diferentes proveedores de IA en cada restaurante.
+                            Cada restaurante puede tener sus propias claves API para el seguimiento del uso y la facturación.
                           </p>
 
                           <div className="p-4 bg-gray-50 rounded-md mb-4">
@@ -1453,21 +1227,19 @@ function RouteComponent() {
                                 />
                               ) : (
                                 <div className="w-8 h-8 rounded-md bg-primary-light/10 flex items-center justify-center text-primary font-bold mr-3">
-                                  {getConfigAgent?.nameOraganization || "?"}
+                                  {getConfigAgent?.nameOraganization || '?'}
                                 </div>
                               )}
                               <h3 className="font-medium">
-                                {getConfigAgent?.nameOrganization ||
-                                  "Unknown Restaurant"}
+                                {getConfigAgent?.nameOrganization || 'Unknown Restaurant'}
                               </h3>
                             </div>
                             <p className="text-sm text-text-light">
-                              {getConfigAgent?.address ||
-                                "Address not available"}
+                              {getConfigAgent?.address || 'Address not available'}
                             </p>
                           </div>
 
-                          <div className="space-y-6">
+                          <div className='space-y-6'>
                             <div className="flex flex-col space-y-2">
                               <div className="flex items-center justify-between mb-1">
                                 <label className="text-sm font-medium text-text-dark">
@@ -1478,40 +1250,22 @@ function RouteComponent() {
                               <div className="flex">
                                 <div className="relative flex-1">
                                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                    <LuKey
-                                      size={16}
-                                      className="text-gray-400"
-                                    />
+                                    <LuKey size={16} className="text-gray-400" />
                                   </div>
                                   <input
                                     type={showKey ? "text" : "password"}
-                                    value={formData.apiKey || ""}
-                                    onChange={(e) =>
-                                      setFormData({
-                                        ...formData,
-                                        apiKey: e.target.value,
-                                      })
-                                    }
+                                    value={formData.apiKey || ''}
+                                    onChange={(e) => setFormData({ ...formData, apiKey: e.target.value })}
                                     // placeholder={`Enter ${providerName} API key`}
                                     className="pl-10 pr-10 py-2 w-full border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
-                                    // disabled={loading}
+                                  // disabled={loading}
                                   />
                                   <button
                                     type="button"
                                     onClick={() => setShowKey(!showKey)}
                                     className="absolute inset-y-0 right-0 pr-3 flex items-center"
                                   >
-                                    {showKey ? (
-                                      <LuEyeOff
-                                        size={16}
-                                        className="text-gray-400"
-                                      />
-                                    ) : (
-                                      <LuEye
-                                        size={16}
-                                        className="text-gray-400"
-                                      />
-                                    )}
+                                    {showKey ? <LuEyeOff size={16} className="text-gray-400" /> : <LuEye size={16} className="text-gray-400" />}
                                   </button>
                                 </div>
 
@@ -1541,23 +1295,24 @@ function RouteComponent() {
                               </div>
 
                               <p className="text-xs text-text-light mt-1">
-                                {getConfigAgent.provider === "openai"
-                                  ? "Get your API key from OpenAI dashboard"
-                                  : getConfigAgent.provider === "anthropic"
-                                    ? "Get your API key from Anthropic Console"
-                                    : `Enter your ${getConfigAgent.provider} API key`}
+                                {getConfigAgent.provider === 'openai' ?
+                                  'Get your API key from OpenAI dashboard' :
+                                  getConfigAgent.provider === 'anthropic' ?
+                                    'Get your API key from Anthropic Console' :
+                                    `Enter your ${getConfigAgent.provider} API key`}
                               </p>
                             </div>
                           </div>
                         </CardContent>
                       </Card>
                     )}
+
                   </div>
                 </CardContent>
                 <CardFooter>
                   <div className="flex justify-between items-center w-full">
                     <div className="flex items-center">
-                      <Can role="super_admin">
+                      <Can role='super_admin'>
                         <Button
                           variant="outline"
                           className="cursor-pointer hover:text-white focus:ring-0 focus:outline-none"
@@ -1582,9 +1337,7 @@ function RouteComponent() {
                         {getConfigAgent.nameAgent?.charAt(0) || "A"}
                       </div>
                       <div>
-                        <p className="font-semibold">
-                          {getConfigAgent.nameAgent}
-                        </p>
+                        <p className="font-semibold">{getConfigAgent.nameAgent}</p>
                         <p className="text-xs text-emerald-100">En línea</p>
                       </div>
                     </CardTitle>
@@ -1598,25 +1351,20 @@ function RouteComponent() {
                       {chatHistory.map((chat, index) => (
                         <div
                           key={index}
-                          className={`flex items-start mb-4 ${
-                            chat.role === "user"
-                              ? "justify-end"
-                              : "justify-start"
-                          }`}
+                          className={`flex items-start mb-4 ${chat.role === "user" ? "justify-end" : "justify-start"
+                            }`}
                         >
                           <div
-                            className={`max-w-[75%] md:max-w-[60%] ${
-                              chat.role === "user" ? "ml-2" : "mr-2"
-                            }`}
+                            className={`max-w-[75%] md:max-w-[60%] ${chat.role === "user" ? "ml-2" : "mr-2"
+                              }`}
                           >
                             <div
-                              className={`${
-                                chat.role === "user"
-                                  ? "bg-white"
-                                  : chat.isError
-                                    ? "bg-red-100"
-                                    : "bg-main-light text-white"
-                              } rounded-lg p-3 shadow-sm`}
+                              className={`${chat.role === "user"
+                                ? "bg-white"
+                                : chat.isError
+                                  ? "bg-red-100"
+                                  : "bg-main-light text-white"
+                                } rounded-lg p-3 shadow-sm`}
                             >
                               <p className="text-sm">{chat.content}</p>
                               {chat.functionCall && (
@@ -1625,20 +1373,18 @@ function RouteComponent() {
                                 </div>
                               )}
                               {chat.additionalContent && (
-                                <p className="text-sm mt-2">
-                                  {chat.additionalContent}
-                                </p>
+                                <p className="text-sm mt-2">{chat.additionalContent}</p>
                               )}
                               <p className="text-[10px] text-gray-500 text-right mt-1 flex items-center justify-end gap-1">
                                 {chat.timestamp
                                   ? chat.timestamp.toLocaleTimeString([], {
-                                      hour: "2-digit",
-                                      minute: "2-digit",
-                                    })
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  })
                                   : new Date().toLocaleTimeString([], {
-                                      hour: "2-digit",
-                                      minute: "2-digit",
-                                    })}
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  })}
                               </p>
                             </div>
                           </div>
@@ -1646,10 +1392,7 @@ function RouteComponent() {
                       ))}
                     </div>
 
-                    <form
-                      onSubmit={handleSendMessage}
-                      className="flex items-center bg-[#f0f2f5] p-2 rounded-sm"
-                    >
+                    <form onSubmit={handleSendMessage} className="flex items-center bg-[#f0f2f5] p-2 rounded-sm">
                       <div className="flex-1 flex items-center bg-white rounded-full px-3 py-2">
                         <input
                           type="text"
@@ -1661,14 +1404,11 @@ function RouteComponent() {
                       </div>
                       <Button
                         type="submit"
-                        disabled={
-                          sendMessageMutation.isPending || !message.trim()
-                        }
-                        className={`ml-2 ${
-                          sendMessageMutation.isPending || !message.trim()
-                            ? ""
-                            : ""
-                        } text-white rounded-full p-3 flex items-center justify-center`}
+                        disabled={sendMessageMutation.isPending || !message.trim()}
+                        className={`ml-2 ${sendMessageMutation.isPending || !message.trim()
+                          ? ""
+                          : ""
+                          } text-white rounded-full p-3 flex items-center justify-center`}
                       >
                         <LuSendHorizontal size={16} />
                       </Button>
@@ -1686,8 +1426,8 @@ function RouteComponent() {
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-text-light mb-4">
-                      Select the default AI model for all agents. This can be
-                      overridden per restaurant.
+                      Select the default AI model for all agents. This can be overridden
+                      per restaurant.
                     </p>
 
                     <div className="space-y-3">
@@ -1695,11 +1435,10 @@ function RouteComponent() {
                         <div
                           key={model.id}
                           onClick={() => setSelectedModel(model.models)}
-                          className={`p-3 border rounded-md cursor-pointer transition-colors ${
-                            selectedModel === model.models
-                              ? "border-primary bg-primary-light/10"
-                              : "border-gray-200 hover:bg-gray-50"
-                          }`}
+                          className={`p-3 border rounded-md cursor-pointer transition-colors ${selectedModel === model.models
+                            ? 'border-primary bg-primary-light/10'
+                            : 'border-gray-200 hover:bg-gray-50'
+                            }`}
                         >
                           <div className="flex justify-between items-center">
                             <div className="flex items-center">
@@ -1707,22 +1446,18 @@ function RouteComponent() {
                                 size={18}
                                 className={
                                   selectedModel === model.id
-                                    ? "text-primary"
-                                    : "text-gray-400"
+                                    ? 'text-primary'
+                                    : 'text-gray-400'
                                 }
                               />
-                              <span className="ml-2 font-medium">
-                                {model.models}
-                              </span>
+                              <span className="ml-2 font-medium">{model.models}</span>
                             </div>
                             {selectedModel === model.models && (
                               <Badge variant="primary">Selected</Badge>
                             )}
                           </div>
                           <div className="mt-2 flex items-center text-xs text-text-light">
-                            <span className="mr-3">
-                              Provider: {model.provider}
-                            </span>
+                            <span className="mr-3">Provider: {model.provider}</span>
                             <span className="mr-3">Context: --- </span>
                             <span>Cost: ---</span>
                           </div>
@@ -1807,10 +1542,11 @@ function RouteComponent() {
               </div>
             </Can>
           </>
+
         ) : (
           <p>No hay configuración disponible.</p>
         )}
       </div>
     </div>
-  );
+  )
 }

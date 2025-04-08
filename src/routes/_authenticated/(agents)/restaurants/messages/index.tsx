@@ -48,26 +48,25 @@ interface Conversation {
 }
 
 function RouteComponent() {
-  // const { data: userData, isLoading } = useQuery(userQueryOptions);
-  const { data: sessionData } = authClient.useSession();
+  const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+
+  const { data: sessionData } = authClient.useSession()
   const agentId = sessionData?.user?.agentId;
-  console.log("Id del agente: ", agentId);
+  // console.log("Id del agente: ", agentId)
 
   // const organizationId = sessionData?.organizationId || undef
 
-  const [messages, setMessages] = useState<
-    { username: string; message: string }[]
-  >([]);
+  const [messages, setMessages] = useState<{ username: string; message: string }[]>([]);
   const [input, setInput] = useState("");
   const [socket, setSocket] = useState<WebSocket | null>(null);
 
-  const [conversations, setConversations] = useState<Conversation[]>([]);
-  const [selectedConversation, setSelectedConversation] =
-    useState<Conversation | null>(null);
-  const [newMessage, setNewMessage] = useState("");
-  const [searchTerm, setSearchTerm] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
-  const [channelFilter, setChannelFilter] = useState("all");
+  const [conversations, setConversations] = useState<Conversation[]>([])
+  const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(null)
+  const [newMessage, setNewMessage] = useState("")
+  const [searchTerm, setSearchTerm] = useState("")
+  const [statusFilter, setStatusFilter] = useState("all")
+  const [channelFilter, setChannelFilter] = useState("all")
+
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const conversationsRef = useRef<Conversation[]>([]);
@@ -78,28 +77,27 @@ function RouteComponent() {
   };
 
   const playNotificationSound = () => {
-    const audio = new Audio("/sound/confident-543.mp3");
+    const audio = new Audio("/sound/confident-543.mp3")
     audio.volume = 0.5; // opcional
     audio.play().catch((err) => {
       console.warn("No se pudo reproducir el sonido:", err);
     });
-  };
+  }
 
   const sendMessage = async () => {
-    const organizationId = sessionData?.user?.organizationId || undefined;
+
+    const organizationId = sessionData?.user?.organizationId || undefined
     // console.log(organizationId)
 
     if (!selectedConversation) return;
 
     // No permitir enviar si no está en estado "human"
     if (selectedConversation.statusConversation !== "human") {
-      console.warn(
-        "❌ No puedes enviar mensajes si no has tomado el control (Take Over)"
-      );
+      console.warn("❌ No puedes enviar mensajes si no has tomado el control (Take Over)");
       return;
     }
 
-    console.log(selectedConversation.senderId);
+    console.log(selectedConversation.senderId)
 
     if (newMessage.trim() === "") return;
 
@@ -107,7 +105,7 @@ function RouteComponent() {
       const msgToSend = newMessage;
       setNewMessage("");
 
-      const res = await fetch("http://localhost:3000/agents/message/client", {
+      const res = await fetch(`${URL}/agents/message/client`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -118,7 +116,7 @@ function RouteComponent() {
           organzationId: organizationId,
         }),
       });
-      console.log(res);
+      console.log(res)
 
       if (!res.ok) {
         const err = await res.json();
@@ -128,6 +126,7 @@ function RouteComponent() {
     } catch (err) {
       console.error("❌ Error en fetch:", err);
     }
+
   };
 
   useEffect(() => {
@@ -137,6 +136,7 @@ function RouteComponent() {
     }
   }, [sessionData]);
 
+
   useEffect(() => {
     const fetchConversations = async () => {
       try {
@@ -144,64 +144,51 @@ function RouteComponent() {
         // const agentId = data?.user?.agentId || undefined
 
         // console.log(agentId)
-        if (!agentId) return;
+        if (!agentId) return
 
-        const response = await fetch(
-          `http://localhost:3000/agents/get/chat/context?agentId=${agentId}`
-        );
+        const response = await fetch(`${URL}/agents/get/chat/context?agentId=${agentId}`);
         const dataContext = await response.json();
 
-        const mappedConversations: Conversation[] = dataContext.map(
-          (conv: any) => {
-            const messages: Message[] = conv.messages.map((msg: any) => ({
-              id: msg.id,
-              content: msg.message,
-              sender: msg.sender,
-              // timestamp: new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-              timestamp: msg.createdAt,
-              channelConfigId: msg.channelConfigId,
-            }));
+        const mappedConversations: Conversation[] = dataContext.map((conv: any) => {
+          const messages: Message[] = conv.messages.map((msg: any) => ({
+            id: msg.id,
+            content: msg.message,
+            sender: msg.sender,
+            // timestamp: new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            timestamp: msg.createdAt,
+            channelConfigId: msg.channelConfigId,
+          }));
 
-            return {
-              id: conv.conversationId,
-              senderId: conv.senderId,
-              username: conv.nameUser,
-              avatar: "",
-              lastMessage: messages[messages.length - 1]?.content || "",
-              messageCount: messages.length,
-              numberUser: conv.numberUser,
-              topic: "Sin tema",
-              status:
-                conv.statu === "human"
-                  ? "Transferred"
-                  : conv.statu === "pending"
-                    ? "Pending"
-                    : "Active",
-              statusConversation: conv.statu,
-              channel: "WhatsApp",
-              channelConfigId:
-                conv.channelConfigId || messages[0]?.channelConfigId,
-              started: new Date(conv?.started || Date.now()).toLocaleString(
-                "es-CO",
-                {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                  day: "2-digit",
-                  month: "2-digit",
-                  year: "numeric",
-                  hour12: false,
-                }
-              ), //.replace(',', ' •'),
-              startTime: new Date(
-                messages[0]?.timestamp || Date.now()
-              ).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-              lastUpdated: new Date(
-                messages[messages.length - 1]?.timestamp || Date.now()
-              ).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-              messages,
-            };
-          }
-        );
+          return {
+            id: conv.conversationId,
+            senderId: conv.senderId,
+            username: conv.nameUser,
+            avatar: "",
+            lastMessage: messages[messages.length - 1]?.content || "",
+            messageCount: messages.length,
+            numberUser: conv.numberUser,
+            topic: "Sin tema",
+            status: conv.statu === "human"
+              ? "Transferred"
+              : conv.statu === "pending"
+                ? "Pending"
+                : "Active",
+            statusConversation: conv.statu,
+            channel: "WhatsApp",
+            channelConfigId: conv.channelConfigId || messages[0]?.channelConfigId,
+            started: new Date(conv?.started || Date.now()).toLocaleString('es-CO', {
+              hour: '2-digit',
+              minute: '2-digit',
+              day: '2-digit',
+              month: '2-digit',
+              year: 'numeric',
+              hour12: false,
+            }), //.replace(',', ' •'),
+            startTime: new Date(messages[0]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            lastUpdated: new Date(messages[messages.length - 1]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            messages
+          };
+        });
 
         setConversations(mappedConversations);
         conversationsRef.current = mappedConversations;
@@ -220,14 +207,12 @@ function RouteComponent() {
   const filteredConversations = conversations.filter((conv) => {
     const matchesSearch =
       conv.username.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      conv.lastMessage.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesStatus =
-      statusFilter === "all" || conv.status === statusFilter;
-    const matchesChannel =
-      channelFilter === "all" || conv.channel === channelFilter;
+      conv.lastMessage.toLowerCase().includes(searchTerm.toLowerCase())
+    const matchesStatus = statusFilter === "all" || conv.status === statusFilter
+    const matchesChannel = channelFilter === "all" || conv.channel === channelFilter
 
-    return matchesSearch && matchesStatus && matchesChannel;
-  });
+    return matchesSearch && matchesStatus && matchesChannel
+  })
 
   const handleStatusChange = async () => {
     if (!selectedConversation) return;
@@ -244,7 +229,7 @@ function RouteComponent() {
     }
 
     try {
-      const res = await fetch("http://localhost:3000/agents/changed/status", {
+      const res = await fetch(`${URL}/agents/changed/status`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -257,17 +242,18 @@ function RouteComponent() {
       const data = await res.json();
 
       if (res.ok) {
-        const updatedStatus = newValue === "human" ? "Transferred" : "Active";
+        const updatedStatus =
+          newValue === "human" ? "Transferred" : "Active";
 
         // Actualizar la lista
         setConversations((prev) =>
           prev.map((conv) =>
             conv.id === selectedConversation.id
               ? {
-                  ...conv,
-                  status: updatedStatus,
-                  statusConversation: newValue,
-                }
+                ...conv,
+                status: updatedStatus,
+                statusConversation: newValue,
+              }
               : conv
           )
         );
@@ -276,10 +262,10 @@ function RouteComponent() {
         setSelectedConversation((prev) =>
           prev
             ? {
-                ...prev,
-                status: updatedStatus,
-                statusConversation: newValue,
-              }
+              ...prev,
+              status: updatedStatus,
+              statusConversation: newValue,
+            }
             : prev
         );
       } else {
@@ -294,34 +280,36 @@ function RouteComponent() {
     switch (status) {
       case "Active":
         // return "bg-blue-100 text-blue-800"
-        return "bg-green-100 text-green-800";
+        return "bg-green-100 text-green-800"
       case "Resolved":
-        return "bg-green-200 text-green-800";
+        return "bg-green-200 text-green-800"
       case "Transferred":
-        return "bg-red-100 text-red-800";
+        return "bg-red-100 text-red-800"
       default:
-        return "bg-yellow-100 text-yellow-800";
+        return "bg-yellow-100 text-yellow-800"
       // return "bg-gray-100 text-gray-800"
     }
-  };
+  }
 
   const getChannelIcon = (channel: string) => {
     switch (channel) {
       case "WhatsApp":
-        return <RiWhatsappLine />;
+        return <RiWhatsappLine />
       case "Facebook":
-        return <RiFacebookCircleFill />;
+        return <RiFacebookCircleFill />
       case "Instagram":
-        return <LuInstagram />;
+        return <LuInstagram />
       case "Web":
-        return <LuEarth />;
+        return <LuEarth />
       default:
-        return <LuMessageCircle />;
+        return <LuMessageCircle />
     }
-  };
+  }
 
   useEffect(() => {
-    const ws = new WebSocket("ws://localhost:3000");
+    const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+    const ws = new WebSocket(`${protocol}://server-production-796a.up.railway.app`);
+    // const ws = new WebSocket(`${URL}`);
 
     ws.onopen = () => {
       console.log("Conectado al WebSocket");
@@ -334,7 +322,7 @@ function RouteComponent() {
         minute: "2-digit",
       });
 
-      //* Capturar un mensaje de entrada de un usuario nuevo
+      //* Capturar un mensaje de entrada de un usuario nuevo 
       const exists = conversationsRef.current.some(
         (conv) => conv.id === data.conversationId
       );
@@ -350,76 +338,58 @@ function RouteComponent() {
             return;
           }
 
-          const response = await fetch(
-            `http://localhost:3000/agents/get/chat/context?agentId=${agentId}`
-          );
-          const dataContext = await response.json();
+          const response = await fetch(`${URL}/agents/get/chat/context?agentId=${agentId}`);
+          const dataContext = await response.json()
 
-          const mappedConversations: Conversation[] = dataContext.map(
-            (conv: any) => {
-              const messages: Message[] = conv.messages.map((msg: any) => ({
-                id: msg.id,
-                content: msg.message,
-                sender: msg.sender,
-                timestamp: msg.createdAt,
-                channelConfigId: msg.channelConfigId,
-              }));
+          const mappedConversations: Conversation[] = dataContext.map((conv: any) => {
+            const messages: Message[] = conv.messages.map((msg: any) => ({
+              id: msg.id,
+              content: msg.message,
+              sender: msg.sender,
+              timestamp: msg.createdAt,
+              channelConfigId: msg.channelConfigId,
+            }));
 
-              return {
-                id: conv.conversationId,
-                senderId: conv.senderId,
-                username: conv.nameUser,
-                avatar: "",
-                lastMessage: messages[messages.length - 1]?.content || "",
-                messageCount: messages.length,
-                numberUser: conv.numberUser,
-                topic: "Sin tema",
-                status:
-                  conv.statu === "human"
-                    ? "Transferred"
-                    : conv.statu === "pending"
-                      ? "Pending"
-                      : "Active",
-                statusConversation: conv.statu,
-                channel: "WhatsApp",
-                channelConfigId:
-                  conv.channelConfigId || messages[0]?.channelConfigId,
-                started: new Date(conv?.started || Date.now()).toLocaleString(
-                  "es-CO",
-                  {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    day: "2-digit",
-                    month: "2-digit",
-                    year: "numeric",
-                    hour12: false,
-                  }
-                ),
-                startTime: new Date(
-                  messages[0]?.timestamp || Date.now()
-                ).toLocaleTimeString([], {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                }),
-                lastUpdated: new Date(
-                  messages[messages.length - 1]?.timestamp || Date.now()
-                ).toLocaleTimeString([], {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                }),
-                messages,
-              };
-            }
-          );
+            return {
+              id: conv.conversationId,
+              senderId: conv.senderId,
+              username: conv.nameUser,
+              avatar: "",
+              lastMessage: messages[messages.length - 1]?.content || "",
+              messageCount: messages.length,
+              numberUser: conv.numberUser,
+              topic: "Sin tema",
+              status: conv.statu === "human"
+                ? "Transferred"
+                : conv.statu === "pending"
+                  ? "Pending"
+                  : "Active",
+              statusConversation: conv.statu,
+              channel: "WhatsApp",
+              channelConfigId: conv.channelConfigId || messages[0]?.channelConfigId,
+              started: new Date(conv?.started || Date.now()).toLocaleString('es-CO', {
+                hour: '2-digit',
+                minute: '2-digit',
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour12: false,
+              }),
+              startTime: new Date(messages[0]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              lastUpdated: new Date(messages[messages.length - 1]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              messages
+            };
+          });
 
           setConversations(mappedConversations);
           conversationsRef.current = mappedConversations;
           playNotificationSound();
+
         } catch (error) {
           console.error("Error recargando conversaciones:", error);
         }
 
-        return;
+        return
       }
 
       if (data.type === "status-update") {
@@ -468,15 +438,11 @@ function RouteComponent() {
             return conv;
           });
 
-          const movedConv = updatedConvs.find(
-            (c) => c.numberUser === data.numberUser
-          );
-          updatedConvs = updatedConvs.filter(
-            (c) => c.numberUser !== data.numberUser
-          );
+          const movedConv = updatedConvs.find(c => c.numberUser === data.numberUser);
+          updatedConvs = updatedConvs.filter(c => c.numberUser !== data.numberUser);
           if (movedConv) updatedConvs.unshift(movedConv);
 
-          conversationsRef.current = updatedConvs;
+          conversationsRef.current = updatedConvs
           return updatedConvs;
         });
 
@@ -484,15 +450,14 @@ function RouteComponent() {
           setSelectedConversation((prev) =>
             prev
               ? {
-                  ...prev,
-                  messages: [...prev.messages, ...statusMessages],
-                  lastMessage:
-                    statusMessages.at(-1)?.content || prev.lastMessage,
-                  messageCount: prev.messageCount + statusMessages.length,
-                  lastUpdated: timestamp,
-                  status: newStatus,
-                  statusConversation: data.value,
-                }
+                ...prev,
+                messages: [...prev.messages, ...statusMessages],
+                lastMessage: statusMessages.at(-1)?.content || prev.lastMessage,
+                messageCount: prev.messageCount + statusMessages.length,
+                lastUpdated: timestamp,
+                status: newStatus,
+                statusConversation: data.value,
+              }
               : prev
           );
           messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -503,17 +468,13 @@ function RouteComponent() {
 
       // Mensaje normal
       if (data.sender === "user") {
-        const found = conversationsRef.current.find(
-          (conv) => conv.id === data.conversationId
-        );
+        const found = conversationsRef.current.find(conv => conv.id === data.conversationId);
 
         //Solo reproducir si no estamos viendo esa conversación (opcional)
-        const isDifferentConversation =
-          selectedConversation?.id !== data.conversationId;
+        const isDifferentConversation = selectedConversation?.id !== data.conversationId;
 
         if (
-          (found?.statusConversation === "pending" ||
-            found?.statusConversation === "human") &&
+          (found?.statusConversation === "pending" || found?.statusConversation === "human") &&
           isDifferentConversation // Opcional: evitar sonido si ya la tienes abierta
         ) {
           playNotificationSound();
@@ -543,13 +504,11 @@ function RouteComponent() {
           return conv;
         });
 
-        const movedConv = updatedConvs.find(
-          (c) => c.id === data.conversationId
-        );
-        updatedConvs = updatedConvs.filter((c) => c.id !== data.conversationId);
+        const movedConv = updatedConvs.find(c => c.id === data.conversationId);
+        updatedConvs = updatedConvs.filter(c => c.id !== data.conversationId);
         if (movedConv) updatedConvs.unshift(movedConv);
 
-        conversationsRef.current = updatedConvs;
+        conversationsRef.current = updatedConvs
         return updatedConvs;
       });
 
@@ -557,12 +516,12 @@ function RouteComponent() {
         setSelectedConversation((prev) =>
           prev
             ? {
-                ...prev,
-                messages: [...prev.messages, newMsg],
-                lastMessage: newMsg.content,
-                messageCount: prev.messageCount + 1,
-                lastUpdated: timestamp,
-              }
+              ...prev,
+              messages: [...prev.messages, newMsg],
+              lastMessage: newMsg.content,
+              messageCount: prev.messageCount + 1,
+              lastUpdated: timestamp,
+            }
             : prev
         );
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -587,13 +546,10 @@ function RouteComponent() {
   return (
     <>
       <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
+
         <div className="">
-          <h1 className="text-2xl font-semibold text-text-dark bg-">
-            Conversaciones
-          </h1>
-          <p className="text-text-light">
-            Gestionar y supervisar las interacciones con los clientes
-          </p>
+          <h1 className="text-2xl font-semibold text-text-dark bg-">Conversaciones</h1>
+          <p className="text-text-light">Gestionar y supervisar las interacciones con los clientes</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-12rem)]">
@@ -650,14 +606,10 @@ function RouteComponent() {
             </div>
 
             <div className="flex-1 overflow-y-auto bg-white rounded-b-lg shadow-sm max-h-[calc(100vh-16rem)]">
-              <h3 className="p-4 font-medium text-gray-700 border-b border-gray-200">
-                Recent Conversations
-              </h3>
+              <h3 className="p-4 font-medium text-gray-700 border-b border-gray-200">Recent Conversations</h3>
 
               {filteredConversations.length === 0 ? (
-                <div className="p-4 text-center text-gray-500">
-                  No conversations found
-                </div>
+                <div className="p-4 text-center text-gray-500">No conversations found</div>
               ) : (
                 <div>
                   {filteredConversations.map((conversation) => (
@@ -667,9 +619,7 @@ function RouteComponent() {
                         setSelectedConversation(conversation);
                         setConversations((prev) =>
                           prev.map((conv) =>
-                            conv.id === conversation.id
-                              ? { ...conv, isUnread: false }
-                              : conv
+                            conv.id === conversation.id ? { ...conv, isUnread: false } : conv
                           )
                         );
                       }}
@@ -680,6 +630,7 @@ function RouteComponent() {
                     >
                       <div className="flex justify-between items-start mb-1">
                         <div className="flex items-center">
+
                           <div className="relative mr-3">
                             <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600">
                               {conversation.username.charAt(0)}
@@ -693,13 +644,9 @@ function RouteComponent() {
                           </div>
 
                           <div>
-                            <h4 className="font-medium">
-                              {conversation.username}
-                            </h4>
+                            <h4 className="font-medium">{conversation.username}</h4>
                             <div className="flex items-center text-sm text-gray-500">
-                              <span className="mr-2">
-                                {conversation.messageCount} messages
-                              </span>
+                              <span className="mr-2">{conversation.messageCount} messages</span>
                               <span>•</span>
                               <span className="ml-2">
                                 {/* {conversation.topic} */}
@@ -708,9 +655,7 @@ function RouteComponent() {
                             </div>
                           </div>
                         </div>
-                        <div className="text-sm text-gray-500">
-                          {conversation.lastUpdated}
-                        </div>
+                        <div className="text-sm text-gray-500">{conversation.lastUpdated}</div>
                       </div>
 
                       <div className="flex justify-between items-center mt-2">
@@ -747,20 +692,14 @@ function RouteComponent() {
                       /> */}
                     </div>
                     <div>
-                      <h3 className="font-medium text-lg">
-                        {selectedConversation.username}
-                      </h3>
+                      <h3 className="font-medium text-lg">{selectedConversation.username}</h3>
                       <div className="flex items-center text-sm text-gray-500">
                         <span className="flex items-center">
                           {getChannelIcon(selectedConversation.channel)}
-                          <span className="ml-1">
-                            {selectedConversation.channel}
-                          </span>
+                          <span className="ml-1">{selectedConversation.channel}</span>
                         </span>
                         <span className="mx-2">•</span>
-                        <span className="ml-1">
-                          Started {selectedConversation.started}
-                        </span>
+                        <span className="ml-1">Started {selectedConversation.started}</span>
                       </div>
                     </div>
                   </div>
@@ -770,11 +709,7 @@ function RouteComponent() {
                     >
                       {selectedConversation.status}
                     </span>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={handleStatusChange}
-                    >
+                    <Button variant="outline" size="sm" onClick={handleStatusChange}>
                       {selectedConversation.statusConversation === "human"
                         ? "Give Up"
                         : selectedConversation.statusConversation === "pending"
@@ -799,15 +734,12 @@ function RouteComponent() {
                           /> */}
                         </div>
                       )}
-                      <div
-                        className={`max-w-[70%] ${message.sender === "agent" ? "order-1" : "order-2"}`}
-                      >
+                      <div className={`max-w-[70%] ${message.sender === "agent" ? "order-1" : "order-2"}`}>
                         <div
-                          className={`p-3 rounded-lg ${
-                            message.sender === "agent"
-                              ? "bg-main text-white rounded-br-none"
-                              : "bg-white text-gray-800 rounded-bl-none shadow-sm"
-                          }`}
+                          className={`p-3 rounded-lg ${message.sender === "agent"
+                            ? "bg-main text-white rounded-br-none"
+                            : "bg-white text-gray-800 rounded-bl-none shadow-sm"
+                            }`}
                         >
                           {message.content}
                         </div>
@@ -815,8 +747,8 @@ function RouteComponent() {
                           className={`text-xs text-gray-500 mt-1 ${message.sender === "agent" ? "text-right" : "text-left"}`}
                         >
                           {new Date(message.timestamp).toLocaleTimeString([], {
-                            hour: "2-digit",
-                            minute: "2-digit",
+                            hour: '2-digit',
+                            minute: '2-digit',
                             hour12: false,
                           })}
                         </div>
@@ -839,9 +771,7 @@ function RouteComponent() {
                     <input
                       value={newMessage}
                       onChange={(e) => setNewMessage(e.target.value)}
-                      disabled={
-                        selectedConversation?.statusConversation !== "human"
-                      }
+                      disabled={selectedConversation?.statusConversation !== "human"}
                       placeholder="Escribe un mensaje..."
                       className="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light disabled:opacity-50"
                       onKeyDown={(e) => {
@@ -852,12 +782,7 @@ function RouteComponent() {
                       }}
                     />
 
-                    <Button
-                      onClick={sendMessage}
-                      disabled={
-                        selectedConversation?.statusConversation !== "human"
-                      }
-                    >
+                    <Button onClick={sendMessage} disabled={selectedConversation?.statusConversation !== "human"}>
                       Enviar
                     </Button>
                   </div>
@@ -881,17 +806,15 @@ function RouteComponent() {
                     />
                   </svg>
                 </div>
-                <h3 className="text-xl font-medium mb-2">
-                  No conversation selected
-                </h3>
+                <h3 className="text-xl font-medium mb-2">No conversation selected</h3>
                 <p className="text-center max-w-md">
-                  Select a conversation from the list to view the messages and
-                  interact with the customer.
+                  Select a conversation from the list to view the messages and interact with the customer.
                 </p>
               </div>
             )}
           </div>
         </div>
+
       </div>
     </>
   );

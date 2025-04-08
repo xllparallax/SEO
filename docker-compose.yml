@@ -1,8 +1,12 @@
 services:
   nebula-client-restaurants:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nebula-client-restaurants
     ports:
       - "5173:5173"
     volumes:
       - .:/app
       - /app/node_modules
+    container_name: nebula-client-restaurants

@@ -3,6 +3,7 @@ import { authClient } from "../../../../../../lib/auth-client";
 import { useEffect, useRef, useState } from "react";
 import { RiFacebookCircleFill, RiWhatsappLine } from "react-icons/ri";
 import {
+  LuBot,
   LuClock,
   LuEarth,
   LuFilter,
@@ -182,10 +183,10 @@ function RouteComponent() {
               day: '2-digit',
               month: '2-digit',
               year: 'numeric',
-              hour12: false,
+              hour12: true,
             }), //.replace(',', ' •'),
-            startTime: new Date(messages[0]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            lastUpdated: new Date(messages[messages.length - 1]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            startTime: new Date(messages[0]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true }).replace('.', '').toLowerCase(),
+            lastUpdated: new Date(messages[messages.length - 1]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true }).replace('.', '').toLowerCase(),
             messages
           };
         });
@@ -320,7 +321,8 @@ function RouteComponent() {
       const timestamp = new Date().toLocaleTimeString([], {
         hour: "2-digit",
         minute: "2-digit",
-      });
+        hour12: true, 
+      }).replace(".", "").toLowerCase();
 
       //* Capturar un mensaje de entrada de un usuario nuevo 
       const exists = conversationsRef.current.some(
@@ -373,10 +375,10 @@ function RouteComponent() {
                 day: '2-digit',
                 month: '2-digit',
                 year: 'numeric',
-                hour12: false,
+                hour12: true,
               }),
-              startTime: new Date(messages[0]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-              lastUpdated: new Date(messages[messages.length - 1]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              startTime: new Date(messages[0]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true }).replace('.', '').toLowerCase(),
+              lastUpdated: new Date(messages[messages.length - 1]?.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true }).replace('.', '').toLowerCase(),
               messages
             };
           });
@@ -720,7 +722,13 @@ function RouteComponent() {
                 </div>
 
                 {/* Mensajes */}
-                <div className="flex-1 overflow-y-auto p-4 bg-[#e5ddd5] h-[calc(100vh-24rem)]">
+                <div className="flex-1 overflow-y-auto bg-[#efeae2] p-4 h-[calc(100vh-24rem)]"
+                  style={{
+                    backgroundImage: "url('https://wiftucmoxgpvkxbyhrmk.supabase.co/storage/v1/object/public/tucan-img/tucan-marketing-digital/bg-whatsapp.png')",
+                    backgroundSize: "contain",
+                    backgroundRepeat: "repeat",
+                    backgroundPosition: "center",
+                  }}>
                   {selectedConversation.messages.map((message) => (
                     <div
                       key={message.id}
@@ -729,36 +737,37 @@ function RouteComponent() {
                       {message.sender === "user" && (
                         <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 mr-2">
                           {selectedConversation.username.charAt(0)}
-                          {/* <img src="https://wiftucmoxgpvkxbyhrmk.supabase.co/storage/v1/object/public/tucan-img/tucan-marketing-digital/avatar-whatsapp-user.avif"
-                            alt="avatar-whatsapp"
-                          /> */}
                         </div>
                       )}
+
                       <div className={`max-w-[70%] ${message.sender === "agent" ? "order-1" : "order-2"}`}>
-                        <div
-                          className={`p-3 rounded-lg ${message.sender === "agent"
-                            ? "bg-main text-white rounded-br-none"
-                            : "bg-white text-gray-800 rounded-bl-none shadow-sm"
-                            }`}
+                        <div className={`relative text-sm rounded-lg p-2 leading-snug ${message.sender === "agent"
+                          ? "bg-[#d9fdd3] text-[#111821] rounded-br-none"
+                          : "bg-white text-[#111821] rounded-tl-none shadow-sm"
+                          }`}
                         >
-                          {message.content}
-                        </div>
-                        <div
-                          className={`text-xs text-gray-500 mt-1 ${message.sender === "agent" ? "text-right" : "text-left"}`}
-                        >
-                          {new Date(message.timestamp).toLocaleTimeString([], {
-                            hour: '2-digit',
-                            minute: '2-digit',
-                            hour12: false,
-                          })}
+                          <div className="pr-16 whitespace-pre-wrap break-words">
+                            {message.content}
+                          </div>
+
+                          <span className="absolute bottom-1 right-2 text-[11px] text-gray-500 whitespace-nowrap">
+                            {new Date(message.timestamp).toLocaleTimeString([], {
+                              hour: 'numeric',
+                              minute: '2-digit',
+                              hour12: true,
+                            }).replace('.', '').toLowerCase()}
+                          </span>
                         </div>
                       </div>
-                      {message.sender === "agent" && (
-                        <div className="w-8 h-8 bg-main-light text-white rounded-full flex items-center justify-center ml-2 mr-1">
+                      {/* {message.sender === "agent" && (
+                        <div className="w-8 h-8 bg-[#d9fdd3] text-black rounded-full flex items-center justify-center ml-2 mr-1">
+                          <LuBot size={16} />
                           A
                         </div>
-                      )}
+                      )} */}
                     </div>
+
+
                   ))}
 
                   {/* Este div invisible marca el fondo para hacer scroll automático */}

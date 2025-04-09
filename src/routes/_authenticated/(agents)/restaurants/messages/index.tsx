@@ -547,7 +547,7 @@ function RouteComponent() {
 
   return (
     <>
-      <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
+      <div className="p-6 flex flex-col h-full gap-4">
 
         <div className="">
           <h1 className="text-2xl font-semibold text-text-dark bg-">Conversaciones</h1>

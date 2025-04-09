@@ -4,6 +4,7 @@ import { Button } from '../ui/button';
 import { LuX } from 'react-icons/lu';
 import axios from 'axios';
 import ImageUploader from './ImageUploader';
+import Swal from 'sweetalert2';
 
 // Define types if needed
 type CategoryFormData = {
@@ -94,72 +95,135 @@ export default function MenuModal({
   // Handle category form submission
   const handleCreateCategory = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!categoryForm.nameCategory.trim()) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Campo obligatorio',
+        text: 'El nombre de la categoría no puede estar vacío.',
+        confirmButtonText: 'Entendido',
+      });
+      return;
+    }
+
     setIsLoading(true);
 
     try {
       if (editMode && editItemData) {
-        await axios.put(`${URL}/agents/update/category/menu/restaurant/${editItemData.id}`, categoryForm);
+        await axios.put(
+          `${URL}/agents/update/category/menu/restaurant/${editItemData.id}`,
+          categoryForm
+        );
       } else {
-        await axios.post(`${URL}/agents/add/category/menu/restaurant`, categoryForm);
+        await axios.post(
+          `${URL}/agents/add/category/menu/restaurant`,
+          categoryForm
+        );
       }
-      setIsLoading(false);
-      onSuccess(); // Refresh data
-      closeModal();
+
+      Swal.fire({
+        icon: 'success',
+        title: editMode ? 'Categoría actualizada' : 'Categoría creada',
+        text: `La categoría ha sido ${editMode ? 'actualizada' : 'creada'} correctamente.`,
+        confirmButtonText: 'Aceptar',
+      }).then(() => {
+        onSuccess(); // Refresh data
+        closeModal();
+        setIsLoading(false);
+      });
+
     } catch (error) {
       console.error(`Error ${editMode ? 'updating' : 'creating'} category:`, error);
       setIsLoading(false);
+
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: `Ocurrió un error al ${editMode ? 'actualizar' : 'crear'} la categoría. Intenta nuevamente.`,
+        confirmButtonText: 'Cerrar',
+      });
     }
   };
+
 
   // Handle item form submission
   const handleCreateItem = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const { organizationRestaurantMenuCategoryId, nameItem, descriptionItem, priceItem } = itemForm;
+
+    if (!organizationRestaurantMenuCategoryId || !nameItem.trim() || !descriptionItem.trim() || priceItem <= 0) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Campos incompletos',
+        text: 'Por favor completa la categoría, el nombre del plato, la descripción y asegúrate de que el precio sea mayor a 0.',
+        confirmButtonText: 'Entendido',
+      });
+      return;
+    }
+
     setIsLoading(true);
 
     try {
-      // Create FormData object
       const formData = new FormData();
-      formData.append('organizationRestaurantMenuCategoryId', itemForm.organizationRestaurantMenuCategoryId);
-      formData.append('nameItem', itemForm.nameItem);
-      formData.append('descriptionItem', itemForm.descriptionItem);
-      formData.append('priceItem', itemForm.priceItem.toString());
+      formData.append('organizationRestaurantMenuCategoryId', organizationRestaurantMenuCategoryId);
+      formData.append('nameItem', nameItem);
+      formData.append('descriptionItem', descriptionItem);
+      formData.append('priceItem', priceItem.toString());
       formData.append('vegetarianItem', String(itemForm.vegetarianItem));
       formData.append('available', String(itemForm.available));
 
-      // Append image file if available
       if (imageFile) {
         formData.append('image', imageFile);
       }
 
-      // Use axios with the right Content-Type
-      if (editMode && editItemData) {
-        await axios.put(
-          `${URL}/agents/update/menu/item/restaurant/${editItemData.id}`,
-          formData,
-          {
-            headers: {
-              'Content-Type': 'multipart/form-data',
-            },
-          }
-        );
-      } else {
-        await axios.post(
-          `${URL}/agents/add/menu/item/restaurant`,
-          formData,
-          {
-            headers: {
-              'Content-Type': 'multipart/form-data',
-            },
-          }
-        );
-      }
+      const endpoint = editMode
+        ? `${URL}/agents/update/menu/item/restaurant/${editItemData.id}`
+        : `${URL}/agents/add/menu/item/restaurant`;
 
-      setIsLoading(false);
-      onSuccess(); // Refresh data
-      closeModal();
+      const method = editMode ? axios.put : axios.post;
+
+      await method(endpoint, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+
+      Swal.fire({
+        icon: 'success',
+        title: editMode ? 'Plato actualizado' : 'Plato creado',
+        text: `El plato ha sido ${editMode ? 'actualizado' : 'creado'} correctamente.`,
+        confirmButtonText: 'Aceptar',
+      }).then(() => {
+        onSuccess(); // Refresh data
+        closeModal();
+        setIsLoading(false);
+      });
+
     } catch (error) {
       console.error(`Error ${editMode ? 'updating' : 'creating'} item:`, error);
       setIsLoading(false);
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: `Ocurrió un error al ${editMode ? 'actualizar' : 'crear'} el plato. Intenta nuevamente.`,
+      });
+    }
+  };
+
+  // Formatea con puntos: 10000 -> "10.000"
+  const formatPriceDisplay = (value: number | string): string => {
+    const number = typeof value === 'string' ? parseInt(value.replace(/\./g, '')) : value;
+    if (!number || isNaN(number)) return '';
+    return new Intl.NumberFormat('es-CO').format(number);
+  };
+
+  // Maneja el cambio del input y guarda el número sin puntos
+  const handleFormattedPriceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const raw = e.target.value.replace(/\./g, ''); // Elimina puntos
+    const numericValue = parseInt(raw);
+    if (!isNaN(numericValue)) {
+      setItemForm(prev => ({ ...prev, priceItem: numericValue }));
+    } else {
+      setItemForm(prev => ({ ...prev, priceItem: 0 }));
     }
   };
 
@@ -328,7 +392,7 @@ export default function MenuModal({
 
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Descripción
+              Descripción *
             </label>
             <textarea
               name="descriptionItem"
@@ -344,20 +408,19 @@ export default function MenuModal({
               Precio *
             </label>
             <input
-              type="number"
+              type="text"
               name="priceItem"
-              value={itemForm.priceItem}
-              onChange={handleItemChange}
+              value={formatPriceDisplay(itemForm.priceItem)}
+              onChange={handleFormattedPriceChange}
               className="w-full p-2 border border-gray-300 rounded-md"
-              min="0"
-              step="0.01"
               required
             />
           </div>
 
           <ImageUploader
             label={`${editMode && itemForm.image ? 'Cambiar imagen' : 'Subir imagen'} (JPG, PNG)`}
-            required={!editMode && !itemForm.image}
+            // required={!editMode && !itemForm.image}
+            required={false}
             onFileChange={setImageFile}
           />
 

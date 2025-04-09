@@ -15,6 +15,7 @@ import MenuModal from '../../../../../components/restaurants/MenuModal'
 import { Camera, LucideEdit } from 'lucide-react'
 import { Card } from '../../../../../components/collections'
 import { CardContent } from '../../../../../components/ui/card'
+import restLoading from '../../../../../../public/restaurants-loading.svg'
 
 export const Route = createFileRoute(
   '/_authenticated/(agents)/restaurants/menu/',
@@ -194,7 +195,16 @@ function RouteComponent() {
     <>
       {isLoading ? (
         <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
-          <div className="flex justify-center items-center h-64">Cargando menú...</div>
+          <div className="flex flex-col justify-center items-center h-full">
+            <img
+              src={restLoading}
+              alt="Cargando menú..."
+              className="w-36 h-36 animate-spin"
+              style={{ animationDuration: '3s' }}
+              draggable="false"
+            />
+          </div>
+          {/* <div className="flex justify-center items-center h-64">Cargando menú...</div> */}
         </div>
       ) : (
         <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
@@ -332,7 +342,7 @@ function RouteComponent() {
                         <p className="text-[11px] text-gray-500">{item.categoryName}</p>
                       </div>
                       <div className="flex items-center text-xs font-semibold text-gray-500">
-                        ${item.priceItem.toFixed()}
+                        ${new Intl.NumberFormat('es-CO').format(item.priceItem)}
                       </div>
                     </div>
 

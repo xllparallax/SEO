@@ -90,6 +90,7 @@ interface FullAgentFormData extends RestaurantInfoFormData {
   greetingMessage: string;
   farewellMessage: string;
   communicationStyle: string;
+  updatedAt: string
   restaurantSchedule: ScheduleEntry[];
 }
 
@@ -189,6 +190,7 @@ function RouteComponent() {
     socialNetworks: "",
     promotionsAllowed: "",
     specialEvents: "",
+    updatedAt: "",
     restaurantSchedule: [],
   });
 
@@ -309,6 +311,7 @@ function RouteComponent() {
         greetingMessage: getConfigAgent.greetingMessage || "",
         farewellMessage: getConfigAgent.farewellMessage || "",
         communicationStyle: getConfigAgent.communicationStyle || "",
+        updatedAt: getConfigAgent.updatedAt || "",
         // Add restaurant information fields
         restaurantConcept: getConfigAgent?.restaurantConcept || "",
         restaurantLocation: getConfigAgent?.restaurantLocation || "",
@@ -339,41 +342,6 @@ function RouteComponent() {
       });
     }
   }, [getConfigAgent]);
-
-
-  const functionExamples = [
-    {
-      name: 'check_reservation_availability',
-      description:
-        'Check if tables are available for reservation at a specific date and time',
-      parameters: {
-        date: 'YYYY-MM-DD format date',
-        time: 'HH:MM format time',
-        party_size: 'Number of guests',
-      },
-    },
-    {
-      name: 'create_reservation',
-      description: 'Create a new reservation',
-      parameters: {
-        customer_name: 'Full name of the customer',
-        customer_phone: 'Phone number',
-        date: 'YYYY-MM-DD format date',
-        time: 'HH:MM format time',
-        party_size: 'Number of guests',
-        special_requests: 'Any special requests (optional)',
-      },
-    },
-    {
-      name: 'get_menu_items',
-      description: 'Get menu items by category or dietary restrictions',
-      parameters: {
-        category: 'Category of food (e.g., appetizers, main, dessert)',
-        dietary_restrictions:
-          'Dietary restrictions (e.g., vegetarian, gluten-free)',
-      },
-    },
-  ]
 
   const communicationStyles = [
     { id: 'formal', name: 'Formal' },
@@ -1322,8 +1290,12 @@ function RouteComponent() {
                       </Can>
                     </div>
                     <p className="text-xs text-text-light">
-                      <span className="font-bold">Última actualización:</span>
-                      hace 2 horas por el usuario administrador
+                      <span className="font-bold">Última actualización: </span>
+                      A las {new Date(getConfigAgent.updatedAt).toLocaleTimeString([], {
+                        hour: 'numeric',
+                        minute: '2-digit',
+                        hour12: true,
+                      }).replace('.', '').toLowerCase()}
                     </p>
                   </div>
                 </CardFooter>

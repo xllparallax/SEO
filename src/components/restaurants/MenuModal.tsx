@@ -40,6 +40,8 @@ export default function MenuModal({
   editItemData = null,
   editType = 'category'
 }: MenuModalProps) {
+  const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+
   // Form mode - either "category" or "item"
   const [formMode, setFormMode] = useState<'category' | 'item'>(editMode ? editType : 'category');
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -96,9 +98,9 @@ export default function MenuModal({
 
     try {
       if (editMode && editItemData) {
-        await axios.put(`http://localhost:3000/agents/update/category/menu/restaurant/${editItemData.id}`, categoryForm);
+        await axios.put(`${URL}/agents/update/category/menu/restaurant/${editItemData.id}`, categoryForm);
       } else {
-        await axios.post('http://localhost:3000/agents/add/category/menu/restaurant', categoryForm);
+        await axios.post(`${URL}/agents/add/category/menu/restaurant`, categoryForm);
       }
       setIsLoading(false);
       onSuccess(); // Refresh data
@@ -132,7 +134,7 @@ export default function MenuModal({
       // Use axios with the right Content-Type
       if (editMode && editItemData) {
         await axios.put(
-          `http://localhost:3000/agents/update/menu/item/restaurant/${editItemData.id}`,
+          `${URL}/agents/update/menu/item/restaurant/${editItemData.id}`,
           formData,
           {
             headers: {
@@ -142,7 +144,7 @@ export default function MenuModal({
         );
       } else {
         await axios.post(
-          'http://localhost:3000/agents/add/menu/item/restaurant',
+          `${URL}/agents/add/menu/item/restaurant`,
           formData,
           {
             headers: {

@@ -169,7 +169,7 @@ function RouteComponent() {
   return (
     <>
       {/* {data?.user?.agentId} */}
-      <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
+      <div className="p-6 flex-1 flex flex-col h-full gap-4">
         <div className="flex flex-col items-center justify-center mb-6 lg:flex-row lg:justify-between">
           <div className="flex flex-col items-center sm:flex-col sm:items-start">
             <h1 className="text-2xl font-semibold">Configuración de Agentes</h1>

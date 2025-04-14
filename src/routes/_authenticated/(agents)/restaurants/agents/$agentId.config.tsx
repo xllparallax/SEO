@@ -131,7 +131,7 @@ function RouteComponent() {
 
   const { data } = authClient.useSession()
 
-  const [activeTab, setActiveTab] = useState('instructions')
+  const [activeTab, setActiveTab] = useState('personality')
   const [selectedModel, setSelectedModel] = useState<string | null>(null)
   const [customAgent, setCustomAgent] = useState()
   const [showKey, setShowKey] = useState(false);
@@ -345,10 +345,10 @@ function RouteComponent() {
 
   const communicationStyles = [
     { id: 'formal', name: 'Formal' },
-    { id: 'friendly', name: 'Friendly' },
+    { id: 'friendly', name: 'Amistoso' },
     { id: 'casual', name: 'Casual' },
-    { id: 'enthusiastic', name: 'Enthusiastic' },
-    { id: 'professional', name: 'Professional' }
+    { id: 'enthusiastic', name: 'Entusiasta' },
+    { id: 'professional', name: 'Profesional' }
   ];
 
   const sendMessageMutation = useMutation({
@@ -407,7 +407,7 @@ function RouteComponent() {
   }
 
   const renderPersonalityTab = () => (
-    <div className='p-6 max-h-screen overflow-y-auto'>
+    <div className='p-6'>
       {getConfigAgent ? (
         <>
           <p className="text-sm text-text-light mb-4">
@@ -416,7 +416,7 @@ function RouteComponent() {
 
           <div className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-text-dark mb-1">
+              <label className="block text-sm font-medium text-black mb-1">
                 Nombre del agente
               </label>
               <InputText
@@ -431,7 +431,7 @@ function RouteComponent() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-text-dark mb-1">
+              <label className="block text-sm font-medium text-black mb-1">
                 Personalidad del restaurante
               </label>
               <p className="text-xs text-text-light mb-2">
@@ -445,7 +445,7 @@ function RouteComponent() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-text-dark mb-1">
+              <label className="block text-sm font-medium text-black mb-1">
                 Mensaje de saludo
               </label>
               <p className="text-xs text-text-light mb-2">
@@ -459,7 +459,7 @@ function RouteComponent() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-text-dark mb-1">
+              <label className="block text-sm font-medium text-black mb-1">
                 Mensaje de despedida
               </label>
               <p className="text-xs text-text-light mb-2">
@@ -473,11 +473,11 @@ function RouteComponent() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-text-dark mb-1">
+              <label className="block text-sm font-medium text-black mb-1">
                 Estilo de comunicación
               </label>
               <select
-                value={formData.communicationStyle || 'friendly'}
+                value={formData.communicationStyle || ''}
                 onChange={(e) => setFormData({ ...formData, communicationStyle: e.target.value })}
                 className="w-full p-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
               >
@@ -490,8 +490,8 @@ function RouteComponent() {
               </p>
             </div>
 
-            <div className="flex items-center justify-between">
-              <label className="text-sm font-medium text-text-dark">
+            {/* <div className="flex items-center justify-between">
+              <label className="text-sm font-medium text-black">
                 Usar emojis
               </label>
               <div className="relative inline-block w-10 mr-2 align-middle select-none">
@@ -507,13 +507,22 @@ function RouteComponent() {
                   className="block h-6 rounded-full cursor-pointer bg-gray-300 before:absolute before:h-5 before:w-5 before:left-0.5 before:top-0.5 before:rounded-full before:bg-white before:transition-all before:duration-300 peer-checked:bg-primary peer-checked:before:translate-x-4"
                 ></label>
               </div>
-            </div>
+            </div> */}
 
             <div>
-              <label className="block text-sm font-medium text-text-dark mb-1">
+              <label className="block text-sm font-medium text-black mb-1">
                 Lenguaje
               </label>
-              <select
+              <InputText
+                type="text"
+                className="bg-gray-200"
+                value={formData.languageAgent || 'español'}
+                onChange={(e) => setFormData({ ...formData, languageAgent: e.target.value })}
+                placeholder="Enter a name for the AI assistant"
+                disabled
+              />
+
+              {/* <select
                 value={getConfigAgent.languageAgent || 'español'}
                 onChange={(e) => setFormData({ ...formData, languageAgent: e.target.value })}
                 className="w-full p-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
@@ -523,7 +532,7 @@ function RouteComponent() {
                 <option value="france">Francés</option>
                 <option value="italia">Italiano</option>
                 <option value="aleman">Aleman</option>
-              </select>
+              </select> */}
               <p className="text-xs text-text-light mt-1">
                 El idioma principal que utilizará el asistente de IA.
               </p>
@@ -548,7 +557,7 @@ function RouteComponent() {
   )
 
   const renderRestaurantInfoTab = () => (
-    <div className='p-6 max-h-screen overflow-y-auto'>
+    <div className='p-6'>
       {getConfigAgent ? (
         <>
           {/* <div className='p-6 max-h-screen overflow-y-auto'> */}
@@ -560,11 +569,11 @@ function RouteComponent() {
           <div className="space-y-6">
             {/* Información básica del restaurante */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-text-dark mb-3">Información básica</h3>
+              <h3 className="text-md font-medium text-black mb-3">Información básica</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Concepto del restaurante</label>
+                  <label className="block text-sm font-medium text-black mb-1">Concepto del restaurante</label>
                   <textarea
                     value={formData.restaurantConcept || ""}
                     onChange={(e) => setFormData({ ...formData, restaurantConcept: e.target.value })}
@@ -577,7 +586,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Ubicación</label>
+                  <label className="block text-sm font-medium text-black mb-1">Ubicación</label>
                   <InputText
                     type="text"
                     value={formData.restaurantLocation || ""}
@@ -588,7 +597,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Información de contacto</label>
+                  <label className="block text-sm font-medium text-black mb-1">Información de contacto</label>
                   <textarea
                     value={formData.contactRestaurant || ""}
                     onChange={(e) => setFormData({ ...formData, contactRestaurant: e.target.value })}
@@ -601,7 +610,7 @@ function RouteComponent() {
 
             {/* Horarios */}
             {/* <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-text-dark mb-3">Horarios</h3>
+              <h3 className="text-md font-medium text-black mb-3">Horarios</h3>
               <p className="text-sm text-text-light mb-4">
                 Agrega los horarios de apertura, días de cierre o fechas especiales del restaurante.
               </p>
@@ -615,11 +624,11 @@ function RouteComponent() {
 
             {/* Información culinaria */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-text-dark mb-3">Información culinaria</h3>
+              <h3 className="text-md font-medium text-black mb-3">Información culinaria</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Chef principal</label>
+                  <label className="block text-sm font-medium text-black mb-1">Chef principal</label>
                   <InputText
                     type="text"
                     value={formData.headChef || ""}
@@ -630,7 +639,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Filosofía culinaria</label>
+                  <label className="block text-sm font-medium text-black mb-1">Filosofía culinaria</label>
                   <textarea
                     value={formData.culinaryPhilosophy || ""}
                     onChange={(e) => setFormData({ ...formData, culinaryPhilosophy: e.target.value })}
@@ -640,7 +649,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Tipo de cocina</label>
+                  <label className="block text-sm font-medium text-black mb-1">Tipo de cocina</label>
                   <InputText
                     type="text"
                     value={formData.kitchenType || ""}
@@ -651,7 +660,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Platos emblemáticos</label>
+                  <label className="block text-sm font-medium text-black mb-1">Platos emblemáticos</label>
                   <textarea
                     value={formData.iconicDishes || ""}
                     onChange={(e) => setFormData({ ...formData, iconicDishes: e.target.value })}
@@ -661,7 +670,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Bebidas especiales</label>
+                  <label className="block text-sm font-medium text-black mb-1">Bebidas especiales</label>
                   <textarea
                     value={formData.specialDrinks || ""}
                     onChange={(e) => setFormData({ ...formData, specialDrinks: e.target.value })}
@@ -671,7 +680,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Ingredientes destacados</label>
+                  <label className="block text-sm font-medium text-black mb-1">Ingredientes destacados</label>
                   <textarea
                     value={formData.featuredIngredients || ""}
                     onChange={(e) => setFormData({ ...formData, featuredIngredients: e.target.value })}
@@ -684,11 +693,11 @@ function RouteComponent() {
 
             {/* Ambiente y políticas */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-text-dark mb-3">Ambiente y políticas</h3>
+              <h3 className="text-md font-medium text-black mb-3">Ambiente y políticas</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Descripción del ambiente</label>
+                  <label className="block text-sm font-medium text-black mb-1">Descripción del ambiente</label>
                   <textarea
                     value={formData.environmentDescription || ""}
                     onChange={(e) => setFormData({ ...formData, environmentDescription: e.target.value })}
@@ -698,7 +707,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Código de vestimenta</label>
+                  <label className="block text-sm font-medium text-black mb-1">Código de vestimenta</label>
                   <InputText
                     type="text"
                     value={formData.dressCode || ""}
@@ -709,7 +718,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Política de mascotas</label>
+                  <label className="block text-sm font-medium text-black mb-1">Política de mascotas</label>
                   <InputText
                     type="text"
                     value={formData.petPolicy || ""}
@@ -720,7 +729,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Política para niños</label>
+                  <label className="block text-sm font-medium text-black mb-1">Política para niños</label>
                   <InputText
                     type="text"
                     value={formData.childrenPolicy || ""}
@@ -734,11 +743,11 @@ function RouteComponent() {
 
             {/* Servicios */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-text-dark mb-3">Servicios</h3>
+              <h3 className="text-md font-medium text-black mb-3">Servicios</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Entrega a domicilio</label>
+                  <label className="block text-sm font-medium text-black mb-1">Entrega a domicilio</label>
                   <InputText
                     type="text"
                     value={formData.homeDelivery || ""}
@@ -749,7 +758,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Servicio de catering</label>
+                  <label className="block text-sm font-medium text-black mb-1">Servicio de catering</label>
                   <InputText
                     type="text"
                     value={formData.cateringService || ""}
@@ -760,7 +769,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Acuerdos especiales</label>
+                  <label className="block text-sm font-medium text-black mb-1">Acuerdos especiales</label>
                   <textarea
                     value={formData.specialAgreements || ""}
                     onChange={(e) => setFormData({ ...formData, specialAgreements: e.target.value })}
@@ -773,11 +782,11 @@ function RouteComponent() {
 
             {/* Pagos y tarjetas regalo */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-text-dark mb-3">Pagos</h3>
+              <h3 className="text-md font-medium text-black mb-3">Pagos</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Métodos de pago</label>
+                  <label className="block text-sm font-medium text-black mb-1">Métodos de pago</label>
                   <InputText
                     type="text"
                     value={formData.paymentMethods || ""}
@@ -788,7 +797,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Tarjetas regalo</label>
+                  <label className="block text-sm font-medium text-black mb-1">Tarjetas regalo</label>
                   <InputText
                     type="text"
                     value={formData.giftCards || ""}
@@ -802,11 +811,11 @@ function RouteComponent() {
 
             {/* Entretenimiento */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-text-dark mb-3">Entretenimiento</h3>
+              <h3 className="text-md font-medium text-black mb-3">Entretenimiento</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Días de entretenimiento</label>
+                  <label className="block text-sm font-medium text-black mb-1">Días de entretenimiento</label>
                   <InputText
                     type="text"
                     value={formData.entertainmentDays || ""}
@@ -817,7 +826,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Horarios de entretenimiento</label>
+                  <label className="block text-sm font-medium text-black mb-1">Horarios de entretenimiento</label>
                   <InputText
                     type="text"
                     value={formData.entertainmentSchedules || ""}
@@ -828,7 +837,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Tipos de entretenimiento</label>
+                  <label className="block text-sm font-medium text-black mb-1">Tipos de entretenimiento</label>
                   <textarea
                     value={formData.typesEntertainment || ""}
                     onChange={(e) => setFormData({ ...formData, typesEntertainment: e.target.value })}
@@ -841,11 +850,11 @@ function RouteComponent() {
 
             {/* Marketing y promociones */}
             <div>
-              <h3 className="text-md font-medium text-text-dark mb-3">Marketing y eventos</h3>
+              <h3 className="text-md font-medium text-black mb-3">Marketing y eventos</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Redes sociales</label>
+                  <label className="block text-sm font-medium text-black mb-1">Redes sociales</label>
                   <textarea
                     value={formData.socialNetworks || ""}
                     onChange={(e) => setFormData({ ...formData, socialNetworks: e.target.value })}
@@ -855,7 +864,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Promociones permitidas</label>
+                  <label className="block text-sm font-medium text-black mb-1">Promociones permitidas</label>
                   <textarea
                     value={formData.promotionsAllowed || ""}
                     onChange={(e) => setFormData({ ...formData, promotionsAllowed: e.target.value })}
@@ -865,7 +874,7 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-text-dark mb-1">Eventos especiales</label>
+                  <label className="block text-sm font-medium text-black mb-1">Eventos especiales</label>
                   <textarea
                     value={formData.specialEvents || ""}
                     onChange={(e) => setFormData({ ...formData, specialEvents: e.target.value })}
@@ -898,7 +907,7 @@ function RouteComponent() {
   if ((!agentId || agentId === 'undefined' || agentId === 'null') && userRole === 'user') {
     return (
       <div className="w-full flex flex-col items-center justify-center h-[70vh] text-center px-4">
-        <h2 className="text-xl font-semibold text-text-dark mb-2">
+        <h2 className="text-xl font-semibold text-black mb-2">
           Aún no tienes un agente asignado
         </h2>
         <p className="text-sm text-text-light">
@@ -909,7 +918,7 @@ function RouteComponent() {
   }
 
   return (
-    <div className='w-full p-6 max-h-screen overflow-y-auto'>
+    <div className='w-full p-6'>
       {agentLoading && <p>Cargando configuración...</p>}
       {agentError && <p>Error al cargar datos</p>}
 
@@ -962,12 +971,6 @@ function RouteComponent() {
                     <nav className="flex space-x-8">
                       {[
                         {
-                          id: 'instructions',
-                          label: 'Instructions',
-                          icon: <LuMessageSquare size={16} />,
-                          allowedRoles: ['super_admin', 'admin', 'user']
-                        },
-                        {
                           id: 'personality',
                           label: 'Personality',
                           icon: <LuPalette size={16} />,
@@ -978,6 +981,12 @@ function RouteComponent() {
                           label: 'Information',
                           icon: <LuFilePen size={16} />,
                           allowedRoles: ['super_admin', 'admin', 'user']
+                        },
+                        {
+                          id: 'instructions',
+                          label: 'Instructions',
+                          icon: <LuMessageSquare size={16} />,
+                          allowedRoles: ['super_admin', 'admin']
                         },
                         {
                           id: 'functions',
@@ -1048,7 +1057,7 @@ function RouteComponent() {
                             >
                               <div className="flex justify-between items-start">
                                 <div>
-                                  <h3 className="font-medium text-text-dark">
+                                  <h3 className="font-medium text-black">
                                     {func.name}
                                   </h3>
                                   <p className="text-sm text-text-light mt-1">
@@ -1072,7 +1081,7 @@ function RouteComponent() {
                               </div>
 
                               <div className="mt-3">
-                                <h4 className="text-sm font-medium text-text-dark">
+                                <h4 className="text-sm font-medium text-black">
                                   Parameters:
                                 </h4>
                                 <div className="mt-1 grid grid-cols-2 gap-2">
@@ -1111,7 +1120,7 @@ function RouteComponent() {
 
                         <div className="space-y-4">
                           <div>
-                            <label className="block text-sm font-medium text-text-dark mb-1">
+                            <label className="block text-sm font-medium text-black mb-1">
                               Temperatura
                             </label>
                             <div className="flex items-center">
@@ -1135,7 +1144,7 @@ function RouteComponent() {
                           </div>
 
                           <div>
-                            <label className="block text-sm font-medium text-text-dark mb-1">
+                            <label className="block text-sm font-medium text-black mb-1">
                               Longitud máxima de respuesta
                             </label>
                             <InputText
@@ -1149,7 +1158,7 @@ function RouteComponent() {
                           </div>
 
                           <div>
-                            <label className="block text-sm font-medium text-text-dark mb-1">
+                            <label className="block text-sm font-medium text-black mb-1">
                               Umbral de transferencia humana
                             </label>
                             <div className="flex items-center">
@@ -1210,7 +1219,7 @@ function RouteComponent() {
                           <div className='space-y-6'>
                             <div className="flex flex-col space-y-2">
                               <div className="flex items-center justify-between mb-1">
-                                <label className="text-sm font-medium text-text-dark">
+                                <label className="text-sm font-medium text-black">
                                   {getConfigAgent.provider} API Key
                                 </label>
                               </div>
@@ -1451,7 +1460,7 @@ function RouteComponent() {
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium text-text-dark">
+                    <label className="text-sm font-medium text-black">
                       Agent Personality
                     </label>
                     <input
@@ -1461,7 +1470,7 @@ function RouteComponent() {
                     />
                   </div>
                   <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium text-text-dark">
+                    <label className="text-sm font-medium text-black">
                       Greeting Messages
                     </label>
                     <input
@@ -1471,7 +1480,7 @@ function RouteComponent() {
                     />
                   </div>
                   <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium text-text-dark">
+                    <label className="text-sm font-medium text-black">
                       Response Style
                     </label>
                     <input
@@ -1481,7 +1490,7 @@ function RouteComponent() {
                     />
                   </div>
                   <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium text-text-dark">
+                    <label className="text-sm font-medium text-black">
                       Model Selection
                     </label>
                     <input
@@ -1490,7 +1499,7 @@ function RouteComponent() {
                     />
                   </div>
                   <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium text-text-dark">
+                    <label className="text-sm font-medium text-black">
                       Function Calls
                     </label>
                     <input
@@ -1499,7 +1508,7 @@ function RouteComponent() {
                     />
                   </div>
                   <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium text-text-dark">
+                    <label className="text-sm font-medium text-black">
                       Temperature
                     </label>
                     <input

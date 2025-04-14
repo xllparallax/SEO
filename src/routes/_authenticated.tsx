@@ -47,11 +47,11 @@ export const Route = createFileRoute("/_authenticated")({
     }
   },
   component: () => (
-    <div className="flex">
+    <div className="flex overflow-hidden h-screen">
       <Sidebar />
       <main className="flex flex-col flex-1">
         <Navbar />
-        <section className="h-[calc(100vh-3.5rem)] overflow-y-auto">
+        <section className="h-[calc(100vh-3.5rem)] overflow-y-auto overflow-x-hidden">
           <Outlet />
         </section>
       </main>
@@ -124,9 +124,8 @@ export function SidebarSection({
               //@ts-ignore
               to={to}
               icon={icon}
-              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-                active ? "bg-blue-50 text-blue-600" : ""
-              }`}
+              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${active ? "bg-blue-50 text-blue-600" : ""
+                }`}
             >
               <span>{label}</span>
             </Button>

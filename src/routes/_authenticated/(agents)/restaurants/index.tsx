@@ -1,12 +1,12 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-
 import axios from "axios";
 import { Agent, Provider, Restaurant } from "../../../../types";
 import { OrganizationCard } from "../../../../components/restaurants/OrganizationCard";
 import { authClient } from "../../../../../lib/auth-client";
 import { Button } from "../../../../components/ui/button";
 import { LuPlus, LuX } from "react-icons/lu";
+import restLoading from "../../../../../public/restaurants-loading.svg"
 
 export const Route = createFileRoute("/_authenticated/(agents)/restaurants/")({
   component: RouteComponent,
@@ -16,6 +16,7 @@ function RouteComponent() {
   const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
 
   const { data } = authClient.useSession()
+  const [sessionReady, setSessionReady] = useState(false);
 
   const [agents, setAgents] = useState<Agent[]>([])
   const [loading, setLoading] = useState(true)
@@ -26,6 +27,7 @@ function RouteComponent() {
   const [selectedModel, setSelectedModel] = useState('')
   const [selectedOrganization, setSelectedOrganization] = useState('')
   const [isAddingProvider, setIsAddingProvider] = useState(false)
+
   const [formData, setFormData] = useState({
     provider: '',
     model: '',
@@ -146,6 +148,10 @@ function RouteComponent() {
   }
 
   useEffect(() => {
+    if (data) setSessionReady(true);
+  }, [data])
+
+  useEffect(() => {
     if (role === 'user') {
       if (agentId) {
         navigate({ to: `/restaurants/agents/${agentId}/config` })
@@ -164,6 +170,20 @@ function RouteComponent() {
         </p>
       </div>
     )
+  }
+
+  if (!sessionReady) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <img
+          src={restLoading}
+          alt="Cargando menú..."
+          className="w-36 h-36 animate-spin"
+          style={{ animationDuration: '3s' }}
+          draggable="false"
+        />
+      </div>
+    );
   }
 
   return (
@@ -331,8 +351,15 @@ function RouteComponent() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {loading ? (
-            <div className="col-span-full text-center py-12">
-              <p className="text-text-light">Cargando agentes...</p>
+            <div className="col-span-full flex flex-col items-center justify-center py-16">
+              {/* <p className="text-text-light">Cargando agentes...</p> */}
+              <img
+                src={restLoading}
+                alt="Cargando menú..."
+                className="w-36 h-36 animate-spin"
+                style={{ animationDuration: '3s' }}
+                draggable="false"
+              />
             </div>
           ) : agents.length === 0 ? (
             <div className="col-span-full text-center py-12">

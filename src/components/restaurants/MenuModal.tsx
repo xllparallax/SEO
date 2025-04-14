@@ -22,6 +22,7 @@ type ItemFormData = {
   vegetarianItem: boolean;
   image?: string;
   available: boolean;
+  recommended: boolean;
 };
 
 type MenuModalProps = {
@@ -63,6 +64,7 @@ export default function MenuModal({
     vegetarianItem: false,
     image: '',
     available: true,
+    recommended: false,
   });
 
   // Loading state
@@ -87,6 +89,7 @@ export default function MenuModal({
           vegetarianItem: editItemData.vegetarianItem || false,
           image: editItemData.image || '',
           available: editItemData.available !== undefined ? editItemData.available : true,
+          recommended: editItemData.recommended !== undefined ? editItemData.recommended : true,
         });
       }
     }
@@ -172,6 +175,7 @@ export default function MenuModal({
       formData.append('priceItem', priceItem.toString());
       formData.append('vegetarianItem', String(itemForm.vegetarianItem));
       formData.append('available', String(itemForm.available));
+      formData.append('recommended', String(itemForm.recommended));
 
       if (imageFile) {
         formData.append('image', imageFile);
@@ -461,6 +465,20 @@ export default function MenuModal({
               />
               <label htmlFor="available" className="ml-2 text-sm text-gray-700">
                 Disponible
+              </label>
+            </div>
+
+            <div className="flex items-center">
+              <input
+                type="checkbox"
+                id="recommended"
+                name="recommended"
+                checked={itemForm.recommended}
+                onChange={handleItemChange}
+                className="h-4 w-4 text-primary focus:ring-primary-light rounded"
+              />
+              <label htmlFor="recommended" className="ml-2 text-sm text-gray-700">
+                Recomendado
               </label>
             </div>
           </div>

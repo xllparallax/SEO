@@ -1,11 +1,10 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Grid, List, MessageCircle, RotateCcw } from "lucide-react";
+import { ArrowRight, Grid, List, MessageCircle, RotateCcw, Store } from "lucide-react";
 import { http } from "../../../http";
 import { cloneElement, useState } from "react";
 import { GoBackButton } from "../../../components/ui/button-go-back";
 import { Title } from "../../../components/ui/title";
+import { authClient } from "../../../../lib/auth-client";
 
 type ViewMode = "grid" | "list";
 
@@ -13,7 +12,6 @@ export const Route = createFileRoute("/_authenticated/(root)/agents/")({
   component: SEOPage,
   loader: async () => {
     const response = await http("/automations/seo");
-
     return response[0];
   },
 });
@@ -21,6 +19,12 @@ export const Route = createFileRoute("/_authenticated/(root)/agents/")({
 function SEOPage() {
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const navigate = useNavigate();
+  const { data } = authClient.useSession();
+  const agentId = data?.user?.agentId || "";
+  const userRole = data?.user?.role || "default";
+  
+  // Determinar si el usuario es super_admin
+  const isSuperAdmin = userRole === "super_admin";
 
   const categoryContent = {
     agents: {
@@ -34,10 +38,19 @@ function SEOPage() {
       services: [
         {
           id: "returns",
+          path: `/returns`,
           title: "Gestión de Reversas",
           description:
             "Automatiza el proceso de devoluciones y cambios con asistentes virtuales inteligentes.",
           icon: <RotateCcw />,
+        },
+        {
+          id: "restaurants",
+          path: isSuperAdmin ? `/restaurants` : `/restaurants/agents/${agentId}/config`,
+          title: "Restaurantes",
+          description:
+            "Optimiza la atención al cliente, gestión de reservas y toma de pedidos con agentes virtuales inteligentes.",
+          icon: <Store />,
         },
       ],
       recommended: "support",
@@ -103,16 +116,17 @@ function SEOPage() {
 
       <div
         className={`
-        ${
-          viewMode === "grid"
+        ${viewMode === "grid"
             ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
             : "space-y-4"
-        }
+          }
       `}
       >
         {content.services.map((service) => (
           <ServiceCard
             key={service.id}
+            id={service.id}
+            path={service.path}
             title={service.title}
             description={service.description}
             icon={service.icon}
@@ -121,6 +135,7 @@ function SEOPage() {
             gradient={content.gradient}
             bgColor={content.bgColor}
             textColor={content.textColor}
+            onNavigate={navigate}
           />
         ))}
       </div>
@@ -129,6 +144,8 @@ function SEOPage() {
 }
 
 interface ServiceCardProps {
+  id: string;
+  path: string;
   title: string;
   description: string;
   icon: React.ReactNode;
@@ -137,30 +154,38 @@ interface ServiceCardProps {
   gradient?: string;
   bgColor?: string;
   textColor?: string;
+  onNavigate: (options: { to: string }) => void;
 }
 
 const ServiceCard: React.FC<ServiceCardProps> = ({
+  id,
+  path,
   title,
   description,
   icon,
-  // isRecommended = false,
   viewMode = "grid",
   gradient = "",
   bgColor = "",
-  // textColor = "",
+  textColor = "",
+  onNavigate,
 }) => {
+  const handleNavigate = () => {
+    onNavigate({ to: path });
+  };
+
   if (viewMode === "list") {
     return (
       <div
         className={`
-        rounded-xl overflow-hidden 
+        rounded-xl overflow-hidden cursor-pointer
         transition-all duration-300 hover:shadow-md bg-white
       `}
+        onClick={handleNavigate}
       >
         <div className="p-6 flex items-center">
-          <div className={`shrink-0 ${bgColor} rounded-lg mr-4`}>
+          <div className={`shrink-0 ${bgColor} p-3 rounded-lg mr-4`}>
             {cloneElement(icon as React.ReactElement, {
-              className: `w-6 h-6`,
+              className: `w-6 h-6 ${textColor}`,
             })}
           </div>
 
@@ -175,7 +200,13 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
             </p>
           </div>
 
-          <button className="shrink-0 ml-4 px-4 py-2 rounded-lg bg-white border border-indigo-200 dark:border-gray-600  text-indigo-600 dark:text-indigo-400 transition-all duration-300 flex items-center">
+          <button 
+            className="shrink-0 ml-4 px-4 py-2 rounded-lg bg-white border border-indigo-200 dark:border-gray-600 text-indigo-600 dark:text-indigo-400 transition-all duration-300 flex items-center"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleNavigate();
+            }}
+          >
             <span>Usar</span>
             <ArrowRight className="w-4 h-4 ml-1" />
           </button>
@@ -187,19 +218,20 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   return (
     <div
       className={`
-      group relative rounded-xl overflow-hidden 
+      group relative rounded-xl overflow-hidden cursor-pointer
       transition-all duration-300 hover:shadow-lg bg-white border border-gray-200
     `}
+      onClick={handleNavigate}
     >
-      <div className="absolute inset-0 "></div>
+      <div className="absolute inset-0"></div>
 
       <div className="relative z-10 p-6">
         <div className="flex justify-between items-start mb-5">
           <div
-            className={`p-3 bg-indigo-100 rounded-lg transform transition-transform duration-300 group-hover:scale-110`}
+            className={`p-3 ${bgColor} rounded-lg transform transition-transform duration-300 group-hover:scale-110`}
           >
             {cloneElement(icon as React.ReactElement, {
-              className: `w-6 h-6 text-indigo-600`,
+              className: `w-6 h-6 ${textColor}`,
             })}
           </div>
         </div>
@@ -214,7 +246,13 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
           {description}
         </p>
 
-        <button className="w-full border border-gray-200 flex items-center justify-center space-x-2 px-5 py-2.5 ">
+        <button 
+          className="w-full border border-gray-200 flex items-center justify-center space-x-2 px-5 py-2.5"
+          onClick={(e) => {
+            e.stopPropagation();
+            handleNavigate();
+          }}
+        >
           <span>Usar ahora</span>
           <ArrowRight className="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1" />
         </button>

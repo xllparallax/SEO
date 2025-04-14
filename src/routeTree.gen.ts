@@ -36,6 +36,7 @@ import { Route as SeocollectionsCollectionsImport } from './routes/_seo/(collect
 import { Route as RecipesRecipesGenerateImport } from './routes/_recipes/recipes.generate'
 import { Route as LayoutpricingPricingIndexImport } from './routes/_layout/(pricing)/pricing.index'
 import { Route as LayoutcollectionsCollectionsIndexImport } from './routes/_layout/(collections)/collections.index'
+import { Route as LayoutblogsBlogsIndexImport } from './routes/_layout/(blogs)/blogs.index'
 import { Route as CollectionsCollectionsEventsIndexImport } from './routes/_collections/collections.events.index'
 import { Route as CollectionsCollectionsBannersIndexImport } from './routes/_collections/collections.banners.index'
 import { Route as SeoenrichedContentSeoEnrichedContentImport } from './routes/_seo/(enriched-content)/seo.enriched-content'
@@ -215,6 +216,12 @@ const LayoutcollectionsCollectionsIndexRoute =
     path: '/collections/',
     getParentRoute: () => LayoutRoute,
   } as any)
+
+const LayoutblogsBlogsIndexRoute = LayoutblogsBlogsIndexImport.update({
+  id: '/(blogs)/blogs/',
+  path: '/blogs/',
+  getParentRoute: () => LayoutRoute,
+} as any)
 
 const CollectionsCollectionsEventsIndexRoute =
   CollectionsCollectionsEventsIndexImport.update({
@@ -788,6 +795,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionsCollectionsEventsIndexImport
       parentRoute: typeof CollectionsImport
     }
+    '/_layout/(blogs)/blogs/': {
+      id: '/_layout/(blogs)/blogs/'
+      path: '/blogs'
+      fullPath: '/blogs'
+      preLoaderRoute: typeof LayoutblogsBlogsIndexImport
+      parentRoute: typeof LayoutImport
+    }
     '/_layout/(collections)/collections/': {
       id: '/_layout/(collections)/collections/'
       path: '/collections'
@@ -956,6 +970,7 @@ interface LayoutRouteChildren {
   LayoutpricingPricingPriceHistoryRoute: typeof LayoutpricingPricingPriceHistoryRoute
   LayoutpricingPricingProductMappingRoute: typeof LayoutpricingPricingProductMappingRoute
   LayoutpricingPricingSellersRoute: typeof LayoutpricingPricingSellersRoute
+  LayoutblogsBlogsIndexRoute: typeof LayoutblogsBlogsIndexRoute
   LayoutcollectionsCollectionsIndexRoute: typeof LayoutcollectionsCollectionsIndexRoute
   LayoutpricingPricingIndexRoute: typeof LayoutpricingPricingIndexRoute
 }
@@ -974,6 +989,7 @@ const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutpricingPricingProductMappingRoute:
     LayoutpricingPricingProductMappingRoute,
   LayoutpricingPricingSellersRoute: LayoutpricingPricingSellersRoute,
+  LayoutblogsBlogsIndexRoute: LayoutblogsBlogsIndexRoute,
   LayoutcollectionsCollectionsIndexRoute:
     LayoutcollectionsCollectionsIndexRoute,
   LayoutpricingPricingIndexRoute: LayoutpricingPricingIndexRoute,
@@ -1151,6 +1167,7 @@ export interface FileRoutesByFullPath {
   '/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
   '/collections/banners': typeof CollectionsCollectionsBannersIndexRoute
   '/collections/events': typeof CollectionsCollectionsEventsIndexRoute
+  '/blogs': typeof LayoutblogsBlogsIndexRoute
   '/collections': typeof LayoutcollectionsCollectionsIndexRoute
   '/pricing': typeof LayoutpricingPricingIndexRoute
   '/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
@@ -1206,6 +1223,7 @@ export interface FileRoutesByTo {
   '/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
   '/collections/banners': typeof CollectionsCollectionsBannersIndexRoute
   '/collections/events': typeof CollectionsCollectionsEventsIndexRoute
+  '/blogs': typeof LayoutblogsBlogsIndexRoute
   '/collections': typeof LayoutcollectionsCollectionsIndexRoute
   '/pricing': typeof LayoutpricingPricingIndexRoute
   '/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
@@ -1271,6 +1289,7 @@ export interface FileRoutesById {
   '/_seo/(enriched-content)/seo/enriched-content': typeof SeoenrichedContentSeoEnrichedContentRoute
   '/_collections/collections/banners/': typeof CollectionsCollectionsBannersIndexRoute
   '/_collections/collections/events/': typeof CollectionsCollectionsEventsIndexRoute
+  '/_layout/(blogs)/blogs/': typeof LayoutblogsBlogsIndexRoute
   '/_layout/(collections)/collections/': typeof LayoutcollectionsCollectionsIndexRoute
   '/_layout/(pricing)/pricing/': typeof LayoutpricingPricingIndexRoute
   '/_seo/(collections)/seo/collections/generate': typeof SeocollectionsSeoCollectionsGenerateRoute
@@ -1328,6 +1347,7 @@ export interface FileRouteTypes {
     | '/seo/enriched-content'
     | '/collections/banners'
     | '/collections/events'
+    | '/blogs'
     | '/collections'
     | '/pricing'
     | '/seo/collections/generate'
@@ -1382,6 +1402,7 @@ export interface FileRouteTypes {
     | '/seo/enriched-content'
     | '/collections/banners'
     | '/collections/events'
+    | '/blogs'
     | '/collections'
     | '/pricing'
     | '/seo/collections/generate'
@@ -1445,6 +1466,7 @@ export interface FileRouteTypes {
     | '/_seo/(enriched-content)/seo/enriched-content'
     | '/_collections/collections/banners/'
     | '/_collections/collections/events/'
+    | '/_layout/(blogs)/blogs/'
     | '/_layout/(collections)/collections/'
     | '/_layout/(pricing)/pricing/'
     | '/_seo/(collections)/seo/collections/generate'
@@ -1550,6 +1572,7 @@ export const routeTree = rootRoute
         "/_layout/(pricing)/pricing/price-history",
         "/_layout/(pricing)/pricing/product-mapping",
         "/_layout/(pricing)/pricing/sellers",
+        "/_layout/(blogs)/blogs/",
         "/_layout/(collections)/collections/",
         "/_layout/(pricing)/pricing/"
       ]
@@ -1752,6 +1775,10 @@ export const routeTree = rootRoute
     "/_collections/collections/events/": {
       "filePath": "_collections/collections.events.index.tsx",
       "parent": "/_collections"
+    },
+    "/_layout/(blogs)/blogs/": {
+      "filePath": "_layout/(blogs)/blogs.index.tsx",
+      "parent": "/_layout"
     },
     "/_layout/(collections)/collections/": {
       "filePath": "_layout/(collections)/collections.index.tsx",

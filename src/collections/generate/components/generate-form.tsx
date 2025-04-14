@@ -1,16 +1,13 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useState } from "react";
-import { Hash, Plus, Search, X } from "lucide-react";
+import { Search } from "lucide-react";
 import InfoTooltip from "../../../components/ui/tooltip";
 // import { Skeleton } from "../../../components/ui/skeleton";
 import { Textarea } from "../../../components/ui/text-area";
+import { Hyperlink } from "../../../components/ui/hyperlinks";
 import { KeywordInput } from "../../../components/ui/keyword";
 // import { Select, Option } from "../../../components/ui/select";
+import { CollectionProps } from "../types";
 import { InputText, Label } from "../../../components/ui/input";
 // import { useGetCategories } from "../hooks/use-get-categories";
-import { CollectionProps } from "../types";
-import { Button } from "../../../components/ui/button";
-import { Hyperlink } from "../../../components/ui/hyperlinks";
 // import { Button } from "../../../components/ui/button";
 
 // interface Category {
@@ -38,62 +35,6 @@ export function GenerateCollectionForm({
   handleAddMetaKeyword,
   handleRemoveMetaKeyword,
 }: CollectionFormProps): JSX.Element {
-  // const { data: categories, isLoading: isLoadingCategories } =
-  //   useGetCategories();
-
-  // const [selectedCategory1, setSelectedCategory1] = useState<string>("");
-  // const [selectedCategory2, setSelectedCategory2] = useState<string>("");
-  // const [selectedCategory3, setSelectedCategory3] = useState<string>("");
-
-  // const topLevelOptions: Option[] =
-  //   categories?.map((cat: Category) => ({
-  //     value: cat.id,
-  //     label: cat.name,
-  //   })) ?? [];
-
-  // let level2Options: Option[] = [];
-  // if (selectedCategory1 && categories) {
-  //   const selectedCat1 = categories.find(
-  //     (cat: Category) => cat.id === selectedCategory1
-  //   );
-  //   if (selectedCat1?.subcategories) {
-  //     level2Options = selectedCat1.subcategories.map((sub: Category) => ({
-  //       value: sub.id,
-  //       label: sub.name,
-  //     }));
-  //   }
-  // }
-
-  // let level3Options: Option[] = [];
-  // if (selectedCategory2 && categories) {
-  //   const selectedCat1 = categories.find(
-  //     (cat: Category) => cat.id === selectedCategory1
-  //   );
-  //   if (selectedCat1?.subcategories) {
-  //     const selectedCat2 = selectedCat1.subcategories.find(
-  //       (sub: Category) => sub.id === selectedCategory2
-  //     );
-  //     if (selectedCat2?.subcategories) {
-  //       level3Options = selectedCat2.subcategories.map((sub: Category) => ({
-  //         value: sub.id,
-  //         label: sub.name,
-  //       }));
-  //     }
-  //   }
-  // }
-
-  // const updateCategories = (cat1: string, cat2: string, cat3: string) => {
-  //   setSelectedCategory1(cat1);
-  //   setSelectedCategory2(cat2);
-  //   setSelectedCategory3(cat3);
-  //   setCollection((prev: CollectionProps) => ({
-  //     ...prev,
-  //     category1: cat1,
-  //     category2: cat2,
-  //     category3: cat3,
-  //   }));
-  // };
-
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-2">
@@ -180,7 +121,7 @@ export function GenerateCollectionForm({
           <Textarea
             value={collection.referenceText}
             name="referenceText"
-            // onChange={handleOnChange}
+            onChange={handleOnChange}
             className="border-none bg-gray-100 text-xs"
             placeholder="Texto de referencia para una generación más precisa..."
           />

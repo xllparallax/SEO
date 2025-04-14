@@ -324,6 +324,106 @@ function HomeSidebar({
   );
 }
 
+function BlogsSidebar({
+  sidebarCollapsed,
+  pathname,
+}: {
+  sidebarCollapsed: boolean;
+  pathname: string;
+}) {
+  return (
+    <Fragment>
+      <div className="flex flex-col h-full">
+        <div
+          className={`p-2 border-b border-gray-100 ${sidebarCollapsed ? "flex justify-center" : ""}`}
+        >
+          <Button
+            as="link"
+            to="/"
+            className={`flex items-center bg-transparent text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg ${sidebarCollapsed ? "justify-center" : ""}`}
+            icon={<ChevronLeft size={16} />}
+          >
+            {!sidebarCollapsed && <span className="ml-1 text-xs">Volver</span>}
+          </Button>
+        </div>
+
+        <div
+          className={`p-4 border-b border-gray-100 ${sidebarCollapsed ? "items-center" : ""}`}
+        >
+          <div
+            className={`flex items-center ${sidebarCollapsed ? "justify-center" : ""} mb-4`}
+          >
+            {!sidebarCollapsed && (
+              <h2 className="font-semibold text-gray-700 text-sm">Blogs</h2>
+            )}
+          </div>
+
+          <nav className="flex flex-col gap-2">
+            <Button
+              as="link"
+              to="/blogs"
+              icon={<LayoutGrid size={15} />}
+              className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/blogs" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
+            >
+              {!sidebarCollapsed && <span className="ml-2">Dashboard</span>}
+            </Button>
+
+            {/* <Button
+              // as="link"
+              // to="/#"
+              icon={<BarChart size={15} />}
+              className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/analitics" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
+            >
+              {!sidebarCollapsed && <span className="ml-2">Analíticas</span>}
+            </Button> */}
+
+            {/* <Button
+              // as="link"
+              // to="/#"
+              icon={<Settings size={15} />}
+              className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/settings" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
+            >
+              {!sidebarCollapsed && <span className="ml-2">Configuración</span>}
+            </Button> */}
+          </nav>
+        </div>
+
+        <div className={`p-4 flex-1 ${sidebarCollapsed ? "items-center" : ""}`}>
+          <div
+            className={`flex items-center ${sidebarCollapsed ? "justify-center" : ""} mb-4`}
+          >
+            {!sidebarCollapsed && (
+              <h2 className="font-semibold text-gray-700 text-sm">Acciones</h2>
+            )}
+          </div>
+
+          <nav className="flex flex-col gap-2">
+            <Button
+              as="link"
+              to="/blogs/generate"
+              icon={<Plus size={15} />}
+              className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/blogs/generate" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
+            >
+              {!sidebarCollapsed && <span className="ml-2">Generar blogs</span>}
+            </Button>
+            {/* 
+            <Button
+              // as="link"
+              // to="/#"
+              icon={<FileText size={15} />}
+              className={`flex items-center text-gray-500 px-3 py-2 hover:bg-gray-50 rounded-lg text-xs bg-transparent ${sidebarCollapsed ? "justify-center" : ""} ${pathname === "/collections/import" ? "bg-indigo-50 text-indigo-600 font-medium" : "text-gray-500 hover:bg-gray-50"} ${sidebarCollapsed ? "justify-center" : ""} `}
+            >
+              {!sidebarCollapsed && (
+                <span className="ml-2">Importar datos</span>
+              )}
+            </Button> */}
+          </nav>
+        </div>
+      </div>
+    </Fragment>
+  );
+}
+
 function DynamicSidebar() {
   const pathname = useLocation().pathname;
   const isOpen = useSidebarStore((state) => state.isOpen);
@@ -349,6 +449,9 @@ function DynamicSidebar() {
         )}
         {pathname.startsWith("/pricing") && (
           <PricingSidebar sidebarCollapsed={isOpen} pathname={pathname} />
+        )}
+        {pathname.startsWith("/blogs") && (
+          <BlogsSidebar sidebarCollapsed={isOpen} pathname={pathname} />
         )}
       </div>
     </aside>

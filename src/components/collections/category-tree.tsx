@@ -149,7 +149,7 @@ export function CategoryTree({ selected, setSelected, setQuery }: Props) {
   };
 
   return isLoading ? (
-    <Skeleton h="3rem" />
+    <Skeleton h="2rem" />
   ) : (
     <div className="flex flex-col gap-3">
       <div className="w-full max-w-xs">

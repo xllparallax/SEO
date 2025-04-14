@@ -32,6 +32,8 @@ export function QuantityProductsPricing({
           onChange={handleChange}
           placeholder="Selecciona cantidad"
           className="w-12"
+          width="w-12"
+          showClearButton={false}
         />
       </div>
     </div>

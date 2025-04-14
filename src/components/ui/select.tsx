@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { X, ChevronDown } from "lucide-react";
 import { Button } from "./button";
 import { useState, useRef, useEffect } from "react";
 
@@ -15,6 +15,12 @@ export interface SelectProps {
   placeholder?: string;
   className?: string;
   maxHeight?: string;
+  placement?: "bottom" | "top" | "left" | "right";
+  width?: string;
+  disabled?: boolean;
+  searchable?: boolean;
+  closeOnSelect?: boolean;
+  showClearButton?: boolean;
 }
 
 export function Select({
@@ -25,10 +31,24 @@ export function Select({
   placeholder = "Seleccione una opción",
   className = "",
   maxHeight = "400px",
+  placement = "bottom",
+  width = "w-52",
+  disabled = false,
+  searchable = false,
+  closeOnSelect = true,
+  showClearButton = true,
 }: SelectProps) {
   const [open, setOpen] = useState(false);
-  const selectRef = useRef(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const selectRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const selectedOption = options.find((opt) => opt.value === value);
+
+  const filteredOptions = searchable
+    ? options.filter((option) =>
+        option.label.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+    : options;
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -44,8 +64,20 @@ export function Select({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  useEffect(() => {
+    if (open && searchable && inputRef.current) {
+      inputRef.current.focus();
+    }
+
+    if (!open) {
+      setSearchTerm("");
+    }
+  }, [open, searchable]);
+
   const handleOptionClick = (option: Option) => {
-    setOpen(false);
+    if (closeOnSelect) {
+      setOpen(false);
+    }
     return onChange(option.value);
   };
 
@@ -54,21 +86,39 @@ export function Select({
     onChange("");
   };
 
+  const getDropdownPositionClasses = () => {
+    switch (placement) {
+      case "top":
+        return "bottom-full mb-1";
+      case "left":
+        return "right-full mr-1 top-0";
+      case "right":
+        return "left-full ml-1 top-0";
+      case "bottom":
+      default:
+        return "top-full mt-1";
+    }
+  };
+
   return (
-    <div className={`${absolute !== "" ? absolute : ""}`}>
+    <div className={`${absolute !== "" ? absolute : ""} text-xs`}>
       <div
         ref={selectRef}
-        className={`relative rounded-md inline-block border-none ${className}`}
+        className={`relative rounded-md inline-block border-none ${className} ${
+          disabled ? "opacity-50 cursor-not-allowed" : ""
+        }`}
       >
         <div
-          onClick={() => setOpen(!open)}
-          className="rounded p-1.5 cursor-pointer flex justify-between items-center text-gray-400 line-clamp-1"
+          onClick={() => !disabled && setOpen(!open)}
+          className={`rounded p-1.5 flex justify-between items-center text-gray-400 line-clamp-1 ${
+            disabled ? "cursor-not-allowed" : "cursor-pointer"
+          }`}
         >
           <span className="line-clamp-1">
             {selectedOption ? selectedOption.label : placeholder}
           </span>
           <div className="flex items-center space-x-1">
-            {selectedOption && (
+            {selectedOption && showClearButton && !disabled && (
               <Button
                 onClick={handleClearSelection}
                 className="p-1 text-gray-400 bg-transparent hover:bg-gray-100 leading-none cursor-pointer rounded-full"
@@ -77,41 +127,51 @@ export function Select({
                 <X size={16} />
               </Button>
             )}
-            <svg
-              className={`w-4 h-4 transition-transform text-gray-400 duration-200 ${
+            <ChevronDown
+              size={16}
+              className={`transition-transform text-gray-400 duration-200 ${
                 open ? "rotate-180" : ""
               }`}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 9l-7 7-7-7"
-              />
-            </svg>
+            />
           </div>
         </div>
 
         {open && (
           <div
-            className="absolute z-20 w-52 mt-1 bg-white border border-gray-200 rounded-md shadow-lg"
-            style={{ maxHeight, overflowY: "auto", scrollbarWidth: "none" }}
+            className={`absolute z-20 ${width} bg-white border border-gray-200 rounded-md shadow-lg ${getDropdownPositionClasses()}`}
+            style={{ maxHeight, overflowY: "auto" }}
           >
-            {options.map((option) => (
-              <div
-                key={option.value}
-                onClick={() => handleOptionClick(option)}
-                className={`p-2 text-xs text-gray-500 cursor-pointer capitalize hover:bg-gray-50 ${
-                  option.value === value ? "bg-gray-100" : ""
-                }`}
-              >
-                {option.label}
+            {searchable && (
+              <div className="p-2 border-b border-gray-100">
+                <input
+                  ref={inputRef}
+                  type="text"
+                  className="w-full p-1 text-sm border border-gray-200 rounded"
+                  placeholder="Buscar..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  onClick={(e) => e.stopPropagation()}
+                />
               </div>
-            ))}
+            )}
+
+            {filteredOptions.length === 0 ? (
+              <div className="p-2 text-xs text-gray-500 text-center">
+                No hay opciones disponibles
+              </div>
+            ) : (
+              filteredOptions.map((option) => (
+                <div
+                  key={option.value}
+                  onClick={() => handleOptionClick(option)}
+                  className={`p-2 text-xs text-gray-500 cursor-pointer capitalize hover:bg-gray-50 ${
+                    option.value === value ? "bg-gray-100" : ""
+                  }`}
+                >
+                  {option.label}
+                </div>
+              ))
+            )}
           </div>
         )}
       </div>

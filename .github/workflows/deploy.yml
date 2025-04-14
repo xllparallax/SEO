@@ -1,51 +1,51 @@
-# name: Deploy nebula-client-restaurants to Cloud Run
+name: Deploy nebula-client-restaurants to Cloud Run
 
-# on:
-#   push:
-#     branches:
-#       - restaurants
+on:
+  push:
+    branches:
+      - restaurants
 
-# env:
-#   PROJECT_ID: data-ventas-vtex
+env:
+  PROJECT_ID: data-ventas-vtex
 
-# jobs:
-#   build-and-deploy:
-#     runs-on: ubuntu-latest
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
 
-#     steps:
-#       - name: Checkout code
-#         uses: actions/checkout@v2
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
 
-#       - name: Set up Google Cloud Auth
-#         uses: google-github-actions/auth@v2
-#         with:
-#           credentials_json: ${{ secrets.GCP_SA_KEY }}
-#           project_id: ${{ env.PROJECT_ID }}
+      - name: Set up Google Cloud Auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+          project_id: ${{ env.PROJECT_ID }}
 
-#       - name: Set up Cloud SDK
-#         uses: google-github-actions/setup-gcloud@v2
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
 
-#       - name: Install Docker Compose
-#         run: |
-#           sudo apt-get update
-#           sudo apt-get install docker-compose -y
+      - name: Install Docker Compose
+        run: |
+          sudo apt-get update
+          sudo apt-get install docker-compose -y
 
-#       - name: Configure Docker for Google Cloud
-#         run: gcloud auth configure-docker
+      - name: Configure Docker for Google Cloud
+        run: gcloud auth configure-docker
 
-#       - name: Build Docker image
-#         run: docker-compose -f docker-compose.yml build nebula-client-restaurants
+      - name: Build Docker image
+        run: docker-compose -f docker-compose.yml build nebula-client-restaurants
 
-#       - name: Tag Docker image
-#         run: docker tag nebula-client-restaurants:latest gcr.io/${{ env.PROJECT_ID }}/nebula-client-restaurants
+      - name: Tag Docker image
+        run: docker tag nebula-client-restaurants:latest gcr.io/${{ env.PROJECT_ID }}/nebula-client-restaurants
 
-#       - name: Push Docker image
-#         run: docker push gcr.io/${{ env.PROJECT_ID }}/nebula-client-restaurants
+      - name: Push Docker image
+        run: docker push gcr.io/${{ env.PROJECT_ID }}/nebula-client-restaurants
 
-#       - name: Deploy to Cloud Run
-#         run: |
-#           gcloud run deploy nebula-client-restaurants \
-#             --image gcr.io/${{ env.PROJECT_ID }}/nebula-client-restaurants \
-#             --platform managed \
-#             --region us-central1 \
-#             --allow-unauthenticated
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy nebula-client-restaurants \
+            --image gcr.io/${{ env.PROJECT_ID }}/nebula-client-restaurants \
+            --platform managed \
+            --region us-central1 \
+            --allow-unauthenticated

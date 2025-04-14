@@ -378,7 +378,9 @@ function RouteComponent() {
 
   // Configurar WebSocket
   useEffect(() => {
-    const ws = new WebSocket(`${URL}`);
+    const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+    const ws = new WebSocket(`${protocol}://nebula-server-test-843813356799.us-central1.run.app`);
+    // const ws = new WebSocket(`${URL}`);
 
     ws.onopen = () => {
       console.log("Conectado al WebSocket");
@@ -631,7 +633,7 @@ function RouteComponent() {
         setConversations(prev => prev.map(conv => 
           conv.id === data.conversationId ? {...conv, isUnread: false} : conv
         ));
-        
+
         setSelectedConversation((prev) => {
           if (!prev) return prev;
           const updatedMessages = [...prev.messages, newMsg];

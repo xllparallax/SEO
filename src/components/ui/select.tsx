@@ -138,7 +138,7 @@ export function Select({
 
         {open && (
           <div
-            className={`absolute z-20 ${width} bg-white border border-gray-200 rounded-md shadow-lg ${getDropdownPositionClasses()}`}
+            className={`absolute z-20 ${width} bg-white border border-gray-200 rounded-md shadow-xs ${getDropdownPositionClasses()}`}
             style={{ maxHeight, overflowY: "auto" }}
           >
             {searchable && (
@@ -156,7 +156,7 @@ export function Select({
             )}
 
             {filteredOptions.length === 0 ? (
-              <div className="p-2 text-xs text-gray-500 text-center">
+              <div className="p-2 text-xs text-gray-400 text-center">
                 No hay opciones disponibles
               </div>
             ) : (

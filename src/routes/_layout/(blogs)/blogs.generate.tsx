@@ -1,0 +1,40 @@
+import { Section } from "../../../components/ui/section";
+import { useState } from "react";
+import { WizardBlog } from "../../../components/blogs/generate/wizard";
+import { createFileRoute } from "@tanstack/react-router";
+import { FormGenerateBlog } from "../../../components/blogs/generate/form-generate";
+
+export interface BlogProps {
+  concept: string;
+}
+
+export const Route = createFileRoute("/_layout/(blogs)/blogs/generate")({
+  component: RouteComponent,
+});
+
+function RouteComponent() {
+  const [blog, setBlog] = useState<BlogProps>({
+    concept: "",
+  });
+
+  const [step, setStep] = useState(1);
+
+  const handleOnChangeBlog = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = event.target;
+    return setBlog((prev) => ({ ...prev, [name]: value }));
+  };
+
+  return (
+    <Section>
+      <div className="flex items-start justify-center h-auto w-full gap-4">
+        <WizardBlog step={step} setStep={setStep} />
+        <FormGenerateBlog
+          step={step}
+          setStep={setStep}
+          blog={blog}
+          handleOnChangeBlog={handleOnChangeBlog}
+        />
+      </div>
+    </Section>
+  );
+}

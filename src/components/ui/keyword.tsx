@@ -42,7 +42,7 @@ export function KeywordInput({
           <div className="flex-1">
             <InputText
               value={customKeyword}
-              className="border-none text-xs bg-gray-100"
+              className="border-none text-xs bg-gray-50"
               onChange={(e) => setCustomKeyword(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={placeholder}
@@ -50,10 +50,10 @@ export function KeywordInput({
           </div>
           <button
             onClick={handleAddKeyword}
-            className="px-2 py-2 bg-gray-50 hover:bg-gray-100 rounded-full border border-gray-200 cursor-pointer"
+            className="px-2 py-2 bg-gray-50 hover:bg-gray-100 rounded-full  cursor-pointer"
             aria-label="Agregar keyword"
           >
-            <Plus size={17} className="wtext-gray-600" />
+            <Plus size={17} className="text-gray-400" />
           </button>
         </div>
         {keywords.length > 0 && (

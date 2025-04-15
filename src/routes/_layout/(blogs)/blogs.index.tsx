@@ -2,14 +2,14 @@ import { Cards } from "../../../components/ui/cards";
 import { Button } from "../../../components/ui/button";
 import { Section } from "../../../components/ui/section";
 import { useState } from "react";
-import { LineChart } from "../../../components/blogs/line-chart";
+import { LineChart } from "../../../components/blogs/index/line-chart";
 import { BannerTitle } from "../../../components/ui/banner";
 import { InputSearch } from "../../../components/ui/input-search";
-import { ViewGridBlogs } from "../../../components/blogs/view-grid";
-import { ViewListBlogs } from "../../../components/blogs/view-list";
+import { ViewGridBlogs } from "../../../components/blogs/index/view-grid";
+import { ViewListBlogs } from "../../../components/blogs/index/view-list";
 import { createFileRoute } from "@tanstack/react-router";
-import { MostPopularBlogs } from "../../../components/blogs/most-popular";
-import { PublicationStatus } from "../../../components/blogs/publication-status";
+import { MostPopularBlogs } from "../../../components/blogs/index/most-popular";
+import { PublicationStatus } from "../../../components/blogs/index/publication-status";
 import { QuantityProductsPricing } from "../../../pricing/pricing/components/quantity-products";
 import {
   Text,

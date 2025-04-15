@@ -54,6 +54,7 @@ import { Route as LayoutpricingPricingHistoryImport } from './routes/_layout/(pr
 import { Route as LayoutpricingPricingDashboardImport } from './routes/_layout/(pricing)/pricing.dashboard'
 import { Route as LayoutpricingPricingComparisonImport } from './routes/_layout/(pricing)/pricing.comparison'
 import { Route as LayoutcollectionsCollectionsGenerateImport } from './routes/_layout/(collections)/collections.generate'
+import { Route as LayoutblogsBlogsGenerateImport } from './routes/_layout/(blogs)/blogs.generate'
 import { Route as CollectionsCollectionsCollectionIdEditImport } from './routes/_collections/collections.$collectionId.edit'
 import { Route as CollectionsCollectionEventsCreateImport } from './routes/_collections/collection.events.create'
 import { Route as AgentsconfigAgentsConfigImport } from './routes/_agents/(config)/agents.config'
@@ -340,6 +341,12 @@ const LayoutcollectionsCollectionsGenerateRoute =
     path: '/collections/generate',
     getParentRoute: () => LayoutRoute,
   } as any)
+
+const LayoutblogsBlogsGenerateRoute = LayoutblogsBlogsGenerateImport.update({
+  id: '/(blogs)/blogs/generate',
+  path: '/blogs/generate',
+  getParentRoute: () => LayoutRoute,
+} as any)
 
 const CollectionsCollectionsCollectionIdEditRoute =
   CollectionsCollectionsCollectionIdEditImport.update({
@@ -676,6 +683,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionsCollectionsCollectionIdEditImport
       parentRoute: typeof CollectionsImport
     }
+    '/_layout/(blogs)/blogs/generate': {
+      id: '/_layout/(blogs)/blogs/generate'
+      path: '/blogs/generate'
+      fullPath: '/blogs/generate'
+      preLoaderRoute: typeof LayoutblogsBlogsGenerateImport
+      parentRoute: typeof LayoutImport
+    }
     '/_layout/(collections)/collections/generate': {
       id: '/_layout/(collections)/collections/generate'
       path: '/collections/generate'
@@ -963,6 +977,7 @@ interface LayoutRouteChildren {
   LayoutAgentsIndexRoute: typeof LayoutAgentsIndexRoute
   LayoutRetailIndexRoute: typeof LayoutRetailIndexRoute
   LayoutSeoIndexRoute: typeof LayoutSeoIndexRoute
+  LayoutblogsBlogsGenerateRoute: typeof LayoutblogsBlogsGenerateRoute
   LayoutcollectionsCollectionsGenerateRoute: typeof LayoutcollectionsCollectionsGenerateRoute
   LayoutpricingPricingComparisonRoute: typeof LayoutpricingPricingComparisonRoute
   LayoutpricingPricingDashboardRoute: typeof LayoutpricingPricingDashboardRoute
@@ -980,6 +995,7 @@ const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAgentsIndexRoute: LayoutAgentsIndexRoute,
   LayoutRetailIndexRoute: LayoutRetailIndexRoute,
   LayoutSeoIndexRoute: LayoutSeoIndexRoute,
+  LayoutblogsBlogsGenerateRoute: LayoutblogsBlogsGenerateRoute,
   LayoutcollectionsCollectionsGenerateRoute:
     LayoutcollectionsCollectionsGenerateRoute,
   LayoutpricingPricingComparisonRoute: LayoutpricingPricingComparisonRoute,
@@ -1150,6 +1166,7 @@ export interface FileRoutesByFullPath {
   '/agents/config': typeof AgentsconfigAgentsConfigRoute
   '/collection/events/create': typeof CollectionsCollectionEventsCreateRoute
   '/collections/$collectionId/edit': typeof CollectionsCollectionsCollectionIdEditRoute
+  '/blogs/generate': typeof LayoutblogsBlogsGenerateRoute
   '/collections/generate': typeof LayoutcollectionsCollectionsGenerateRoute
   '/pricing/comparison': typeof LayoutpricingPricingComparisonRoute
   '/pricing/dashboard': typeof LayoutpricingPricingDashboardRoute
@@ -1206,6 +1223,7 @@ export interface FileRoutesByTo {
   '/agents/config': typeof AgentsconfigAgentsConfigRoute
   '/collection/events/create': typeof CollectionsCollectionEventsCreateRoute
   '/collections/$collectionId/edit': typeof CollectionsCollectionsCollectionIdEditRoute
+  '/blogs/generate': typeof LayoutblogsBlogsGenerateRoute
   '/collections/generate': typeof LayoutcollectionsCollectionsGenerateRoute
   '/pricing/comparison': typeof LayoutpricingPricingComparisonRoute
   '/pricing/dashboard': typeof LayoutpricingPricingDashboardRoute
@@ -1272,6 +1290,7 @@ export interface FileRoutesById {
   '/_agents/(config)/agents/config': typeof AgentsconfigAgentsConfigRoute
   '/_collections/collection/events/create': typeof CollectionsCollectionEventsCreateRoute
   '/_collections/collections/$collectionId/edit': typeof CollectionsCollectionsCollectionIdEditRoute
+  '/_layout/(blogs)/blogs/generate': typeof LayoutblogsBlogsGenerateRoute
   '/_layout/(collections)/collections/generate': typeof LayoutcollectionsCollectionsGenerateRoute
   '/_layout/(pricing)/pricing/comparison': typeof LayoutpricingPricingComparisonRoute
   '/_layout/(pricing)/pricing/dashboard': typeof LayoutpricingPricingDashboardRoute
@@ -1330,6 +1349,7 @@ export interface FileRouteTypes {
     | '/agents/config'
     | '/collection/events/create'
     | '/collections/$collectionId/edit'
+    | '/blogs/generate'
     | '/collections/generate'
     | '/pricing/comparison'
     | '/pricing/dashboard'
@@ -1385,6 +1405,7 @@ export interface FileRouteTypes {
     | '/agents/config'
     | '/collection/events/create'
     | '/collections/$collectionId/edit'
+    | '/blogs/generate'
     | '/collections/generate'
     | '/pricing/comparison'
     | '/pricing/dashboard'
@@ -1449,6 +1470,7 @@ export interface FileRouteTypes {
     | '/_agents/(config)/agents/config'
     | '/_collections/collection/events/create'
     | '/_collections/collections/$collectionId/edit'
+    | '/_layout/(blogs)/blogs/generate'
     | '/_layout/(collections)/collections/generate'
     | '/_layout/(pricing)/pricing/comparison'
     | '/_layout/(pricing)/pricing/dashboard'
@@ -1565,6 +1587,7 @@ export const routeTree = rootRoute
         "/_layout/agents/",
         "/_layout/retail/",
         "/_layout/seo/",
+        "/_layout/(blogs)/blogs/generate",
         "/_layout/(collections)/collections/generate",
         "/_layout/(pricing)/pricing/comparison",
         "/_layout/(pricing)/pricing/dashboard",
@@ -1707,6 +1730,10 @@ export const routeTree = rootRoute
     "/_collections/collections/$collectionId/edit": {
       "filePath": "_collections/collections.$collectionId.edit.tsx",
       "parent": "/_collections"
+    },
+    "/_layout/(blogs)/blogs/generate": {
+      "filePath": "_layout/(blogs)/blogs.generate.tsx",
+      "parent": "/_layout"
     },
     "/_layout/(collections)/collections/generate": {
       "filePath": "_layout/(collections)/collections.generate.tsx",

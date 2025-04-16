@@ -10,12 +10,14 @@ import {
   LuFilter,
   LuPlus,
   LuSearch,
+  LuUpload,
 } from 'react-icons/lu'
 import MenuModal from '../../../../../components/restaurants/MenuModal'
 import { Camera, LucideEdit } from 'lucide-react'
 import { Card } from '../../../../../components/collections'
 import { CardContent } from '../../../../../components/ui/card'
 import restLoading from '../../../../../../public/restaurants-loading.svg'
+import MenuExcelUploader from '../../../../../components/restaurants/MenuExcelUploader'
 
 export const Route = createFileRoute(
   '/_authenticated/(agents)/restaurants/menu/',
@@ -41,6 +43,7 @@ function RouteComponent() {
   const [editMode, setEditMode] = useState(false);
   const [editItemData, setEditItemData] = useState<Item | Category | null>(null);
   const [editType, setEditType] = useState<'category' | 'item'>('item');
+  const [isExcelUploaderOpen, setIsExcelUploaderOpen] = useState(false);
 
   const fetchData = async () => {
     // console.log("User session: ", data?.user?.organizationId )
@@ -187,6 +190,10 @@ function RouteComponent() {
     setCurrentPage(1);
   };
 
+  const toggleExcelUploader = () => {
+    setIsExcelUploaderOpen(!isExcelUploaderOpen);
+  };
+
   // if (isLoading) {
   //   return <div className="flex justify-center items-center h-64">Cargando menú...</div>;
   // }
@@ -214,11 +221,52 @@ function RouteComponent() {
               <h1 className="text-2xl font-semibold text-text-dark">Gestión de menús</h1>
               <p className="text-text-light">Gestiona los elementos del menú de tu restaurante</p>
             </div>
-            <Button
+            {/* <Button
               icon={<LuPlus size={18} />}
               onClick={() => openModal('create', 'item')}
-            >Agregar elemento de menú</Button>
+            >Agregar elemento al menú</Button> */}
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                icon={<LuUpload size={18} />}
+                onClick={toggleExcelUploader}
+              >
+                Cargar desde Excel
+              </Button>
+              <Button
+                icon={<LuPlus size={18} />}
+                onClick={() => openModal('create', 'item')}
+              >
+                Agregar elemento al menú
+              </Button>
+            </div>
           </div>
+
+          {/* Modal para cargar archivo Excel */}
+          {isExcelUploaderOpen && itemMenu && (
+            <div className="fixed inset-0 bg-black/50 bg-opacity-50 flex justify-center items-center z-50">
+              <div className="bg-white rounded-lg shadow-lg w-full max-w-2xl relative z-50">
+                <div className="flex justify-between items-center p-4 border-b">
+                  <h2 className="text-lg font-semibold">Cargar menú desde Excel</h2>
+                  <button
+                    onClick={toggleExcelUploader}
+                    className="text-gray-500 hover:text-gray-700 text-lg"
+                  >
+                    <span className="text-2xl">&times;</span>
+                  </button>
+                </div>
+                <div className="p-4">
+                  <MenuExcelUploader
+                    organizationRestaurantMenuId={itemMenu.menuId}
+                    onSuccess={() => {
+                      fetchData();
+                      toggleExcelUploader();
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
 
           {isOpen && itemMenu && (
             <div className="fixed inset-0 bg-black/50 bg-opacity-50 flex justify-center items-center z-50">
@@ -392,8 +440,6 @@ function RouteComponent() {
                         </select>
                       </div>
 
-
-
                     </div>
                   </CardContent>
                 </Card>
@@ -427,7 +473,6 @@ function RouteComponent() {
 
         </div>
       )}
-
     </>
   );
 }

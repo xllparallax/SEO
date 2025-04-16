@@ -2,6 +2,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Search, MessageCircle, ShoppingBag, ChevronRight } from "lucide-react";
 import { Button } from "../../../components/ui/button";
+import { authClient } from "../../../../lib/auth-client";
 
 export const Route = createFileRoute("/_authenticated/(root)/")({
   component: App,
@@ -47,6 +48,9 @@ const services = [
 ];
 
 function App() {
+  const { data: sessionData } = authClient.useSession();
+  const nameUser = sessionData?.user?.name;
+
   return (
     <div className="p-6 md:p-10 max-w-7xl mx-auto">
       <div className="relative mb-16 p-8 md:p-12 rounded-3xl overflow-hidden -z-10">
@@ -85,7 +89,7 @@ function App() {
         </div>
         <div className="relative z-10">
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
-            ¡Hola, david! 👋
+            ¡Hola, {nameUser}! 👋
           </h1>
           <p className="text-white/90 text-lg md:text-xl max-w-2xl">
             Explora el poder de la automatización con IA. ¿Por dónde quieres

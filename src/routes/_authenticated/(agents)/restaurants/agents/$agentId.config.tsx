@@ -45,6 +45,7 @@ import { Button } from "../../../../../components/ui/button";
 import { Can } from "../../../../../components/can";
 import Badge from "../../../../../components/ui/badge";
 // import ScheduleSelectorList from "../../../../components/restaurants/ScheduleSelectorList";
+import restLoading from '../../../../../../public/restaurants-loading.svg'
 
 export const Route = createFileRoute(
   "/_authenticated/(agents)/restaurants/agents/$agentId/config"
@@ -90,6 +91,8 @@ interface FullAgentFormData extends RestaurantInfoFormData {
   greetingMessage: string;
   farewellMessage: string;
   communicationStyle: string;
+  dressCodeProhibited: string;
+  questionsToUnderstandPreferences: string;
   updatedAt: string
   restaurantSchedule: ScheduleEntry[];
 }
@@ -122,7 +125,7 @@ interface RestaurantInfoFormData {
 }
 
 function RouteComponent() {
-  
+
   const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
 
   const { agentId } = useParams({
@@ -135,6 +138,7 @@ function RouteComponent() {
   const [selectedModel, setSelectedModel] = useState<string | null>(null)
   const [customAgent, setCustomAgent] = useState()
   const [showKey, setShowKey] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([
     { role: "user", content: "Hello, I'd like to make a reservation for 4 people tomorrow at 8pm." },
     {
@@ -190,6 +194,8 @@ function RouteComponent() {
     socialNetworks: "",
     promotionsAllowed: "",
     specialEvents: "",
+    dressCodeProhibited: "",
+    questionsToUnderstandPreferences: "",
     updatedAt: "",
     restaurantSchedule: [],
   });
@@ -252,30 +258,32 @@ function RouteComponent() {
       communicationStyle: formData.communicationStyle,
 
       restaurantConfig: {
-        restaurantConcept: formData?.restaurantConcept,
-        restaurantLocation: formData?.restaurantLocation,
-        contactRestaurant: formData?.contactRestaurant,
-        headChef: formData?.headChef,
-        culinaryPhilosophy: formData?.culinaryPhilosophy,
-        environmentDescription: formData?.environmentDescription,
-        dressCode: formData?.dressCode,
-        petPolicy: formData?.petPolicy,
-        childrenPolicy: formData?.childrenPolicy,
-        homeDelivery: formData?.homeDelivery,
-        cateringservice: formData?.cateringService,
-        specialAgreements: formData?.specialAgreements,
-        paymentMethods: formData?.paymentMethods,
-        giftCards: formData?.giftCards,
-        entertainmentDays: formData?.entertainmentDays,
-        entertainmentSchedules: formData?.entertainmentSchedules,
-        typesEntertainment: formData?.typesEntertainment,
-        kitchenType: formData?.kitchenType,
-        iconicDishes: formData?.iconicDishes,
-        specialDrinks: formData?.specialDrinks,
-        featuredIngredients: formData?.featuredIngredients,
-        socialNetworks: formData?.socialNetworks,
-        promotionsAllowed: formData?.promotionsAllowed,
-        specialEvents: formData?.specialEvents,
+        restaurantConcept: formData.restaurantConcept,
+        restaurantLocation: formData.restaurantLocation,
+        contactRestaurant: formData.contactRestaurant,
+        headChef: formData.headChef,
+        culinaryPhilosophy: formData.culinaryPhilosophy,
+        environmentDescription: formData.environmentDescription,
+        dressCode: formData.dressCode,
+        petPolicy: formData.petPolicy,
+        childrenPolicy: formData.childrenPolicy,
+        homeDelivery: formData.homeDelivery,
+        cateringservice: formData.cateringService,
+        specialAgreements: formData.specialAgreements,
+        paymentMethods: formData.paymentMethods,
+        giftCards: formData.giftCards,
+        entertainmentDays: formData.entertainmentDays,
+        entertainmentSchedules: formData.entertainmentSchedules,
+        typesEntertainment: formData.typesEntertainment,
+        kitchenType: formData.kitchenType,
+        iconicDishes: formData.iconicDishes,
+        specialDrinks: formData.specialDrinks,
+        featuredIngredients: formData.featuredIngredients,
+        socialNetworks: formData.socialNetworks,
+        promotionsAllowed: formData.promotionsAllowed,
+        specialEvents: formData.specialEvents,
+        dressCodeProhibited: formData.dressCodeProhibited,
+        questionsToUnderstandPreferences: formData.questionsToUnderstandPreferences,
       },
       restaurantSchedule: formData.restaurantSchedule || [],
     };
@@ -337,19 +345,22 @@ function RouteComponent() {
         socialNetworks: getConfigAgent?.socialNetworks || "",
         promotionsAllowed: getConfigAgent?.promotionsAllowed || "",
         specialEvents: getConfigAgent?.specialEvents || "",
+        dressCodeProhibited: getConfigAgent?.dressCodeProhibited || "",
+        questionsToUnderstandPreferences: getConfigAgent?.questionsToUnderstandPreferences || "",
         // add restaurantSchedule
         restaurantSchedule: getConfigAgent?.restaurantSchedule || [],
       });
     }
   }, [getConfigAgent]);
 
-  const communicationStyles = [
-    { id: 'formal', name: 'Formal' },
-    { id: 'friendly', name: 'Amistoso' },
-    { id: 'casual', name: 'Casual' },
-    { id: 'enthusiastic', name: 'Entusiasta' },
-    { id: 'professional', name: 'Profesional' }
-  ];
+  //* Efecto para simular tiempo de carga y luego mostrar el contenido --!>
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   const sendMessageMutation = useMutation({
     mutationFn: async (newMessage: string) => {
@@ -405,6 +416,14 @@ function RouteComponent() {
 
     setMessage("")
   }
+
+  const communicationStyles = [
+    { id: 'formal', name: 'Formal' },
+    { id: 'friendly', name: 'Amistoso' },
+    { id: 'casual', name: 'Casual' },
+    { id: 'enthusiastic', name: 'Entusiasta' },
+    { id: 'professional', name: 'Profesional' }
+  ];
 
   const renderPersonalityTab = () => (
     <div className='p-6'>
@@ -605,6 +624,20 @@ function RouteComponent() {
                     placeholder="Teléfono, email, sitio web, etc."
                   />
                 </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-black mb-1">
+                    Protocolo de recomendación
+                  </label>
+                  <p className="text-xs text-text-light mb-2">
+                    Realizar máximo 3 preguntas para entender preferencias.
+                  </p>
+                  <textarea
+                    value={formData.questionsToUnderstandPreferences || ''}
+                    onChange={(e) => setFormData({ ...formData, questionsToUnderstandPreferences: e.target.value })}
+                    className="w-full h-32 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                  />
+                </div>
               </div>
             </div>
 
@@ -708,12 +741,21 @@ function RouteComponent() {
 
                 <div>
                   <label className="block text-sm font-medium text-black mb-1">Código de vestimenta</label>
-                  <InputText
-                    type="text"
+                  <textarea
                     value={formData.dressCode || ""}
                     onChange={(e) => setFormData({ ...formData, dressCode: e.target.value })}
                     placeholder="Ej: Casual, Formal, Elegante casual, etc."
-                    className="w-full"
+                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-black mb-1">Prohibido</label>
+                  <textarea
+                    value={formData.dressCodeProhibited || ""}
+                    onChange={(e) => setFormData({ ...formData, dressCodeProhibited: e.target.value })}
+                    className="w-full h-32 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                  // placeholder=""
                   />
                 </div>
 
@@ -919,32 +961,47 @@ function RouteComponent() {
 
   return (
     <div className='w-full p-6'>
-      {agentLoading && <p>Cargando configuración...</p>}
+      {isLoading && (
+        <>
+          <div className="flex justify-center items-center w-full h-[calc(100vh-100px)]">
+            <img
+              src={restLoading}
+              alt="Cargando menú..."
+              className="w-36 h-36 animate-spin"
+              style={{ animationDuration: '3s' }}
+              draggable="false"
+            />
+          </div>
+          {/* <div className="flex justify-center items-center h-64">Cargando menú...</div> */}
+        </>
+      )}
       {agentError && <p>Error al cargar datos</p>}
 
-      <div
-        className={clsx(
-          // 'w-full',
-          userRole !== 'user' && 'grid grid-cols-1 lg:grid-cols-3 gap-6',
-          userRole === 'user' && 'flex justify-center'
-        )}
-      >
-        {getConfigAgent ? (
-          <>
-            <div
-              className={clsx(
-                'space-y-6',
-                userRole === 'user' ? 'w-full max-w-6xl mx-auto' : 'lg:col-span-2'
-              )}
-            >
-              <Card>
-                <CardHeader>
-                  <div className="flex justify-between items-center">
-                    <CardTitle>
-                      Configuración del agente para <span>{getConfigAgent.nameOrganization}</span>
-                    </CardTitle>
-                    <div className="flex justify-center items-center space-x-2">
-                      {/* <Button
+      {!isLoading && (
+        <>
+          <div
+            className={clsx(
+              // 'w-full',
+              userRole !== 'user' && 'grid grid-cols-1 lg:grid-cols-3 gap-6',
+              userRole === 'user' && 'flex justify-center'
+            )}
+          >
+            {getConfigAgent ? (
+              <>
+                <div
+                  className={clsx(
+                    'space-y-6',
+                    userRole === 'user' ? 'w-full max-w-6xl mx-auto' : 'lg:col-span-2'
+                  )}
+                >
+                  <Card>
+                    <CardHeader>
+                      <div className="flex justify-between items-center">
+                        <CardTitle>
+                          Configuración del agente para <span>{getConfigAgent.nameOrganization}</span>
+                        </CardTitle>
+                        <div className="flex justify-center items-center space-x-2">
+                          {/* <Button
                         variant="outline"
                         className="flex items-center cursor-pointer justify-center gap-2 border-2 px-4 py-2 rounded-full hover:text-white focus:ring-0 focus:outline-none"
                       >
@@ -952,105 +1009,105 @@ function RouteComponent() {
                         <span className="leading-none ml-1">Historial</span>
                       </Button> */}
 
-                      <Button
-                        variant="outline"
-                        onClick={handleSaveConfig}
-                        disabled={updateAgentMutation.isPending}
-                        className="flex items-center cursor-pointer justify-center gap-2 border-2 px-4 py-2 rounded-full hover:text-white focus:ring-0 focus:outline-none"
-                      >
-                        <LuSave size={16} className="inline-block" />
-                        <span className="leading-none ml-1">
-                          {updateAgentMutation.isPending ? "Guardando..." : "Guardar"}
-                        </span>
-                      </Button>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="border-b border-gray-200">
-                    <nav className="flex space-x-8">
-                      {[
-                        {
-                          id: 'personality',
-                          label: 'Personality',
-                          icon: <LuPalette size={16} />,
-                          allowedRoles: ['super_admin', 'admin', 'user']
-                        },
-                        {
-                          id: 'information',
-                          label: 'Information',
-                          icon: <LuFilePen size={16} />,
-                          allowedRoles: ['super_admin', 'admin', 'user']
-                        },
-                        {
-                          id: 'instructions',
-                          label: 'Instructions',
-                          icon: <LuMessageSquare size={16} />,
-                          allowedRoles: ['super_admin', 'admin']
-                        },
-                        {
-                          id: 'functions',
-                          label: 'Functions',
-                          icon: <LuCode size={16} />,
-                          allowedRoles: ['super_admin', 'admin']
-                        },
-                        {
-                          id: 'parameters',
-                          label: 'Parameters',
-                          icon: <LuSparkles size={16} />,
-                          allowedRoles: ['super_admin', 'admin']
-                        },
-                        {
-                          id: 'apikeys',
-                          label: 'API Keys',
-                          icon: <LuKey size={16} />,
-                          allowedRoles: ['super_admin', 'admin']
-                        },
-                      ]
-                        .filter((tab) => tab.allowedRoles.includes(userRole))
-                        .map((tab) => (
-                          <button
-                            key={tab.id}
-                            onClick={() => setActiveTab(tab.id)}
-                            className={`flex items-center py-3 px-1 border-b-2 font-medium text-sm ${activeTab === tab.id
-                              ? 'border-primary text-primary'
-                              : 'border-transparent text-text-light hover:text-text-dark hover:border-gray-300'
-                              }`}
+                          <Button
+                            variant="outline"
+                            onClick={handleSaveConfig}
+                            disabled={updateAgentMutation.isPending}
+                            className="flex items-center cursor-pointer justify-center gap-2 border-2 px-4 py-2 rounded-full hover:text-white focus:ring-0 focus:outline-none"
                           >
-                            <span className="mr-2">{tab.icon}</span>
-                            {tab.label}
-                          </button>
-                        ))}
-                    </nav>
-                  </div>
-
-                  <div className="mt-4">
-                    {activeTab === 'instructions' && (
-                      <div>
-                        <p className="text-sm text-text-light mb-2">
-                          Define las instrucciones básicas para todos los agentes del
-                          restaurante. Estas instrucciones se aplicarán a todos los
-                          agentes y se pueden personalizar para cada restaurante.
-                        </p>
-                        <textarea
-                          value={formData.instruction}
-                          onChange={(e) => setFormData({ ...formData, instruction: e.target.value })}
-                          className="w-full h-80 p-3 border border-gray-300 rounded-md font-mono text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
-                        />
+                            <LuSave size={16} className="inline-block" />
+                            <span className="leading-none ml-1">
+                              {updateAgentMutation.isPending ? "Guardando..." : "Guardar"}
+                            </span>
+                          </Button>
+                        </div>
                       </div>
-                    )}
+                    </CardHeader>
+                    <CardContent>
+                      <div className="border-b border-gray-200">
+                        <nav className="flex space-x-8">
+                          {[
+                            {
+                              id: 'personality',
+                              label: 'Personalidad',
+                              icon: <LuPalette size={16} />,
+                              allowedRoles: ['super_admin', 'admin', 'user']
+                            },
+                            {
+                              id: 'information',
+                              label: 'Información',
+                              icon: <LuFilePen size={16} />,
+                              allowedRoles: ['super_admin', 'admin', 'user']
+                            },
+                            {
+                              id: 'instructions',
+                              label: 'Instrucciones',
+                              icon: <LuMessageSquare size={16} />,
+                              allowedRoles: ['super_admin', 'admin']
+                            },
+                            {
+                              id: 'functions',
+                              label: 'Funciones',
+                              icon: <LuCode size={16} />,
+                              allowedRoles: ['super_admin', 'admin']
+                            },
+                            {
+                              id: 'parameters',
+                              label: 'Parámetros',
+                              icon: <LuSparkles size={16} />,
+                              allowedRoles: ['super_admin', 'admin']
+                            },
+                            {
+                              id: 'apikeys',
+                              label: 'API Keys',
+                              icon: <LuKey size={16} />,
+                              allowedRoles: ['super_admin', 'admin']
+                            },
+                          ]
+                            .filter((tab) => tab.allowedRoles.includes(userRole))
+                            .map((tab) => (
+                              <button
+                                key={tab.id}
+                                onClick={() => setActiveTab(tab.id)}
+                                className={`flex items-center py-3 px-1 border-b-2 font-medium text-sm ${activeTab === tab.id
+                                  ? 'border-indigo-600 text-black'
+                                  : 'border-transparent text-text-light hover:text-gray-700 hover:border-b-indigo-100'
+                                  }`}
+                              >
+                                <span className="mr-2">{tab.icon}</span>
+                                {tab.label}
+                              </button>
+                            ))}
+                        </nav>
+                      </div>
 
-                    {activeTab === 'personality' && renderPersonalityTab()}
+                      <div className="mt-4">
+                        {activeTab === 'instructions' && (
+                          <div>
+                            <p className="text-sm text-text-light mb-2">
+                              Define las instrucciones básicas para todos los agentes del
+                              restaurante. Estas instrucciones se aplicarán a todos los
+                              agentes y se pueden personalizar para cada restaurante.
+                            </p>
+                            <textarea
+                              value={formData.instruction}
+                              onChange={(e) => setFormData({ ...formData, instruction: e.target.value })}
+                              className="w-full h-80 p-3 border border-gray-300 rounded-md font-mono text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                            />
+                          </div>
+                        )}
 
-                    {activeTab === 'functions' && (
-                      <div>
-                        <p className="text-sm text-text-light mb-4">
-                          Configure llamadas de función que los agentes pueden usar
-                          para interactuar con sus servicios de backend.
-                        </p>
+                        {activeTab === 'personality' && renderPersonalityTab()}
 
-                        <div className="space-y-4">
-                          {/* {functionExamples.map((func, index) => (
+                        {activeTab === 'functions' && (
+                          <div>
+                            <p className="text-sm text-text-light mb-4">
+                              Configure llamadas de función que los agentes pueden usar
+                              para interactuar con sus servicios de backend.
+                            </p>
+
+                            <div className="space-y-4">
+                              {/* {functionExamples.map((func, index) => (
                             <div
                               key={index}
                               className="border border-gray-200 rounded-md p-4"
@@ -1100,153 +1157,153 @@ function RouteComponent() {
                             </div>
                           ))} */}
 
-                          <Button
-                            variant="outline"
-                            className="w-full cursor-pointer hover:text-white focus:ring-0 focus:outline-none"
-                          >
-                            Agregar nueva función
-                          </Button>
-                        </div>
-                      </div>
-                    )}
-
-                    {activeTab === 'information' && renderRestaurantInfoTab()}
-
-                    {activeTab === 'parameters' && (
-                      <div>
-                        <p className="text-sm text-text-light mb-4">
-                          Configurar parámetros globales para todos los agentes.
-                        </p>
-
-                        <div className="space-y-4">
-                          <div>
-                            <label className="block text-sm font-medium text-black mb-1">
-                              Temperatura
-                            </label>
-                            <div className="flex items-center">
-                              <input
-                                type="range"
-                                min="0"
-                                max="2"
-                                step="0.1"
-                                defaultValue="0.7"
-                                className="w-full mr-3"
-                              />
-                              <span className="text-sm font-medium w-10">0.7</span>
+                              <Button
+                                variant="outline"
+                                className="w-full cursor-pointer hover:text-white focus:ring-0 focus:outline-none"
+                              >
+                                Agregar nueva función
+                              </Button>
                             </div>
-                            <p className="text-xs text-text-light mt-1">
-                              <span className="font-bold">
-                                Controla la aleatoriedad:
-                              </span>{' '}
-                              los valores más bajos son más deterministas, los valores
-                              más altos son más creativos.
-                            </p>
                           </div>
+                        )}
 
+                        {activeTab === 'information' && renderRestaurantInfoTab()}
+
+                        {activeTab === 'parameters' && (
                           <div>
-                            <label className="block text-sm font-medium text-black mb-1">
-                              Longitud máxima de respuesta
-                            </label>
-                            <InputText
-                              type="number"
-                              defaultValue={1000}
-                              className="w-full"
-                            />
-                            <p className="text-xs text-text-light mt-1">
-                              Número máximo de tokens en la respuesta del agente.
+                            <p className="text-sm text-text-light mb-4">
+                              Configurar parámetros globales para todos los agentes.
                             </p>
-                          </div>
 
-                          <div>
-                            <label className="block text-sm font-medium text-black mb-1">
-                              Umbral de transferencia humana
-                            </label>
-                            <div className="flex items-center">
-                              <InputText
-                                type="range"
-                                min="0"
-                                max="1"
-                                step="0.05"
-                                defaultValue="0.35"
-                                className="w-full mr-3"
-                              />
-                              <span className="text-sm font-medium w-10">0.35</span>
-                            </div>
-                            <p className="text-xs text-text-light mt-1">
-                              Umbral de confianza por debajo del cual el agente
-                              sugerirá la transferencia a un humano.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {activeTab === 'apikeys' && (
-                      <Card>
-                        <CardHeader>
-                          <CardTitle>
-                            API Key Configuration
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                          <p className="text-sm text-text-light mb-4">
-                            Configura las claves API para diferentes proveedores de IA en cada restaurante.
-                            Cada restaurante puede tener sus propias claves API para el seguimiento del uso y la facturación.
-                          </p>
-
-                          <div className="p-4 bg-gray-50 rounded-md mb-4">
-                            <div className="flex items-center mb-2">
-                              {getConfigAgent?.logo ? (
-                                <img
-                                  src={getConfigAgent.logo}
-                                  alt={getConfigAgent.nameOrganization}
-                                  className="w-8 h-8 rounded-md mr-3"
-                                />
-                              ) : (
-                                <div className="w-8 h-8 rounded-md bg-primary-light/10 flex items-center justify-center text-primary font-bold mr-3">
-                                  {getConfigAgent?.nameOraganization || '?'}
-                                </div>
-                              )}
-                              <h3 className="font-medium">
-                                {getConfigAgent?.nameOrganization || 'Unknown Restaurant'}
-                              </h3>
-                            </div>
-                            <p className="text-sm text-text-light">
-                              {getConfigAgent?.address || 'Address not available'}
-                            </p>
-                          </div>
-
-                          <div className='space-y-6'>
-                            <div className="flex flex-col space-y-2">
-                              <div className="flex items-center justify-between mb-1">
-                                <label className="text-sm font-medium text-black">
-                                  {getConfigAgent.provider} API Key
+                            <div className="space-y-4">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-1">
+                                  Temperatura
                                 </label>
+                                <div className="flex items-center">
+                                  <input
+                                    type="range"
+                                    min="0"
+                                    max="2"
+                                    step="0.1"
+                                    defaultValue="0.7"
+                                    className="w-full mr-3"
+                                  />
+                                  <span className="text-sm font-medium w-10">0.7</span>
+                                </div>
+                                <p className="text-xs text-text-light mt-1">
+                                  <span className="font-bold">
+                                    Controla la aleatoriedad:
+                                  </span>{' '}
+                                  los valores más bajos son más deterministas, los valores
+                                  más altos son más creativos.
+                                </p>
                               </div>
 
-                              <div className="flex">
-                                <div className="relative flex-1">
-                                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                    <LuKey size={16} className="text-gray-400" />
-                                  </div>
-                                  <input
-                                    type={showKey ? "text" : "password"}
-                                    value={formData.apiKey || ''}
-                                    onChange={(e) => setFormData({ ...formData, apiKey: e.target.value })}
-                                    // placeholder={`Enter ${providerName} API key`}
-                                    className="pl-10 pr-10 py-2 w-full border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
-                                  // disabled={loading}
-                                  />
-                                  <button
-                                    type="button"
-                                    onClick={() => setShowKey(!showKey)}
-                                    className="absolute inset-y-0 right-0 pr-3 flex items-center"
-                                  >
-                                    {showKey ? <LuEyeOff size={16} className="text-gray-400" /> : <LuEye size={16} className="text-gray-400" />}
-                                  </button>
-                                </div>
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-1">
+                                  Longitud máxima de respuesta
+                                </label>
+                                <InputText
+                                  type="number"
+                                  defaultValue={1000}
+                                  className="w-full"
+                                />
+                                <p className="text-xs text-text-light mt-1">
+                                  Número máximo de tokens en la respuesta del agente.
+                                </p>
+                              </div>
 
-                                {/* <div className="flex ml-2 space-x-1">
+                              <div>
+                                <label className="block text-sm font-medium text-black mb-1">
+                                  Umbral de transferencia humana
+                                </label>
+                                <div className="flex items-center">
+                                  <InputText
+                                    type="range"
+                                    min="0"
+                                    max="1"
+                                    step="0.05"
+                                    defaultValue="0.35"
+                                    className="w-full mr-3"
+                                  />
+                                  <span className="text-sm font-medium w-10">0.35</span>
+                                </div>
+                                <p className="text-xs text-text-light mt-1">
+                                  Umbral de confianza por debajo del cual el agente
+                                  sugerirá la transferencia a un humano.
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {activeTab === 'apikeys' && (
+                          <Card>
+                            <CardHeader>
+                              <CardTitle>
+                                API Key Configuration
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                              <p className="text-sm text-text-light mb-4">
+                                Configura las claves API para diferentes proveedores de IA en cada restaurante.
+                                Cada restaurante puede tener sus propias claves API para el seguimiento del uso y la facturación.
+                              </p>
+
+                              <div className="p-4 bg-gray-50 rounded-md mb-4">
+                                <div className="flex items-center mb-2">
+                                  {getConfigAgent?.logo ? (
+                                    <img
+                                      src={getConfigAgent.logo}
+                                      alt={getConfigAgent.nameOrganization}
+                                      className="w-8 h-8 rounded-md mr-3"
+                                    />
+                                  ) : (
+                                    <div className="w-8 h-8 rounded-md bg-primary-light/10 flex items-center justify-center text-primary font-bold mr-3">
+                                      {getConfigAgent?.nameOraganization || '?'}
+                                    </div>
+                                  )}
+                                  <h3 className="font-medium">
+                                    {getConfigAgent?.nameOrganization || 'Unknown Restaurant'}
+                                  </h3>
+                                </div>
+                                <p className="text-sm text-text-light">
+                                  {getConfigAgent?.address || 'Address not available'}
+                                </p>
+                              </div>
+
+                              <div className='space-y-6'>
+                                <div className="flex flex-col space-y-2">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <label className="text-sm font-medium text-black">
+                                      {getConfigAgent.provider} API Key
+                                    </label>
+                                  </div>
+
+                                  <div className="flex">
+                                    <div className="relative flex-1">
+                                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <LuKey size={16} className="text-gray-400" />
+                                      </div>
+                                      <input
+                                        type={showKey ? "text" : "password"}
+                                        value={formData.apiKey || ''}
+                                        onChange={(e) => setFormData({ ...formData, apiKey: e.target.value })}
+                                        // placeholder={`Enter ${providerName} API key`}
+                                        className="pl-10 pr-10 py-2 w-full border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                                      // disabled={loading}
+                                      />
+                                      <button
+                                        type="button"
+                                        onClick={() => setShowKey(!showKey)}
+                                        className="absolute inset-y-0 right-0 pr-3 flex items-center"
+                                      >
+                                        {showKey ? <LuEyeOff size={16} className="text-gray-400" /> : <LuEye size={16} className="text-gray-400" />}
+                                      </button>
+                                    </div>
+
+                                    {/* <div className="flex ml-2 space-x-1">
                                 <Button
                                   size="sm"
                                   variant="outline"
@@ -1269,186 +1326,186 @@ function RouteComponent() {
                                   </Button>
                                 )}
                               </div> */}
-                              </div>
+                                  </div>
 
-                              <p className="text-xs text-text-light mt-1">
-                                {getConfigAgent.provider === 'openai' ?
-                                  'Get your API key from OpenAI dashboard' :
-                                  getConfigAgent.provider === 'anthropic' ?
-                                    'Get your API key from Anthropic Console' :
-                                    `Enter your ${getConfigAgent.provider} API key`}
-                              </p>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    )}
-
-                  </div>
-                </CardContent>
-                <CardFooter>
-                  <div className="flex justify-between items-center w-full">
-                    <div className="flex items-center">
-                      <Can role='super_admin'>
-                        <Button
-                          variant="outline"
-                          className="cursor-pointer hover:text-white focus:ring-0 focus:outline-none"
-                        >
-                          Probar Agente
-                        </Button>
-                      </Can>
-                    </div>
-                    <p className="text-xs text-text-light">
-                      <span className="font-bold">Última actualización: </span>
-                      A las {new Date(getConfigAgent.updatedAt).toLocaleTimeString([], {
-                        hour: 'numeric',
-                        minute: '2-digit',
-                        hour12: true,
-                      }).replace('.', '').toLowerCase()}
-                    </p>
-                  </div>
-                </CardFooter>
-              </Card>
-
-              <Can role="super_admin">
-                <Card>
-                  <CardHeader className="bg-main text-white py-3 px-4 rounded-sm">
-                    <CardTitle className="flex items-center gap-3 text-base font-medium">
-                      <div className="w-10 h-10 rounded-full bg-main-hover flex items-center justify-center text-white">
-                        {getConfigAgent.nameAgent?.charAt(0) || "A"}
-                      </div>
-                      <div>
-                        <p className="font-semibold">{getConfigAgent.nameAgent}</p>
-                        <p className="text-xs text-emerald-100">En línea</p>
-                      </div>
-                    </CardTitle>
-                  </CardHeader>
-
-                  <CardContent className="p-0 flex-1 flex flex-col h-[400px]">
-                    <div
-                      ref={chatContainerRef}
-                      className="bg-[#e5ddd5] bg-opacity-30 p-3 flex-1 overflow-y-auto space-y-3 rounded-sm"
-                    >
-                      {chatHistory.map((chat, index) => (
-                        <div
-                          key={index}
-                          className={`flex items-start mb-4 ${chat.role === "user" ? "justify-end" : "justify-start"
-                            }`}
-                        >
-                          <div
-                            className={`max-w-[75%] md:max-w-[60%] ${chat.role === "user" ? "ml-2" : "mr-2"
-                              }`}
-                          >
-                            <div
-                              className={`${chat.role === "user"
-                                ? "bg-white"
-                                : chat.isError
-                                  ? "bg-red-100"
-                                  : "bg-main-light text-white"
-                                } rounded-lg p-3 shadow-sm`}
-                            >
-                              <p className="text-sm">{chat.content}</p>
-                              {chat.functionCall && (
-                                <div className="mt-2 p-2 bg-[#605EA1] rounded text-xs font-mono">
-                                  Function called: {chat.functionCall}
+                                  <p className="text-xs text-text-light mt-1">
+                                    {getConfigAgent.provider === 'openai' ?
+                                      'Get your API key from OpenAI dashboard' :
+                                      getConfigAgent.provider === 'anthropic' ?
+                                        'Get your API key from Anthropic Console' :
+                                        `Enter your ${getConfigAgent.provider} API key`}
+                                  </p>
                                 </div>
-                              )}
-                              {chat.additionalContent && (
-                                <p className="text-sm mt-2">{chat.additionalContent}</p>
-                              )}
-                              <p className="text-[10px] text-gray-500 text-right mt-1 flex items-center justify-end gap-1">
-                                {chat.timestamp
-                                  ? chat.timestamp.toLocaleTimeString([], {
-                                    hour: "2-digit",
-                                    minute: "2-digit",
-                                  })
-                                  : new Date().toLocaleTimeString([], {
-                                    hour: "2-digit",
-                                    minute: "2-digit",
-                                  })}
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        )}
 
-                    <form onSubmit={handleSendMessage} className="flex items-center bg-[#f0f2f5] p-2 rounded-sm">
-                      <div className="flex-1 flex items-center bg-white rounded-full px-3 py-2">
-                        <input
-                          type="text"
-                          value={message}
-                          onChange={(e) => setMessage(e.target.value)}
-                          placeholder="Escribe un mensaje..."
-                          className="flex-1 outline-none text-sm border-none focus:ring-0"
-                        />
                       </div>
-                      <Button
-                        type="submit"
-                        disabled={sendMessageMutation.isPending || !message.trim()}
-                        className={`ml-2 ${sendMessageMutation.isPending || !message.trim()
-                          ? ""
-                          : ""
-                          } text-white rounded-full p-3 flex items-center justify-center`}
-                      >
-                        <LuSendHorizontal size={16} />
-                      </Button>
-                    </form>
-                  </CardContent>
-                </Card>
-              </Can>
-            </div>
-
-            <Can role="super_admin">
-              <div className="space-y-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Model Selection</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-text-light mb-4">
-                      Select the default AI model for all agents. This can be overridden
-                      per restaurant.
-                    </p>
-
-                    <div className="space-y-3">
-                      {providers?.map((model) => (
-                        <div
-                          key={model.id}
-                          onClick={() => setSelectedModel(model.models)}
-                          className={`p-3 border rounded-md cursor-pointer transition-colors ${selectedModel === model.models
-                            ? 'border-primary bg-primary-light/10'
-                            : 'border-gray-200 hover:bg-gray-50'
-                            }`}
-                        >
-                          <div className="flex justify-between items-center">
-                            <div className="flex items-center">
-                              <LuCpu
-                                size={18}
-                                className={
-                                  selectedModel === model.id
-                                    ? 'text-primary'
-                                    : 'text-gray-400'
-                                }
-                              />
-                              <span className="ml-2 font-medium">{model.models}</span>
-                            </div>
-                            {selectedModel === model.models && (
-                              <Badge variant="primary">Selected</Badge>
-                            )}
-                          </div>
-                          <div className="mt-2 flex items-center text-xs text-text-light">
-                            <span className="mr-3">Provider: {model.provider}</span>
-                            <span className="mr-3">Context: --- </span>
-                            <span>Cost: ---</span>
-                          </div>
+                    </CardContent>
+                    <CardFooter>
+                      <div className="flex justify-between items-center w-full">
+                        <div className="flex items-center">
+                          <Can role='super_admin'>
+                            <Button
+                              variant="outline"
+                              className="cursor-pointer hover:text-white focus:ring-0 focus:outline-none"
+                            >
+                              Probar Agente
+                            </Button>
+                          </Can>
                         </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
+                        <p className="text-xs text-text-light">
+                          <span className="font-bold">Última actualización: </span>
+                          A las {new Date(getConfigAgent.updatedAt).toLocaleTimeString([], {
+                            hour: 'numeric',
+                            minute: '2-digit',
+                            hour12: true,
+                          }).replace('.', '').toLowerCase()}
+                        </p>
+                      </div>
+                    </CardFooter>
+                  </Card>
 
-                {/* <Card>
+                  <Can role="super_admin">
+                    <Card>
+                      <CardHeader className="bg-main text-white py-3 px-4 rounded-sm">
+                        <CardTitle className="flex items-center gap-3 text-base font-medium">
+                          <div className="w-10 h-10 rounded-full bg-main-hover flex items-center justify-center text-white">
+                            {getConfigAgent.nameAgent?.charAt(0) || "A"}
+                          </div>
+                          <div>
+                            <p className="font-semibold">{getConfigAgent.nameAgent}</p>
+                            <p className="text-xs text-emerald-100">En línea</p>
+                          </div>
+                        </CardTitle>
+                      </CardHeader>
+
+                      <CardContent className="p-0 flex-1 flex flex-col h-[400px]">
+                        <div
+                          ref={chatContainerRef}
+                          className="bg-[#e5ddd5] bg-opacity-30 p-3 flex-1 overflow-y-auto space-y-3 rounded-sm"
+                        >
+                          {chatHistory.map((chat, index) => (
+                            <div
+                              key={index}
+                              className={`flex items-start mb-4 ${chat.role === "user" ? "justify-end" : "justify-start"
+                                }`}
+                            >
+                              <div
+                                className={`max-w-[75%] md:max-w-[60%] ${chat.role === "user" ? "ml-2" : "mr-2"
+                                  }`}
+                              >
+                                <div
+                                  className={`${chat.role === "user"
+                                    ? "bg-white"
+                                    : chat.isError
+                                      ? "bg-red-100"
+                                      : "bg-main-light text-white"
+                                    } rounded-lg p-3 shadow-sm`}
+                                >
+                                  <p className="text-sm">{chat.content}</p>
+                                  {chat.functionCall && (
+                                    <div className="mt-2 p-2 bg-[#605EA1] rounded text-xs font-mono">
+                                      Function called: {chat.functionCall}
+                                    </div>
+                                  )}
+                                  {chat.additionalContent && (
+                                    <p className="text-sm mt-2">{chat.additionalContent}</p>
+                                  )}
+                                  <p className="text-[10px] text-gray-500 text-right mt-1 flex items-center justify-end gap-1">
+                                    {chat.timestamp
+                                      ? chat.timestamp.toLocaleTimeString([], {
+                                        hour: "2-digit",
+                                        minute: "2-digit",
+                                      })
+                                      : new Date().toLocaleTimeString([], {
+                                        hour: "2-digit",
+                                        minute: "2-digit",
+                                      })}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <form onSubmit={handleSendMessage} className="flex items-center bg-[#f0f2f5] p-2 rounded-sm">
+                          <div className="flex-1 flex items-center bg-white rounded-full px-3 py-2">
+                            <input
+                              type="text"
+                              value={message}
+                              onChange={(e) => setMessage(e.target.value)}
+                              placeholder="Escribe un mensaje..."
+                              className="flex-1 outline-none text-sm border-none focus:ring-0"
+                            />
+                          </div>
+                          <Button
+                            type="submit"
+                            disabled={sendMessageMutation.isPending || !message.trim()}
+                            className={`ml-2 ${sendMessageMutation.isPending || !message.trim()
+                              ? ""
+                              : ""
+                              } text-white rounded-full p-3 flex items-center justify-center`}
+                          >
+                            <LuSendHorizontal size={16} />
+                          </Button>
+                        </form>
+                      </CardContent>
+                    </Card>
+                  </Can>
+                </div>
+
+                <Can role="super_admin">
+                  <div className="space-y-6">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>Model Selection</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-text-light mb-4">
+                          Select the default AI model for all agents. This can be overridden
+                          per restaurant.
+                        </p>
+
+                        <div className="space-y-3">
+                          {providers?.map((model) => (
+                            <div
+                              key={model.id}
+                              onClick={() => setSelectedModel(model.models)}
+                              className={`p-3 border rounded-md cursor-pointer transition-colors ${selectedModel === model.models
+                                ? 'border-primary bg-primary-light/10'
+                                : 'border-gray-200 hover:bg-gray-50'
+                                }`}
+                            >
+                              <div className="flex justify-between items-center">
+                                <div className="flex items-center">
+                                  <LuCpu
+                                    size={18}
+                                    className={
+                                      selectedModel === model.id
+                                        ? 'text-primary'
+                                        : 'text-gray-400'
+                                    }
+                                  />
+                                  <span className="ml-2 font-medium">{model.models}</span>
+                                </div>
+                                {selectedModel === model.models && (
+                                  <Badge variant="primary">Selected</Badge>
+                                )}
+                              </div>
+                              <div className="mt-2 flex items-center text-xs text-text-light">
+                                <span className="mr-3">Provider: {model.provider}</span>
+                                <span className="mr-3">Context: --- </span>
+                                <span>Cost: ---</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* <Card>
               <CardHeader>
                 <CardTitle>Restaurant-Specific Overrides</CardTitle>
               </CardHeader>
@@ -1520,14 +1577,16 @@ function RouteComponent() {
                 </div>
               </CardContent>
             </Card> */}
-              </div>
-            </Can>
-          </>
+                  </div>
+                </Can>
+              </>
 
-        ) : (
-          <p>No hay configuración disponible.</p>
-        )}
-      </div>
+            ) : (
+              <p>No hay configuración disponible.</p>
+            )}
+          </div>
+        </>
+      )}
     </div>
   )
 }

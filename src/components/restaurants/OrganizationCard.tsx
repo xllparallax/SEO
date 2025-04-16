@@ -42,7 +42,7 @@ export function OrganizationCard({ agent, onView }: AgentCardProps) {
   return (
     <Card className="h-full">
       <CardContent className="p-0">
-        <div className="relative h-32 bg-gradient-to-r from-[#1E3A8A] via-[#1E40AF] to-[#7E22CE] rounded-t-lg">
+        <div className="relative h-24 bg-gradient-to-r from-[#1E3A8A] via-[#1E40AF] to-[#7E22CE] rounded-t-lg">
           <div className="absolute -bottom-8 left-4">
             {agent.logo ? (
               <img
@@ -51,7 +51,7 @@ export function OrganizationCard({ agent, onView }: AgentCardProps) {
                 className="w-16 h-16 rounded-md border-2 border-white bg-white object-cover"
               />
             ) : (
-              <div className="w-16 h-16 rounded-md border-2 border-white bg-white flex items-center justify-center text-primary font-bold text-xl">
+              <div className="w-16 h-16 rounded-md border-2 border-white bg-slate-100 flex items-center justify-center text-primary font-bold text-xl">
                 {agent.nameOrganization.charAt(0)}
               </div>
             )}

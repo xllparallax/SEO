@@ -1,7 +1,7 @@
 import { Button } from "../../ui/button";
 import { Textarea } from "../../ui/text-area";
 import { useState } from "react";
-import { IaButton, IaButton2 } from "../../ui/ia-button";
+import { IaButton, IaButton2, IaButtonAbsolute } from "../../ui/ia-button";
 import { Pencil, ChevronRight } from "lucide-react";
 
 export function FormTitleBlog({
@@ -78,7 +78,7 @@ export function FormTitleBlog({
                   className="border-none bg-gray-50 text-xs text-gray-600 h-24 resize-none"
                 />
 
-                <IaButton />
+                <IaButtonAbsolute />
               </div>
             ) : (
               <div className="bg-gray-50 p-4 rounded-lg">

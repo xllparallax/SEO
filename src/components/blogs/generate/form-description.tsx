@@ -1,5 +1,5 @@
 import { Button } from "../../ui/button";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Textarea } from "../../ui/text-area";
 import { IaButton2 } from "../../ui/ia-button";
 import { BookOpen, ChevronRight } from "lucide-react";
@@ -11,7 +11,53 @@ export function FormDescriptionBlog({
   step: number;
   setStep: React.Dispatch<React.SetStateAction<number>>;
 }) {
-  const [description, setDescription] = useState("");
+  const [description, setDescription] = useState(
+    "¿Alguna vez te has preguntado cómo los profesionales del marketing digital logran resultados sorprendentes mientras tú luchas por conseguir tráfico? En este artículo, revelaremos las estrategias avanzadas de SEO que están transformando el panorama digital en 2025 y cómo puedes implementarlas para aumentar significativamente tu tráfico orgánico."
+  );
+
+  const [wordCount, setWordCount] = useState(0);
+  const [readTime, setReadTime] = useState(0);
+  const [readabilityScore, setReadabilityScore] = useState(0);
+  const [readabilityLevel, setReadabilityLevel] = useState("");
+
+  useEffect(() => {
+    const words = description.trim().split(/\s+/).filter(Boolean);
+    setWordCount(words.length);
+
+    const minutes = Math.max(1, Math.ceil(words.length / 225));
+    setReadTime(minutes);
+
+    const avgWordLength =
+      words.length > 0 ? words.join("").length / words.length : 0;
+    const sentences = description.split(/[.!?]+/).filter(Boolean);
+    const avgSentenceLength =
+      sentences.length > 0 ? words.length / sentences.length : 0;
+
+    let score = 100 - avgWordLength * 4 - avgSentenceLength * 0.5;
+    score = Math.max(0, Math.min(100, score));
+    setReadabilityScore(Math.round(score));
+
+    if (score >= 80) {
+      setReadabilityLevel("Muy buena");
+    } else if (score >= 60) {
+      setReadabilityLevel("Buena");
+    } else if (score >= 40) {
+      setReadabilityLevel("Media");
+    } else if (score >= 20) {
+      setReadabilityLevel("Difícil");
+    } else {
+      setReadabilityLevel("Muy difícil");
+    }
+  }, [description]);
+
+  // Obtener color de legibilidad
+  const getReadabilityColor = () => {
+    if (readabilityScore >= 80) return "bg-green-500";
+    if (readabilityScore >= 60) return "bg-green-400";
+    if (readabilityScore >= 40) return "bg-yellow-400";
+    if (readabilityScore >= 20) return "bg-orange-400";
+    return "bg-red-500";
+  };
 
   const [generatedDescriptions, setGeneratedDescriptions] = useState([
     {
@@ -38,11 +84,11 @@ export function FormDescriptionBlog({
           <div className="w-1 h-12 bg-orange-200 rounded" />
           <div className="flex flex-col gap-1">
             <h2 className="font-semibold text-gray-600 text-md">
-              Desctipción del Blog
+              Descripción del Blog
             </h2>
             <span className="text-xs text-gray-500 leading-relaxed">
-              Crea un título impactante que capture la atención de tu audiencia
-              y mejore el posicionamiento en buscadores.
+              Crea una introducción impactante que capture la atención de tu
+              audiencia y establezca el tono de tu contenido.
             </span>
           </div>
         </div>
@@ -68,19 +114,63 @@ export function FormDescriptionBlog({
               <div className="flex flex-col w-full gap-3">
                 <Textarea
                   value={description}
-                  className="border-none bg-gray-50 text-xs text-gray-600 h-24 resize-none"
+                  onChange={(e) => setDescription(e.target.value)}
+                  className="border-none bg-gray-50 text-xs text-gray-600 h-32 resize-none"
+                  placeholder="Escribe la introducción de tu blog..."
                 />
-                <div className="flex items-center justify-end w-full gap-3">
-                  <span className="px-3 py-1 rounded-lg bg-gray-100 text-xs text-gray-600">
-                    Palabras: {description.split(" ").length}
-                  </span>
-                  <span className="px-3 py-1 rounded-lg bg-gray-100 text-xs text-gray-600">
-                    Tiempo de lectura: 1 min
-                  </span>
-                  <span className="flex items-center gap-3 px-3 py-1 rounded-lg bg-gray-100 text-xs text-gray-600">
-                    Legibilidad:
-                    <div className="w-24 h-1 bg-orange-400 rounded-full"></div>
-                  </span>
+
+                <div className="flex items-center justify-end w-full gap-2">
+                  <div className="flex items-center gap-2 px-3 py-1.5 bg-white rounded-lg border border-gray-100">
+                    <span className="text-xs text-gray-600">Palabras:</span>
+                    <span
+                      className={`text-xs ${wordCount < 40 ? "text-orange-500" : "text-green-600"} font-medium`}
+                    >
+                      {wordCount}
+                    </span>
+                    {wordCount < 40 && (
+                      <span className="text-xs text-orange-500 ml-1">
+                        (mín. 40)
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2 px-3 py-1.5 bg-white rounded-lg border border-gray-100">
+                    <span className="text-xs text-gray-600">
+                      Tiempo de lectura:
+                    </span>
+                    <span className="text-xs text-gray-600 font-medium">
+                      {readTime} min
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-3 px-3 py-1.5 bg-white rounded-lg border border-gray-100">
+                    <span className="text-xs text-gray-600 whitespace-nowrap">
+                      Legibilidad:
+                    </span>
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between mb-1">
+                        <span
+                          className="text-xs font-medium"
+                          style={{
+                            color:
+                              readabilityScore >= 60
+                                ? "#16a34a"
+                                : readabilityScore >= 40
+                                  ? "#ca8a04"
+                                  : "#f97316",
+                          }}
+                        >
+                          {readabilityLevel}
+                        </span>
+                      </div>
+                      <div className="h-1.5 bg-gray-200 rounded-full w-full">
+                        <div
+                          className={`h-1.5 rounded-full ${getReadabilityColor()}`}
+                          style={{ width: `${readabilityScore}%` }}
+                        ></div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -97,7 +187,8 @@ export function FormDescriptionBlog({
                   30-estrategias-SEO-probadas-para-aumentar-el-tráfico..
                 </div>
                 <p className="text-xs text-gray-600 line-clamp-2">
-                  {description}
+                  {description ||
+                    "Sin descripción. Añade una introducción para ver cómo aparecerá en los resultados de búsqueda."}
                 </p>
               </div>
             </div>
@@ -116,7 +207,7 @@ export function FormDescriptionBlog({
               {generatedDescriptions.map((genDescription, index) => (
                 <div
                   key={index}
-                  className="relative p-0.5 bg-gradient-to-br from-indigo-300 via-purple-300 to-pink-300 rounded-lg cursor-pointer transition-all duration-300 overflow-hidden"
+                  className="relative p-0.5 bg-gradient-to-br from-indigo-300 via-purple-300 to-pink-300 rounded-lg cursor-pointer transition-all duration-300 overflow-hidden hover:shadow-md"
                   onClick={() => setDescription(genDescription.description)}
                 >
                   <div className="flex flex-col gap-2 bg-white p-4 rounded-lg w-full h-full">

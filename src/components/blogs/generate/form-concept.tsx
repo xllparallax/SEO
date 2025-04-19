@@ -1,14 +1,16 @@
 import { Label } from "../../ui/input";
 import { Button } from "../../ui/button";
-import { Select } from "../../ui/select";
+// import { Select } from "../../ui/select";
 import InfoTooltip from "../../ui/tooltip";
 import { Textarea } from "../../ui/text-area";
-import { IaButton } from "../../ui/ia-button";
-import { useState } from "react";
 import { BlogProps } from "../../../routes/_layout/(blogs)/blogs.generate";
 import { KeywordInput } from "../../ui/keyword";
+import { IaButtonAbsolute } from "../../ui/ia-button";
+import { useEffect, useState } from "react";
+import { useBlogIdeaGenerator } from "./hooks/use-idea-generador";
 import {
   X,
+  Info,
   Check,
   Target,
   Popcorn,
@@ -38,10 +40,25 @@ export function FormConceptBlog({
   step: number;
   blog: BlogProps;
   setStep: React.Dispatch<React.SetStateAction<number>>;
-  handleOnChangeBlog: () => void;
+  handleOnChangeBlog: (
+    event:
+      | React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+      | { name: string; value: string }
+  ) => void;
 }) {
+  const { generateConceptBlog } = useBlogIdeaGenerator();
+
+  const selectedStyle = blog.tone;
+
   const [animating, setAnimating] = useState<boolean>(false);
-  const [selectedStyle, setSelectedStyle] = useState<string | null>(null);
+  const [showGeneratedText, setShowGeneratedText] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (generateConceptBlog.isSuccess && generateConceptBlog.data?.blogIdea) {
+      setShowGeneratedText(true);
+    }
+  }, [generateConceptBlog.isSuccess, generateConceptBlog.data]);
+
   const [hoveredStyle, setHoveredStyle] = useState<string | null>(null);
 
   const options: OptionsProps[] = [
@@ -105,7 +122,8 @@ export function FormConceptBlog({
 
   const handleStyleSelect = (styleId: string) => {
     setAnimating(true);
-    setSelectedStyle(styleId);
+
+    handleOnChangeBlog({ name: "tone", value: styleId });
 
     setTimeout(() => {
       setAnimating(false);
@@ -126,7 +144,7 @@ export function FormConceptBlog({
           <div className="w-1 h-12 bg-yellow-200 rounded" />
           <div className="flex flex-col gap-1">
             <h2 className="font-semibold text-gray-600 text-md">
-              Concepto del contenido
+              Concepto del Contenido
             </h2>
             <span className="text-xs text-gray-500 leading-relaxed">
               Establece el núcleo conceptual de tu blog para crear contenido de
@@ -145,7 +163,7 @@ export function FormConceptBlog({
           </div>
         </Button>
       </div>
-      <div className="flex items-center justify-between gap-10 w-full h-full">
+      <div className="flex gap-6 w-full h-full">
         {/* LEFT SIDE */}
         <div className="flex-3 flex flex-col h-full w-full gap-8">
           <div className="w-full">
@@ -155,16 +173,41 @@ export function FormConceptBlog({
             </div>
             <div className="relative flex gap-2">
               <div className="relative flex flex-col w-full items-end gap-2">
-                {blog.concept.length >= 30 && <IaButton />}
+                {blog.concept.length >= 30 && blog.tone !== "" && (
+                  <IaButtonAbsolute
+                    onClick={() =>
+                      generateConceptBlog.mutate({
+                        prompt:
+                          "Crea una idea conceptual original para un blog que sea innovadora, provocadora y capaz de generar reflexión profunda, evitando lugares comunes y explorando perspectivas únicas.",
+                        content: blog?.concept,
+                        tone: blog?.tone,
+                        language: blog?.language,
+                      })
+                    }
+                    isLoading={generateConceptBlog.isPending}
+                    onSuccess={showGeneratedText}
+                    generatedText={generateConceptBlog.data?.blogIdea}
+                    onAccept={() =>
+                      handleOnChangeBlog({
+                        name: "concept",
+                        value: generateConceptBlog.data?.blogIdea || "",
+                      })
+                    }
+                    onClose={() => {
+                      setShowGeneratedText(false);
+                    }}
+                  />
+                )}
                 <Textarea
                   value={blog.concept}
                   name="concept"
                   onChange={handleOnChangeBlog}
-                  className="border-none bg-gray-50 text-xs text-gray-00 h-32 resize-none"
+                  className="border-none bg-gray-50 text-xs text-gray-700 h-60 resize-none"
                   placeholder="Escribe tu concepto..."
+                  style={{ lineHeight: "1.6", scrollbarWidth: "none" }}
                 />
                 <span className="flex items-center gap-3 text-xs text-gray-500">
-                  {blog.concept.length >= 30 ? (
+                  {blog.concept.length >= 30 && blog.tone !== "" ? (
                     <Check
                       size={15}
                       className="text-green-500 p-0.5 bg-green-100 rounded-full"
@@ -175,7 +218,8 @@ export function FormConceptBlog({
                       className="text-red-500 p-0.5 bg-red-100 rounded-full"
                     />
                   )}
-                  Se necesitan 30 palabras mínimas para la ayuda de IA
+                  Se necesitan 30 palabras mínimas para la ayuda de IA y un tono
+                  seleccionado.
                 </span>
               </div>
             </div>
@@ -186,11 +230,16 @@ export function FormConceptBlog({
                 <Label className="text-xs">Categoría *</Label>
                 <InfoTooltip message="Categoría principal del blog, ayudando a generar contenido más relevante." />
               </div>
-              <Select
+              {/* <Select
                 placeholder="Seleccionar una categoría"
-                options={[]}
+                options={[
+                  { value: "nutrition", label: "Nutrición" },
+                  { value: "health", label: "Salud y bienestar" },
+                  { value: "fitness", label: "Fitness" },
+                  { value: "recipes", label: "Recetas" },
+                ]}
                 className="bg-gray-50 text-xs w-full p-0.5"
-              />
+              /> */}
             </div>
             <KeywordInput
               onAddKeyword={() => {}}
@@ -201,58 +250,158 @@ export function FormConceptBlog({
             />
           </div>
         </div>
-        {/* RIGHT SIDE */}
-        <div className="flex-1 flex flex-col gap-4 h-full w-full rounded-lg p-4">
-          <div className="flex items-center justify-start bg-white px-4 py-2 rounded-lg gap-4">
-            <p className="text-sm font-semibold text-gray-500">Tono y estilo</p>
-          </div>
-          <div className="grid grid-cols-1 gap-3">
-            {options.map((option) => (
-              <button
-                key={option.id}
-                onClick={() => handleStyleSelect(option.id)}
-                onMouseEnter={() => setHoveredStyle(option.id)}
-                onMouseLeave={() => setHoveredStyle(null)}
-                className={`
-                  relative flex items-center w-full px-4 py-3 rounded-lg transition-all duration-200
-                  ${getStyleButtonClass(option.id)}
-                  text-left cursor-pointer overflow-hidden
-                `}
-              >
-                <div className="flex items-center justify-between w-full relative z-10">
-                  <div
-                    className={`
-                      flex items-center gap-3 transition-transform duration-300 ease-in-out
-                      ${hoveredStyle === option.id ? "transform translate-x-2" : ""}
-                    `}
-                  >
-                    <div
-                      className={`flex items-center justify-center p-1 rounded-lg ${option.color}`}
-                    >
-                      {option.icon}
-                    </div>
-                    <span
-                      className={`text-xs font-medium ${selectedStyle === option.id ? "text-indigo-600" : "text-gray-600"}`}
-                    >
-                      {option.name}
-                    </span>
-                  </div>
-                </div>
 
-                {selectedStyle === option.id && (
-                  <>
+        {/* RIGHT SIDE */}
+        <div className="w-80 flex-shrink-0 flex flex-col gap-4">
+          <div className="flex flex-col gap-4 rounded-lg p-4 border border-gray-100">
+            <div className="flex items-center justify-start bg-white px-0 py-1 rounded-lg gap-4">
+              <p className="text-xs font-semibold text-gray-500">
+                Tono y estilo
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-3">
+              {options.map((option) => (
+                <button
+                  key={option.id}
+                  onClick={() => handleStyleSelect(option.id)}
+                  onMouseEnter={() => setHoveredStyle(option.id)}
+                  onMouseLeave={() => setHoveredStyle(null)}
+                  className={`
+                    relative flex items-center w-full px-4 py-3 rounded-lg transition-all duration-200
+                    ${getStyleButtonClass(option.id)}
+                    text-left cursor-pointer overflow-hidden
+                  `}
+                >
+                  <div className="flex items-center justify-between w-full relative z-10">
                     <div
                       className={`
-                        absolute inset-0 transition-all duration-500 ease-in-out
-                        ${animating ? "scale-105 opacity-0" : "scale-100 opacity-100"}
-                        ${option.bgColor}
+                        flex items-center gap-3 transition-transform duration-300 ease-in-out
+                        ${hoveredStyle === option.id ? "transform translate-x-2" : ""}
                       `}
-                    />
-                  </>
-                )}
-              </button>
-            ))}
+                    >
+                      <div
+                        className={`flex items-center justify-center p-1 rounded-lg ${option.color}`}
+                      >
+                        {option.icon}
+                      </div>
+                      <span
+                        className={`text-xs font-medium ${selectedStyle === option.id ? "text-indigo-600" : "text-gray-600"}`}
+                      >
+                        {option.name}
+                      </span>
+                    </div>
+                  </div>
+
+                  {selectedStyle === option.id && (
+                    <>
+                      <div
+                        className={`
+                          absolute inset-0 transition-all duration-500 ease-in-out
+                          ${animating ? "scale-105 opacity-0" : "scale-100 opacity-100"}
+                          ${option.bgColor}
+                        `}
+                      />
+                    </>
+                  )}
+                </button>
+              ))}
+            </div>
           </div>
+          {/* <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 rounded-lg overflow-hidden shadow-sm">
+            <div className="px-4 py-3 border-b border-blue-200 flex items-center gap-2 bg-white/60">
+              <Info className="text-indigo-500" size={16} />
+              <h3 className="text-sm font-medium text-indigo-700">
+                Recomendaciones SEO para blogs exitosos
+              </h3>
+            </div>
+            <div className="p-4">
+              <ul className="space-y-3">
+                <li className="flex items-start gap-2">
+                  <span className="flex-shrink-0 mt-0.5 h-4 w-4 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 flex items-center justify-center">
+                    <span className="text-white text-[10px]">1</span>
+                  </span>
+                  <span className="text-indigo-800 text-xs">
+                    <span className="font-medium">
+                      Incluye palabras clave relevantes
+                    </span>{" "}
+                    en el título, subtítulos y primeros párrafos (↑45%
+                    visibilidad en buscadores)
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="flex-shrink-0 mt-0.5 h-4 w-4 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 flex items-center justify-center">
+                    <span className="text-white text-[10px]">2</span>
+                  </span>
+                  <span className="text-indigo-800 text-xs">
+                    <span className="font-medium">
+                      Estructura el contenido con H2 y H3
+                    </span>{" "}
+                    para mejorar la jerarquía y facilitar la lectura (↑38%
+                    tiempo de permanencia)
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="flex-shrink-0 mt-0.5 h-4 w-4 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 flex items-center justify-center">
+                    <span className="text-white text-[10px]">3</span>
+                  </span>
+                  <span className="text-indigo-800 text-xs">
+                    <span className="font-medium">
+                      Utiliza formatos variados:
+                    </span>{" "}
+                    listas, imágenes, gráficos y bloques de citas para aumentar
+                    el engagement (↑62% CTR)
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="flex-shrink-0 mt-0.5 h-4 w-4 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 flex items-center justify-center">
+                    <span className="text-white text-[10px]">4</span>
+                  </span>
+                  <span className="text-indigo-800 text-xs">
+                    <span className="font-medium">
+                      Crea títulos en formato pregunta
+                    </span>{" "}
+                    o que solucionen problemas específicos (↑27% tasa de clics)
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="flex-shrink-0 mt-0.5 h-4 w-4 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 flex items-center justify-center">
+                    <span className="text-white text-[10px]">5</span>
+                  </span>
+                  <span className="text-indigo-800 text-xs">
+                    <span className="font-medium">
+                      Desarrolla contenido extenso y valioso
+                    </span>{" "}
+                    - los artículos de +1,500 palabras obtienen 2.5× más tráfico
+                    y enlaces
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="flex-shrink-0 mt-0.5 h-4 w-4 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 flex items-center justify-center">
+                    <span className="text-white text-[10px]">6</span>
+                  </span>
+                  <span className="text-indigo-800 text-xs">
+                    <span className="font-medium">
+                      Optimiza la experiencia móvil
+                    </span>{" "}
+                    - más del 60% de las búsquedas se realizan desde
+                    dispositivos móviles
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="flex-shrink-0 mt-0.5 h-4 w-4 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 flex items-center justify-center">
+                    <span className="text-white text-[10px]">7</span>
+                  </span>
+                  <span className="text-indigo-800 text-xs">
+                    <span className="font-medium">
+                      Incluye enlaces internos y externos
+                    </span>{" "}
+                    de calidad para aumentar la autoridad y mejorar el SEO
+                    on-page
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div> */}
         </div>
       </div>
     </div>

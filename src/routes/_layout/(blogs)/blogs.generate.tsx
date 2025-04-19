@@ -6,6 +6,8 @@ import { FormGenerateBlog } from "../../../components/blogs/generate/form-genera
 
 export interface BlogProps {
   concept: string;
+  tone: string;
+  language: "es" | "en";
 }
 
 export const Route = createFileRoute("/_layout/(blogs)/blogs/generate")({
@@ -15,15 +17,25 @@ export const Route = createFileRoute("/_layout/(blogs)/blogs/generate")({
 function RouteComponent() {
   const [blog, setBlog] = useState<BlogProps>({
     concept: "",
+    tone: "",
+    language: "es",
   });
 
   const [step, setStep] = useState(1);
 
-  const handleOnChangeBlog = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target;
-    return setBlog((prev) => ({ ...prev, [name]: value }));
+  const handleOnChangeBlog = (
+    event:
+      | React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+      | { name: string; value: string }
+  ) => {
+    if ("target" in event) {
+      const { name, value } = event.target;
+      setBlog((prev) => ({ ...prev, [name]: value }));
+    } else {
+      const { name, value } = event;
+      setBlog((prev) => ({ ...prev, [name]: value }));
+    }
   };
-
   return (
     <Section>
       <div className="flex items-start justify-center h-auto w-full gap-4">

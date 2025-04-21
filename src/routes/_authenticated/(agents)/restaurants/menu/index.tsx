@@ -45,10 +45,11 @@ function RouteComponent() {
   const [editType, setEditType] = useState<'category' | 'item'>('item');
   const [isExcelUploaderOpen, setIsExcelUploaderOpen] = useState(false);
 
+  const organizationId = data?.user?.organizationId || undefined
+
   const fetchData = async () => {
     // console.log("User session: ", data?.user?.organizationId )
     // const organizationId = '4c9fc8a1-cbc1-4385-b1e6-0f6ddaead4c6';
-    const organizationId = data?.user?.organizationId || undefined
     try {
       const response = await axios.get(
         `${URL}/agents/get/menu/restaurant/dashboard/${organizationId}`
@@ -257,6 +258,7 @@ function RouteComponent() {
                 </div>
                 <div className="p-4">
                   <MenuExcelUploader
+                    organizationId={organizationId || ''}
                     organizationRestaurantMenuId={itemMenu.menuId}
                     onSuccess={() => {
                       fetchData();

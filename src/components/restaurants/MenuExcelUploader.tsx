@@ -4,13 +4,14 @@ import { Button } from '../ui/button';
 import { LuDownload, LuUpload } from 'react-icons/lu';
 
 interface MenuExcelUploaderProps {
+  organizationId: string;
   organizationRestaurantMenuId: string;
   onSuccess: () => void;
 }
 
 // interface 
 
-const MenuExcelUploader: React.FC<MenuExcelUploaderProps> = ({ organizationRestaurantMenuId, onSuccess }) => {
+const MenuExcelUploader: React.FC<MenuExcelUploaderProps> = ({ organizationId, organizationRestaurantMenuId, onSuccess }) => {
   const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
@@ -74,7 +75,7 @@ const MenuExcelUploader: React.FC<MenuExcelUploaderProps> = ({ organizationResta
   };
 
   const downloadTemplate = () => {
-    window.open(`${URL}/agents/template/menu/excel`, '_blank');
+    window.open(`${URL}/agents/download/menu/excel/${organizationId}`, '_blank');
   };
 
   return (

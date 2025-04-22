@@ -1,9 +1,11 @@
 import { http } from "../../../../http";
 import { useMutation } from "@tanstack/react-query";
+import { AlertNotification } from "../../../alerts";
 
 interface BlogIdeaRequest {
   prompt: string;
   content: string;
+  keywords?: string[];
   tone: string;
   language?: "es" | "en";
 }
@@ -23,20 +25,15 @@ export const useBlogIdeaGenerator = () => {
       const response = await http<BlogIdeaResponse>("/seo/blogs/recommend", {
         method: "POST",
         body: JSON.stringify(requestData),
-        headers: {
-          "Content-Type": "application/json",
-        },
       });
 
       return response;
     },
 
-    onSuccess: (data) => {
-      console.log("Idea generada:", data.blogIdea);
-    },
-
-    onError: (error) => {
-      console.error("Error al generar la idea:", error);
+    onError: () => {
+      AlertNotification({
+        message: "Oops! Ha ocurrido un error, por favor intenta de nuevo.",
+      });
     },
   });
 

@@ -114,7 +114,7 @@ export function Select({
             disabled ? "cursor-not-allowed" : "cursor-pointer"
           }`}
         >
-          <span className="line-clamp-1">
+          <span className="line-clamp-1 text-gray-600">
             {selectedOption ? selectedOption.label : placeholder}
           </span>
           <div className="flex items-center space-x-1">
@@ -138,7 +138,7 @@ export function Select({
 
         {open && (
           <div
-            className={`absolute z-20 ${width} bg-white border border-gray-200 rounded-md shadow-xs ${getDropdownPositionClasses()}`}
+            className={`absolute z-20 ${width} bg-white rounded-md shadow-sm ${getDropdownPositionClasses()}`}
             style={{ maxHeight, overflowY: "auto" }}
           >
             {searchable && (
@@ -164,8 +164,10 @@ export function Select({
                 <div
                   key={option.value}
                   onClick={() => handleOptionClick(option)}
-                  className={`p-2 text-xs text-gray-500 cursor-pointer capitalize hover:bg-gray-50 ${
-                    option.value === value ? "bg-gray-100" : ""
+                  className={`p-2 text-xs cursor-pointer capitalize ${
+                    option.value === value
+                      ? "bg-indigo-50 text-indigo-500 font-semibold"
+                      : "bg-white text-gray-500 hover:bg-gray-50"
                   }`}
                 >
                   {option.label}

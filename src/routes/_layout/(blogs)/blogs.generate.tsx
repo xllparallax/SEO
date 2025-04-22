@@ -4,10 +4,25 @@ import { WizardBlog } from "../../../components/blogs/generate/wizard";
 import { createFileRoute } from "@tanstack/react-router";
 import { FormGenerateBlog } from "../../../components/blogs/generate/form-generate";
 
+export interface Section {
+  id: number;
+  title: string;
+}
+
+export interface Content {
+  sectionId: number;
+  title: string;
+}
+
 export interface BlogProps {
   concept: string;
+  keywords: string[];
   tone: string;
   language: "es" | "en";
+  title: string;
+  description: string;
+  sections: Section[];
+  contents: Content[];
 }
 
 export const Route = createFileRoute("/_layout/(blogs)/blogs/generate")({
@@ -17,8 +32,13 @@ export const Route = createFileRoute("/_layout/(blogs)/blogs/generate")({
 function RouteComponent() {
   const [blog, setBlog] = useState<BlogProps>({
     concept: "",
+    keywords: [],
     tone: "",
     language: "es",
+    title: "",
+    description: "",
+    sections: [],
+    contents: [],
   });
 
   const [step, setStep] = useState(1);
@@ -26,7 +46,7 @@ function RouteComponent() {
   const handleOnChangeBlog = (
     event:
       | React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-      | { name: string; value: string }
+      | { name: string; value: string | string[] | Section[] | Content[] }
   ) => {
     if ("target" in event) {
       const { name, value } = event.target;

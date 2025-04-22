@@ -1,16 +1,15 @@
 import { Label } from "../../ui/input";
 import { Button } from "../../ui/button";
-// import { Select } from "../../ui/select";
+import { Select } from "../../ui/select";
 import InfoTooltip from "../../ui/tooltip";
 import { Textarea } from "../../ui/text-area";
-import { BlogProps } from "../../../routes/_layout/(blogs)/blogs.generate";
 import { KeywordInput } from "../../ui/keyword";
 import { IaButtonAbsolute } from "../../ui/ia-button";
 import { useEffect, useState } from "react";
 import { useBlogIdeaGenerator } from "./hooks/use-idea-generador";
+import { FormGenerateBlogProps } from "./form-generate";
 import {
   X,
-  Info,
   Check,
   Target,
   Popcorn,
@@ -36,16 +35,7 @@ export function FormConceptBlog({
   setStep,
   blog,
   handleOnChangeBlog,
-}: {
-  step: number;
-  blog: BlogProps;
-  setStep: React.Dispatch<React.SetStateAction<number>>;
-  handleOnChangeBlog: (
-    event:
-      | React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-      | { name: string; value: string }
-  ) => void;
-}) {
+}: FormGenerateBlogProps) {
   const { generateConceptBlog } = useBlogIdeaGenerator();
 
   const selectedStyle = blog.tone;
@@ -137,6 +127,24 @@ export function FormConceptBlog({
     return "bg-white hover:bg-gray-50";
   };
 
+  const handleChangeLanguage = (value: string) => {
+    handleOnChangeBlog({ name: "language", value });
+  };
+
+  const handleAddKeyword = (keyword: string) => {
+    if (!blog.keywords.includes(keyword)) {
+      handleOnChangeBlog({
+        name: "keywords",
+        value: [...blog.keywords, keyword],
+      });
+    }
+  };
+
+  const handleDeleteKeyword = (keyword: string) => {
+    const updatedKeywords = blog.keywords.filter((k) => k !== keyword);
+    handleOnChangeBlog({ name: "keywords", value: updatedKeywords });
+  };
+
   return (
     <div className="flex flex-col w-full h-full px-8 py-4 gap-10">
       <div className="flex items-center justify-between pb-5 border-b border-gray-100">
@@ -154,6 +162,9 @@ export function FormConceptBlog({
           </div>
         </div>
         <Button
+          disabled={
+            !blog.concept || blog.concept.length < 30 || blog.tone === ""
+          }
           onClick={() => setStep(step + 1)}
           className="flex items-center justify-center bg-transparent hover:bg-indigo-50"
         >
@@ -181,6 +192,7 @@ export function FormConceptBlog({
                           "Crea una idea conceptual original para un blog que sea innovadora, provocadora y capaz de generar reflexión profunda, evitando lugares comunes y explorando perspectivas únicas.",
                         content: blog?.concept,
                         tone: blog?.tone,
+                        keywords: blog?.keywords,
                         language: blog?.language,
                       })
                     }
@@ -225,29 +237,29 @@ export function FormConceptBlog({
             </div>
           </div>
           <div className="w-full grid grid-cols-3 gap-10">
-            <div className="flex flex-col">
-              <div className="flex items-center gap-2">
-                <Label className="text-xs">Categoría *</Label>
-                <InfoTooltip message="Categoría principal del blog, ayudando a generar contenido más relevante." />
-              </div>
-              {/* <Select
-                placeholder="Seleccionar una categoría"
-                options={[
-                  { value: "nutrition", label: "Nutrición" },
-                  { value: "health", label: "Salud y bienestar" },
-                  { value: "fitness", label: "Fitness" },
-                  { value: "recipes", label: "Recetas" },
-                ]}
-                className="bg-gray-50 text-xs w-full p-0.5"
-              /> */}
-            </div>
             <KeywordInput
-              onAddKeyword={() => {}}
-              onRemoveKeyword={() => {}}
-              keywords={[]}
+              onAddKeyword={handleAddKeyword}
+              onRemoveKeyword={handleDeleteKeyword}
+              keywords={blog.keywords}
               placeholder="Agregar keywords (opcional)..."
               label="Keywords para Contenido"
             />
+            <div className="flex flex-col">
+              <div className="flex items-center gap-2">
+                <Label className="text-xs">Idioma</Label>
+                <InfoTooltip message="El idioma principal del blog, ayudando a generar contenido más relevante." />
+              </div>
+              <Select
+                value={blog.language}
+                placeholder="Seleccionar un idioma"
+                options={[
+                  { value: "es", label: "Español" },
+                  { value: "en", label: "Inglés" },
+                ]}
+                onChange={handleChangeLanguage}
+                className="w-52 bg-gray-50 text-xs"
+              />
+            </div>
           </div>
         </div>
 

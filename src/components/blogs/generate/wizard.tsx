@@ -15,6 +15,7 @@ interface WizardStep {
   icon: React.ReactNode;
   color: string;
   bgColor: string;
+  disabled?: boolean;
 }
 
 interface Props {
@@ -35,6 +36,7 @@ export function WizardBlog({ step, setStep }: Props): JSX.Element {
       icon: <Lightbulb size={15} className="text-yellow-500" />,
       color: "bg-yellow-100",
       bgColor: "bg-yellow-500/5",
+      disabled: false,
     },
     {
       id: 2,
@@ -42,6 +44,7 @@ export function WizardBlog({ step, setStep }: Props): JSX.Element {
       icon: <CaseSensitive size={15} className="text-indigo-500" />,
       color: "bg-indigo-100",
       bgColor: "bg-indigo-500/5",
+      disabled: true,
     },
     {
       id: 3,
@@ -49,6 +52,7 @@ export function WizardBlog({ step, setStep }: Props): JSX.Element {
       icon: <LetterText size={15} className="text-orange-500" />,
       color: "bg-orange-100",
       bgColor: "bg-orange-500/5",
+      disabled: true,
     },
     {
       id: 4,
@@ -56,6 +60,7 @@ export function WizardBlog({ step, setStep }: Props): JSX.Element {
       icon: <LayoutPanelTop size={15} className="text-purple-500" />,
       color: "bg-purple-100",
       bgColor: "bg-purple-500/5",
+      disabled: true,
     },
     {
       id: 5,
@@ -63,6 +68,7 @@ export function WizardBlog({ step, setStep }: Props): JSX.Element {
       icon: <TableOfContents size={15} className="text-cyan-500" />,
       color: "bg-cyan-100",
       bgColor: "bg-cyan-500/5",
+      disabled: true,
     },
     {
       id: 6,
@@ -70,6 +76,7 @@ export function WizardBlog({ step, setStep }: Props): JSX.Element {
       icon: <Eye size={15} className="text-emerald-500" />,
       color: "bg-emerald-100",
       bgColor: "bg-emerald-500/5",
+      disabled: true,
     },
   ];
 
@@ -129,7 +136,7 @@ export function WizardBlog({ step, setStep }: Props): JSX.Element {
 
   return (
     <div className="sticky top-0 flex flex-col w-full md:w-[15%] h-auto bg-white rounded-lg p-4 gap-4 overflow-hidden">
-      <style jsx>{`
+      <style>{`
         @keyframes checkMark {
           0% {
             transform: scale(0);

@@ -1,27 +1,83 @@
 import { Button } from "../../ui/button";
-import { useState, useEffect } from "react";
 import { Textarea } from "../../ui/text-area";
 import { IaButton2 } from "../../ui/ia-button";
+import { useBlogGenerador } from "./hooks/use-blog-generador";
+import { FormGenerateBlogProps } from "./form-generate";
 import { BookOpen, ChevronRight } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
 
 export function FormDescriptionBlog({
+  blog,
+  handleOnChangeBlog,
   step,
   setStep,
-}: {
-  step: number;
-  setStep: React.Dispatch<React.SetStateAction<number>>;
-}) {
-  const [description, setDescription] = useState(
-    "¿Alguna vez te has preguntado cómo los profesionales del marketing digital logran resultados sorprendentes mientras tú luchas por conseguir tráfico? En este artículo, revelaremos las estrategias avanzadas de SEO que están transformando el panorama digital en 2025 y cómo puedes implementarlas para aumentar significativamente tu tráfico orgánico."
-  );
+}: FormGenerateBlogProps) {
+  const { descriptionGenerator } = useBlogGenerador();
 
   const [wordCount, setWordCount] = useState(0);
   const [readTime, setReadTime] = useState(0);
   const [readabilityScore, setReadabilityScore] = useState(0);
   const [readabilityLevel, setReadabilityLevel] = useState("");
 
+  const [generatedDescriptions, setGeneratedDescriptions] = useState<
+    Array<{
+      id: number;
+      type: string;
+      description: string;
+    }>
+  >([]);
+
+  const isRequestingRef = useRef(false);
+  const currentRequestSignatureRef = useRef<string | null>(null);
+
   useEffect(() => {
-    const words = description.trim().split(/\s+/).filter(Boolean);
+    if (!blog.concept || !blog.title) return;
+
+    const requestSignature = `${blog.concept.substring(0, 100)}_${blog.title.substring(0, 50)}`;
+
+    if (isRequestingRef.current) return;
+
+    if (requestSignature === currentRequestSignatureRef.current) return;
+
+    isRequestingRef.current = true;
+
+    const fetchDescriptions = async () => {
+      try {
+        const response = await descriptionGenerator.mutateAsync({
+          concept: blog.concept,
+          title: blog.title,
+        });
+
+        if (response?.descriptionsData?.descriptions?.length > 0) {
+          setGeneratedDescriptions(response.descriptionsData.descriptions);
+
+          if (!blog.description || blog.description.trim() === "") {
+            handleOnChangeBlog({
+              name: "description",
+              value: response.descriptionsData.descriptions[0].description,
+            });
+          }
+
+          currentRequestSignatureRef.current = requestSignature;
+        }
+      } catch (error) {
+        console.error("Error al generar descripciones:", error);
+      } finally {
+        isRequestingRef.current = false;
+      }
+    };
+
+    fetchDescriptions();
+  }, [
+    blog.concept,
+    blog.title,
+    handleOnChangeBlog,
+    descriptionGenerator,
+    blog.description,
+  ]);
+
+  useEffect(() => {
+    const words = blog.description.trim().split(/\s+/).filter(Boolean);
     setWordCount(words.length);
 
     const minutes = Math.max(1, Math.ceil(words.length / 225));
@@ -29,7 +85,7 @@ export function FormDescriptionBlog({
 
     const avgWordLength =
       words.length > 0 ? words.join("").length / words.length : 0;
-    const sentences = description.split(/[.!?]+/).filter(Boolean);
+    const sentences = blog.description.split(/[.!?]+/).filter(Boolean);
     const avgSentenceLength =
       sentences.length > 0 ? words.length / sentences.length : 0;
 
@@ -48,9 +104,8 @@ export function FormDescriptionBlog({
     } else {
       setReadabilityLevel("Muy difícil");
     }
-  }, [description]);
+  }, [blog.description]);
 
-  // Obtener color de legibilidad
   const getReadabilityColor = () => {
     if (readabilityScore >= 80) return "bg-green-500";
     if (readabilityScore >= 60) return "bg-green-400";
@@ -59,23 +114,26 @@ export function FormDescriptionBlog({
     return "bg-red-500";
   };
 
-  const [generatedDescriptions, setGeneratedDescriptions] = useState([
-    {
-      title: "Pregunta Cautivadora",
-      description:
-        "¿Alguna vez te has preguntado cómo los profesionales del marketing digital logran resultados sorprendentes mientras tú luchas por conseguir tráfico? En este artículo, revelaremos las estrategias avanzadas de SEO que están transformando el panorama digital en 2025 y cómo puedes implementarlas para aumentar significativamente tu tráfico orgánico.",
-    },
-    {
-      title: "Estadística Impactante",
-      description:
-        "Según los últimos estudios, el 68% de las experiencias online comienzan con un motor de búsqueda, y sin embargo, solo el 0.78% de los usuarios de Google hacen clic en resultados de la segunda página. Esto demuestra la vital importancia de posicionarse en los primeros resultados para captar tráfico orgánico. En esta guía detallada, exploraremos las estrategias SEO más efectivas para 2025 que te ayudarán a conseguir esas codiciadas posiciones.",
-    },
-    {
-      title: "Historia Relevante",
-      description:
-        "Hace tan solo unos meses, Andrea lanzó su blog de nutrición con mucha ilusión, pero a pesar de publicar contenido de calidad regularmente, sus visitas apenas superaban las 50 al día. Frustrada, decidió implementar una estrategia SEO avanzada. Tres meses después, su tráfico orgánico se multiplicó por 20, alcanzando más de 1,000 visitas diarias. En este artículo, te mostraré exactamente cómo puedes replicar estos resultados con las técnicas SEO más efectivas de 2025.",
-    },
-  ]);
+  // const regenerateDescriptions = async () => {
+  //   if (!blog.concept || !blog.title || isRequestingRef.current) return;
+
+  //   isRequestingRef.current = true;
+
+  //   try {
+  //     const response = await descriptionGenerator.mutateAsync({
+  //       concept: blog.concept,
+  //       title: blog.title,
+  //     });
+
+  //     if (response?.descriptionsData?.descriptions?.length > 0) {
+  //       setGeneratedDescriptions(response.descriptionsData.descriptions);
+  //     }
+  //   } catch (error) {
+  //     console.error("Error al regenerar descripciones:", error);
+  //   } finally {
+  //     isRequestingRef.current = false;
+  //   }
+  // };
 
   return (
     <div className="flex flex-col w-full h-full px-8 py-4 gap-8">
@@ -113,8 +171,9 @@ export function FormDescriptionBlog({
               </h3>
               <div className="flex flex-col w-full gap-3">
                 <Textarea
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
+                  name="description"
+                  value={blog.description}
+                  onChange={handleOnChangeBlog}
                   className="border-none bg-gray-50 text-xs text-gray-600 h-32 resize-none"
                   placeholder="Escribe la introducción de tu blog..."
                 />
@@ -180,14 +239,20 @@ export function FormDescriptionBlog({
               </span>
               <div className="border border-gray-100 rounded-lg p-4 gap-2">
                 <h3 className="text-base text-blue-600 font-medium mb-1">
-                  30 estrategias SEO probadas para aumentar el tráfico de tu web
+                  {blog.title}
                 </h3>
                 <div className="text-xs text-green-700 mb-1">
                   www.tusitio.com › blog ›{" "}
-                  30-estrategias-SEO-probadas-para-aumentar-el-tráfico..
+                  {blog.title
+                    ? blog.title
+                        .replace(/\s+/g, "-")
+                        .toLowerCase()
+                        .normalize("NFD")
+                        .replace(/[\u0300-\u036f]/g, "")
+                    : "sin-titulo"}
                 </div>
                 <p className="text-xs text-gray-600 line-clamp-2">
-                  {description ||
+                  {blog.description ||
                     "Sin descripción. Añade una introducción para ver cómo aparecerá en los resultados de búsqueda."}
                 </p>
               </div>
@@ -201,30 +266,121 @@ export function FormDescriptionBlog({
               <span className="text-balance text-xs font-medium text-gray-700">
                 Recomendaciones
               </span>
-              <IaButton2 />
+              <div className="flex items-center gap-2">
+                <IaButton2 />
+              </div>
             </div>
             <div className="flex flex-col gap-3 w-full">
-              {generatedDescriptions.map((genDescription, index) => (
-                <div
-                  key={index}
-                  className="relative p-0.5 bg-gradient-to-br from-indigo-300 via-purple-300 to-pink-300 rounded-lg cursor-pointer transition-all duration-300 overflow-hidden hover:shadow-md"
-                  onClick={() => setDescription(genDescription.description)}
-                >
-                  <div className="flex flex-col gap-2 bg-white p-4 rounded-lg w-full h-full">
-                    <div className="flex items-center gap-2">
-                      <div className="flex items-center justify-center w-7 h-7 bg-indigo-50 rounded-lg">
-                        <BookOpen size={16} className="text-indigo-500" />
-                      </div>
-                      <h3 className="text-sm text-gray-700 font-medium">
-                        {genDescription.title}
-                      </h3>
+              {descriptionGenerator.isPending &&
+              generatedDescriptions.length === 0 ? (
+                <div className="flex flex-col gap-4 py-2">
+                  <div className="flex items-center justify-center mb-2">
+                    <div className="ml-2 flex space-x-1">
+                      <span className="h-1 w-1 rounded-full bg-indigo-500 animate-pulse"></span>
+                      <span
+                        className="h-1 w-1 rounded-full bg-indigo-500 animate-pulse"
+                        style={{ animationDelay: "300ms" }}
+                      ></span>
+                      <span
+                        className="h-1 w-1 rounded-full bg-indigo-500 animate-pulse"
+                        style={{ animationDelay: "600ms" }}
+                      ></span>
                     </div>
-                    <p className="text-xs text-gray-500 line-clamp-3">
-                      {genDescription.description}
-                    </p>
                   </div>
+
+                  {[1, 2, 3, 4, 5].map((_, index) => (
+                    <div
+                      key={index}
+                      className="bg-white border border-gray-100 rounded-lg p-4 shadow-sm"
+                      style={{
+                        opacity: 0,
+                        transform: "translateY(8px)",
+                        animation: `fadeIn 0.4s ease-out forwards ${index * 0.08}s`,
+                      }}
+                    >
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="w-7 h-7 bg-indigo-50 rounded-lg flex items-center justify-center">
+                          <BookOpen size={16} className="text-indigo-500" />
+                        </div>
+                        <div className="w-[80%] h-4 bg-gray-50 rounded-md overflow-hidden">
+                          <div
+                            className="h-full bg-indigo-50"
+                            style={{
+                              width: "30%",
+                              animation: `loadingBar 2s infinite ease-in-out ${index * 0.1}s`,
+                            }}
+                          ></div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <div className="w-[100%] h-2 bg-gray-50 rounded-md"></div>
+                        <div className="w-[85%] h-2 bg-gray-50 rounded-md"></div>
+                        <div className="w-[65%] h-2 bg-gray-50 rounded-md"></div>
+                      </div>
+                    </div>
+                  ))}
+
+                  <style>{`
+                    @keyframes fadeIn {
+                      to {
+                        opacity: 1;
+                        transform: translateY(0);
+                      }
+                    }
+
+                    @keyframes loadingBar {
+                      0% {
+                        width: 0%;
+                        opacity: 0.5;
+                      }
+                      50% {
+                        width: 50%;
+                        opacity: 0.8;
+                      }
+                      100% {
+                        width: 100%;
+                        opacity: 0.5;
+                      }
+                    }
+                  `}</style>
                 </div>
-              ))}
+              ) : generatedDescriptions.length > 0 ? (
+                generatedDescriptions.map((desc, index) => (
+                  <div
+                    key={index}
+                    className="relative p-0.5 bg-gradient-to-br from-indigo-300 via-purple-300 to-pink-300 rounded-lg cursor-pointer transition-all duration-300 overflow-hidden hover:shadow-md"
+                    onClick={() => {
+                      handleOnChangeBlog({
+                        name: "description",
+                        value: desc.description,
+                      });
+                    }}
+                  >
+                    <div className="flex flex-col gap-2 bg-white p-4 rounded-lg w-full h-full">
+                      <div className="flex items-center gap-2">
+                        <div className="flex items-center justify-center w-7 h-7 bg-indigo-50 rounded-lg">
+                          <BookOpen size={16} className="text-indigo-500" />
+                        </div>
+                        <h3 className="text-xs text-gray-700 font-medium">
+                          {desc.type}
+                        </h3>
+                      </div>
+                      <p className="text-xs text-gray-500 line-clamp-3">
+                        {desc.description}
+                      </p>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <div className="text-center py-6">
+                  <p className="text-sm text-gray-500">
+                    {descriptionGenerator.isError
+                      ? "Error al generar descripciones. Intenta de nuevo."
+                      : "No hay descripciones generadas aún."}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
           <div className="bg-blue-50 border border-blue-100 rounded-lg p-4">

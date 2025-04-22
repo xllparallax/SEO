@@ -1,73 +1,309 @@
 import { Button } from "../../ui/button";
 import { IaButton } from "../../ui/ia-button";
-import { useState, useRef, useEffect } from "react";
-import { Bold, Italic, ChevronRight, Check, AlertTriangle } from "lucide-react";
+import { useBlogGenerador } from "./hooks/use-blog-generador";
+import { FormGenerateBlogProps } from "./form-generate";
+import { useState, useRef, useEffect, useCallback } from "react";
+import {
+  Bold,
+  Italic,
+  ChevronRight,
+  Check,
+  AlertTriangle,
+  TableOfContents,
+} from "lucide-react";
+
+interface SectionContentState {
+  id: number;
+  title: string;
+  content: string;
+  stats: {
+    wordCount: number;
+    readability: number;
+    keywordCount: number;
+  };
+}
 
 export function FormContentBlog({
+  blog,
+  handleOnChangeBlog,
   step,
   setStep,
-}: {
-  step: number;
-  setStep: React.Dispatch<React.SetStateAction<number>>;
-}) {
+}: FormGenerateBlogProps) {
+  const { contentGenerator } = useBlogGenerador();
+
+  console.log(blog);
+
   const [activeSection, setActiveSection] = useState(0);
   const editorRef = useRef<HTMLDivElement>(null);
+  const [sectionContents, setSectionContents] = useState<SectionContentState[]>(
+    []
+  );
+  const [isBoldActive, setIsBoldActive] = useState(false);
+  const [isItalicActive, setIsItalicActive] = useState(false);
 
-  const [sectionContents, setSectionContents] = useState([
-    {
-      title: "Introducción a las estrategias SEO",
-      content: `<p>Considera estos aspectos clave relacionados con SEO:</p>
-<ul>
-  <li>Optimización y mejora continua de los procesos</li>
-  <li>Implementación de estrategias efectivas y medibles</li>
-  <li>Análisis de resultados y ajustes basados en datos</li>
-</ul>
-<p>Otro aspecto importante a considerar es la forma en que el SEO afecta los resultados a largo plazo. Los estudios muestran que una implementación adecuada puede aumentar significativamente la efectividad de tus estrategias.</p>
-<blockquote>La clave del éxito en SEO está en la consistencia y en la capacidad de adaptación a los cambios del mercado</blockquote>
-<p>En conclusión, el SEO representa una oportunidad significativa para mejorar tus resultados. Implementa estas estrategias de manera consistente y verás cómo mejoran tus métricas con el tiempo.</p>`,
-      stats: {
-        wordCount: 129,
-        readability: 80,
-        keywordCount: 0,
-      },
-    },
-    {
-      title: "Las 10 técnicas más efectivas para mejorar tu ranking",
-      content: "",
-      stats: {
-        wordCount: 0,
-        readability: 0,
-        keywordCount: 0,
-      },
-    },
-    {
-      title: "Cómo implementar estas estrategias en tu web",
-      content: "",
-      stats: {
-        wordCount: 0,
-        readability: 0,
-        keywordCount: 0,
-      },
-    },
-    {
-      title: "Conclusiones y próximos pasos",
-      content: "",
-      stats: {
-        wordCount: 0,
-        readability: 0,
-        keywordCount: 0,
-      },
-    },
+  const isUpdatingFromBlogRef = useRef(false);
+
+  const extractTextFromHTML = useCallback((html: string) => {
+    const tempDiv = document.createElement("div");
+    tempDiv.innerHTML = html;
+    return tempDiv.textContent || tempDiv.innerText || "";
+  }, []);
+
+  const calculateReadability = useCallback((text: string) => {
+    const words = text.split(/\s+/).filter(Boolean).length;
+    const sentences = text.split(/[.!?]+/).filter(Boolean).length;
+    if (words === 0 || sentences === 0) return 0;
+    const avgWordsPerSentence = words / sentences;
+    return Math.max(0, Math.min(100, 100 - (avgWordsPerSentence - 15) * 5));
+  }, []);
+
+  const countKeywords = useCallback((text: string, concept: string) => {
+    if (!concept) return 0;
+
+    const keywords = concept
+      .toLowerCase()
+      .split(/\s+/)
+      .filter((word) => word.length >= 4);
+
+    if (keywords.length === 0) return 0;
+
+    const textLower = text.toLowerCase();
+    let count = 0;
+
+    keywords.forEach((keyword) => {
+      const regex = new RegExp(`\\b${keyword}\\b`, "g");
+      const matches = textLower.match(regex);
+      if (matches) {
+        count += matches.length;
+      }
+    });
+
+    return count;
+  }, []);
+
+  const isRequestingRef = useRef(false);
+  const currentRequestSignatureRef = useRef<string | null>(null);
+
+  // Efecto para generar contenido automáticamente cuando se cargan las secciones
+  useEffect(() => {
+    // Verificamos que tengamos todos los datos necesarios
+    if (
+      !blog.concept ||
+      !blog.title ||
+      !blog.sections ||
+      blog.sections.length === 0
+    )
+      return;
+
+    // Generamos una firma para esta petición específica
+    const requestSignature = `${blog.concept.substring(0, 100)}_${blog.title.substring(0, 50)}_${JSON.stringify(blog.sections.map((s) => s.id))}`;
+
+    // Si ya hay una petición en curso, no iniciamos otra
+    if (isRequestingRef.current) return;
+
+    // Si ya hicimos esta petición exacta, no repetimos
+    if (requestSignature === currentRequestSignatureRef.current) return;
+
+    // Si ya tenemos contenido generado, no hacemos la petición
+    if (
+      blog.contents &&
+      blog.contents.length > 0 &&
+      blog.contents.some((c) => c.title && c.title.length > 10)
+    ) {
+      currentRequestSignatureRef.current = requestSignature;
+      return;
+    }
+
+    isRequestingRef.current = true;
+    console.log("Realizando petición para generar contenido...");
+
+    const fetchContent = async () => {
+      try {
+        const response = await contentGenerator.mutateAsync({
+          concept: blog.concept,
+          title: blog.title,
+          description: blog.description || "",
+          sections: blog.sections,
+        });
+
+        // Procesamos la respuesta si la recibimos correctamente
+        if (response?.contents && response.contents.length > 0) {
+          // Actualizamos el estado de sectionContents con el contenido generado
+          const updatedContents = response.contents.map((item) => {
+            const plainText = extractTextFromHTML(item.content);
+
+            return {
+              id: item.sectionId,
+              title:
+                blog.sections?.find((s) => s.id === item.sectionId)?.title ||
+                "",
+              content: item.content,
+              stats: {
+                wordCount: plainText.split(/\s+/).filter(Boolean).length,
+                readability: calculateReadability(plainText),
+                keywordCount: countKeywords(plainText, blog.concept),
+              },
+            };
+          });
+
+          setSectionContents(updatedContents);
+
+          // Actualizamos también el estado global del blog
+          const contentsForBlog = updatedContents.map((section) => ({
+            sectionId: section.id,
+            title: section.content,
+          }));
+
+          isUpdatingFromBlogRef.current = true;
+          handleOnChangeBlog({
+            name: "contents",
+            value: contentsForBlog,
+          });
+
+          setTimeout(() => {
+            isUpdatingFromBlogRef.current = false;
+          }, 0);
+
+          // Guardamos la referencia de la petición actual
+          currentRequestSignatureRef.current = requestSignature;
+        }
+      } catch (error) {
+        console.error("Error al generar contenido:", error);
+      } finally {
+        isRequestingRef.current = false;
+      }
+    };
+
+    fetchContent();
+  }, [
+    blog.concept,
+    blog.title,
+    blog.sections,
+    blog.contents,
+    blog.description,
+    contentGenerator,
+    extractTextFromHTML,
+    calculateReadability,
+    countKeywords,
+    handleOnChangeBlog,
+  ]);
+
+  // No necesitamos este efecto ya que ahora procesamos la respuesta directamente en fetchContent
+
+  // Efecto para actualizar sectionContents cuando cambian las secciones del blog
+  useEffect(() => {
+    if (isUpdatingFromBlogRef.current) return;
+
+    if (blog.sections && blog.sections.length > 0) {
+      const needsUpdate =
+        sectionContents.length === 0 ||
+        sectionContents.length !== blog.sections.length ||
+        !sectionContents.every(
+          (content, index) =>
+            index < blog.sections.length &&
+            content.id === blog.sections[index].id &&
+            content.title === blog.sections[index].title
+        );
+
+      if (needsUpdate) {
+        const initialContents = blog.sections.map((section) => {
+          const existingContent = blog.contents?.find(
+            (content) => content.sectionId === section.id
+          );
+
+          const existingSectionContent = sectionContents.find(
+            (content) => content.id === section.id
+          );
+
+          const contentToUse =
+            existingContent?.title || existingSectionContent?.content || "";
+
+          let stats = existingSectionContent?.stats || {
+            wordCount: 0,
+            readability: 0,
+            keywordCount: 0,
+          };
+
+          if (contentToUse && !existingSectionContent) {
+            const plainText = extractTextFromHTML(contentToUse);
+            stats = {
+              wordCount: plainText.split(/\s+/).filter(Boolean).length,
+              readability: calculateReadability(plainText),
+              keywordCount: countKeywords(plainText, blog.concept),
+            };
+          }
+
+          return {
+            id: section.id,
+            title: section.title,
+            content: contentToUse,
+            stats,
+          };
+        });
+
+        setSectionContents(initialContents);
+      }
+    }
+  }, [
+    blog.sections,
+    blog.contents,
+    blog.concept,
+    sectionContents,
+    extractTextFromHTML,
+    calculateReadability,
+    countKeywords,
   ]);
 
   useEffect(() => {
-    if (editorRef.current) {
+    if (sectionContents.length > 0 && activeSection >= sectionContents.length) {
+      setActiveSection(0);
+    }
+  }, [sectionContents, activeSection]);
+
+  useEffect(() => {
+    if (
+      editorRef.current &&
+      sectionContents.length > 0 &&
+      activeSection < sectionContents.length
+    ) {
       editorRef.current.innerHTML = sectionContents[activeSection].content;
     }
-  }, [activeSection]);
+  }, [activeSection, sectionContents]);
 
-  const [isBoldActive, setIsBoldActive] = useState(false);
-  const [isItalicActive, setIsItalicActive] = useState(false);
+  useEffect(() => {
+    if (isUpdatingFromBlogRef.current || sectionContents.length === 0) return;
+
+    const contents = sectionContents.map((section) => ({
+      sectionId: section.id,
+      title: section.content,
+    }));
+
+    const currentContents = blog.contents || [];
+
+    const contentsChanged =
+      contents.length !== currentContents.length ||
+      contents.some((content, index) => {
+        if (index >= currentContents.length) return true;
+        const currentContent = currentContents[index];
+        return (
+          !currentContent ||
+          content.sectionId !== currentContent.sectionId ||
+          content.title !== currentContent.title
+        );
+      });
+
+    if (contentsChanged) {
+      isUpdatingFromBlogRef.current = true;
+      handleOnChangeBlog({
+        name: "contents",
+        value: contents,
+      });
+
+      setTimeout(() => {
+        isUpdatingFromBlogRef.current = false;
+      }, 0);
+    }
+  }, [sectionContents, blog.contents, handleOnChangeBlog]);
 
   useEffect(() => {
     const handleSelectionChange = () => {
@@ -81,8 +317,8 @@ export function FormContentBlog({
     };
   }, []);
 
-  const updateSectionContent = () => {
-    if (!editorRef.current) return;
+  const updateSectionContent = useCallback(() => {
+    if (!editorRef.current || sectionContents.length === 0) return;
 
     const content = editorRef.current.innerHTML;
     const plainText = editorRef.current.textContent || "";
@@ -94,54 +330,145 @@ export function FormContentBlog({
       stats: {
         wordCount: plainText.split(/\s+/).filter(Boolean).length,
         readability: calculateReadability(plainText),
-        keywordCount: 0,
+        keywordCount: countKeywords(plainText, blog.concept),
       },
     };
+
     setSectionContents(updatedSections);
-  };
+  }, [
+    activeSection,
+    sectionContents,
+    calculateReadability,
+    countKeywords,
+    blog.concept,
+  ]);
 
-  const calculateReadability = (text: string) => {
-    const words = text.split(/\s+/).filter(Boolean).length;
-    const sentences = text.split(/[.!?]+/).filter(Boolean).length;
-    if (words === 0 || sentences === 0) return 0;
-    const avgWordsPerSentence = words / sentences;
-    return Math.max(0, Math.min(100, 100 - (avgWordsPerSentence - 15) * 5));
-  };
-
-  const execCommand = (command: string, value: string = "") => {
-    document.execCommand(command, false, value);
-    editorRef.current?.focus();
-    updateSectionContent();
-  };
-
-  const applyBold = () => execCommand("bold");
-  const applyItalic = () => execCommand("italic");
-
-  const generateContent = () => {
-    const demoContent = `<h2>${sectionContents[activeSection].title}</h2>
-<p>Este contenido ha sido generado como demostración de la funcionalidad del botón "Generar Contenido". En una implementación real, este texto sería generado por un modelo de IA basado en el título de la sección y el contexto del blog.</p>
-<h3>Puntos clave a considerar</h3>
-<ul>
-  <li>La optimización de contenido es fundamental para el SEO</li>
-  <li>Las palabras clave deben distribuirse naturalmente en el texto</li>
-  <li>Los párrafos cortos mejoran la legibilidad y retención del lector</li>
-  <li>Los enlaces internos y externos aportan valor y credibilidad</li>
-  <li>Las imágenes relevantes aumentan el tiempo de permanencia</li>
-</ul>
-<h3>Recomendaciones</h3>
-<ol>
-  <li>Investiga las palabras clave de tu nicho antes de escribir</li>
-  <li>Estructura tu contenido con encabezados jerárquicos (H2, H3, H4)</li>
-  <li>Incluye datos estadísticos y ejemplos prácticos</li>
-  <li>Termina con una conclusión que invite a la acción</li>
-</ol>
-<p>¿Estás listo para optimizar tu contenido y mejorar tu posicionamiento?</p>`;
-
-    if (editorRef.current) {
-      editorRef.current.innerHTML = demoContent;
+  const execCommand = useCallback(
+    (command: string, value: string = "") => {
+      document.execCommand(command, false, value);
+      editorRef.current?.focus();
       updateSectionContent();
+    },
+    [updateSectionContent]
+  );
+
+  const applyBold = useCallback(() => execCommand("bold"), [execCommand]);
+  const applyItalic = useCallback(() => execCommand("italic"), [execCommand]);
+
+  const generateContent = useCallback(() => {
+    if (
+      !blog.concept ||
+      !blog.title ||
+      !blog.sections ||
+      blog.sections.length === 0
+    ) {
+      return;
     }
-  };
+
+    if (isRequestingRef.current) return;
+
+    isRequestingRef.current = true;
+
+    const regenerateContent = async () => {
+      try {
+        const response = await contentGenerator.mutateAsync({
+          concept: blog.concept,
+          title: blog.title,
+          description: blog.description || "",
+          sections: blog.sections,
+        });
+
+        if (response?.contents && response.contents.length > 0) {
+          const updatedContents = response.contents.map((item) => {
+            const plainText = extractTextFromHTML(item.content);
+
+            return {
+              id: item.sectionId,
+              title:
+                blog.sections?.find((s) => s.id === item.sectionId)?.title ||
+                "",
+              content: item.content,
+              stats: {
+                wordCount: plainText.split(/\s+/).filter(Boolean).length,
+                readability: calculateReadability(plainText),
+                keywordCount: countKeywords(plainText, blog.concept),
+              },
+            };
+          });
+
+          setSectionContents(updatedContents);
+
+          const contentsForBlog = updatedContents.map((section) => ({
+            sectionId: section.id,
+            title: section.content,
+          }));
+
+          isUpdatingFromBlogRef.current = true;
+          handleOnChangeBlog({
+            name: "contents",
+            value: contentsForBlog,
+          });
+
+          setTimeout(() => {
+            isUpdatingFromBlogRef.current = false;
+          }, 0);
+
+          const requestSignature = `${blog.concept.substring(0, 100)}_${blog.title.substring(0, 50)}_${JSON.stringify(blog.sections.map((s) => s.id))}`;
+          currentRequestSignatureRef.current = requestSignature;
+        }
+      } catch (error) {
+        console.error("Error al regenerar contenido:", error);
+      } finally {
+        isRequestingRef.current = false;
+      }
+    };
+
+    regenerateContent();
+  }, [
+    blog.concept,
+    blog.title,
+    blog.description,
+    blog.sections,
+    contentGenerator,
+    extractTextFromHTML,
+    calculateReadability,
+    countKeywords,
+    handleOnChangeBlog,
+  ]);
+
+  if (
+    !blog.sections ||
+    blog.sections.length === 0 ||
+    sectionContents.length === 0
+  ) {
+    return (
+      <div className="flex flex-col w-full h-full px-8 py-4 gap-8">
+        <div className="flex items-center justify-between pb-5 border-b border-gray-100">
+          <div className="flex items-center justify-start gap-6">
+            <div className="w-1 h-12 bg-cyan-200 rounded" />
+            <div className="flex flex-col gap-1">
+              <h2 className="font-semibold text-gray-600 text-md">
+                Editor de Contenido
+              </h2>
+              <span className="text-xs text-gray-500 leading-relaxed">
+                Desarrolla el contenido para cada sección de tu blog.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center justify-center h-[25rem] w-full">
+          <div className="flex items-center justify-center mb-4 bg-cyan-50 p-2 rounded-xl">
+            <TableOfContents size={25} className="text-cyan-500" />
+          </div>
+          <p className="text-sm font-medium text-gray-500 text-center text-balance">
+            Primero debes definir la estructura <br /> del blog con secciones en
+            el paso anterior.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col w-full h-full px-8 py-4 gap-8">
@@ -178,7 +505,7 @@ export function FormContentBlog({
           <div className="flex flex-col gap-3">
             {sectionContents.map((section, index) => (
               <div
-                key={index}
+                key={section.id}
                 className={`flex items-center gap-2 p-3 rounded-md cursor-pointer transition-colors ${
                   activeSection === index ? "bg-indigo-50" : "hover:bg-gray-50"
                 }`}
@@ -193,6 +520,12 @@ export function FormContentBlog({
                 >
                   {section.title}
                 </span>
+                {section.stats.wordCount > 0 && (
+                  <span className="ml-auto text-[10px] text-green-600 bg-green-50 px-1.5 py-0.5 rounded-full">
+                    <Check size={10} className="inline-block mr-0.5" />
+                    {section.stats.wordCount}
+                  </span>
+                )}
               </div>
             ))}
           </div>
@@ -229,27 +562,110 @@ export function FormContentBlog({
             </Button>
 
             <div className="ml-auto">
-              <IaButton text="Regenerar Contenido" onClick={generateContent} />
+              <IaButton
+                text={
+                  contentGenerator.isPending
+                    ? "Generando..."
+                    : "Generar Contenido"
+                }
+                onClick={generateContent}
+              />
             </div>
           </div>
 
-          <div className="flex-1 border border-gray-200 rounded-lg p-4 overflow-y-auto relative">
-            <div
-              ref={editorRef}
-              className="w-full h-full min-h-[200px] focus:outline-none text-sm text-gray-700 leading-relaxed"
-              contentEditable
-              onInput={updateSectionContent}
-              onBlur={updateSectionContent}
-              style={{ lineHeight: "1.6" }}
-            />
-          </div>
+          {contentGenerator.isPending &&
+          sectionContents[activeSection]?.content === "" ? (
+            <div className="flex-1 border border-gray-200 rounded-lg p-4 overflow-y-auto relative bg-gray-50">
+              <div className="flex flex-col gap-4 py-2">
+                <div className="flex items-center justify-center mb-2">
+                  <span className="text-xs font-medium text-indigo-600">
+                    Generando contenido optimizado
+                  </span>
+                  <div className="ml-2 flex space-x-1">
+                    <span className="h-1 w-1 rounded-full bg-indigo-500 animate-pulse"></span>
+                    <span
+                      className="h-1 w-1 rounded-full bg-indigo-500 animate-pulse"
+                      style={{ animationDelay: "300ms" }}
+                    ></span>
+                    <span
+                      className="h-1 w-1 rounded-full bg-indigo-500 animate-pulse"
+                      style={{ animationDelay: "600ms" }}
+                    ></span>
+                  </div>
+                </div>
+                {[1, 2, 3, 4, 5].map((_, index) => (
+                  <div
+                    key={index}
+                    className="bg-white rounded-lg p-4 shadow-sm"
+                    style={{
+                      opacity: 0,
+                      transform: "translateY(8px)",
+                      animation: `fadeIn 0.4s ease-out forwards ${index * 0.08}s`,
+                    }}
+                  >
+                    <div className="w-full h-4 mb-3 bg-gray-100 rounded-md overflow-hidden">
+                      <div
+                        className="h-full bg-indigo-100 rounded-2xl"
+                        style={{
+                          width: "30%",
+                          animation: `loadingBar 2s infinite ease-in-out ${index * 0.1}s`,
+                        }}
+                      ></div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="w-[85%] h-2 bg-gray-100 rounded-md"></div>
+                      <div className="w-[65%] h-2 bg-gray-100 rounded-md"></div>
+                    </div>
+                  </div>
+                ))}
+
+                <style>
+                  {`
+                    @keyframes fadeIn {
+                      to {
+                        opacity: 1;
+                        transform: translateY(0);
+                      }
+                    }
+                    
+                    @keyframes loadingBar {
+                      0% {
+                        width: 0%;
+                        opacity: 0.5;
+                      }
+                      50% {
+                        width: 50%;
+                        opacity: 0.8;
+                      }
+                      100% {
+                        width: 100%;
+                        opacity: 0.5;
+                      }
+                    }
+                  `}
+                </style>
+              </div>
+            </div>
+          ) : (
+            <div className="flex-1 border border-gray-200 rounded-lg p-4 overflow-y-auto relative">
+              <div
+                ref={editorRef}
+                className="w-full h-full min-h-[200px] focus:outline-none text-xs text-gray-700 leading-relaxed"
+                contentEditable
+                onInput={updateSectionContent}
+                onBlur={updateSectionContent}
+                style={{ lineHeight: "1.6" }}
+              />
+            </div>
+          )}
 
           <div className="flex items-center justify-between mt-2 px-2 py-3 bg-gray-50 rounded-lg text-xs">
             <div className="flex items-center gap-6">
               <div className="flex items-center gap-2">
                 <span className="text-gray-600 font-medium">Palabras:</span>
                 <span className="text-gray-700">
-                  {sectionContents[activeSection].stats.wordCount}
+                  {sectionContents[activeSection]?.stats.wordCount || 0}
                 </span>
               </div>
               <div className="flex flex-col gap-1">
@@ -258,20 +674,22 @@ export function FormContentBlog({
                     Legibilidad:
                   </span>
                   <span className="text-gray-700">
-                    {sectionContents[activeSection].stats.readability}%
+                    {sectionContents[activeSection]?.stats.readability || 0}%
                   </span>
                 </div>
                 <div className="h-1.5 bg-gray-200 rounded-full w-36">
                   <div
                     className={`h-1.5 rounded-full ${
-                      sectionContents[activeSection].stats.readability >= 70
+                      (sectionContents[activeSection]?.stats.readability ||
+                        0) >= 70
                         ? "bg-green-500"
-                        : sectionContents[activeSection].stats.readability >= 50
+                        : (sectionContents[activeSection]?.stats.readability ||
+                              0) >= 50
                           ? "bg-yellow-500"
                           : "bg-orange-500"
                     }`}
                     style={{
-                      width: `${sectionContents[activeSection].stats.readability}%`,
+                      width: `${sectionContents[activeSection]?.stats.readability || 0}%`,
                     }}
                   ></div>
                 </div>
@@ -282,7 +700,7 @@ export function FormContentBlog({
                   Palabras clave:
                 </span>
                 <span className="text-gray-700">
-                  {sectionContents[activeSection].stats.keywordCount}
+                  {sectionContents[activeSection]?.stats.keywordCount || 0}
                 </span>
               </div>
             </div>
@@ -306,25 +724,46 @@ export function FormContentBlog({
             </ul>
           </div>
 
-          {/* <div className="bg-white border border-gray-200 rounded-lg p-4">
+          <div className="bg-white border border-gray-200 rounded-lg p-4">
             <h4 className="text-gray-700 font-medium text-sm mb-3">
               Análisis de contenido:
             </h4>
             <ul className="space-y-2 text-xs text-gray-600">
               <li className="flex items-start gap-2">
-                <Check size={14} className="text-green-500 mt-0.5" />
-                Longitud de contenido adecuada
+                {(sectionContents[activeSection]?.stats.wordCount || 0) >
+                100 ? (
+                  <Check size={14} className="text-green-500 mt-0.5" />
+                ) : (
+                  <AlertTriangle size={14} className="text-yellow-500 mt-0.5" />
+                )}
+                {(sectionContents[activeSection]?.stats.wordCount || 0) > 100
+                  ? "Longitud de contenido adecuada"
+                  : "Contenido demasiado corto"}
               </li>
               <li className="flex items-start gap-2">
-                <AlertTriangle size={14} className="text-yellow-500 mt-0.5" />
-                No se encontraron palabras clave
+                {(sectionContents[activeSection]?.stats.keywordCount || 0) >
+                0 ? (
+                  <Check size={14} className="text-green-500 mt-0.5" />
+                ) : (
+                  <AlertTriangle size={14} className="text-yellow-500 mt-0.5" />
+                )}
+                {(sectionContents[activeSection]?.stats.keywordCount || 0) > 0
+                  ? "Palabras clave presentes"
+                  : "No se encontraron palabras clave"}
               </li>
               <li className="flex items-start gap-2">
-                <Check size={14} className="text-green-500 mt-0.5" />
-                Buena legibilidad
+                {(sectionContents[activeSection]?.stats.readability || 0) >=
+                70 ? (
+                  <Check size={14} className="text-green-500 mt-0.5" />
+                ) : (
+                  <AlertTriangle size={14} className="text-yellow-500 mt-0.5" />
+                )}
+                {(sectionContents[activeSection]?.stats.readability || 0) >= 70
+                  ? "Buena legibilidad"
+                  : "Legibilidad mejorable"}
               </li>
             </ul>
-          </div> */}
+          </div>
         </div>
       </div>
     </div>

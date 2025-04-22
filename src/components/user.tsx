@@ -1,11 +1,12 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { ChevronDown, LogOut, Settings, User } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "@tanstack/react-router";
 import { authClient } from "../../lib/auth-client";
+import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, LogOut, Settings, User } from "lucide-react";
 
 export function NewUnifiedMenu() {
   const { data } = authClient.useSession();
+
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
@@ -21,8 +22,6 @@ export function NewUnifiedMenu() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  console.log({ data });
 
   return (
     <div className="relative" ref={menuRef}>
@@ -80,7 +79,7 @@ export function NewUnifiedMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute right-0 w-80 z-10 mt-2 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden"
+            className="absolute right-0 w-52 z-10 mt-2 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden"
           >
             <div className="p-3 border-b border-gray-100">
               <input
@@ -122,12 +121,12 @@ export function NewUnifiedMenu() {
             </div>
 
             <div className="border-t border-gray-100 p-2 text-xs">
-              <a
-                href="#"
+              <Link
+                to={"/user/profile"}
                 className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
               >
                 <User size={14} /> Perfil
-              </a>
+              </Link>
               <a
                 href="#"
                 className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"

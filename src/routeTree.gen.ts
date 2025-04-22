@@ -30,6 +30,8 @@ import { Route as AuthenticatedagentsRestaurantsIndexImport } from './routes/_au
 import { Route as AuthenticatedseoRecipesGenerateImport } from './routes/_authenticated/(seo)/recipes/generate'
 import { Route as AuthenticatedseoCollectionsProgramImport } from './routes/_authenticated/(seo)/collections/program'
 import { Route as AuthenticatedseoCollectionsGenerateImport } from './routes/_authenticated/(seo)/collections/generate'
+import { Route as AuthenticatedrootUserProfileImport } from './routes/_authenticated/(root)/user/profile'
+import { Route as AuthenticatedrootUserDashboardImport } from './routes/_authenticated/(root)/user/dashboard'
 import { Route as AuthenticatedrootAdminUsersImport } from './routes/_authenticated/(root)/admin/users'
 import { Route as AuthenticatedrootAdminOrganizationsImport } from './routes/_authenticated/(root)/admin/organizations'
 import { Route as AuthenticatedretailPricingSellersImport } from './routes/_authenticated/(retail)/pricing/sellers'
@@ -178,6 +180,20 @@ const AuthenticatedseoCollectionsGenerateRoute =
   AuthenticatedseoCollectionsGenerateImport.update({
     id: '/(seo)/collections/generate',
     path: '/collections/generate',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedrootUserProfileRoute =
+  AuthenticatedrootUserProfileImport.update({
+    id: '/(root)/user/profile',
+    path: '/user/profile',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedrootUserDashboardRoute =
+  AuthenticatedrootUserDashboardImport.update({
+    id: '/(root)/user/dashboard',
+    path: '/user/dashboard',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
@@ -423,6 +439,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedrootAdminUsersImport
       parentRoute: typeof AuthenticatedImport
     }
+    '/_authenticated/(root)/user/dashboard': {
+      id: '/_authenticated/(root)/user/dashboard'
+      path: '/user/dashboard'
+      fullPath: '/user/dashboard'
+      preLoaderRoute: typeof AuthenticatedrootUserDashboardImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(root)/user/profile': {
+      id: '/_authenticated/(root)/user/profile'
+      path: '/user/profile'
+      fullPath: '/user/profile'
+      preLoaderRoute: typeof AuthenticatedrootUserProfileImport
+      parentRoute: typeof AuthenticatedImport
+    }
     '/_authenticated/(seo)/collections/generate': {
       id: '/_authenticated/(seo)/collections/generate'
       path: '/collections/generate'
@@ -628,6 +658,8 @@ interface AuthenticatedRouteChildren {
   AuthenticatedretailPricingSellersRoute: typeof AuthenticatedretailPricingSellersRoute
   AuthenticatedrootAdminOrganizationsRoute: typeof AuthenticatedrootAdminOrganizationsRoute
   AuthenticatedrootAdminUsersRoute: typeof AuthenticatedrootAdminUsersRoute
+  AuthenticatedrootUserDashboardRoute: typeof AuthenticatedrootUserDashboardRoute
+  AuthenticatedrootUserProfileRoute: typeof AuthenticatedrootUserProfileRoute
   AuthenticatedseoCollectionsGenerateRoute: typeof AuthenticatedseoCollectionsGenerateRoute
   AuthenticatedseoCollectionsProgramRoute: typeof AuthenticatedseoCollectionsProgramRoute
   AuthenticatedseoRecipesGenerateRoute: typeof AuthenticatedseoRecipesGenerateRoute
@@ -675,6 +707,8 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedrootAdminOrganizationsRoute:
     AuthenticatedrootAdminOrganizationsRoute,
   AuthenticatedrootAdminUsersRoute: AuthenticatedrootAdminUsersRoute,
+  AuthenticatedrootUserDashboardRoute: AuthenticatedrootUserDashboardRoute,
+  AuthenticatedrootUserProfileRoute: AuthenticatedrootUserProfileRoute,
   AuthenticatedseoCollectionsGenerateRoute:
     AuthenticatedseoCollectionsGenerateRoute,
   AuthenticatedseoCollectionsProgramRoute:
@@ -739,6 +773,8 @@ export interface FileRoutesByFullPath {
   '/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
   '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsRoute
   '/admin/users': typeof AuthenticatedrootAdminUsersRoute
+  '/user/dashboard': typeof AuthenticatedrootUserDashboardRoute
+  '/user/profile': typeof AuthenticatedrootUserProfileRoute
   '/collections/generate': typeof AuthenticatedseoCollectionsGenerateRoute
   '/collections/program': typeof AuthenticatedseoCollectionsProgramRoute
   '/recipes/generate': typeof AuthenticatedseoRecipesGenerateRoute
@@ -781,6 +817,8 @@ export interface FileRoutesByTo {
   '/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
   '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsRoute
   '/admin/users': typeof AuthenticatedrootAdminUsersRoute
+  '/user/dashboard': typeof AuthenticatedrootUserDashboardRoute
+  '/user/profile': typeof AuthenticatedrootUserProfileRoute
   '/collections/generate': typeof AuthenticatedseoCollectionsGenerateRoute
   '/collections/program': typeof AuthenticatedseoCollectionsProgramRoute
   '/recipes/generate': typeof AuthenticatedseoRecipesGenerateRoute
@@ -825,6 +863,8 @@ export interface FileRoutesById {
   '/_authenticated/(retail)/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
   '/_authenticated/(root)/admin/organizations': typeof AuthenticatedrootAdminOrganizationsRoute
   '/_authenticated/(root)/admin/users': typeof AuthenticatedrootAdminUsersRoute
+  '/_authenticated/(root)/user/dashboard': typeof AuthenticatedrootUserDashboardRoute
+  '/_authenticated/(root)/user/profile': typeof AuthenticatedrootUserProfileRoute
   '/_authenticated/(seo)/collections/generate': typeof AuthenticatedseoCollectionsGenerateRoute
   '/_authenticated/(seo)/collections/program': typeof AuthenticatedseoCollectionsProgramRoute
   '/_authenticated/(seo)/recipes/generate': typeof AuthenticatedseoRecipesGenerateRoute
@@ -870,6 +910,8 @@ export interface FileRouteTypes {
     | '/pricing/sellers'
     | '/admin/organizations'
     | '/admin/users'
+    | '/user/dashboard'
+    | '/user/profile'
     | '/collections/generate'
     | '/collections/program'
     | '/recipes/generate'
@@ -911,6 +953,8 @@ export interface FileRouteTypes {
     | '/pricing/sellers'
     | '/admin/organizations'
     | '/admin/users'
+    | '/user/dashboard'
+    | '/user/profile'
     | '/collections/generate'
     | '/collections/program'
     | '/recipes/generate'
@@ -953,6 +997,8 @@ export interface FileRouteTypes {
     | '/_authenticated/(retail)/pricing/sellers'
     | '/_authenticated/(root)/admin/organizations'
     | '/_authenticated/(root)/admin/users'
+    | '/_authenticated/(root)/user/dashboard'
+    | '/_authenticated/(root)/user/profile'
     | '/_authenticated/(seo)/collections/generate'
     | '/_authenticated/(seo)/collections/program'
     | '/_authenticated/(seo)/recipes/generate'
@@ -1023,6 +1069,8 @@ export const routeTree = rootRoute
         "/_authenticated/(retail)/pricing/sellers",
         "/_authenticated/(root)/admin/organizations",
         "/_authenticated/(root)/admin/users",
+        "/_authenticated/(root)/user/dashboard",
+        "/_authenticated/(root)/user/profile",
         "/_authenticated/(seo)/collections/generate",
         "/_authenticated/(seo)/collections/program",
         "/_authenticated/(seo)/recipes/generate",
@@ -1096,6 +1144,14 @@ export const routeTree = rootRoute
     },
     "/_authenticated/(root)/admin/users": {
       "filePath": "_authenticated/(root)/admin/users.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(root)/user/dashboard": {
+      "filePath": "_authenticated/(root)/user/dashboard.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(root)/user/profile": {
+      "filePath": "_authenticated/(root)/user/profile.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/(seo)/collections/generate": {

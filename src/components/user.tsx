@@ -1,8 +1,8 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { ChevronDown, LogOut, Settings, User } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { authClient } from "../../lib/auth-client";
+import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, LogOut, Settings, User } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 export function NewUnifiedMenu() {
   const { data } = authClient.useSession();
@@ -78,7 +78,7 @@ export function NewUnifiedMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute right-0 w-80 mt-2 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden z-10"
+            className="absolute right-0 w-64 mt-2 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden z-10"
           >
             <div className="p-3 border-b border-gray-100">
               <input
@@ -120,12 +120,17 @@ export function NewUnifiedMenu() {
             </div>
 
             <div className="border-t border-gray-100 p-2 text-xs">
-              <a
-                href="#"
+              <Link
+                to="/user/profile"
                 className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
               >
                 <User size={14} /> Perfil
-              </a>
+              </Link>
+              {/* <a
+                href="#"
+                className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+              >
+              </a> */}
               <a
                 href="#"
                 className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"

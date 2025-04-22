@@ -1,37 +1,37 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
 import {
-  redirect,
   Outlet,
-  useLocation,
+  redirect,
   useNavigate,
+  useLocation,
 } from "@tanstack/react-router";
-import { createFileRoute } from "@tanstack/react-router";
-import { userQueryOptions } from "../../lib/api";
 import {
-  BarChart,
   Bell,
-  Calendar,
-  ChevronLeft,
   Home,
-  Image,
-  LayoutGrid,
   Menu,
-  MessagesSquare,
-  Search,
-  Shield,
-  ShoppingBag,
   Store,
   Users,
+  Image,
+  Shield,
+  Search,
   Workflow,
+  BarChart,
+  Calendar,
+  LayoutGrid,
+  ChevronLeft,
+  ShoppingBag,
+  MessagesSquare,
+  Users2,
 } from "lucide-react";
-import { NewUnifiedMenu } from "../components/user";
-import { Link } from "../components/ui/link";
 import { Can } from "../components/can";
-import { Button } from "../components/ui/button";
+import { Link } from "../components/ui/link";
 import { Logo } from "../components/logo";
+import { Button } from "../components/ui/button";
 import { ReactNode } from "react";
-import { RiRobot3Line } from "react-icons/ri";
 import { authClient } from "../../lib/auth-client";
+import { RiRobot3Line } from "react-icons/ri";
+import { NewUnifiedMenu } from "../components/user";
+import { createFileRoute } from "@tanstack/react-router";
+import { userQueryOptions } from "../../lib/api";
 
 export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ context }) => {
@@ -61,7 +61,7 @@ export const Route = createFileRoute("/_authenticated")({
 
 function Navbar() {
   return (
-    <header className="w-full bg-white h-[3.5rem] p-4 flex justify-between items-center border-b border-gray-200">
+    <header className="w-full bg-white h-[3.5rem] p-4 flex justify-between items-center">
       <div className="flex items-center">
         <button className="bg-white p-2 rounded-full hover:shadow-md transition-all mr-2 relative">
           <Bell size={20} className="text-gray-600" />
@@ -230,8 +230,8 @@ function Sidebar() {
   const isSidebarHome = isHome || isSeo || isAgents || isRetail;
 
   return (
-    <aside className="h-screen w-64 bg-white border-r border-gray-200">
-      <div className="p-2 border-b border-gray-200 h-[3.5rem]">
+    <aside className="h-screen w-64 bg-white">
+      <div className="p-2 h-[3.5rem]">
         <div className="flex items-center">
           <Button
             as="link"
@@ -314,6 +314,37 @@ function Sidebar() {
                 />
               ),
               active: pathname === "/collections/banners",
+            },
+          ]}
+        />
+      )}
+
+      {pathname.startsWith("/user") && (
+        <SidebarSection
+          backTo="/"
+          title="Principal"
+          links={[
+            {
+              to: "/user/profile",
+              label: "Perfil",
+              icon: (
+                <Users2
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/user/profile",
+            },
+            {
+              to: "/user/dashboard",
+              label: "Dashboard",
+              icon: (
+                <LayoutGrid
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/user/dashboard",
             },
           ]}
         />

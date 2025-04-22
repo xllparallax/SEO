@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Grid, List, MessageCircle, RotateCcw } from "lucide-react";
 import { http } from "../../../http";

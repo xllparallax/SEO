@@ -28,10 +28,7 @@ type LabelProps = PropsWithChildren<ComponentProps<"label">>;
 
 export function Label({ children, ...props }: LabelProps) {
   return (
-    <label
-      {...props}
-      className="block text-sm md:text-xs font-semibold text-gray-900 mb-3"
-    >
+    <label {...props} className="block text-sm md:text-xs text-gray-700 mb-3">
       {children}
     </label>
   );

@@ -24,7 +24,7 @@ export function StatsCard({
   return (
     <div className="flex items-center justify-between min-h-32 h-auto w-full rounded-lg overflow-hidden bg-white p-4">
       <div className="flex flex-col h-full gap-3 justify-between">
-        <p className="text-sm text-gray-500">{title}</p>
+        <p className="text-xs text-gray-500">{title}</p>
         <div>
           <p className="stat-value">
             <motion.span

@@ -1,17 +1,22 @@
 import { motion } from "framer-motion";
+import { Button } from "../../../../components/ui/button";
 import { redirect } from "@tanstack/react-router";
-import { useState } from "react";
+import { authClient } from "../../../../../lib/auth-client";
 import { createFileRoute } from "@tanstack/react-router";
+import { InputText, Label } from "../../../../components/ui/input";
 import { userQueryOptions } from "../../../../../lib/api";
+import { useState, useEffect } from "react";
 import {
+  X,
   User,
   Lock,
+  Edit,
+  Save,
   Check,
   AtSign,
-  Shield,
-  LogOut,
   Camera,
-  Smartphone,
+  LogOut,
+  AlertTriangle,
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/(root)/user/profile")({
@@ -31,7 +36,24 @@ export const Route = createFileRoute("/_authenticated/(root)/user/profile")({
 });
 
 function RouteComponent() {
+  const { data } = authClient.useSession();
+
   const [activeSection, setActiveSection] = useState("general");
+  // Estado para controlar el modo de edición
+  const [isEditing, setIsEditing] = useState(false);
+
+  // Estado para almacenar los datos del formulario
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  });
+
+  // Estado para la validación de contraseñas
+  const [passwordsMatch, setPasswordsMatch] = useState(true);
+  const [passwordError, setPasswordError] = useState("");
 
   // Simulamos datos del usuario
   const user = {
@@ -44,8 +66,106 @@ function RouteComponent() {
     verified: true,
   };
 
-  // Variantes para animaciones
-  const containerVariants = {
+  // Inicializar los datos del formulario cuando cambia data
+  useEffect(() => {
+    if (data?.user) {
+      setFormData((prevData) => ({
+        ...prevData,
+        name: data.user.name || "",
+        email: data.user.email || "",
+      }));
+    }
+  }, [data]);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { id, value } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [id]: value,
+    }));
+
+    // Validar contraseñas cuando cambian
+    if (id === "newPassword" || id === "confirmPassword") {
+      validatePasswords({
+        newPassword: id === "newPassword" ? value : formData.newPassword,
+        confirmPassword:
+          id === "confirmPassword" ? value : formData.confirmPassword,
+      });
+    }
+  };
+
+  // Validar que las contraseñas coincidan
+  const validatePasswords = ({
+    newPassword,
+    confirmPassword,
+  }: {
+    newPassword: string;
+    confirmPassword: string;
+  }) => {
+    if (newPassword === "" && confirmPassword === "") {
+      setPasswordsMatch(true);
+      setPasswordError("");
+      return;
+    }
+
+    if (newPassword.length < 6) {
+      setPasswordsMatch(false);
+      setPasswordError("La contraseña debe tener al menos 6 caracteres");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setPasswordsMatch(false);
+      setPasswordError("Las contraseñas no coinciden");
+    } else {
+      setPasswordsMatch(true);
+      setPasswordError("");
+    }
+  };
+
+  const handleEditToggle = () => {
+    if (isEditing) {
+      resetFormData();
+    }
+    setIsEditing(!isEditing);
+  };
+
+  const resetFormData = () => {
+    setFormData({
+      name: data?.user?.name || "",
+      email: data?.user?.email || "",
+      currentPassword: "",
+      newPassword: "",
+      confirmPassword: "",
+    });
+    setPasswordsMatch(true);
+    setPasswordError("");
+  };
+
+  const handleSaveChanges = () => {
+    if (formData.newPassword !== "" && !passwordsMatch) {
+      return;
+    }
+
+    setIsEditing(false);
+  };
+
+  const handleUpdatePassword = () => {
+    if (!passwordsMatch || !formData.currentPassword) {
+      return;
+    }
+
+    console.log("Actualizando contraseña");
+
+    setFormData((prevData) => ({
+      ...prevData,
+      currentPassword: "",
+      newPassword: "",
+      confirmPassword: "",
+    }));
+  };
+
+  const containerVarinats = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -76,7 +196,7 @@ function RouteComponent() {
             <h1 className="text-2xl font-bold tracking-tight text-gray-700">
               Perfil
             </h1>
-            <p className="text-sm text-neutral-500">
+            <p className="text-xs text-neutral-500">
               Gestiona tus datos personales y configura tus preferencias
             </p>
           </div>
@@ -89,35 +209,51 @@ function RouteComponent() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="w-full bg-white">
-              <div className="border-b border-gray-100 flex flex-col items-center">
-                <div className="relative mb-3 w-full h-52">
+            <div className="flex flex-col gap-3 w-full bg-white">
+              <div className="flex flex-col items-center">
+                <div className="relative mb-3 w-full h-72">
                   <img
-                    src={user.avatar}
+                    src={
+                      "https://media.licdn.com/dms/image/v2/D4E03AQGUgkAyVoSUDQ/profile-displayphoto-shrink_800_800/B4EZV3nGf_HUAg-/0/1741468494524?e=1750896000&v=beta&t=wj0KInjxvnuGvE_aTI9F0lW0SXEAEUw6abXUTSQLFwI"
+                    }
                     alt="Foto de perfil"
+                    loading="lazy"
                     className="w-full h-full object-center object-cover"
                   />
-                  <p>{user.name}</p>
-                  <button className="absolute bottom-0 right-0 bg-indigo-600 text-white p-1 rounded-full hover:bg-indigo-700 transition-colors">
-                    <Camera size={12} />
-                  </button>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-gray-900/20 to-transparent">
+                    <div className="absolute bottom-3 left-3 right-3 flex justify-between items-center p-2">
+                      <p className="text-white font-bold text-lg">
+                        {data?.user?.name}
+                      </p>
+                      <button className="bg-indigo-600 text-white p-2 rounded-full hover:bg-indigo-700 transition-colors cursor-pointer">
+                        <Camera size={16} />
+                      </button>
+                    </div>
+                  </div>
                 </div>
-                <h2 className="text-sm font-medium text-gray-800">
-                  {user.name}
-                </h2>
-                <div className="flex items-center mt-1 space-x-1">
-                  <p className="text-xs text-gray-500">{user.email}</p>
-                  {user.verified && (
-                    <span className="text-green-500">
-                      <Check size={10} />
+                <div className="w-full flex flex-col items-start gap-1 justify-between px-4">
+                  <div>
+                    <div className="flex items-center mt-1 space-x-2">
+                      <p className="text-xs text-gray-700">
+                        {data?.user?.email}
+                      </p>
+                      {data?.user?.emailVerified ? (
+                        <span className="bg-green-200 p-0.5 rounded-full">
+                          <Check size={9} className="text-green-700" />
+                        </span>
+                      ) : (
+                        <span className="bg-red-200 p-0.5 rounded-full">
+                          <X size={9} className="text-red-700" />
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="mt-2 flex">
+                    <span className="px-2 py-0.5 bg-indigo-50 text-indigo-600 text-xs font-medium rounded-full flex items-center">
+                      <User size={10} className="mr-1" />
+                      {data?.user?.role === "user" && "Usuario"}
                     </span>
-                  )}
-                </div>
-                <div className="mt-2 flex">
-                  <span className="px-2 py-0.5 bg-indigo-50 text-indigo-600 text-xs font-medium rounded-full flex items-center">
-                    <User size={10} className="mr-1" />
-                    {user.role}
-                  </span>
+                  </div>
                 </div>
               </div>
 
@@ -147,7 +283,14 @@ function RouteComponent() {
                 </button>
 
                 <div className="mt-4 border-t border-gray-100 pt-3">
-                  <button className="flex items-center w-full px-3 py-2 rounded-md text-xs text-red-600 hover:bg-red-50">
+                  <button
+                    onClick={() => {
+                      authClient.signOut().then(() => {
+                        window.location.reload();
+                      });
+                    }}
+                    className="cursor-pointer flex items-center w-full px-3 py-2 rounded-md text-xs text-red-600 hover:bg-red-50"
+                  >
                     <LogOut size={14} className="mr-2" />
                     Cerrar sesión
                   </button>
@@ -156,7 +299,6 @@ function RouteComponent() {
             </div>
           </motion.div>
 
-          {/* Contenido principal */}
           <div className="col-span-12 md:col-span-9">
             {activeSection === "general" && (
               <motion.div
@@ -167,22 +309,38 @@ function RouteComponent() {
                 className="bg-white rounded-lg p-6"
               >
                 <div className="flex items-center justify-between mb-5">
-                  <h2 className="text-md font-semibold text-gray-600">
+                  <h2 className="text-sm font-semibold text-gray-600">
                     Información Personal
                   </h2>
-                  <span className="text-xs px-2 py-0.5 bg-green-50 text-green-600 rounded-md flex items-center">
-                    <Check size={10} className="mr-1" />
-                    Verificado
-                  </span>
+
+                  {!isEditing ? (
+                    <Button
+                      variant="outline"
+                      onClick={handleEditToggle}
+                      icon={<Edit size={12} />}
+                      className="flex items-center justify-center px-3 py-1.5 text-xs"
+                    >
+                      Editar Información
+                    </Button>
+                  ) : (
+                    <Button
+                      variant="outline"
+                      onClick={handleEditToggle}
+                      icon={<X size={12} />}
+                      className="flex items-center justify-center px-3 py-1.5 text-xs"
+                    >
+                      Cancelar
+                    </Button>
+                  )}
                 </div>
 
                 <motion.div
-                  variants={containerVariants}
+                  variants={containerVarinats}
                   className="grid grid-cols-1 md:grid-cols-2 gap-5"
                 >
                   <motion.div variants={itemVariants}>
                     <label
-                      htmlFor="fullName"
+                      htmlFor="name"
                       className="block text-xs font-medium text-gray-700 mb-1.5"
                     >
                       Nombre completo
@@ -191,11 +349,16 @@ function RouteComponent() {
                       <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
                         <User size={14} />
                       </span>
-                      <input
-                        type="text"
-                        id="fullName"
-                        defaultValue={user.name}
-                        className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-xs"
+                      <InputText
+                        id="name"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        readOnly={!isEditing}
+                        className={`w-full pl-9 pr-3 py-2 text-xs ${
+                          isEditing
+                            ? "border-gray-300 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
+                            : "border-gray-200 bg-gray-50"
+                        } rounded-md text-xs ${!isEditing && "cursor-not-allowed"}`}
                       />
                     </div>
                   </motion.div>
@@ -211,53 +374,45 @@ function RouteComponent() {
                       <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
                         <AtSign size={14} />
                       </span>
-                      <input
+                      <InputText
                         type="email"
                         id="email"
-                        defaultValue={user.email}
-                        readOnly={user.registrationType === "google"}
-                        className={`w-full pl-9 pr-3 py-2 border border-gray-300 rounded-md text-xs ${
-                          user.registrationType === "google"
-                            ? "bg-gray-50 cursor-not-allowed"
-                            : "focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        readOnly={
+                          !isEditing || user.registrationType === "google"
+                        }
+                        className={`w-full pl-9 pr-3 py-2 text-xs ${
+                          !isEditing || user.registrationType === "google"
+                            ? "border-gray-200 bg-gray-50 cursor-not-allowed"
+                            : "border-gray-300 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
                         }`}
                       />
                       {user.registrationType === "google" && (
-                        <div className="mt-1 text-[10px] text-gray-500">
+                        <p className="mt-1 text-[10px] text-gray-500">
                           Este campo no se puede editar porque iniciaste sesión
                           con Google
-                        </div>
+                        </p>
                       )}
                     </div>
                   </motion.div>
-
-                  <motion.div variants={itemVariants} className="md:col-span-2">
-                    <label
-                      htmlFor="bio"
-                      className="block text-xs font-medium text-gray-700 mb-1.5"
-                    >
-                      Biografía
-                    </label>
-                    <textarea
-                      id="bio"
-                      rows={3}
-                      placeholder="Escribe una breve descripción sobre ti..."
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-xs"
-                    ></textarea>
-                  </motion.div>
                 </motion.div>
 
-                <motion.div
-                  variants={itemVariants}
-                  className="mt-6 pt-4 border-t border-gray-100 flex justify-end"
-                >
-                  <button
-                    type="button"
-                    className="px-3 py-2 bg-indigo-600 text-white rounded-md text-xs font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                {isEditing && (
+                  <motion.div
+                    variants={itemVariants}
+                    className="mt-6 pt-4 border-t border-gray-100 flex justify-end"
                   >
-                    Guardar Cambios
-                  </button>
-                </motion.div>
+                    <Button
+                      type="button"
+                      onClick={handleSaveChanges}
+                      icon={<Save size={12} />}
+                      className="flex items-center px-3 py-2 text-xs font-normal"
+                    >
+                      Guardar Cambios
+                    </Button>
+                  </motion.div>
+                )}
               </motion.div>
             )}
 
@@ -267,19 +422,15 @@ function RouteComponent() {
                 initial="hidden"
                 animate="visible"
                 variants={fadeVariants}
-                className="bg-white rounded-lg border border-gray-200 p-6"
+                className="bg-white rounded-lg p-6"
               >
                 <div className="flex items-center justify-between mb-5">
-                  <h2 className="text-md font-semibold text-gray-600">
+                  <h2 className="text-sm font-semibold text-gray-600">
                     Seguridad
                   </h2>
-                  <span className="text-xs px-2 py-0.5 bg-yellow-50 text-yellow-600 rounded-md flex items-center">
-                    <Shield size={10} className="mr-1" />
-                    Protección media
-                  </span>
                 </div>
 
-                <motion.div variants={containerVariants}>
+                <motion.div variants={containerVarinats}>
                   {user.registrationType === "email" ? (
                     <motion.div variants={itemVariants} className="mb-6">
                       <div className="p-5 bg-white border border-gray-200 rounded-lg">
@@ -289,53 +440,92 @@ function RouteComponent() {
                         </h3>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          <div>
-                            <label
+                          {/* <div>
+                            <Label
                               htmlFor="currentPassword"
                               className="block text-xs font-medium text-gray-700 mb-1.5"
                             >
                               Contraseña actual
-                            </label>
-                            <input
+                            </Label>
+                            <InputText
                               type="password"
                               id="currentPassword"
+                              value={formData.currentPassword}
+                              onChange={handleInputChange}
                               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-xs"
                             />
                           </div>
 
-                          <div></div>
+                          <div></div> */}
 
                           <div>
-                            <label
+                            <Label
                               htmlFor="newPassword"
                               className="block text-xs font-medium text-gray-700 mb-1.5"
                             >
                               Nueva contraseña
-                            </label>
-                            <input
+                            </Label>
+                            <InputText
                               type="password"
                               id="newPassword"
-                              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-xs"
+                              value={formData.newPassword}
+                              onChange={handleInputChange}
+                              className={`w-full px-3 py-2 border rounded-md text-xs ${
+                                !passwordsMatch && formData.newPassword
+                                  ? "border-red-300 focus:ring-red-500 focus:border-red-500"
+                                  : "border-gray-300 focus:ring-indigo-500 focus:border-indigo-500"
+                              }`}
                             />
                           </div>
 
                           <div>
-                            <label
+                            <Label
                               htmlFor="confirmPassword"
                               className="block text-xs font-medium text-gray-700 mb-1.5"
                             >
                               Confirmar nueva contraseña
-                            </label>
-                            <input
+                            </Label>
+                            <InputText
                               type="password"
                               id="confirmPassword"
-                              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-xs"
+                              value={formData.confirmPassword}
+                              onChange={handleInputChange}
+                              className={`w-full px-3 py-2 border rounded-md text-xs ${
+                                !passwordsMatch && formData.confirmPassword
+                                  ? "border-red-300 focus:ring-red-500 focus:border-red-500"
+                                  : "border-gray-300 focus:ring-indigo-500 focus:border-indigo-500"
+                              }`}
                             />
+                            {!passwordsMatch && formData.confirmPassword && (
+                              <div className="mt-1 flex items-center">
+                                <AlertTriangle
+                                  size={10}
+                                  className="text-red-500 mr-1"
+                                />
+                                <p className="text-[10px] text-red-500">
+                                  {passwordError}
+                                </p>
+                              </div>
+                            )}
                           </div>
                         </div>
 
                         <div className="mt-4 flex justify-end">
-                          <button className="px-3 py-1.5 bg-indigo-600 text-white rounded-md text-xs font-medium hover:bg-indigo-700">
+                          <button
+                            onClick={handleUpdatePassword}
+                            disabled={
+                              !passwordsMatch ||
+                              !formData.currentPassword ||
+                              !formData.newPassword
+                            }
+                            className={`px-3 py-1.5 rounded-md text-xs font-medium ${
+                              passwordsMatch &&
+                              formData.currentPassword &&
+                              formData.newPassword
+                                ? "bg-indigo-600 text-white hover:bg-indigo-700"
+                                : "bg-indigo-300 text-white cursor-not-allowed"
+                            }`}
+                          >
                             Actualizar contraseña
                           </button>
                         </div>
@@ -343,13 +533,38 @@ function RouteComponent() {
                     </motion.div>
                   ) : (
                     <motion.div variants={itemVariants} className="mb-6">
-                      <div className="p-5 bg-gray-50 rounded-lg border border-gray-200">
-                        <div className="flex">
-                          <div className="mr-4 bg-indigo-100 p-2 rounded-full">
-                            <Lock size={16} className="text-indigo-600" />
+                      <div className="p-5 bg-gray-50 rounded-lg">
+                        <div className="flex items-center space-x-5">
+                          <div className="flex justify-center items-center bg-white p-2 rounded-full">
+                            <svg
+                              className="h-5 w-5"
+                              viewBox="0 0 24 24"
+                              width="24"
+                              height="24"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <g transform="matrix(1, 0, 0, 1, 27.009001, -39.238998)">
+                                <path
+                                  fill="#4285F4"
+                                  d="M -3.264 51.509 C -3.264 50.719 -3.334 49.969 -3.454 49.239 L -14.754 49.239 L -14.754 53.749 L -8.284 53.749 C -8.574 55.229 -9.424 56.479 -10.684 57.329 L -10.684 60.329 L -6.824 60.329 C -4.564 58.239 -3.264 55.159 -3.264 51.509 Z"
+                                />
+                                <path
+                                  fill="#34A853"
+                                  d="M -14.754 63.239 C -11.514 63.239 -8.804 62.159 -6.824 60.329 L -10.684 57.329 C -11.764 58.049 -13.134 58.489 -14.754 58.489 C -17.884 58.489 -20.534 56.379 -21.484 53.529 L -25.464 53.529 L -25.464 56.619 C -23.494 60.539 -19.444 63.239 -14.754 63.239 Z"
+                                />
+                                <path
+                                  fill="#FBBC05"
+                                  d="M -21.484 53.529 C -21.734 52.809 -21.864 52.039 -21.864 51.239 C -21.864 50.439 -21.724 49.669 -21.484 48.949 L -21.484 45.859 L -25.464 45.859 C -26.284 47.479 -26.754 49.299 -26.754 51.239 C -26.754 53.179 -26.284 54.999 -25.464 56.619 L -21.484 53.529 Z"
+                                />
+                                <path
+                                  fill="#EA4335"
+                                  d="M -14.754 43.989 C -12.984 43.989 -11.404 44.599 -10.154 45.789 L -6.734 42.369 C -8.804 40.429 -11.514 39.239 -14.754 39.239 C -19.444 39.239 -23.494 41.939 -25.464 45.859 L -21.484 48.949 C -20.534 46.099 -17.884 43.989 -14.754 43.989 Z"
+                                />
+                              </g>
+                            </svg>
                           </div>
-                          <div>
-                            <h3 className="text-sm font-medium text-gray-700 mb-1">
+                          <div className="flex flex-col gap-1">
+                            <h3 className="text-sm text-gray-700">
                               Cuenta vinculada con Google
                             </h3>
                             <p className="text-xs text-gray-600">
@@ -357,31 +572,11 @@ function RouteComponent() {
                               contraseñas y la autenticación se realizan a
                               través de tu cuenta de Google.
                             </p>
-                            <div className="mt-3 flex space-x-2">
-                              <button className="px-3 py-1.5 bg-indigo-600 text-white text-xs rounded-md hover:bg-indigo-700">
-                                Gestionar en Google
-                              </button>
-                              <button className="px-3 py-1.5 border border-gray-300 text-gray-700 text-xs rounded-md hover:bg-gray-50">
-                                Desconectar
-                              </button>
-                            </div>
                           </div>
                         </div>
                       </div>
                     </motion.div>
                   )}
-                </motion.div>
-
-                <motion.div
-                  variants={itemVariants}
-                  className="mt-6 pt-4 border-t border-gray-100 flex justify-end"
-                >
-                  <button
-                    type="button"
-                    className="px-3 py-2 bg-indigo-600 text-white rounded-md text-xs font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-                  >
-                    Guardar Cambios
-                  </button>
                 </motion.div>
               </motion.div>
             )}

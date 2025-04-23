@@ -2,6 +2,7 @@
 import { motion } from "framer-motion";
 // import { useState } from "react";
 import { StatsCard } from "../../../../components/user/profile/stats-card";
+import { authClient } from "../../../../../lib/auth-client";
 import { ServiceCard } from "../../../../components/user/profile/service-card";
 import { createFileRoute } from "@tanstack/react-router";
 import { UserActivityChart } from "../../../../components/user/profile/activity-chart";
@@ -12,6 +13,8 @@ export const Route = createFileRoute("/_authenticated/(root)/user/dashboard")({
 });
 
 function RouteComponent() {
+  const { data } = authClient.useSession();
+
   //   const [select, setSelect] = useState<"week" | "month" | "year">("week");
 
   const userServices = [
@@ -69,7 +72,7 @@ function RouteComponent() {
         <div className="flex flex-col items-start justify-between space-y-2 md:flex-row md:items-center md:space-y-0">
           <div className="flex flex-col gap-2">
             <h1 className="text-2xl font-bold tracking-tight text-gray-700">
-              Hola, Aimar
+              Hola, {data?.user?.name} 🤚
             </h1>
             <p className="text-xs text-neutral-500">
               Explora un resumen detallado de tu actividad reciente y los

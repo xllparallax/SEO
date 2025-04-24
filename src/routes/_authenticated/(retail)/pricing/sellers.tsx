@@ -1,24 +1,24 @@
-import { Store } from 'lucide-react'
+import { Store } from "lucide-react";
 // import { SellerData } from "../../../pricing/sellers/types";
-import { useEffect, useState } from 'react'
-import { createFileRoute, useLocation } from '@tanstack/react-router'
-import { Tab } from '../../../../components/ui/tab'
+import { useEffect, useState } from "react";
+import { createFileRoute, useLocation } from "@tanstack/react-router";
+import { Tab } from "../../../../components/ui/tab";
 
 export const Route = createFileRoute(
-  '/_authenticated/(retail)/pricing/sellers',
+  "/_authenticated/(retail)/pricing/sellers"
 )({
   component: RouteComponent,
-})
+});
 
 function RouteComponent() {
-  const activeTab = useLocation()
+  const activeTab = useLocation();
 
   // const [sellers, setSellers] = useState<SellerData[]>([]);
-  const [selectedSellers, setSelectedSellers] = useState<number[]>([])
+  const [selectedSellers, setSelectedSellers] = useState<number[]>([]);
   // const [comparisonData, setComparisonData] = useState<any[]>([]);
   // const [categories, setCategories] = useState<any[]>([]);
-  const [selectedCategory, setSelectedCategory] = useState<number | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
+  const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   // const [comparisonLoading, setComparisonLoading] = useState(false);
   // const [activeMarketplace, setActiveMarketplace] = useState<string | null>(
   //   null
@@ -27,7 +27,7 @@ function RouteComponent() {
 
   useEffect(() => {
     const loadData = async () => {
-      setIsLoading(true)
+      setIsLoading(true);
 
       //   const sellersData = await fetchSellers();
       //   setSellers(sellersData);
@@ -57,11 +57,11 @@ function RouteComponent() {
       //     }
       //   }
 
-      setIsLoading(false)
-    }
+      setIsLoading(false);
+    };
 
-    loadData()
-  }, [])
+    loadData();
+  }, []);
 
   // useEffect(() => {
   //   if (selectedSellers.length >= 2 && selectedCategory) {
@@ -90,7 +90,7 @@ function RouteComponent() {
             <Tab
               as="link"
               to="/pricing/sellers"
-              active={activeTab.pathname === '/pricing/sellers'}
+              active={activeTab.pathname === "/pricing/sellers"}
             >
               Dashboard
             </Tab>
@@ -169,7 +169,7 @@ function RouteComponent() {
                 <div className="flex items-center">
                   <select
                     className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
-                    value={selectedCategory || ''}
+                    value={selectedCategory || ""}
                     onChange={(e) =>
                       setSelectedCategory(Number(e.target.value))
                     }
@@ -211,5 +211,5 @@ function RouteComponent() {
         )}
       </div>
     </div>
-  )
+  );
 }

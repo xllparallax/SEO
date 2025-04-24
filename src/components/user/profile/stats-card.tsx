@@ -6,7 +6,7 @@ interface StatsCardProps {
   title: string;
   value: string;
   change?: string;
-  trend?: "up" | "down";
+  trend?: "up" | "down" | "down_green";
   icon: ReactNode;
   bgColor?: string;
   description?: string;
@@ -45,6 +45,15 @@ export function StatsCard({
                     <TrendingUp size={10} className="text-green-500" />
                   </div>
                   <span className="font-medium text-green-700 text-xs">
+                    {change}
+                  </span>
+                </div>
+              ) : trend === "down_green" ? (
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center justify-center w-4 h-4 rounded-full bg-green-100">
+                    <TrendingDown size={10} className="text-green-500" />
+                  </div>
+                  <span className="font-medium text-error-700 text-xs">
                     {change}
                   </span>
                 </div>

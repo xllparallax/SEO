@@ -32,6 +32,9 @@ import { Route as AuthenticatedseoCollectionsProgramImport } from './routes/_aut
 import { Route as AuthenticatedseoCollectionsGenerateImport } from './routes/_authenticated/(seo)/collections/generate'
 import { Route as AuthenticatedrootUserProfileImport } from './routes/_authenticated/(root)/user/profile'
 import { Route as AuthenticatedrootUserDashboardImport } from './routes/_authenticated/(root)/user/dashboard'
+import { Route as AuthenticatedrootSuperadminOrganizationsImport } from './routes/_authenticated/(root)/super_admin/organizations'
+import { Route as AuthenticatedrootSuperadminDashboardImport } from './routes/_authenticated/(root)/super_admin/dashboard'
+import { Route as AuthenticatedrootSuperadminAutomatizationsImport } from './routes/_authenticated/(root)/super_admin/automatizations'
 import { Route as AuthenticatedrootAdminUsersImport } from './routes/_authenticated/(root)/admin/users'
 import { Route as AuthenticatedrootAdminOrganizationsImport } from './routes/_authenticated/(root)/admin/organizations'
 import { Route as AuthenticatedretailPricingSellersImport } from './routes/_authenticated/(retail)/pricing/sellers'
@@ -52,6 +55,7 @@ import { Route as AuthenticatedseoCollectionsEventsCreateImport } from './routes
 import { Route as AuthenticatedseoCollectionsEventEventIdImport } from './routes/_authenticated/(seo)/collections/event.$eventId'
 import { Route as AuthenticatedseoCollectionsBannersProgramImport } from './routes/_authenticated/(seo)/collections/banners/program'
 import { Route as AuthenticatedseoCollectionsCollectionIdEditImport } from './routes/_authenticated/(seo)/collections/$collectionId.edit'
+import { Route as AuthenticatedrootSuperadminOrganizationsIdImport } from './routes/_authenticated/(root)/super_admin/organizations.$id'
 import { Route as AuthenticatedagentsRestaurantsAgentsAgentIdConfigImport } from './routes/_authenticated/(agents)/restaurants/agents/$agentId.config'
 
 // Create/Update Routes
@@ -197,6 +201,27 @@ const AuthenticatedrootUserDashboardRoute =
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
+const AuthenticatedrootSuperadminOrganizationsRoute =
+  AuthenticatedrootSuperadminOrganizationsImport.update({
+    id: '/(root)/super_admin/organizations',
+    path: '/super_admin/organizations',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedrootSuperadminDashboardRoute =
+  AuthenticatedrootSuperadminDashboardImport.update({
+    id: '/(root)/super_admin/dashboard',
+    path: '/super_admin/dashboard',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedrootSuperadminAutomatizationsRoute =
+  AuthenticatedrootSuperadminAutomatizationsImport.update({
+    id: '/(root)/super_admin/automatizations',
+    path: '/super_admin/automatizations',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
 const AuthenticatedrootAdminUsersRoute =
   AuthenticatedrootAdminUsersImport.update({
     id: '/(root)/admin/users',
@@ -337,6 +362,13 @@ const AuthenticatedseoCollectionsCollectionIdEditRoute =
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
+const AuthenticatedrootSuperadminOrganizationsIdRoute =
+  AuthenticatedrootSuperadminOrganizationsIdImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedrootSuperadminOrganizationsRoute,
+  } as any)
+
 const AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute =
   AuthenticatedagentsRestaurantsAgentsAgentIdConfigImport.update({
     id: '/(agents)/restaurants/agents/$agentId/config',
@@ -437,6 +469,27 @@ declare module '@tanstack/react-router' {
       path: '/admin/users'
       fullPath: '/admin/users'
       preLoaderRoute: typeof AuthenticatedrootAdminUsersImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(root)/super_admin/automatizations': {
+      id: '/_authenticated/(root)/super_admin/automatizations'
+      path: '/super_admin/automatizations'
+      fullPath: '/super_admin/automatizations'
+      preLoaderRoute: typeof AuthenticatedrootSuperadminAutomatizationsImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(root)/super_admin/dashboard': {
+      id: '/_authenticated/(root)/super_admin/dashboard'
+      path: '/super_admin/dashboard'
+      fullPath: '/super_admin/dashboard'
+      preLoaderRoute: typeof AuthenticatedrootSuperadminDashboardImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(root)/super_admin/organizations': {
+      id: '/_authenticated/(root)/super_admin/organizations'
+      path: '/super_admin/organizations'
+      fullPath: '/super_admin/organizations'
+      preLoaderRoute: typeof AuthenticatedrootSuperadminOrganizationsImport
       parentRoute: typeof AuthenticatedImport
     }
     '/_authenticated/(root)/user/dashboard': {
@@ -551,6 +604,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedseoRecipesIndexImport
       parentRoute: typeof AuthenticatedImport
     }
+    '/_authenticated/(root)/super_admin/organizations/$id': {
+      id: '/_authenticated/(root)/super_admin/organizations/$id'
+      path: '/$id'
+      fullPath: '/super_admin/organizations/$id'
+      preLoaderRoute: typeof AuthenticatedrootSuperadminOrganizationsIdImport
+      parentRoute: typeof AuthenticatedrootSuperadminOrganizationsImport
+    }
     '/_authenticated/(seo)/collections/$collectionId/edit': {
       id: '/_authenticated/(seo)/collections/$collectionId/edit'
       path: '/collections/$collectionId/edit'
@@ -647,6 +707,21 @@ declare module '@tanstack/react-router' {
 
 // Create and export the route tree
 
+interface AuthenticatedrootSuperadminOrganizationsRouteChildren {
+  AuthenticatedrootSuperadminOrganizationsIdRoute: typeof AuthenticatedrootSuperadminOrganizationsIdRoute
+}
+
+const AuthenticatedrootSuperadminOrganizationsRouteChildren: AuthenticatedrootSuperadminOrganizationsRouteChildren =
+  {
+    AuthenticatedrootSuperadminOrganizationsIdRoute:
+      AuthenticatedrootSuperadminOrganizationsIdRoute,
+  }
+
+const AuthenticatedrootSuperadminOrganizationsRouteWithChildren =
+  AuthenticatedrootSuperadminOrganizationsRoute._addFileChildren(
+    AuthenticatedrootSuperadminOrganizationsRouteChildren,
+  )
+
 interface AuthenticatedRouteChildren {
   AuthenticatedagentsConfigRoute: typeof AuthenticatedagentsConfigRoute
   AuthenticatedrootIndexRoute: typeof AuthenticatedrootIndexRoute
@@ -658,6 +733,9 @@ interface AuthenticatedRouteChildren {
   AuthenticatedretailPricingSellersRoute: typeof AuthenticatedretailPricingSellersRoute
   AuthenticatedrootAdminOrganizationsRoute: typeof AuthenticatedrootAdminOrganizationsRoute
   AuthenticatedrootAdminUsersRoute: typeof AuthenticatedrootAdminUsersRoute
+  AuthenticatedrootSuperadminAutomatizationsRoute: typeof AuthenticatedrootSuperadminAutomatizationsRoute
+  AuthenticatedrootSuperadminDashboardRoute: typeof AuthenticatedrootSuperadminDashboardRoute
+  AuthenticatedrootSuperadminOrganizationsRoute: typeof AuthenticatedrootSuperadminOrganizationsRouteWithChildren
   AuthenticatedrootUserDashboardRoute: typeof AuthenticatedrootUserDashboardRoute
   AuthenticatedrootUserProfileRoute: typeof AuthenticatedrootUserProfileRoute
   AuthenticatedseoCollectionsGenerateRoute: typeof AuthenticatedseoCollectionsGenerateRoute
@@ -707,6 +785,12 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedrootAdminOrganizationsRoute:
     AuthenticatedrootAdminOrganizationsRoute,
   AuthenticatedrootAdminUsersRoute: AuthenticatedrootAdminUsersRoute,
+  AuthenticatedrootSuperadminAutomatizationsRoute:
+    AuthenticatedrootSuperadminAutomatizationsRoute,
+  AuthenticatedrootSuperadminDashboardRoute:
+    AuthenticatedrootSuperadminDashboardRoute,
+  AuthenticatedrootSuperadminOrganizationsRoute:
+    AuthenticatedrootSuperadminOrganizationsRouteWithChildren,
   AuthenticatedrootUserDashboardRoute: AuthenticatedrootUserDashboardRoute,
   AuthenticatedrootUserProfileRoute: AuthenticatedrootUserProfileRoute,
   AuthenticatedseoCollectionsGenerateRoute:
@@ -773,6 +857,9 @@ export interface FileRoutesByFullPath {
   '/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
   '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsRoute
   '/admin/users': typeof AuthenticatedrootAdminUsersRoute
+  '/super_admin/automatizations': typeof AuthenticatedrootSuperadminAutomatizationsRoute
+  '/super_admin/dashboard': typeof AuthenticatedrootSuperadminDashboardRoute
+  '/super_admin/organizations': typeof AuthenticatedrootSuperadminOrganizationsRouteWithChildren
   '/user/dashboard': typeof AuthenticatedrootUserDashboardRoute
   '/user/profile': typeof AuthenticatedrootUserProfileRoute
   '/collections/generate': typeof AuthenticatedseoCollectionsGenerateRoute
@@ -789,6 +876,7 @@ export interface FileRoutesByFullPath {
   '/enriched-content': typeof AuthenticatedseoEnrichedContentIndexRoute
   '/on-page': typeof AuthenticatedseoOnPageIndexRoute
   '/recipes': typeof AuthenticatedseoRecipesIndexRoute
+  '/super_admin/organizations/$id': typeof AuthenticatedrootSuperadminOrganizationsIdRoute
   '/collections/$collectionId/edit': typeof AuthenticatedseoCollectionsCollectionIdEditRoute
   '/collections/banners/program': typeof AuthenticatedseoCollectionsBannersProgramRoute
   '/collections/event/$eventId': typeof AuthenticatedseoCollectionsEventEventIdRoute
@@ -817,6 +905,9 @@ export interface FileRoutesByTo {
   '/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
   '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsRoute
   '/admin/users': typeof AuthenticatedrootAdminUsersRoute
+  '/super_admin/automatizations': typeof AuthenticatedrootSuperadminAutomatizationsRoute
+  '/super_admin/dashboard': typeof AuthenticatedrootSuperadminDashboardRoute
+  '/super_admin/organizations': typeof AuthenticatedrootSuperadminOrganizationsRouteWithChildren
   '/user/dashboard': typeof AuthenticatedrootUserDashboardRoute
   '/user/profile': typeof AuthenticatedrootUserProfileRoute
   '/collections/generate': typeof AuthenticatedseoCollectionsGenerateRoute
@@ -833,6 +924,7 @@ export interface FileRoutesByTo {
   '/enriched-content': typeof AuthenticatedseoEnrichedContentIndexRoute
   '/on-page': typeof AuthenticatedseoOnPageIndexRoute
   '/recipes': typeof AuthenticatedseoRecipesIndexRoute
+  '/super_admin/organizations/$id': typeof AuthenticatedrootSuperadminOrganizationsIdRoute
   '/collections/$collectionId/edit': typeof AuthenticatedseoCollectionsCollectionIdEditRoute
   '/collections/banners/program': typeof AuthenticatedseoCollectionsBannersProgramRoute
   '/collections/event/$eventId': typeof AuthenticatedseoCollectionsEventEventIdRoute
@@ -863,6 +955,9 @@ export interface FileRoutesById {
   '/_authenticated/(retail)/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
   '/_authenticated/(root)/admin/organizations': typeof AuthenticatedrootAdminOrganizationsRoute
   '/_authenticated/(root)/admin/users': typeof AuthenticatedrootAdminUsersRoute
+  '/_authenticated/(root)/super_admin/automatizations': typeof AuthenticatedrootSuperadminAutomatizationsRoute
+  '/_authenticated/(root)/super_admin/dashboard': typeof AuthenticatedrootSuperadminDashboardRoute
+  '/_authenticated/(root)/super_admin/organizations': typeof AuthenticatedrootSuperadminOrganizationsRouteWithChildren
   '/_authenticated/(root)/user/dashboard': typeof AuthenticatedrootUserDashboardRoute
   '/_authenticated/(root)/user/profile': typeof AuthenticatedrootUserProfileRoute
   '/_authenticated/(seo)/collections/generate': typeof AuthenticatedseoCollectionsGenerateRoute
@@ -879,6 +974,7 @@ export interface FileRoutesById {
   '/_authenticated/(seo)/enriched-content/': typeof AuthenticatedseoEnrichedContentIndexRoute
   '/_authenticated/(seo)/on-page/': typeof AuthenticatedseoOnPageIndexRoute
   '/_authenticated/(seo)/recipes/': typeof AuthenticatedseoRecipesIndexRoute
+  '/_authenticated/(root)/super_admin/organizations/$id': typeof AuthenticatedrootSuperadminOrganizationsIdRoute
   '/_authenticated/(seo)/collections/$collectionId/edit': typeof AuthenticatedseoCollectionsCollectionIdEditRoute
   '/_authenticated/(seo)/collections/banners/program': typeof AuthenticatedseoCollectionsBannersProgramRoute
   '/_authenticated/(seo)/collections/event/$eventId': typeof AuthenticatedseoCollectionsEventEventIdRoute
@@ -910,6 +1006,9 @@ export interface FileRouteTypes {
     | '/pricing/sellers'
     | '/admin/organizations'
     | '/admin/users'
+    | '/super_admin/automatizations'
+    | '/super_admin/dashboard'
+    | '/super_admin/organizations'
     | '/user/dashboard'
     | '/user/profile'
     | '/collections/generate'
@@ -926,6 +1025,7 @@ export interface FileRouteTypes {
     | '/enriched-content'
     | '/on-page'
     | '/recipes'
+    | '/super_admin/organizations/$id'
     | '/collections/$collectionId/edit'
     | '/collections/banners/program'
     | '/collections/event/$eventId'
@@ -953,6 +1053,9 @@ export interface FileRouteTypes {
     | '/pricing/sellers'
     | '/admin/organizations'
     | '/admin/users'
+    | '/super_admin/automatizations'
+    | '/super_admin/dashboard'
+    | '/super_admin/organizations'
     | '/user/dashboard'
     | '/user/profile'
     | '/collections/generate'
@@ -969,6 +1072,7 @@ export interface FileRouteTypes {
     | '/enriched-content'
     | '/on-page'
     | '/recipes'
+    | '/super_admin/organizations/$id'
     | '/collections/$collectionId/edit'
     | '/collections/banners/program'
     | '/collections/event/$eventId'
@@ -997,6 +1101,9 @@ export interface FileRouteTypes {
     | '/_authenticated/(retail)/pricing/sellers'
     | '/_authenticated/(root)/admin/organizations'
     | '/_authenticated/(root)/admin/users'
+    | '/_authenticated/(root)/super_admin/automatizations'
+    | '/_authenticated/(root)/super_admin/dashboard'
+    | '/_authenticated/(root)/super_admin/organizations'
     | '/_authenticated/(root)/user/dashboard'
     | '/_authenticated/(root)/user/profile'
     | '/_authenticated/(seo)/collections/generate'
@@ -1013,6 +1120,7 @@ export interface FileRouteTypes {
     | '/_authenticated/(seo)/enriched-content/'
     | '/_authenticated/(seo)/on-page/'
     | '/_authenticated/(seo)/recipes/'
+    | '/_authenticated/(root)/super_admin/organizations/$id'
     | '/_authenticated/(seo)/collections/$collectionId/edit'
     | '/_authenticated/(seo)/collections/banners/program'
     | '/_authenticated/(seo)/collections/event/$eventId'
@@ -1069,6 +1177,9 @@ export const routeTree = rootRoute
         "/_authenticated/(retail)/pricing/sellers",
         "/_authenticated/(root)/admin/organizations",
         "/_authenticated/(root)/admin/users",
+        "/_authenticated/(root)/super_admin/automatizations",
+        "/_authenticated/(root)/super_admin/dashboard",
+        "/_authenticated/(root)/super_admin/organizations",
         "/_authenticated/(root)/user/dashboard",
         "/_authenticated/(root)/user/profile",
         "/_authenticated/(seo)/collections/generate",
@@ -1146,6 +1257,21 @@ export const routeTree = rootRoute
       "filePath": "_authenticated/(root)/admin/users.tsx",
       "parent": "/_authenticated"
     },
+    "/_authenticated/(root)/super_admin/automatizations": {
+      "filePath": "_authenticated/(root)/super_admin/automatizations.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(root)/super_admin/dashboard": {
+      "filePath": "_authenticated/(root)/super_admin/dashboard.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(root)/super_admin/organizations": {
+      "filePath": "_authenticated/(root)/super_admin/organizations.tsx",
+      "parent": "/_authenticated",
+      "children": [
+        "/_authenticated/(root)/super_admin/organizations/$id"
+      ]
+    },
     "/_authenticated/(root)/user/dashboard": {
       "filePath": "_authenticated/(root)/user/dashboard.tsx",
       "parent": "/_authenticated"
@@ -1209,6 +1335,10 @@ export const routeTree = rootRoute
     "/_authenticated/(seo)/recipes/": {
       "filePath": "_authenticated/(seo)/recipes/index.tsx",
       "parent": "/_authenticated"
+    },
+    "/_authenticated/(root)/super_admin/organizations/$id": {
+      "filePath": "_authenticated/(root)/super_admin/organizations.$id.tsx",
+      "parent": "/_authenticated/(root)/super_admin/organizations"
     },
     "/_authenticated/(seo)/collections/$collectionId/edit": {
       "filePath": "_authenticated/(seo)/collections/$collectionId.edit.tsx",

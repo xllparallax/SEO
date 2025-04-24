@@ -8,6 +8,7 @@ import { userQueryOptions } from "../../../../../lib/api";
 import { useState, useEffect } from "react";
 import {
   X,
+  Box,
   User,
   Lock,
   Edit,
@@ -39,10 +40,8 @@ function RouteComponent() {
   const { data } = authClient.useSession();
 
   const [activeSection, setActiveSection] = useState("general");
-  // Estado para controlar el modo de edición
   const [isEditing, setIsEditing] = useState(false);
 
-  // Estado para almacenar los datos del formulario
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -51,22 +50,13 @@ function RouteComponent() {
     confirmPassword: "",
   });
 
-  // Estado para la validación de contraseñas
   const [passwordsMatch, setPasswordsMatch] = useState(true);
   const [passwordError, setPasswordError] = useState("");
 
-  // Simulamos datos del usuario
   const user = {
-    name: "Aimar",
-    email: "user@ianebula.com",
-    avatar:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80",
-    role: "Usuario",
-    registrationType: "email", // "email" o "google"
-    verified: true,
+    registrationType: "google",
   };
 
-  // Inicializar los datos del formulario cuando cambia data
   useEffect(() => {
     if (data?.user) {
       setFormData((prevData) => ({
@@ -84,7 +74,6 @@ function RouteComponent() {
       [id]: value,
     }));
 
-    // Validar contraseñas cuando cambian
     if (id === "newPassword" || id === "confirmPassword") {
       validatePasswords({
         newPassword: id === "newPassword" ? value : formData.newPassword,
@@ -94,7 +83,6 @@ function RouteComponent() {
     }
   };
 
-  // Validar que las contraseñas coincidan
   const validatePasswords = ({
     newPassword,
     confirmPassword,
@@ -213,9 +201,7 @@ function RouteComponent() {
               <div className="flex flex-col items-center">
                 <div className="relative mb-3 w-full h-72">
                   <img
-                    src={
-                      "https://media.licdn.com/dms/image/v2/D4E03AQGUgkAyVoSUDQ/profile-displayphoto-shrink_800_800/B4EZV3nGf_HUAg-/0/1741468494524?e=1750896000&v=beta&t=wj0KInjxvnuGvE_aTI9F0lW0SXEAEUw6abXUTSQLFwI"
-                    }
+                    src={`${data?.user?.image}`}
                     alt="Foto de perfil"
                     loading="lazy"
                     className="w-full h-full object-center object-cover"
@@ -249,10 +235,18 @@ function RouteComponent() {
                     </div>
                   </div>
                   <div className="mt-2 flex">
-                    <span className="px-2 py-0.5 bg-indigo-50 text-indigo-600 text-xs font-medium rounded-full flex items-center">
-                      <User size={10} className="mr-1" />
-                      {data?.user?.role === "user" && "Usuario"}
-                    </span>
+                    {data?.user?.role === "user" && (
+                      <span className="px-2 py-0.5 bg-indigo-50 text-indigo-600 text-xs font-medium rounded-full flex items-center">
+                        <User size={10} className="mr-1" />
+                        Usuario
+                      </span>
+                    )}
+                    {data?.user?.role === "super_admin" && (
+                      <span className="px-2 py-0.5 bg-orange-50 text-orange-600 text-xs font-medium rounded-full flex items-center">
+                        <Box size={10} className="mr-1" />
+                        Super Administrador
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>

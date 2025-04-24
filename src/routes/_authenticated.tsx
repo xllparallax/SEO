@@ -1,9 +1,4 @@
-import {
-  Outlet,
-  redirect,
-  useNavigate,
-  useLocation,
-} from "@tanstack/react-router";
+import { Outlet, useNavigate, useLocation } from "@tanstack/react-router";
 import {
   Bell,
   Home,
@@ -13,6 +8,8 @@ import {
   Image,
   Shield,
   Search,
+  Users2,
+  Joystick,
   Workflow,
   BarChart,
   Calendar,
@@ -20,7 +17,8 @@ import {
   ChevronLeft,
   ShoppingBag,
   MessagesSquare,
-  Users2,
+  ChevronsLeftRight,
+  BaggageClaim,
 } from "lucide-react";
 import { Can } from "../components/can";
 import { Link } from "../components/ui/link";
@@ -31,21 +29,21 @@ import { authClient } from "../../lib/auth-client";
 import { RiRobot3Line } from "react-icons/ri";
 import { NewUnifiedMenu } from "../components/user";
 import { createFileRoute } from "@tanstack/react-router";
-import { userQueryOptions } from "../../lib/api";
+// import { userQueryOptions } from "../../lib/api";
 
 export const Route = createFileRoute("/_authenticated")({
-  beforeLoad: async ({ context }) => {
-    const queryClient = context.queryClient;
-    try {
-      const user = await queryClient.fetchQuery(userQueryOptions);
-      if (!user) {
-        throw new Error("Not credentials");
-      }
-    } catch (error) {
-      console.log({ error });
-      throw redirect({ to: "/login" });
-    }
-  },
+  // beforeLoad: async ({ context }) => {
+  //   const queryClient = context.queryClient;
+  //   try {
+  //     const user = await queryClient.fetchQuery(userQueryOptions);
+  //     if (!user) {
+  //       throw new Error("Not credentials");
+  //     }
+  //   } catch (error) {
+  //     console.log({ error });
+  //     throw redirect({ to: "/login" });
+  //   }
+  // },
   component: () => (
     <div className="flex">
       <Sidebar />
@@ -252,10 +250,21 @@ function Sidebar() {
           title="Pricing"
           links={[
             {
-              to: "/pricing",
+              to: "/pricing/dashboard",
               label: "Dashboard",
               icon: (
                 <LayoutGrid
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/pricing/dashboard",
+            },
+            {
+              to: "/pricing",
+              label: "Inicio",
+              icon: (
+                <ShoppingBag
                   size={18}
                   className="group-hover:scale-110 transition-transform"
                 />
@@ -266,7 +275,7 @@ function Sidebar() {
               to: "/pricing/comparison",
               label: "Comparación",
               icon: (
-                <BarChart
+                <ChevronsLeftRight
                   size={18}
                   className="group-hover:scale-110 transition-transform"
                 />
@@ -387,6 +396,48 @@ function Sidebar() {
                 />
               ),
               active: pathname === "/admin/users",
+            },
+          ]}
+        />
+      )}
+
+      {pathname.startsWith("/super_admin") && (
+        <SidebarSection
+          backTo="/"
+          title="Suoer Administración"
+          links={[
+            {
+              to: "/super_admin/dashboard",
+              label: "Dashboard",
+              icon: (
+                <LayoutGrid
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/super_admin/dashboard",
+            },
+            {
+              to: "/super_admin/organizations",
+              label: "Organizaciones",
+              icon: (
+                <BarChart
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/super_admin/organizations",
+            },
+            {
+              to: "/super_admin/automatizations",
+              label: "Automatizaciones",
+              icon: (
+                <Joystick
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/super_admin/automatizations",
             },
           ]}
         />

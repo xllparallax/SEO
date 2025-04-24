@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LayoutDashboard } from "lucide-react";
-import { TotalProductsCardPricing } from "../../../../pricing/dashboard/components/total-products-card";
-import { AveragePriceCardPricing } from "../../../../pricing/dashboard/components/average-price-card";
+import { CategoryPriceLineChart } from "../../../../pricing/dashboard/components/category-price-chart";
+import { TotalCategoriesPricing } from "../../../../pricing/dashboard/components/total-categories";
 import { TotalSellersCardPricing } from "../../../../pricing/dashboard/components/total-sellers-card";
-import { PriceVariationCardPricing } from "../../../../pricing/dashboard/components/price-variation-card";
-import { PriceHistoryCardPricing } from "../../../../pricing/dashboard/components/price-history-chart";
-import { DistributionMarketplacePricing } from "../../../../pricing/dashboard/components/distribution-marketplace-line";
+import { TotalProductsCardPricing } from "../../../../pricing/dashboard/components/total-products-card";
 import { RecentProductsTablePricing } from "../../../../pricing/dashboard/components/recent-products-table";
+import { CheapestMarketplacePricing } from "../../../../pricing/dashboard/components/cheapest-marketplace";
+import { DistributionMarketplacePricing } from "../../../../pricing/dashboard/components/distribution-marketplace-line";
 
 export const Route = createFileRoute(
   "/_authenticated/(retail)/pricing/dashboard"
@@ -16,29 +16,36 @@ export const Route = createFileRoute(
 
 function RouteComponent() {
   return (
-    <div className="w-full flex flex-col gap-">
-      <div className="relative overflow-hidden h-44 bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
+    <div className="w-full flex flex-col">
+      <div className="relative overflow-hidden h-44 bg-gradient-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
         <p className="text-3xl font-bold text-white">Dashboard</p>
         <span className="text-sm text-white font-semibold tracking-wide">
           Conoce las estadísticas de tus productos.
         </span>
         <LayoutDashboard
-          className="absolute -right-7 text-indigo-500"
+          className="absolute -right-7 text-indigo-500 opacity-20"
           size={170}
         />
       </div>
-      <div className="flex flex-col p-5 gap-4">
+
+      <div className="flex flex-col p-5 gap-6">
         <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <TotalProductsCardPricing />
-          <AveragePriceCardPricing />
           <TotalSellersCardPricing />
-          <PriceVariationCardPricing />
+          <TotalCategoriesPricing />
+          <CheapestMarketplacePricing />
         </div>
-        <div className="w-full flex items-center justify-center gap-4">
-          <PriceHistoryCardPricing />
-          <DistributionMarketplacePricing />
+
+        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="h-[300px]">
+            <CategoryPriceLineChart />
+          </div>
+          <div className="h-[300px]">
+            <DistributionMarketplacePricing />
+          </div>
         </div>
-        <div className="w-full flex items-center justify-center">
+
+        <div className="w-full">
           <RecentProductsTablePricing />
         </div>
       </div>

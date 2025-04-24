@@ -1,7 +1,7 @@
 import { authClient } from "../../lib/auth-client";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, LogOut, Settings, User } from "lucide-react";
+import { Box, ChevronDown, LogOut, Settings, User } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 export function NewUnifiedMenu() {
@@ -126,17 +126,36 @@ export function NewUnifiedMenu() {
               >
                 <User size={14} /> Perfil
               </Link>
+              {data?.user?.role === "super_admin" && (
+                <Link
+                  to="/super_admin/dashboard"
+                  className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+                >
+                  <Box size={14} />
+                  Administración Global
+                </Link>
+              )}
               {/* <a
                 href="#"
                 className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
               >
               </a> */}
-              <a
+
+              {/* <a
                 href="#"
                 className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
               >
-                <Settings size={14} /> Configuración
-              </a>
+                <Settings size={14} /> Administrador
+              </a> */}
+              {data?.user?.role === "admin" && (
+                <Link
+                  to="/admin/dashboard"
+                  className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+                >
+                  <Box size={14} />
+                  Administración
+                </Link>
+              )}
               <button
                 onClick={() => {
                   authClient.signOut().then(() => {

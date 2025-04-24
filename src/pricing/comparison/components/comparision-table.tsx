@@ -6,32 +6,22 @@ import {
   MoreHorizontal,
   X,
 } from "lucide-react";
-// import ExitoLg from "../../../../public/exito-logo.webp";
-// import JumboLg from "../../../../public/jumbo-logo.webp";
-// import AlkotoLg from "../../../../public/alksoto-logo.webp";
-// import MercadoLg from "../../../../public/mercadol-logo.webp";
 import OlimpicaLg from "../../../../public/olimpica-logo.webp";
-// import FalabellaLg from "../../../../public/falabella-logo.webp";
 
-type ComparisionProductOffer = {
-  marketplace: string;
+type MarketplaceOffer = {
   price: number;
-  previous_price?: number;
   currency: string;
-  stock_available: number;
-  seller: string;
+  extractionDate: string;
   productUrl: string;
-  offerImage?: string;
-  isLowest?: boolean;
-  isHighest?: boolean;
-  otherOffers?: ComparisionProductOffer[];
+  sellerName: string;
+  imageUrl?: string;
 };
 
 export type ComparisonProduct = {
-  id: string;
-  name: string;
+  mappingId: string;
+  productName: string;
   imageUrl?: string;
-  offers: ComparisionProductOffer[];
+  marketplaceOffers: Record<string, MarketplaceOffer[]>;
 };
 
 interface ComparisonTableProps {
@@ -45,27 +35,33 @@ export function ComparisonTable({
   isLoading,
   selectedMarketplaces,
 }: ComparisonTableProps) {
+  console.log(products);
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedOffers, setSelectedOffers] = useState<{
     productName: string;
     marketplace: string;
-    mainOffer: ComparisionProductOffer | null;
-    otherOffers: ComparisionProductOffer[];
+    mainOffer: MarketplaceOffer | null;
+    otherOffers: MarketplaceOffer[];
   } | null>(null);
 
   const sidebarRef = useRef<HTMLDivElement>(null);
 
   const openSidebar = (product: ComparisonProduct, marketplace: string) => {
-    const offer = product.offers.find(
-      (o) => o.marketplace.toLowerCase() === marketplace.toLowerCase()
-    );
+    const offers = product.marketplaceOffers[marketplace];
 
-    if (offer) {
+    if (offers && offers.length > 0) {
+      const sortedOffers = [...offers].sort((a, b) => {
+        if (a.price === null) return 1;
+        if (b.price === null) return -1;
+        return a.price - b.price;
+      });
+
       setSelectedOffers({
-        productName: product.name,
+        productName: product.productName,
         marketplace,
-        mainOffer: offer,
-        otherOffers: offer.otherOffers || [],
+        mainOffer: sortedOffers[0],
+        otherOffers: sortedOffers.slice(1),
       });
       setSidebarOpen(true);
     }
@@ -99,6 +95,44 @@ export function ComparisonTable({
     }).format(value);
   };
 
+  // Identificar precios mínimos y máximos para cada producto
+  const productsWithPriceComparison = products?.map((product) => {
+    // Recopilamos todos los precios disponibles
+    const allPrices: { price: number; marketplace: string }[] = [];
+
+    Object.entries(product.marketplaceOffers).forEach(
+      ([marketplace, offers]) => {
+        if (offers && offers.length > 0) {
+          // Tomamos el mejor precio (el más bajo) de cada marketplace
+          const bestPrice = Math.min(
+            ...(offers
+              .map((o) => o.price)
+              .filter((p) => p !== null) as number[])
+          );
+          if (bestPrice) {
+            allPrices.push({ price: bestPrice, marketplace });
+          }
+        }
+      }
+    );
+
+    // Ordenamos por precio
+    allPrices.sort((a, b) => a.price - b.price);
+
+    // Identificamos min y max
+    const minPrice = allPrices.length > 0 ? allPrices[0] : null;
+    const maxPrice =
+      allPrices.length > 0 ? allPrices[allPrices.length - 1] : null;
+
+    return {
+      ...product,
+      priceRange: {
+        min: minPrice,
+        max: maxPrice,
+      },
+    };
+  });
+
   const marketplaceColumnWidth =
     selectedMarketplaces.length > 0
       ? `${100 / (selectedMarketplaces.length + 1)}%`
@@ -127,7 +161,7 @@ export function ComparisonTable({
           <table className="w-full border-collapse min-w-full table-fixed">
             <colgroup>
               <col width="25%" />
-              {selectedMarketplaces.map((_, idx) => (
+              {selectedMarketplaces?.map((_, idx) => (
                 <col key={idx} width={marketplaceColumnWidth} />
               ))}
             </colgroup>
@@ -136,7 +170,7 @@ export function ComparisonTable({
                 <th className="py-4 px-6 text-left text-xs font-medium text-gray-400">
                   Producto
                 </th>
-                {selectedMarketplaces.map((marketplace, index) => (
+                {selectedMarketplaces?.map((marketplace, index) => (
                   <th
                     key={index}
                     className={`py-4 px-6 text-center text-xs capitalize font-medium border-l border-gray-200 ${
@@ -150,26 +184,9 @@ export function ComparisonTable({
                         <img
                           src={OlimpicaLg}
                           className="w-5 h-5 rounded-full"
+                          alt="Olimpica"
                         />
                       )}
-                      {/* {marketplace === "alkosto" && (
-                        <img src={AlkotoLg} className="w-6 h-6 rounded-full" />
-                      )} */}
-                      {/* {marketplace === "mercadolibre" && (
-                        <img src={MercadoLg} className="w-5 h-5 rounded-full" />
-                      )}
-                      {marketplace === "exito" && (
-                        <img src={ExitoLg} className="w-5 h-5 rounded-full" />
-                      )}
-                      {marketplace === "falabella" && (
-                        <img
-                          src={FalabellaLg}
-                          className="w-5 h-5 rounded-full"
-                        />
-                      )}
-                      {marketplace === "jumbo" && (
-                        <img src={JumboLg} className="w-5 h-5 rounded-full" />
-                      )} */}
                       {marketplace}{" "}
                       {marketplace === "olimpica" && (
                         <span className="text-xs bg-indigo-100 px-2 py-0.5 rounded-2xl ml-2 font-bold text-indigo-500">
@@ -182,7 +199,7 @@ export function ComparisonTable({
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
-              {products.map((product, index) => (
+              {productsWithPriceComparison?.map((product, index) => (
                 <tr
                   key={index}
                   className={index % 2 === 0 ? "bg-white" : "bg-gray-50"}
@@ -192,8 +209,8 @@ export function ComparisonTable({
                       <div className="flex items-center mb-4">
                         {product.imageUrl ? (
                           <img
-                            src={product.imageUrl}
-                            alt={product.name}
+                            src={product?.imageUrl}
+                            alt={product?.productName}
                             className="w-16 h-16 object-cover rounded mr-3"
                           />
                         ) : (
@@ -203,23 +220,33 @@ export function ComparisonTable({
                         )}
                         <div>
                           <h3 className="text-xs font-medium line-clamp-2">
-                            {product.name}
+                            {product?.productName}
                           </h3>
                         </div>
                       </div>
                     </div>
                   </td>
 
-                  {selectedMarketplaces.map((marketplace, idx) => {
-                    const offer = product.offers.find(
-                      (offer) =>
-                        offer.marketplace.toLowerCase() ===
-                        marketplace.toLowerCase()
-                    );
+                  {selectedMarketplaces?.map((marketplace, idx) => {
+                    const offers = product.marketplaceOffers[marketplace];
+                    const hasOffers = offers && offers.length > 0;
+                    const bestOffer = hasOffers
+                      ? offers.sort((a, b) => a.price - b.price)[0]
+                      : null;
 
                     const isOlimpica = marketplace === "olimpica";
-                    const hasOtherOffers =
-                      offer?.otherOffers && offer.otherOffers.length > 0;
+                    const hasMultipleOffers = hasOffers && offers.length > 1;
+
+                    // Determinar si es el precio más bajo o más alto
+                    const isLowestPrice =
+                      bestOffer &&
+                      product.priceRange.min &&
+                      product.priceRange.min.marketplace === marketplace;
+
+                    const isHighestPrice =
+                      bestOffer &&
+                      product.priceRange.max &&
+                      product.priceRange.max.marketplace === marketplace;
 
                     return (
                       <td
@@ -228,19 +255,19 @@ export function ComparisonTable({
                           isOlimpica ? "bg-indigo-50 shadow-inner" : ""
                         }`}
                       >
-                        {offer ? (
+                        {bestOffer ? (
                           <div className="w-full flex flex-col items-start space-y-2">
                             <div
-                              className={`w-full flex items-center justify-between text-md font-medium ${offer.isLowest && "text-green-500"} ${offer.isHighest && "text-red-500"}`}
+                              className={`w-full flex items-center justify-between text-md font-medium ${isLowestPrice ? "text-green-500" : ""} ${isHighestPrice ? "text-red-500" : ""}`}
                             >
-                              <p>{formatCurrency(offer.price)}</p>
+                              <p>{formatCurrency(bestOffer.price)}</p>
                               <div className="flex gap-1">
-                                {offer.isLowest && (
+                                {isLowestPrice && (
                                   <span className="text-[10px] bg-green-100 px-2 py-0.5 rounded-2xl font-semibold text-green-500">
                                     Mínimo
                                   </span>
                                 )}
-                                {offer.isHighest && (
+                                {isHighestPrice && (
                                   <span className="text-[10px] bg-red-100 px-2 py-0.5 rounded-2xl font-semibold text-red-500">
                                     Máximo
                                   </span>
@@ -253,15 +280,15 @@ export function ComparisonTable({
                                 Vendedor:
                               </div>
                               <div className="line-clamp-1 text-gray-500">
-                                {offer.seller || marketplace}
+                                {bestOffer.sellerName || marketplace}
                               </div>
                             </div>
 
                             <div className="flex flex-col w-full">
                               <div className="flex justify-between items-center">
-                                {offer.productUrl && (
+                                {bestOffer.productUrl && (
                                   <a
-                                    href={offer.productUrl}
+                                    href={bestOffer.productUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className={`text-xs mt-2 flex items-center gap-1 ${
@@ -274,7 +301,7 @@ export function ComparisonTable({
                                   </a>
                                 )}
 
-                                {hasOtherOffers && (
+                                {hasMultipleOffers && (
                                   <button
                                     onClick={() =>
                                       openSidebar(product, marketplace)
@@ -287,7 +314,7 @@ export function ComparisonTable({
                                     title="Ver más ofertas"
                                   >
                                     <MoreHorizontal size={14} />
-                                    <span>{offer.otherOffers?.length}</span>
+                                    <span>{offers.length - 1}</span>
                                   </button>
                                 )}
                               </div>
@@ -356,24 +383,10 @@ export function ComparisonTable({
                       <span className="font-bold text-indigo-700">
                         {formatCurrency(selectedOffers.mainOffer.price)}
                       </span>
-                      {(selectedOffers.mainOffer.isLowest ||
-                        selectedOffers.mainOffer.isHighest) && (
-                        <span
-                          className={`text-xs px-2 py-0.5 rounded-full ${
-                            selectedOffers.mainOffer.isLowest
-                              ? "bg-green-100 text-green-600"
-                              : "bg-red-100 text-red-600"
-                          }`}
-                        >
-                          {selectedOffers.mainOffer.isLowest
-                            ? "Precio mínimo"
-                            : "Precio máximo"}
-                        </span>
-                      )}
                     </div>
                     <div className="text-xs mt-2 text-gray-600">
                       Vendedor:{" "}
-                      {selectedOffers.mainOffer.seller ||
+                      {selectedOffers.mainOffer.sellerName ||
                         selectedOffers.marketplace}
                     </div>
                     {selectedOffers.mainOffer.productUrl && (
@@ -396,7 +409,7 @@ export function ComparisonTable({
                     Otras ofertas ({selectedOffers.otherOffers.length})
                   </h4>
                   <div className="space-y-3">
-                    {selectedOffers.otherOffers.map((offer, idx) => (
+                    {selectedOffers?.otherOffers?.map((offer, idx) => (
                       <div
                         key={idx}
                         className="bg-gray-50 p-3 rounded-lg border border-gray-100"
@@ -407,7 +420,8 @@ export function ComparisonTable({
                           </span>
                         </div>
                         <div className="text-xs mt-2 text-gray-600">
-                          Vendedor: {offer.seller || selectedOffers.marketplace}
+                          Vendedor:{" "}
+                          {offer.sellerName || selectedOffers.marketplace}
                         </div>
                         {offer.productUrl && (
                           <a

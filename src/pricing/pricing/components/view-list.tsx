@@ -38,7 +38,7 @@ export function ViewListPricing({
     maxPrice,
   });
 
-  console.log({ data });
+  console.log(data);
 
   return isLoading ? (
     <div className="flex justify-center items-center h-64">

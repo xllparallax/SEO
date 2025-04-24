@@ -68,9 +68,8 @@ export function ComparisonDataTablePricing({
             )}
             <div className="flex flex-col gap-1 flex-1 min-w-0">
               <h3 className="text-xs font-medium text-gray-600 line-clamp-1">
-                {value}
+                {row.productName}
               </h3>
-              <span className="text-xs text-gray-400">{row.seller}</span>
             </div>
           </div>
         );
@@ -83,7 +82,7 @@ export function ComparisonDataTablePricing({
         return (
           <div className="flex items-center gap-2">
             <span className="text-xs text-gray-500 bg-white px-2 py-1 rounded-md">
-              {row.model}
+              {row.normalizedModel}
             </span>
           </div>
         );
@@ -95,9 +94,7 @@ export function ComparisonDataTablePricing({
       cell: (_: number, row: any) => {
         return (
           <div className="flex flex-col items-start gap-1">
-            <span className={`text-xs font-semibold `}>
-              {formatCurrency(row.price)}
-            </span>
+            <span className={`text-xs font-semibold `}>222</span>
           </div>
         );
       },
@@ -108,7 +105,7 @@ export function ComparisonDataTablePricing({
       cell: (_: any, row: any) => {
         return (
           <div className="flex flex-wrap gap-2">
-            {row.marketplaces?.map((mp: string, idx: number) => (
+            {row.allMarketplaceNames?.map((mp: string, idx: number) => (
               <span
                 key={idx}
                 className="inline-flex items-center capitalize px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-400"
@@ -120,19 +117,22 @@ export function ComparisonDataTablePricing({
         );
       },
     },
+
     {
       header: "Acciones",
       accessor: "id",
-      cell: (value: number) => (
+      cell: (value, row) => (
         <button
-          onClick={() => toggleProductSelection(value)}
+          onClick={() => toggleProductSelection(row.mappingId)}
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-            selectedProductIds.includes(value)
+            selectedProductIds.includes(row.mappingId)
               ? "bg-blue-50 text-blue-600 hover:bg-blue-200"
               : "bg-gray-50 text-gray-600 hover:bg-gray-200"
           }`}
         >
-          {selectedProductIds.includes(value) ? "Seleccionado" : "Comparar"}
+          {selectedProductIds.includes(row.mappingId)
+            ? "Seleccionado"
+            : "Comparar"}
         </button>
       ),
     },

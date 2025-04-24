@@ -27,7 +27,7 @@ export const ExpandableDescription: React.FC<ExpandableDescriptionProps> = ({
   return (
     <div className="flex w-full h-full overflow-auto rounded">
       <div
-        className={`transition-all h-[78vh] overflow-y-auto duration-300 pr-4 ${
+        className={`transition-all duration-300 ${
           expanded ? "w-3/5" : "w-[calc(100%-3rem)]"
         }`}
         style={{ scrollbarWidth: "none" }}
@@ -65,7 +65,7 @@ export const AlertDialogCloseButton: React.FC<{ onClose: () => void }> = ({
 }) => (
   <button
     onClick={onClose}
-    className="absolute top-4 right-4 p-1 text-gray-500 hover:bg-gray-100 text-2xl leading-none cursor-pointer rounded-full"
+    className="absolute top-1 right-1 p-1 text-gray-500 hover:bg-gray-100 text-2xl leading-none cursor-pointer rounded-full"
     aria-label="Cerrar diálogo"
   >
     <X size={16} />
@@ -75,22 +75,16 @@ export const AlertDialogCloseButton: React.FC<{ onClose: () => void }> = ({
 interface AlertDialogProps {
   open: boolean;
   onClose: () => void;
-  title?: ReactNode;
-  description?: ReactNode;
-  footer?: ReactNode;
   children?: ReactNode;
   className?: string;
 }
 
-const AlertDialog: React.FC<AlertDialogProps> = ({
+export function Modal({
   open,
   onClose,
-  title,
-  description,
-  footer,
   children,
   className,
-}) => {
+}: AlertDialogProps) {
   const [isVisible, setIsVisible] = useState(open);
   const [animateIn, setAnimateIn] = useState(false);
 
@@ -123,22 +117,20 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
       ></div>
       <div
         className={cn(
-          "relative bg-white rounded-lg shadow-lg z-10 w-[720px] mx-auto p-6 transform transition-all duration-200",
+          "relative bg-white rounded-lg shadow-lg z-10 w-[720px] mx-auto transform transition-all duration-200",
           animateIn ? "opacity-100 scale-100" : "opacity-0 scale-95",
           className
         )}
       >
-        {title && <AlertDialogTitle>{title}</AlertDialogTitle>}
+        {/* {title && <AlertDialogTitle>{title}</AlertDialogTitle>} */}
         <AlertDialogCloseButton onClose={onClose} />
-        {description && (
+        {/* {description && (
           <AlertDialogDescription>{description}</AlertDialogDescription>
-        )}
-        <div>{children}</div>
-        {footer && <AlertDialogFooter>{footer}</AlertDialogFooter>}
+        )} */}
+        {children}
+        {/* {footer && <AlertDialogFooter>{footer}</AlertDialogFooter>}  */}
       </div>
     </div>,
     document.body
   );
-};
-
-export default AlertDialog;
+}

@@ -68,7 +68,8 @@ export function GenerateIaButton<T extends ElementType = "button">({
 
   const shinyProps = shouldApplyShiny
     ? {
-        className: "text-indigo-500 bg-clip-text inline-block animate-shine",
+        className:
+          "flex justify-center items-center text-indigo-500 bg-clip-text inline-block animate-shine",
         style: {
           backgroundImage:
             "linear-gradient(120deg, rgba(99,102,241,0) 40%, rgb(99, 71, 240) 50%, rgba(99,102,241,0) 60%)",

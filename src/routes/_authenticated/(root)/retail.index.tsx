@@ -6,7 +6,6 @@ import { http } from "../../../http";
 import { cloneElement, useState } from "react";
 import { GoBackButton } from "../../../components/ui/button-go-back";
 import { Title } from "../../../components/ui/title";
-import { Button } from "../../../components/ui/button";
 
 type ViewMode = "grid" | "list";
 
@@ -134,11 +133,11 @@ interface ServiceCardProps {
   title: string;
   description: string;
   icon: React.ReactNode;
-  // isRecommended?: boolean;
+  isRecommended?: boolean;
   viewMode?: "grid" | "list";
   gradient?: string;
   bgColor?: string;
-  // textColor?: string;
+  textColor?: string;
   id: string;
 }
 
@@ -151,18 +150,17 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   gradient = "",
   bgColor = "",
   // textColor = "",
-  id,
+  // id,
 }) => {
   if (viewMode === "list") {
     return (
-      <Button
-        as="link"
-        //@ts-ignore
-        to={`/${id}`}
+      <div
+        // as="link"
+        // to={`/${id}`}
         className={`
-              rounded-xl overflow-hidden 
-              transition-all duration-300 hover:shadow-md bg-white
-            `}
+        rounded-xl overflow-hidden 
+        transition-all duration-300 hover:shadow-md bg-white
+      `}
       >
         <div className="p-6 flex items-center">
           <div className={`shrink-0 ${bgColor} rounded-lg mr-4`}>
@@ -173,29 +171,24 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center mb-1">
-              <h3 className="text-lg font-bold truncate dark:text-white">
-                {title}
-              </h3>
+              <h3 className="text-lg font-bold truncate ">{title}</h3>
             </div>
-            <p className="text-gray-600 dark:text-gray-300 text-sm line-clamp-1">
-              {description}
-            </p>
+            <p className="text-gray-600 text-sm line-clamp-1">{description}</p>
           </div>
 
-          <button className="shrink-0 ml-4 px-4 py-2 rounded-lg bg-white border border-indigo-200 dark:border-gray-600  text-indigo-600 dark:text-indigo-400 transition-all duration-300 flex items-center">
+          <button className="shrink-0 ml-4 px-4 py-2 rounded-lg bg-white border border-indigo-200  text-indigo-600 transition-all duration-300 flex items-center">
             <span>Usar</span>
             <ArrowRight className="w-4 h-4 ml-1" />
           </button>
         </div>
-      </Button>
+      </div>
     );
   }
 
   return (
-    <Button
-      as="link"
-      //@ts-ignore
-      to={`/${id}`}
+    <div
+      // as="link"
+      // to={`/${id}`}
       className={`hover:bg-transparent
       group relative rounded-xl overflow-hidden 
       transition-all duration-300 hover:shadow-lg bg-white border border-gray-200
@@ -220,15 +213,13 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
         >
           {title}
         </h3>
-        <p className="text-gray-600 dark:text-gray-300 text-sm mb-6">
-          {description}
-        </p>
+        <p className="text-gray-600 text-sm mb-6">{description}</p>
 
-        <div className="w-full border text text-black border-gray-200 flex items-center justify-center space-x-2 px-5 py-2.5 ">
+        <div className="w-full text-black border border-gray-200 flex items-center justify-center space-x-2 px-5 py-2.5 ">
           <span>Usar ahora</span>
           <ArrowRight className="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1" />
         </div>
       </div>
-    </Button>
+    </div>
   );
 };

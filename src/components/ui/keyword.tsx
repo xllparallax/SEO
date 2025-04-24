@@ -19,9 +19,11 @@ export function KeywordInput({
 }: KeywordInputProps) {
   const [customKeyword, setCustomKeyword] = useState<string>("");
 
+  const filteredKeywords = keywords?.filter((keyword) => keyword.trim() !== "");
+
   const handleAddKeyword = () => {
     const trimmedKeyword = customKeyword.trim();
-    if (trimmedKeyword && !keywords.includes(trimmedKeyword)) {
+    if (trimmedKeyword && !filteredKeywords.includes(trimmedKeyword)) {
       onAddKeyword(trimmedKeyword);
       setCustomKeyword("");
     }
@@ -42,7 +44,6 @@ export function KeywordInput({
           <div className="flex-1">
             <InputText
               value={customKeyword}
-              className="border-none text-xs bg-gray-100"
               onChange={(e) => setCustomKeyword(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={placeholder}
@@ -53,12 +54,12 @@ export function KeywordInput({
             className="px-2 py-2 bg-gray-50 hover:bg-gray-100 rounded-full border border-gray-200 cursor-pointer"
             aria-label="Agregar keyword"
           >
-            <Plus size={17} className="wtext-gray-600" />
+            <Plus size={17} className="text-gray-600" />
           </button>
         </div>
-        {keywords.length > 0 && (
+        {filteredKeywords?.length > 0 && (
           <div className="flex flex-wrap gap-2">
-            {keywords.map((keyword, index) => (
+            {filteredKeywords.map((keyword, index) => (
               <span
                 key={index}
                 className="inline-flex items-center gap-1 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-sm md:text-xs"

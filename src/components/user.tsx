@@ -2,10 +2,10 @@
 import { ChevronDown, LogOut, Settings, User } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { authClient } from "../../lib/auth-client";
+import { useAuth } from "../auth";
 
 export function NewUnifiedMenu() {
-  const { data } = authClient.useSession();
+  const { data } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
@@ -22,6 +22,8 @@ export function NewUnifiedMenu() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  console.log({ data });
+
   return (
     <div className="relative" ref={menuRef}>
       <button
@@ -29,13 +31,13 @@ export function NewUnifiedMenu() {
         className="group flex items-center gap-3 p-4 rounded-2xl border-gray-200 hover:border-gray-300 transition-all duration-200 cursor-pointer"
       >
         <div className="flex items-center gap-2">
-          <div className="flex items-center justify-center w-6 h-6 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 group-hover:from-blue-100 group-hover:to-indigo-100 transition-colors">
+          {/* <div className="flex items-center justify-center w-6 h-6 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 group-hover:from-blue-100 group-hover:to-indigo-100 transition-colors">
             <img
               src="https://storage.googleapis.com/banners_collections/olimpica.lgoo.png"
               alt=""
               className="rounded-full"
             />
-          </div>
+          </div> */}
           <span className="text-xs font-medium text-gray-700">
             {/* {data?.user?.organizations?.[0].name} */}
           </span>
@@ -134,9 +136,7 @@ export function NewUnifiedMenu() {
               </a>
               <button
                 onClick={() => {
-                  authClient.signOut().then(() => {
-                    window.location.reload();
-                  });
+                  window.location.href = "http://localhost:3000/auth/logout";
                 }}
                 className="w-full flex items-center gap-3 p-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
               >

@@ -1,34 +1,21 @@
 import { queryOptions } from "@tanstack/react-query";
-import { authClient } from "./auth-client";
 
 async function getCurrentUser() {
-  const res = await authClient.getSession({
-    fetchOptions: {
-      credentials: "include",
+  const res = await fetch("http://localhost:3000/get-session", {
+    method: "GET",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
     },
   });
 
-  if (!res.data) {
+  const json = await res.json();
+
+  if (json.message === "No hay sesión activa.") {
     return null;
   }
 
-  console.log("res: ", res.data)
-  return res.data;
-
-  // If you want to add memberships or other data, you might need to fetch them separately
-  // const membershipsRes = await fetch('http://localhost:3000/user/account', {
-  //   credentials: 'include' // Important for maintaining session
-  // });
-
-  // const memberships = await membershipsRes.json();
-
-  // console.log("res: ", res.data)
-  // console.log("membership: ", memberships)
-
-  // return {
-  //   ...res.data,
-  //   memberships
-  // };
+  return json;
 }
 
 export const userQueryOptions = queryOptions({

@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable react-hooks/exhaustive-deps */
 import { createFileRoute } from "@tanstack/react-router";
-import { verifyInvitation } from "../../../../lib/invitation";
 import { useQuery } from "@tanstack/react-query";
 
 type InvitationSearch = {
@@ -18,17 +17,14 @@ export const Route = createFileRoute("/invitations/accept/")({
 function AcceptInvitation() {
   const { token } = Route.useSearch();
 
-  // Función que realiza la solicitud de aceptación de la invitación
-  const acceptInvitation = async (): Promise<string> => {
+  const acceptInvitation = async () => {
     if (!token) {
       throw new Error("❌ Token de invitación inválido.");
     }
 
     try {
-      await verifyInvitation(token);
-
       const response = await fetch(
-        `http://localhost:3000/invitations/accept?token=${token}`,
+        `http://localhost:3000/auth/google?token=${token}`,
         {
           method: "GET",
           headers: { "Content-Type": "application/json" },
@@ -38,39 +34,24 @@ function AcceptInvitation() {
       if (!response.ok) {
         throw new Error("❌ Error al aceptar la invitación.");
       }
-
-      return "✅ Invitación aceptada. Ya puedes iniciar sesión.";
+      setTimeout(() => {
+        window.location.href = "/";
+      }, 3000);
     } catch (error: any) {
       throw new Error(error.message || "❌ Error de conexión.");
     }
   };
 
-  const {
-    data: message,
-    isLoading,
-    error,
-  } = useQuery({
+  const { isLoading } = useQuery({
     queryKey: ["acceptInvitation", token],
     queryFn: acceptInvitation,
     staleTime: Infinity,
     retry: false,
   });
 
-  if (message) {
-    setTimeout(() => {
-      window.location.href = "/";
-    }, 3000);
-  }
-
   return (
     <div className="flex flex-col items-center justify-center h-screen bg-gray-100">
-      <h1 className="text-2xl font-bold">
-        {isLoading
-          ? "Procesando invitación..."
-          : error
-            ? error.message
-            : message}
-      </h1>
+      <h1 className="text-2xl font-bold">{isLoading && "Cargando..."}</h1>
     </div>
   );
 }

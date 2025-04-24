@@ -1,14 +1,14 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { ArrowLeft } from 'lucide-react'
 
 export const Route = createFileRoute(
-  "/_authenticated/(seo)/collections/program"
+  '/_authenticated/(seo)/collections/schedule',
 )({
   component: RouteComponent,
-});
+})
 
 function RouteComponent() {
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
   return (
     <div>
@@ -16,7 +16,7 @@ function RouteComponent() {
         <button
           className="mr-4 p-2 rounded-full hover:bg-gray-100 cursor-pointer"
           onClick={() => {
-            navigate({ to: "/collections" });
+            navigate({ to: '/collections' })
           }}
         >
           <ArrowLeft size={20} />
@@ -26,5 +26,5 @@ function RouteComponent() {
         </h1>
       </div>
     </div>
-  );
+  )
 }

@@ -6,17 +6,18 @@ import {
   useNavigate,
 } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
-import { userQueryOptions } from "../../lib/api";
 import {
   BarChart,
   Bell,
   Calendar,
   ChevronLeft,
+  Clock,
   Home,
-  Image,
   LayoutGrid,
+  Megaphone,
   Menu,
   MessagesSquare,
+  Plus,
   Search,
   Shield,
   ShoppingBag,
@@ -31,19 +32,29 @@ import { Button } from "../components/ui/button";
 import { Logo } from "../components/logo";
 import { ReactNode } from "react";
 import { RiRobot3Line } from "react-icons/ri";
-import { authClient } from "../../lib/auth-client";
 
 export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ context }) => {
-    const queryClient = context.queryClient;
-    try {
-      const user = await queryClient.fetchQuery(userQueryOptions);
-      if (!user) {
-        throw new Error("Not credentials");
+    let shouldRedirect = false;
+
+    if (context.auth.status === "PENDING") {
+      const data = await context.auth.ensureData();
+
+      if (!data) {
+        shouldRedirect = true;
       }
-    } catch (error) {
-      console.log({ error });
-      throw redirect({ to: "/login" });
+    }
+
+    if (context.auth.status === "UNAUTHENTICATED") {
+      shouldRedirect = true;
+    }
+
+    console.log({ shouldRedirect });
+
+    if (shouldRedirect) {
+      throw redirect({
+        to: "/login",
+      });
     }
   },
   component: () => (
@@ -64,7 +75,7 @@ function Navbar() {
     <header className="w-full bg-white h-[3.5rem] p-4 flex justify-between items-center border-b border-gray-200">
       <div className="flex items-center">
         <button className="bg-white p-2 rounded-full hover:shadow-md transition-all mr-2 relative">
-          <Bell size={20} className="text-gray-600" />
+          <Bell size={16} className="text-gray-600" />
         </button>
       </div>
 
@@ -220,8 +231,9 @@ function SidebarHome() {
 function Sidebar() {
   const pathname = useLocation().pathname;
   const navigate = useNavigate();
-  const { data } = authClient.useSession();
-  const agentId = data?.user?.agentId;
+  // const { data } = authClient.useSession();
+  // const { data } = useSession();
+  const agentId = "";
 
   const isHome = pathname === "/";
   const isSeo = pathname === "/seo";
@@ -230,7 +242,7 @@ function Sidebar() {
   const isSidebarHome = isHome || isSeo || isAgents || isRetail;
 
   return (
-    <aside className="h-screen w-64 bg-white border-r border-gray-200">
+    <aside className="h-screen w-60 bg-white border-r border-gray-200">
       <div className="p-2 border-b border-gray-200 h-[3.5rem]">
         <div className="flex items-center">
           <Button
@@ -277,47 +289,9 @@ function Sidebar() {
         />
       )}
 
-      {pathname.startsWith("/collections") && (
-        <SidebarSection
-          backTo="/seo"
-          title="Colecciones"
-          links={[
-            {
-              to: "/collections",
-              label: "Dashboard",
-              icon: (
-                <LayoutGrid
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/collections",
-            },
-            {
-              to: "/collections/events",
-              label: "Eventos",
-              icon: (
-                <Calendar
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/collections/events",
-            },
-            {
-              to: "/collections/banners",
-              label: "Banners",
-              icon: (
-                <Image
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/collections/banners",
-            },
-          ]}
-        />
-      )}
+      {pathname.startsWith("/collections") && <ContextualCollectionsSidebar />}
+
+      {pathname.startsWith("/recipes") && <ContextualRecipesSidebar />}
 
       {pathname.startsWith("/admin") && (
         <SidebarSection
@@ -385,7 +359,6 @@ function Sidebar() {
               <Can role="user">
                 <Button
                   as="link"
-                  // to="/restaurants/restaurants-dashboard"
                   icon={<LayoutGrid className="w-4 h-4" />}
                   className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/restaurants-dashboard" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
                 >
@@ -477,5 +450,357 @@ function Sidebar() {
         </div>
       )}
     </aside>
+  );
+}
+
+function ContextualRecipesSidebar() {
+  const currentPath = useLocation().pathname;
+
+  const getContextualActions = () => {
+    if (
+      currentPath === "/collections" ||
+      currentPath === "/collections/generate" ||
+      currentPath === "/collections/schedule"
+    ) {
+      return [
+        {
+          label: "Generar colección",
+          icon: (
+            <Plus
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/generate",
+        },
+        {
+          label: "Programar colección",
+          icon: (
+            <Clock
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/schedule",
+        },
+      ];
+    }
+
+    if (currentPath.includes("/collections/events")) {
+      return [
+        {
+          label: "Crear nuevo evento",
+          icon: (
+            <Plus
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/events/create",
+        },
+      ];
+    }
+
+    if (currentPath.includes("/collections/sponsorship")) {
+      return [
+        {
+          label: "Patrocinar banner",
+          icon: (
+            <Clock
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/sponsorship/banners",
+        },
+      ];
+    }
+
+    return [];
+  };
+
+  // Obtener las acciones para la ruta actual
+  const contextualActions = getContextualActions();
+
+  return (
+    <div>
+      <div className="p-2 border-b border-gray-100">
+        <Button
+          as="link"
+          to="/seo"
+          className="w-full font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group"
+          icon={<ChevronLeft size={16} />}
+        >
+          <span className="ml-1">Volver</span>
+        </Button>
+      </div>
+
+      <div className="flex items-center px-4 py-2">
+        <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+          Colecciones
+        </h2>
+      </div>
+
+      <nav className="p-4 flex flex-col gap-2 border-gray-100">
+        <Button
+          as="link"
+          to="/collections"
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+            currentPath === "/collections" ? "bg-blue-50 text-blue-600" : ""
+          }`}
+          icon={
+            <LayoutGrid
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          }
+        >
+          <span>Dashboard</span>
+        </Button>
+
+        <Button
+          as="link"
+          to="/collections/events"
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+            currentPath === "/collections/events"
+              ? "bg-blue-50 text-blue-600"
+              : ""
+          }`}
+          icon={
+            <Calendar
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          }
+        >
+          <span>Eventos</span>
+        </Button>
+
+        <Button
+          as="link"
+          to="/collections/sponsorship"
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+            currentPath === "/collections/sponsorship"
+              ? "bg-blue-50 text-blue-600"
+              : ""
+          }`}
+          icon={
+            <Megaphone
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          }
+        >
+          <span>Patrocinios</span>
+        </Button>
+      </nav>
+
+      {contextualActions.length > 0 && (
+        <div className="mt-auto border-t border-gray-200 pt-2 pb-4">
+          <div className="px-4 py-2">
+            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+              Acciones para{" "}
+              {currentPath.startsWith("/collections/events")
+                ? "Eventos"
+                : currentPath.startsWith("/collections/banners")
+                  ? "Banners"
+                  : "Dashboard"}
+            </h3>
+          </div>
+
+          <div className="flex flex-col gap-2 px-3">
+            {contextualActions.map((action, index) => (
+              <Button
+                as="link"
+                key={index}
+                to={action.path}
+                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+                  currentPath === action.path ? "bg-blue-50 text-blue-600" : ""
+                }`}
+                icon={action.icon}
+              >
+                <span>{action.label}</span>
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ContextualCollectionsSidebar() {
+  const currentPath = useLocation().pathname;
+
+  const getContextualActions = () => {
+    if (
+      currentPath === "/collections" ||
+      currentPath === "/collections/generate" ||
+      currentPath === "/collections/schedule"
+    ) {
+      return [
+        {
+          label: "Generar colección",
+          icon: (
+            <Plus
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/generate",
+        },
+        {
+          label: "Programar colección",
+          icon: (
+            <Clock
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/schedule",
+        },
+      ];
+    }
+
+    if (currentPath.includes("/collections/events")) {
+      return [
+        {
+          label: "Crear nuevo evento",
+          icon: (
+            <Plus
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/events/create",
+        },
+      ];
+    }
+
+    if (currentPath.includes("/collections/sponsorship")) {
+      return [
+        {
+          label: "Patrocinar banner",
+          icon: (
+            <Clock
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/sponsorship/banners",
+        },
+      ];
+    }
+
+    return [];
+  };
+
+  // Obtener las acciones para la ruta actual
+  const contextualActions = getContextualActions();
+
+  return (
+    <div>
+      <div className="p-2 border-b border-gray-100">
+        <Button
+          as="link"
+          to="/seo"
+          className="w-full font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group"
+          icon={<ChevronLeft size={16} />}
+        >
+          <span className="ml-1">Volver</span>
+        </Button>
+      </div>
+
+      <div className="flex items-center px-4 py-2">
+        <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+          Colecciones
+        </h2>
+      </div>
+
+      <nav className="p-4 flex flex-col gap-2 border-gray-100">
+        <Button
+          as="link"
+          to="/collections"
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+            currentPath === "/collections" ? "bg-blue-50 text-blue-600" : ""
+          }`}
+          icon={
+            <LayoutGrid
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          }
+        >
+          <span>Dashboard</span>
+        </Button>
+
+        <Button
+          as="link"
+          to="/collections/events"
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+            currentPath === "/collections/events"
+              ? "bg-blue-50 text-blue-600"
+              : ""
+          }`}
+          icon={
+            <Calendar
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          }
+        >
+          <span>Eventos</span>
+        </Button>
+
+        <Button
+          as="link"
+          to="/collections/sponsorship"
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+            currentPath === "/collections/sponsorship"
+              ? "bg-blue-50 text-blue-600"
+              : ""
+          }`}
+          icon={
+            <Megaphone
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          }
+        >
+          <span>Patrocinios</span>
+        </Button>
+      </nav>
+
+      {contextualActions.length > 0 && (
+        <div className="mt-auto border-t border-gray-200 pt-2 pb-4">
+          <div className="px-4 py-2">
+            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+              Acciones para{" "}
+              {currentPath.startsWith("/collections/events")
+                ? "Eventos"
+                : currentPath.startsWith("/collections/banners")
+                  ? "Banners"
+                  : "Dashboard"}
+            </h3>
+          </div>
+
+          <div className="flex flex-col gap-2 px-3">
+            {contextualActions.map((action, index) => (
+              <Button
+                as="link"
+                key={index}
+                to={action.path}
+                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+                  currentPath === action.path ? "bg-blue-50 text-blue-600" : ""
+                }`}
+                icon={action.icon}
+              >
+                <span>{action.label}</span>
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

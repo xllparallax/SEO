@@ -5,7 +5,7 @@ import {
 } from "../../collections/generate/types";
 import { Button } from "../ui/button";
 import { Skeleton } from "../ui/skeleton";
-import AlertDialog from "../ui/alert-dialog";
+import { Modal } from "../ui/alert-dialog";
 import { useState } from "react";
 import { InputText } from "../ui/input";
 import { useGetProducts } from "../../collections/generate/hooks/use-get-products";
@@ -164,46 +164,41 @@ export function AddProductsVtex({
   };
 
   return (
-    <AlertDialog
-      open={open}
-      onClose={onClose}
-      className="max-h-[90%] w-[700px]"
-      title={"Agregar productos"}
-      description={
-        <div className="flex flex-col w-full gap-7 justify-center items-center">
-          <div className="flex flex-col justify-center items-start w-full gap-4">
-            <div className="relative">
-              <InputText
-                value={querys.searchQuery}
-                name="searchQuery"
-                onChange={handleOnChange}
-                className="pl-36 border-none bg-gray-50 text-xs w-96"
-                placeholder={`Buscar por ${selected.optionQuery === "name" ? "nombre" : selected.optionQuery === "sku" ? "sku" : selected.optionQuery === "productId" ? "productId" : "clusterId"}...`}
-              />
-              <Search
-                size={17}
-                className="text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"
-              />
-              <Select
-                options={options}
-                value={selected.optionQuery}
-                //@ts-ignore
-                onChange={(val: QuerysProps["optionQuery"]) => {
-                  setSelected((prev) => ({ ...prev, optionQuery: val }));
-                  setQuerys((prev) => ({
-                    ...prev,
-                    from: 0,
-                    to: 11,
-                    optionQuery: val,
-                  }));
-                }}
-                placeholder="Buscar por..."
-                absolute="absolute left-10 top-1/2 -translate-y-1/2"
-                className="w-24 text-xs bg-gray-100"
-              />
-            </div>
-            <div className="flex items-center justify-start gap-4 w-full">
-              {/* <Select
+    <Modal open={open} onClose={onClose} className="max-h-[90%] w-[700px]">
+      <div className="flex flex-col w-full gap-7 justify-center items-center">
+        <div className="flex flex-col justify-center items-start w-full gap-4">
+          <div className="relative">
+            <InputText
+              value={querys.searchQuery}
+              name="searchQuery"
+              onChange={handleOnChange}
+              className="pl-36 border-none bg-gray-50 text-xs w-96"
+              placeholder={`Buscar por ${selected.optionQuery === "name" ? "nombre" : selected.optionQuery === "sku" ? "sku" : selected.optionQuery === "productId" ? "productId" : "clusterId"}...`}
+            />
+            <Search
+              size={17}
+              className="text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"
+            />
+            <Select
+              options={options}
+              value={selected.optionQuery}
+              //@ts-ignore
+              onChange={(val: QuerysProps["optionQuery"]) => {
+                setSelected((prev) => ({ ...prev, optionQuery: val }));
+                setQuerys((prev) => ({
+                  ...prev,
+                  from: 0,
+                  to: 11,
+                  optionQuery: val,
+                }));
+              }}
+              placeholder="Buscar por..."
+              absolute="absolute left-10 top-1/2 -translate-y-1/2"
+              className="w-24 text-xs bg-gray-100"
+            />
+          </div>
+          <div className="flex items-center justify-start gap-4 w-full">
+            {/* <Select
                 options={sellers}
                 value={selected.sellers}
                 onChange={(val: QuerysProps["sellers"]) => {
@@ -213,56 +208,55 @@ export function AddProductsVtex({
                 placeholder="Seller"
                 className="w-24 bg-gray-100 text-xs"
               /> */}
+          </div>
+        </div>
+        <div
+          className="h-[65vh] w-full bg-gray-50 overflow-y-auto rounded-2xl p-5"
+          style={{ scrollbarWidth: "none" }}
+        >
+          {isLoading ? (
+            <div className="flex flex-col w-full gap-2">
+              <Skeleton h="4rem" w="100%" />
+              <Skeleton h="4rem" w="100%" />
+              <Skeleton h="4rem" w="100%" />
+              <Skeleton h="4rem" w="100%" />
+              <Skeleton h="4rem" w="100%" />
+              <Skeleton h="4rem" w="100%" />
+              <Skeleton h="4rem" w="100%" />
+              <Skeleton h="4rem" w="100%" />
+              <Skeleton h="4rem" w="100%" />
+              <Skeleton h="4rem" w="100%" />
+              <Skeleton h="4rem" w="100%" />
             </div>
-          </div>
-          <div
-            className="h-[65vh] w-full bg-gray-50 overflow-y-auto rounded-2xl p-5"
-            style={{ scrollbarWidth: "none" }}
-          >
-            {isLoading ? (
-              <div className="flex flex-col w-full gap-2">
-                <Skeleton h="4rem" w="100%" />
-                <Skeleton h="4rem" w="100%" />
-                <Skeleton h="4rem" w="100%" />
-                <Skeleton h="4rem" w="100%" />
-                <Skeleton h="4rem" w="100%" />
-                <Skeleton h="4rem" w="100%" />
-                <Skeleton h="4rem" w="100%" />
-                <Skeleton h="4rem" w="100%" />
-                <Skeleton h="4rem" w="100%" />
-                <Skeleton h="4rem" w="100%" />
-                <Skeleton h="4rem" w="100%" />
-              </div>
-            ) : (
-              <div className="w-full grid grid-cols-1 gap-2">
-                {data?.length > 0 ? (
-                  data.map((product: Product) => (
-                    <ProductItem
-                      key={product.productId}
-                      selected={collection.selectedProducts.includes(
-                        product.productId
-                      )}
-                      product={product}
-                      onToggleSelect={handleToggleSelect}
-                    />
-                  ))
-                ) : (
-                  <div className="text-sm text-gray-500">
-                    No hay productos disponibles
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-          {data?.length > 0 && (
-            <PaginationVtex
-              querys={querys}
-              setQuerys={setQuerys}
-              data={data?.length}
-            />
+          ) : (
+            <div className="w-full grid grid-cols-1 gap-2">
+              {data?.length > 0 ? (
+                data.map((product: Product) => (
+                  <ProductItem
+                    key={product.productId}
+                    selected={collection.selectedProducts.includes(
+                      product.productId
+                    )}
+                    product={product}
+                    onToggleSelect={handleToggleSelect}
+                  />
+                ))
+              ) : (
+                <div className="text-sm text-gray-500">
+                  No hay productos disponibles
+                </div>
+              )}
+            </div>
           )}
         </div>
-      }
-    />
+        {data?.length > 0 && (
+          <PaginationVtex
+            querys={querys}
+            setQuerys={setQuerys}
+            data={data?.length}
+          />
+        )}
+      </div>
+    </Modal>
   );
 }

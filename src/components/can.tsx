@@ -1,6 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import { authClient } from "../../lib/auth-client";
-
 const ROLES = ["super_admin", "user", "admin", "editor", "viewer"] as const;
 
 const SCOPES = [
@@ -20,14 +17,14 @@ type CanProps = {
 };
 
 const usePermissions = () => {
-  const { data } = authClient.useSession();
+  // const { data } = authClient.useSession();
 
   const hasScope = (scope: Scope) => {
-    return data?.user?.scopes?.includes(scope);
+    return [""]?.includes(scope);
   };
 
   const hasRole = (role: Role) => {
-    return data?.user?.role === role;
+    return "admin" === role;
   };
 
   return { hasScope, hasRole };

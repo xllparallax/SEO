@@ -5,12 +5,12 @@ import {
 } from "../../collections/generate/types";
 import { Button } from "../ui/button";
 import { Skeleton } from "../ui/skeleton";
-import { Modal } from "../ui/alert-dialog";
 import { useState } from "react";
 import { InputText } from "../ui/input";
 import { useGetProducts } from "../../collections/generate/hooks/use-get-products";
 import { ChevronLeft, ChevronRight, CircleCheck, Search } from "lucide-react";
 import { Select } from "../ui/select";
+import { Modal } from "../ui/modal";
 // import { useGetSellers } from "../../collections/generate/hooks/use-get-sellers";
 
 interface QuerysProps {

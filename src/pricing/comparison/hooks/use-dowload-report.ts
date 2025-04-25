@@ -1,4 +1,5 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { useMutation } from "@tanstack/react-query";
 import { http } from "../../../http";
 import {
   AlertNotification,
@@ -26,7 +27,8 @@ export function useDownloadReport() {
           try {
             const errorData = await response.clone().json();
             errorBody = JSON.stringify(errorData);
-          } catch (e) {
+          } catch (e: any) {
+            console.log({ e });
             try {
               errorBody = await response.text();
             } catch (e2) {

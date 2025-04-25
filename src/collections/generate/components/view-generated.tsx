@@ -1,11 +1,9 @@
 import React from "react";
-import {
-  ExpandableDescription,
-  Modal,
-} from "../../../components/ui/alert-dialog";
+import { ExpandableDescription } from "../../../components/ui/alert-dialog";
 
 import { InputText, Label } from "../../../components/ui/input";
 import { MutationStatus } from "../types";
+import { Modal } from "../../../components/ui/modal";
 // import { Snippet } from "../../../components/collections/snippet";
 
 interface GeneratedCollection {

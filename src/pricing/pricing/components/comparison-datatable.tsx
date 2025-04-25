@@ -185,7 +185,7 @@ export function ComparisonDataTablePricing({
       header: "Acciones",
       accessor: "id",
       width: "20%",
-      cell: (value, row) => (
+      cell: (_, row) => (
         <button
           onClick={() => toggleProductSelection(row.mappingId)}
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${

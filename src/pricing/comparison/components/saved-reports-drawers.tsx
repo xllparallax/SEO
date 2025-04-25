@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { Clock, FileClock, FileText, X } from "lucide-react";
 import { Button } from "../../../components/ui/button";
 import { useGetReports } from "../hooks/use-get-reports";
@@ -27,6 +28,7 @@ const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
       navigate({
         to: "/pricing/comparison",
         search: {
+          //@ts-ignore
           ids: report.mapping_ids.join(","),
         },
       });

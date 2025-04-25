@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Bar } from "react-chartjs-2";
 import { http } from "../../../http";
 import { Card } from "../../../components/collections";
@@ -84,7 +85,7 @@ export function DistributionMarketplaceChart({
     };
   }, [data]);
 
-  const options = {
+  const options: any = {
     responsive: true,
     maintainAspectRatio: false,
     animation: {
@@ -129,8 +130,8 @@ export function DistributionMarketplaceChart({
         boxHeight: 8,
         usePointStyle: true,
         callbacks: {
-          title: (items) => items[0].label,
-          label: (context) => {
+          title: (items: any) => items[0].label,
+          label: (context: any) => {
             return `${context.dataset.label}: ${context.raw.toLocaleString()}`;
           },
         },

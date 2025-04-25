@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { http } from "../../../http";
 import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "../../../components/ui/skeleton";
@@ -20,6 +21,7 @@ export function CheapestMarketplacePricing() {
   return (
     <StatsCard
       title="Marketplace con el Precio Más Bajo"
+      //@ts-ignore
       value={
         isLoading ? (
           <Skeleton w="3rem" h="3rem" />

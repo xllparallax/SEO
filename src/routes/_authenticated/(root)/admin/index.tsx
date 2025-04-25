@@ -1,23 +1,5 @@
 // import { createFileRoute, redirect } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  BarChart,
-  Building,
-  ChevronRight,
-  Clock,
-  CreditCard,
-  Database,
-  FileText,
-  Mail,
-  MoreHorizontal,
-  Server,
-  Shield,
-  TrendingUp,
-  UserPlus,
-  Users,
-  UsersIcon,
-} from "lucide-react";
-import { useState } from "react";
 // import { userQueryOptions } from "../../../../../lib/api";
 
 export const Route = createFileRoute("/_authenticated/(root)/admin/")({

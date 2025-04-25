@@ -1,9 +1,8 @@
 import { Search } from "lucide-react";
-import { Button } from "../../../../components/ui/button";
 import { useState } from "react";
 import { InputSearch } from "../../../../components/ui/input-search";
 import { userQueryOptions } from "../../../../../lib/api";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute(

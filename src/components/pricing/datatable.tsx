@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 /* eslint-disable prefer-const */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Column } from "./types";
@@ -86,6 +87,7 @@ const DataTable = ({
   const handlePageChange = (newPage: number) => {
     const pageStr = newPage.toString().replace(/"/g, "");
     router.navigate({
+      //@ts-ignore
       search: (prev) => ({ ...prev, page: pageStr }),
     });
   };

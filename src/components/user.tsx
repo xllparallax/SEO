@@ -1,7 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "../auth";
-import { Link } from "./ui/link";
-import { Box, ChevronDown, LogOut, User } from "lucide-react";
+import { ChevronDown, LogOut } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export function NewUnifiedMenu() {

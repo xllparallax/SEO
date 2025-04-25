@@ -3,6 +3,7 @@ import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, createContext } from "react";
 import { router } from "./main";
 
+
 type Session = {
   id: string;
   userId: string;

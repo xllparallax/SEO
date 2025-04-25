@@ -1,15 +1,12 @@
 import { useState, useEffect, useRef } from "react";
-import { createFileRoute, useMatch, useParams } from "@tanstack/react-router";
+import { createFileRoute, useParams } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   LuSave,
-  LuPlay,
-  LuHistory,
   LuCode,
   LuSparkles,
   LuCpu,
   LuMessageSquare,
-  LuStore,
   LuPalette,
   LuKey,
   LuEyeOff,
@@ -17,22 +14,8 @@ import {
   LuSendHorizontal,
   LuFilePen,
 } from "react-icons/lu";
-// import Card, {
-//   CardHeader,
-//   CardTitle,
-//   CardContent,
-//   CardFooter,
-// } from '../../../../components/ui/card'
-// import { Button } from '../../../../components/ui/button'
-// import { InputText } from '../../../../components/ui/input'
-// import Badge from '../../../../components/ui/badge'
-// import { AgentConfig } from '../../../../types/agents'
-// import axios from 'axios'
-// import { Can } from '../../../../components/auth/can'
-// import { authClient } from '../../../../../lib/auth-client'
 import clsx from "clsx";
 import { InputText } from "../../../../../components/ui/input";
-import { authClient } from "../../../../../../lib/auth-client";
 import axios from "axios";
 import { AgentConfig } from "../../../../../types/agents";
 import Card, {
@@ -44,7 +27,7 @@ import Card, {
 import { Button } from "../../../../../components/ui/button";
 import { Can } from "../../../../../components/can";
 import Badge from "../../../../../components/ui/badge";
-// import ScheduleSelectorList from "../../../../components/restaurants/ScheduleSelectorList";
+import { useAuth } from "../../../../../auth";
 
 export const Route = createFileRoute(
   "/_authenticated/(agents)/restaurants/agents/$agentId/config"
@@ -124,12 +107,11 @@ function RouteComponent() {
   const { agentId } = useParams({
     from: "/_authenticated/(agents)/restaurants/agents/$agentId/config",
   });
-
-  const { data } = authClient.useSession();
+  const { data } = useAuth();
 
   const [activeTab, setActiveTab] = useState("instructions");
   const [selectedModel, setSelectedModel] = useState<string | null>(null);
-  const [customAgent, setCustomAgent] = useState();
+  // const [customAgent, setCustomAgent] = useState();
   const [showKey, setShowKey] = useState(false);
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([
     {
@@ -212,11 +194,7 @@ function RouteComponent() {
     retry: 2,
   });
 
-  const {
-    data: providers,
-    error: providersError,
-    isLoading: providersLoading,
-  } = useQuery<Provider[]>({
+  const { data: providers } = useQuery<Provider[]>({
     queryKey: ["providersList"],
     queryFn: async () => {
       const response = await axios.get(
@@ -357,40 +335,6 @@ function RouteComponent() {
       });
     }
   }, [getConfigAgent]);
-
-  const functionExamples = [
-    {
-      name: "check_reservation_availability",
-      description:
-        "Check if tables are available for reservation at a specific date and time",
-      parameters: {
-        date: "YYYY-MM-DD format date",
-        time: "HH:MM format time",
-        party_size: "Number of guests",
-      },
-    },
-    {
-      name: "create_reservation",
-      description: "Create a new reservation",
-      parameters: {
-        customer_name: "Full name of the customer",
-        customer_phone: "Phone number",
-        date: "YYYY-MM-DD format date",
-        time: "HH:MM format time",
-        party_size: "Number of guests",
-        special_requests: "Any special requests (optional)",
-      },
-    },
-    {
-      name: "get_menu_items",
-      description: "Get menu items by category or dietary restrictions",
-      parameters: {
-        category: "Category of food (e.g., appetizers, main, dessert)",
-        dietary_restrictions:
-          "Dietary restrictions (e.g., vegetarian, gluten-free)",
-      },
-    },
-  ];
 
   const communicationStyles = [
     { id: "formal", name: "Formal" },
@@ -1150,15 +1094,14 @@ function RouteComponent() {
   }
 
   return (
-    <div className="w-full p-6 max-h-screen overflow-y-auto">
+    <div className="w-full p-6">
       {agentLoading && <p>Cargando configuración...</p>}
       {agentError && <p>Error al cargar datos</p>}
 
       <div
         className={clsx(
-          // 'w-full',
-          userRole !== "user" && "grid grid-cols-1 lg:grid-cols-3 gap-6",
-          userRole === "user" && "flex justify-center"
+          userRole === "super_admin" && "grid grid-cols-1 lg:grid-cols-3 gap-6",
+          userRole !== "super_admin" && "flex justify-center"
         )}
       >
         {getConfigAgent ? (

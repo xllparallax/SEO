@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Building, Check, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Span } from "./ui/span";

@@ -1,3 +1,5 @@
+import { useAuth } from "../auth";
+
 const ROLES = ["super_admin", "user", "admin", "editor", "viewer"] as const;
 
 const SCOPES = [
@@ -17,14 +19,14 @@ type CanProps = {
 };
 
 const usePermissions = () => {
-  // const { data } = authClient.useSession();
+  const { data } = useAuth();
 
   const hasScope = (scope: Scope) => {
-    return [""]?.includes(scope);
+    return data?.user?.scopes.includes(scope);
   };
 
   const hasRole = (role: Role) => {
-    return "admin" === role;
+    return data?.user?.role === role;
   };
 
   return { hasScope, hasRole };

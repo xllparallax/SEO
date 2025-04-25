@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Search, MessageCircle, ShoppingBag, ChevronRight } from "lucide-react";
 import { Button } from "../../../components/ui/button";
 import { useAuth } from "../../../auth";
-import { useQuery } from "@tanstack/react-query";
 
 export const Route = createFileRoute("/_authenticated/(root)/")({
   component: App,
@@ -50,22 +49,6 @@ const services = [
 
 function App() {
   const { data } = useAuth();
-
-  const { data: collections } = useQuery({
-    queryKey: ["collections"],
-    queryFn: async () => {
-      const response = await fetch("http://localhost:3000/collections", {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        credentials: "include",
-      });
-      return response.json();
-    },
-  });
-
-  console.log({ collections });
 
   return (
     <div className="p-6 md:p-10 max-w-7xl mx-auto">

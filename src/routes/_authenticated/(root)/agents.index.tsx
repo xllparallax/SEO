@@ -2,19 +2,19 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Grid, List, MessageCircle, RotateCcw } from "lucide-react";
-import { http } from "../../../http";
 import { cloneElement, useState } from "react";
 import { GoBackButton } from "../../../components/ui/button-go-back";
 import { Title } from "../../../components/ui/title";
+import { useAuth } from "../../../auth";
 
 type ViewMode = "grid" | "list";
 
 export const Route = createFileRoute("/_authenticated/(root)/agents/")({
   component: SEOPage,
   loader: async () => {
-    const response = await http("/automations/seo");
+    // const response = await http("/automations/seo");
 
-    return response[0];
+    return [];
   },
 });
 
@@ -152,11 +152,20 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   // textColor = "",
   // id,
 }) => {
+  const { data } = useAuth();
+  const navigate = useNavigate();
+
   if (viewMode === "list") {
     return (
-      <div
-        // as="link"
-        // to={`/${id}`}
+      <button
+        onClick={() => {
+          if (data?.user?.role !== "super_admin") {
+            navigate({
+              //@ts-ignore
+              to: `/restaurants/agents/ee3c08f8-50e3-4c9d-bac7-64014ac65bda/config`,
+            });
+          }
+        }}
         className={`
         rounded-xl overflow-hidden 
         transition-all duration-300 hover:shadow-md bg-white
@@ -181,14 +190,26 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
             <ArrowRight className="w-4 h-4 ml-1" />
           </button>
         </div>
-      </div>
+      </button>
     );
   }
 
   return (
-    <div
-      // as="link"
-      // to={`/${id}`}
+    <button
+      onClick={() => {
+        if (data?.user?.role !== "super_admin") {
+          navigate({
+            //@ts-ignore
+            to: `/restaurants/agents/ee3c08f8-50e3-4c9d-bac7-64014ac65bda/config`,
+          });
+        }
+
+        if (data?.user?.role === "super_admin") {
+          navigate({
+            to: `/restaurants`,
+          });
+        }
+      }}
       className={`hover:bg-transparent
       group relative rounded-xl overflow-hidden 
       transition-all duration-300 hover:shadow-lg bg-white border border-gray-200
@@ -220,6 +241,6 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
           <ArrowRight className="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1" />
         </div>
       </div>
-    </div>
+    </button>
   );
 };

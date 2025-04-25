@@ -1,9 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // MenuModal.tsx - Updated with edit functionality
-import { useEffect, useState } from 'react';
-import { Button } from '../ui/button';
-import { LuX } from 'react-icons/lu';
-import axios from 'axios';
-import ImageUploader from './ImageUploader';
+import { useEffect, useState } from "react";
+import { Button } from "../ui/button";
+import { LuX } from "react-icons/lu";
+import axios from "axios";
+import ImageUploader from "./ImageUploader";
 
 // Define types if needed
 type CategoryFormData = {
@@ -29,7 +30,7 @@ type MenuModalProps = {
   onSuccess: () => void;
   editMode?: boolean;
   editItemData?: any;
-  editType?: 'category' | 'item';
+  editType?: "category" | "item";
 };
 
 export default function MenuModal({
@@ -38,27 +39,29 @@ export default function MenuModal({
   onSuccess,
   editMode = false,
   editItemData = null,
-  editType = 'category'
+  editType = "category",
 }: MenuModalProps) {
   // Form mode - either "category" or "item"
-  const [formMode, setFormMode] = useState<'category' | 'item'>(editMode ? editType : 'category');
+  const [formMode, setFormMode] = useState<"category" | "item">(
+    editMode ? editType : "category"
+  );
   const [imageFile, setImageFile] = useState<File | null>(null);
 
   // Category form state
   const [categoryForm, setCategoryForm] = useState<CategoryFormData>({
     organizationRestaurantMenuId: itemMenu.menuId,
-    nameCategory: '',
+    nameCategory: "",
     order: 0,
   });
 
   // Item form state
   const [itemForm, setItemForm] = useState<ItemFormData>({
-    organizationRestaurantMenuCategoryId: '',
-    nameItem: '',
-    descriptionItem: '',
+    organizationRestaurantMenuCategoryId: "",
+    nameItem: "",
+    descriptionItem: "",
     priceItem: 0,
     vegetarianItem: false,
-    image: '',
+    image: "",
     available: true,
   });
 
@@ -68,22 +71,25 @@ export default function MenuModal({
   // Initialize edit data if in edit mode
   useEffect(() => {
     if (editMode && editItemData) {
-      if (editType === 'category') {
+      if (editType === "category") {
         setCategoryForm({
           organizationRestaurantMenuId: itemMenu.menuId,
-          nameCategory: editItemData.nameCategory || '',
+          nameCategory: editItemData.nameCategory || "",
           parentCategoryId: editItemData.parentCategoryId || undefined,
           order: editItemData.order || 0,
         });
       } else {
         setItemForm({
-          organizationRestaurantMenuCategoryId: editItemData.categoryId || '',
-          nameItem: editItemData.nameItem || '',
-          descriptionItem: editItemData.descriptionItem || '',
+          organizationRestaurantMenuCategoryId: editItemData.categoryId || "",
+          nameItem: editItemData.nameItem || "",
+          descriptionItem: editItemData.descriptionItem || "",
           priceItem: editItemData.priceItem || 0,
           vegetarianItem: editItemData.vegetarianItem || false,
-          image: editItemData.image || '',
-          available: editItemData.available !== undefined ? editItemData.available : true,
+          image: editItemData.image || "",
+          available:
+            editItemData.available !== undefined
+              ? editItemData.available
+              : true,
         });
       }
     }
@@ -96,15 +102,24 @@ export default function MenuModal({
 
     try {
       if (editMode && editItemData) {
-        await axios.put(`http://localhost:3000/agents/update/category/menu/restaurant/${editItemData.id}`, categoryForm);
+        await axios.put(
+          `http://localhost:3000/agents/update/category/menu/restaurant/${editItemData.id}`,
+          categoryForm
+        );
       } else {
-        await axios.post('http://localhost:3000/agents/add/category/menu/restaurant', categoryForm);
+        await axios.post(
+          "http://localhost:3000/agents/add/category/menu/restaurant",
+          categoryForm
+        );
       }
       setIsLoading(false);
       onSuccess(); // Refresh data
       closeModal();
     } catch (error) {
-      console.error(`Error ${editMode ? 'updating' : 'creating'} category:`, error);
+      console.error(
+        `Error ${editMode ? "updating" : "creating"} category:`,
+        error
+      );
       setIsLoading(false);
     }
   };
@@ -117,16 +132,19 @@ export default function MenuModal({
     try {
       // Create FormData object
       const formData = new FormData();
-      formData.append('organizationRestaurantMenuCategoryId', itemForm.organizationRestaurantMenuCategoryId);
-      formData.append('nameItem', itemForm.nameItem);
-      formData.append('descriptionItem', itemForm.descriptionItem);
-      formData.append('priceItem', itemForm.priceItem.toString());
-      formData.append('vegetarianItem', String(itemForm.vegetarianItem));
-      formData.append('available', String(itemForm.available));
+      formData.append(
+        "organizationRestaurantMenuCategoryId",
+        itemForm.organizationRestaurantMenuCategoryId
+      );
+      formData.append("nameItem", itemForm.nameItem);
+      formData.append("descriptionItem", itemForm.descriptionItem);
+      formData.append("priceItem", itemForm.priceItem.toString());
+      formData.append("vegetarianItem", String(itemForm.vegetarianItem));
+      formData.append("available", String(itemForm.available));
 
       // Append image file if available
       if (imageFile) {
-        formData.append('image', imageFile);
+        formData.append("image", imageFile);
       }
 
       // Use axios with the right Content-Type
@@ -136,17 +154,17 @@ export default function MenuModal({
           formData,
           {
             headers: {
-              'Content-Type': 'multipart/form-data',
+              "Content-Type": "multipart/form-data",
             },
           }
         );
       } else {
         await axios.post(
-          'http://localhost:3000/agents/add/menu/item/restaurant',
+          "http://localhost:3000/agents/add/menu/item/restaurant",
           formData,
           {
             headers: {
-              'Content-Type': 'multipart/form-data',
+              "Content-Type": "multipart/form-data",
             },
           }
         );
@@ -156,28 +174,34 @@ export default function MenuModal({
       onSuccess(); // Refresh data
       closeModal();
     } catch (error) {
-      console.error(`Error ${editMode ? 'updating' : 'creating'} item:`, error);
+      console.error(`Error ${editMode ? "updating" : "creating"} item:`, error);
       setIsLoading(false);
     }
   };
 
   // Handle category form field changes
-  const handleCategoryChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const handleCategoryChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
     const { name, value } = e.target;
-    setCategoryForm(prev => ({ ...prev, [name]: value }));
+    setCategoryForm((prev) => ({ ...prev, [name]: value }));
   };
 
   // Handle item form field changes
-  const handleItemChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const handleItemChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >
+  ) => {
     const { name, value, type } = e.target as HTMLInputElement;
 
-    if (type === 'checkbox') {
+    if (type === "checkbox") {
       const checked = (e.target as HTMLInputElement).checked;
-      setItemForm(prev => ({ ...prev, [name]: checked }));
-    } else if (type === 'number') {
-      setItemForm(prev => ({ ...prev, [name]: parseFloat(value) }));
+      setItemForm((prev) => ({ ...prev, [name]: checked }));
+    } else if (type === "number") {
+      setItemForm((prev) => ({ ...prev, [name]: parseFloat(value) }));
     } else {
-      setItemForm(prev => ({ ...prev, [name]: value }));
+      setItemForm((prev) => ({ ...prev, [name]: value }));
     }
   };
 
@@ -192,24 +216,27 @@ export default function MenuModal({
 
       <div className="mb-6">
         <h2 className="text-xl font-semibold mb-2 text-center">
-          {editMode ?
-            (formMode === 'category' ? 'Editar categoría' : 'Editar plato') :
-            (formMode === 'category' ? 'Crear nueva categoría' : 'Crear nuevo plato')
-          }
+          {editMode
+            ? formMode === "category"
+              ? "Editar categoría"
+              : "Editar plato"
+            : formMode === "category"
+              ? "Crear nueva categoría"
+              : "Crear nuevo plato"}
         </h2>
 
         {!editMode && (
           <div className="flex justify-center mb-6">
             <div className="flex space-x-4">
               <Button
-                variant={formMode === 'category' ? 'default' : 'outline'}
-                onClick={() => setFormMode('category')}
+                variant={formMode === "category" ? "default" : "outline"}
+                onClick={() => setFormMode("category")}
               >
                 Categoría
               </Button>
               <Button
-                variant={formMode === 'item' ? 'default' : 'outline'}
-                onClick={() => setFormMode('item')}
+                variant={formMode === "item" ? "default" : "outline"}
+                onClick={() => setFormMode("item")}
               >
                 Plato
               </Button>
@@ -218,7 +245,7 @@ export default function MenuModal({
         )}
       </div>
 
-      {formMode === 'category' ? (
+      {formMode === "category" ? (
         // Category form
         <form onSubmit={handleCreateCategory}>
           <div className="mb-4">
@@ -279,11 +306,14 @@ export default function MenuModal({
             >
               Cancelar
             </Button>
-            <Button
-              type="submit"
-              disabled={isLoading}
-            >
-              {isLoading ? (editMode ? 'Actualizando...' : 'Creando...') : (editMode ? 'Actualizar categoría' : 'Crear categoría')}
+            <Button type="submit" disabled={isLoading}>
+              {isLoading
+                ? editMode
+                  ? "Actualizando..."
+                  : "Creando..."
+                : editMode
+                  ? "Actualizar categoría"
+                  : "Crear categoría"}
             </Button>
           </div>
         </form>
@@ -302,11 +332,13 @@ export default function MenuModal({
               required
             >
               <option value="">-- Seleccionar categoría --</option>
-              {itemMenu?.categories?.map((category: { id: string; nameCategory: string }) => (
-                <option key={category.id} value={category.id}>
-                  {category.nameCategory}
-                </option>
-              ))}
+              {itemMenu?.categories?.map(
+                (category: { id: string; nameCategory: string }) => (
+                  <option key={category.id} value={category.id}>
+                    {category.nameCategory}
+                  </option>
+                )
+              )}
             </select>
           </div>
 
@@ -354,7 +386,7 @@ export default function MenuModal({
           </div>
 
           <ImageUploader
-            label={`${editMode && itemForm.image ? 'Cambiar imagen' : 'Subir imagen'} (JPG, PNG)`}
+            label={`${editMode && itemForm.image ? "Cambiar imagen" : "Subir imagen"} (JPG, PNG)`}
             required={!editMode && !itemForm.image}
             onFileChange={setImageFile}
           />
@@ -380,7 +412,10 @@ export default function MenuModal({
                 onChange={handleItemChange}
                 className="h-4 w-4 text-primary focus:ring-primary-light rounded"
               />
-              <label htmlFor="vegetarianItem" className="ml-2 text-sm text-gray-700">
+              <label
+                htmlFor="vegetarianItem"
+                className="ml-2 text-sm text-gray-700"
+              >
                 Vegetariano
               </label>
             </div>
@@ -409,11 +444,14 @@ export default function MenuModal({
             >
               Cancelar
             </Button>
-            <Button
-              type="submit"
-              disabled={isLoading}
-            >
-              {isLoading ? (editMode ? 'Actualizando...' : 'Creando...') : (editMode ? 'Actualizar plato' : 'Crear plato')}
+            <Button type="submit" disabled={isLoading}>
+              {isLoading
+                ? editMode
+                  ? "Actualizando..."
+                  : "Creando..."
+                : editMode
+                  ? "Actualizar plato"
+                  : "Crear plato"}
             </Button>
           </div>
         </form>

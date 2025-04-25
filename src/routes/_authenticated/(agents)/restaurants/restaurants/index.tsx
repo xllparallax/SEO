@@ -19,11 +19,11 @@ export const Route = createFileRoute(
 });
 
 function RouteComponent() {
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm] = useState("");
   const [restaurant, setRestaurant] = useState<Restaurant[]>([]);
-  const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [statusFilter] = useState<string>("all");
   const [isOpen, setIsOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
+  // const [loading, setLoading] = useState(true);
   const [formData, setFormData] = useState({
     nameOrganization: "",
     address: "",
@@ -77,7 +77,7 @@ function RouteComponent() {
       } catch (error) {
         console.error("Error cargando datos:", error);
       } finally {
-        setLoading(false);
+        // setLoading(false);
       }
     };
 

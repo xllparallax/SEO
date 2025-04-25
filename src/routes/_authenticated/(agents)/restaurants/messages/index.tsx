@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { createFileRoute } from "@tanstack/react-router";
-import { authClient } from "../../../../../../lib/auth-client";
 import { useEffect, useRef, useState } from "react";
 import { RiFacebookCircleFill, RiWhatsappLine } from "react-icons/ri";
 import {
@@ -11,6 +12,7 @@ import {
   LuSearch,
 } from "react-icons/lu";
 import { Button } from "../../../../../components/ui/button";
+import { useAuth } from "../../../../../auth";
 
 export const Route = createFileRoute(
   "/_authenticated/(agents)/restaurants/messages/"
@@ -48,18 +50,12 @@ interface Conversation {
 }
 
 function RouteComponent() {
-  // const { data: userData, isLoading } = useQuery(userQueryOptions);
-  const { data: sessionData } = authClient.useSession();
-  const agentId = sessionData?.user?.agentId;
-  console.log("Id del agente: ", agentId);
-
-  // const organizationId = sessionData?.organizationId || undef
-
-  const [messages, setMessages] = useState<
-    { username: string; message: string }[]
-  >([]);
-  const [input, setInput] = useState("");
-  const [socket, setSocket] = useState<WebSocket | null>(null);
+  const { data } = useAuth();
+  // const [messages, setMessages] = useState<
+  //   { username: string; message: string }[]
+  // >([]);
+  // const [input, setInput] = useState("");
+  const [_, setSocket] = useState<WebSocket | null>(null);
 
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [selectedConversation, setSelectedConversation] =
@@ -72,6 +68,8 @@ function RouteComponent() {
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const conversationsRef = useRef<Conversation[]>([]);
   const agentIdRef = useRef<string | null>(null);
+
+  const organizationId = data?.session?.activeOrganizationId || undefined;
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -86,9 +84,6 @@ function RouteComponent() {
   };
 
   const sendMessage = async () => {
-    const organizationId = sessionData?.user?.organizationId || undefined;
-    // console.log(organizationId)
-
     if (!selectedConversation) return;
 
     // No permitir enviar si no está en estado "human"
@@ -98,8 +93,6 @@ function RouteComponent() {
       );
       return;
     }
-
-    console.log(selectedConversation.senderId);
 
     if (newMessage.trim() === "") return;
 
@@ -131,19 +124,17 @@ function RouteComponent() {
   };
 
   useEffect(() => {
-    if (sessionData?.user?.agentId) {
-      agentIdRef.current = sessionData.user.agentId;
+    if (organizationId) {
+      agentIdRef.current = "data.user.agentId";
       console.log("✅ Agent ID guardado en ref:", agentIdRef.current);
     }
-  }, [sessionData]);
+  }, [data]);
 
   useEffect(() => {
     const fetchConversations = async () => {
       try {
-        // const agentId = "ee3c08f8-50e3-4c9d-bac7-64014ac65bda"
-        // const agentId = data?.user?.agentId || undefined
+        const agentId = "ee3c08f8-50e3-4c9d-bac7-64014ac65bda";
 
-        // console.log(agentId)
         if (!agentId) return;
 
         const response = await fetch(
@@ -353,6 +344,7 @@ function RouteComponent() {
           const response = await fetch(
             `http://localhost:3000/agents/get/chat/context?agentId=${agentId}`
           );
+
           const dataContext = await response.json();
 
           const mappedConversations: Conversation[] = dataContext.map(

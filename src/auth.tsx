@@ -20,6 +20,8 @@ type User = {
   role: string;
   createdAt: string;
   updatedAt: string;
+  roleId: string | null;
+  scopes: string[];
 };
 
 type AuthState =
@@ -66,8 +68,9 @@ export function authOptions() {
 
       const data = await res.json();
 
-      if (data.message === "No hay sesión activa.")
-        throw new Error("No session");
+      if (data.message === "No hay sesión activa.") {
+        return null;
+      }
 
       return data;
     },

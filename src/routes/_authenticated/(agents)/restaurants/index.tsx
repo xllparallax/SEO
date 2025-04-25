@@ -35,7 +35,7 @@ function RouteComponent() {
 
   return (
     <>
-      <div className="container mx-auto p-6">
+      <div className=" p-6">
         <div className="flex flex-col items-center justify-center mb-6 lg:flex-row lg:justify-between">
           <div className="flex flex-col items-center sm:items-start">
             <h1 className="text-2xl font-semibold">Configuración de Agentes</h1>

@@ -129,7 +129,7 @@ function RouteComponent() {
                   </div>
                 </Link>
                 <Link
-                  to="/collections/program"
+                  to="/collections/schedule"
                   className="w-full px-4 py-3 text-left flex items-center hover:bg-gray-50"
                 >
                   <Calendar className="w-4 h-4 mr-3 text-blue-600" />

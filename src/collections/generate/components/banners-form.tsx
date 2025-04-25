@@ -5,7 +5,6 @@ import { useState } from "react";
 import { CardContent } from "../../../components/ui/card";
 import { CollectionProps } from "../types";
 import { Eye, Monitor, Smartphone, Upload, X } from "lucide-react";
-// import { InputText } from "../../../components/ui/input";
 
 interface BannerProps {
   description: string;

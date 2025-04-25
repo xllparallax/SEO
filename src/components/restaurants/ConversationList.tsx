@@ -1,21 +1,20 @@
-import React from 'react';
-import { MessageSquare, Clock, User } from 'lucide-react';
-import Badge from '../ui/badge'; 
-import { conversations } from '../../data/mockData';
+import React from "react";
+import { MessageSquare, Clock, User } from "lucide-react";
+import Badge from "../ui/badge";
+// import { conversations } from '../../data/mockData';
 // import { Conversation } from '../../types';
 
 export interface Conversation {
   id: string;
   restaurantId: string;
-  channel: 'whatsapp' | 'facebook' | 'web' | 'instagram';
+  channel: "whatsapp" | "facebook" | "web" | "instagram";
   customerName: string;
-  status: 'active' | 'resolved' | 'transferred';
+  status: "active" | "resolved" | "transferred";
   startTime: string;
   lastMessageTime: string;
   messages: number;
   topic?: string;
 }
-
 
 interface ConversationListProps {
   conversations: Conversation[];
@@ -30,26 +29,26 @@ const ConversationList: React.FC<ConversationListProps> = ({
 }) => {
   const getChannelIcon = (channel: string) => {
     switch (channel) {
-      case 'whatsapp':
-        return '📱';
-      case 'facebook':
-        return '👤';
-      case 'web':
-        return '🌐';
-      case 'instagram':
-        return '📷';
+      case "whatsapp":
+        return "📱";
+      case "facebook":
+        return "👤";
+      case "web":
+        return "🌐";
+      case "instagram":
+        return "📷";
       default:
-        return '💬';
+        return "💬";
     }
   };
 
   const getStatusBadge = (status: string) => {
     switch (status) {
-      case 'active':
+      case "active":
         return <Badge variant="primary">Active</Badge>;
-      case 'resolved':
+      case "resolved":
         return <Badge variant="success">Resolved</Badge>;
-      case 'transferred':
+      case "transferred":
         return <Badge variant="warning">Transferred</Badge>;
       default:
         return <Badge>{status}</Badge>;
@@ -58,9 +57,9 @@ const ConversationList: React.FC<ConversationListProps> = ({
 
   const formatTime = (dateString: string) => {
     const date = new Date(dateString);
-    return new Intl.DateTimeFormat('en-US', {
-      hour: 'numeric',
-      minute: 'numeric',
+    return new Intl.DateTimeFormat("en-US", {
+      hour: "numeric",
+      minute: "numeric",
       hour12: true,
     }).format(date);
   };
@@ -68,9 +67,11 @@ const ConversationList: React.FC<ConversationListProps> = ({
   return (
     <div className="bg-white rounded-card shadow-card overflow-hidden">
       <div className="p-4 border-b border-gray-200">
-        <h3 className="text-lg font-semibold text-text-dark">Recent Conversations</h3>
+        <h3 className="text-lg font-semibold text-text-dark">
+          Recent Conversations
+        </h3>
       </div>
-      
+
       <div className="divide-y divide-gray-200">
         {conversations.length === 0 ? (
           <div className="p-4 text-center text-text-light">
@@ -81,7 +82,7 @@ const ConversationList: React.FC<ConversationListProps> = ({
             <div
               key={conversation.id}
               className={`p-4 hover:bg-gray-50 cursor-pointer transition-colors ${
-                selectedId === conversation.id ? 'bg-primary-light/10' : ''
+                selectedId === conversation.id ? "bg-primary-light/10" : ""
               }`}
               onClick={() => onSelect(conversation.id)}
             >
@@ -91,7 +92,9 @@ const ConversationList: React.FC<ConversationListProps> = ({
                     {getChannelIcon(conversation.channel)}
                   </span>
                   <div>
-                    <h4 className="font-medium text-text-dark">{conversation.customerName}</h4>
+                    <h4 className="font-medium text-text-dark">
+                      {conversation.customerName}
+                    </h4>
                     <div className="flex items-center text-xs text-text-light mt-1">
                       <MessageSquare size={12} className="mr-1" />
                       <span>{conversation.messages} messages</span>
@@ -104,7 +107,7 @@ const ConversationList: React.FC<ConversationListProps> = ({
                     </div>
                   </div>
                 </div>
-                
+
                 <div className="flex flex-col items-end">
                   <div className="text-xs text-text-light mb-1">
                     {formatTime(conversation.lastMessageTime)}
@@ -112,7 +115,7 @@ const ConversationList: React.FC<ConversationListProps> = ({
                   {getStatusBadge(conversation.status)}
                 </div>
               </div>
-              
+
               <div className="flex justify-between items-center mt-2 text-xs text-text-light">
                 <div className="flex items-center">
                   <Clock size={12} className="mr-1" />

@@ -1,4 +1,4 @@
-import { LuMessageSquare, LuCheck, LuX } from "react-icons/lu";
+// import { LuMessageSquare, LuCheck, LuX } from "react-icons/lu";
 import Card, { CardContent } from "../ui/card";
 import Badge from "../ui/badge";
 import { Button } from "../ui/button";
@@ -123,9 +123,9 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
             <Button
               variant="outline"
               className="cursor-pointer"
-            // size="sm"
-            // rightIcon={<LuExternalLink size={14} />}
-            // onClick={() => onView(restaurant.id)}
+              // size="sm"
+              // rightIcon={<LuExternalLink size={14} />}
+              // onClick={() => onView(restaurant.id)}
             >
               Ver
             </Button>

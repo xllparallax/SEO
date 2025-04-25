@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, BarChart2, Grid, List, ShoppingBag } from "lucide-react";
-import { http } from "../../../http";
+// import { http } from "../../../http";
 import { cloneElement, useState } from "react";
 import { GoBackButton } from "../../../components/ui/button-go-back";
 import { Title } from "../../../components/ui/title";
@@ -11,10 +11,11 @@ type ViewMode = "grid" | "list";
 
 export const Route = createFileRoute("/_authenticated/(root)/retail/")({
   component: SEOPage,
-  loader: async () => {
-    const response = await http("/automations/seo");
 
-    return response[0];
+  loader: async () => {
+    // const response = await http("/automations/seo");
+
+    return [];
   },
 });
 

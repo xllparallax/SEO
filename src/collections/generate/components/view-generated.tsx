@@ -1,5 +1,4 @@
 import React from "react";
-// import { Textarea } from "../../../components/ui/text-area";
 import {
   ExpandableDescription,
   Modal,
@@ -7,7 +6,7 @@ import {
 
 import { InputText, Label } from "../../../components/ui/input";
 import { MutationStatus } from "../types";
-import { Snippet } from "../../../components/collections/snippet";
+// import { Snippet } from "../../../components/collections/snippet";
 
 interface GeneratedCollection {
   snippetTitle: string;
@@ -135,7 +134,7 @@ const GeneratedPreview: React.FC<GeneratedPreviewProps> = ({
                 isVisible("Google") ? "opacity-100" : "opacity-0"
               }`}
             >
-              <Snippet data={generatedCollection.snippetDescription} />
+              {/* <Snippet data={generatedCollection.snippetDescription} /> */}
             </div>
 
             <div

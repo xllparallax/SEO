@@ -1,3 +1,5 @@
+/* eslint-disable prefer-const */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Column } from "./types";
 import { useState } from "react";
 import { useRouter } from "@tanstack/react-router";

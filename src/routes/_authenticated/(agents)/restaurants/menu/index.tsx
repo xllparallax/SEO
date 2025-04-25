@@ -1,53 +1,54 @@
-import { useEffect, useState } from 'react'
-import { createFileRoute } from '@tanstack/react-router'
-import { authClient } from '../../../../../../lib/auth-client'
-import { Category, Item, MenuRestaurant } from '../../../../../types'
-import axios from 'axios'
-import { Button } from '../../../../../components/ui/button'
+import { useEffect, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { Category, Item, MenuRestaurant } from "../../../../../types";
+import axios from "axios";
+import { Button } from "../../../../../components/ui/button";
 import {
   LuArrowLeft,
   LuArrowRight,
   LuFilter,
   LuPlus,
   LuSearch,
-} from 'react-icons/lu'
-import MenuModal from '../../../../../components/restaurants/MenuModal'
-import { Camera, LucideEdit } from 'lucide-react'
-import { Card } from '../../../../../components/collections'
-import { CardContent } from '../../../../../components/ui/card'
+} from "react-icons/lu";
+import MenuModal from "../../../../../components/restaurants/MenuModal";
+import { Camera, LucideEdit } from "lucide-react";
+import { Card } from "../../../../../components/collections";
+import { CardContent } from "../../../../../components/ui/card";
+import { useAuth } from "../../../../../auth";
 
 export const Route = createFileRoute(
-  '/_authenticated/(agents)/restaurants/menu/',
+  "/_authenticated/(agents)/restaurants/menu/"
 )({
   component: RouteComponent,
-})
+});
 
 function RouteComponent() {
-  const { data } = authClient.useSession()
-  const [isOpen, setIsOpen] = useState(false)
-  const [itemMenu, setItemMenu] = useState<MenuRestaurant | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
-  const [allItems, setAllItems] = useState<Item[]>([])
-  const [currentPage, setCurrentPage] = useState(1)
-  const [itemsPerPage] = useState(10)
-  const [totalItems, setTotalItems] = useState(0)
-  const [displayedItems, setDisplayedItems] = useState<Item[]>([])
-  const [searchTerm, setSearchTerm] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('all')
-  const [showUnavailable, setShowUnavailable] = useState(true)
-  const [editMode, setEditMode] = useState(false)
-  const [editItemData, setEditItemData] = useState<Item | Category | null>(null)
-  const [editType, setEditType] = useState<'category' | 'item'>('item')
+  const { data } = useAuth();
+  const [isOpen, setIsOpen] = useState(false);
+  const [itemMenu, setItemMenu] = useState<MenuRestaurant | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [allItems, setAllItems] = useState<Item[]>([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage] = useState(10);
+  const [totalItems, setTotalItems] = useState(0);
+  const [displayedItems, setDisplayedItems] = useState<Item[]>([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [showUnavailable, setShowUnavailable] = useState(true);
+  const [editMode, setEditMode] = useState(false);
+  const [editItemData, setEditItemData] = useState<Item | Category | null>(
+    null
+  );
+  const [editType, setEditType] = useState<"category" | "item">("item");
 
   const fetchData = async () => {
-    // console.log("User session: ", data?.user?.organizationId )
-    // const organizationId = '4c9fc8a1-cbc1-4385-b1e6-0f6ddaead4c6';
-    const organizationId = data?.user?.organizationId || undefined
+    const organizationId = data?.session?.activeOrganizationId || undefined;
+
     try {
       const response = await axios.get(
-        `http://localhost:3000/agents/get/menu/restaurant/dashboard/${organizationId}`,
-      )
-      setItemMenu(response.data)
+        `http://localhost:3000/agents/get/menu/restaurant/dashboard/${organizationId}`
+      );
+      setItemMenu(response.data);
 
       const allMenuItems = response.data.categories.flatMap(
         (category: Category) =>
@@ -55,52 +56,50 @@ function RouteComponent() {
             ...item,
             categoryName: category.nameCategory,
             categoryId: category.id,
-          })),
-      )
+          }))
+      );
 
-      setAllItems(allMenuItems)
-      setTotalItems(allMenuItems.length)
-      setIsLoading(false)
+      setAllItems(allMenuItems);
+      setTotalItems(allMenuItems.length);
+      setIsLoading(false);
     } catch (error) {
-      console.error('Error fetching menu data:', error)
-      setIsLoading(false)
+      console.error("Error fetching menu data:", error);
+      setIsLoading(false);
     }
-  }
+  };
 
   useEffect(() => {
-    fetchData()
-  }, [])
+    fetchData();
+  }, []);
 
   useEffect(() => {
-    if (!allItems.length) return
+    if (!allItems.length) return;
 
-    let filteredItems = [...allItems]
+    let filteredItems = [...allItems];
 
     if (searchTerm) {
       filteredItems = filteredItems.filter(
         (item) =>
           item.nameItem.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          item.descriptionItem
-            ?.toLowerCase()
-            .includes(searchTerm.toLowerCase()),
-      )
+          item.descriptionItem?.toLowerCase().includes(searchTerm.toLowerCase())
+      );
     }
 
-    if (selectedCategory !== 'all') {
+    if (selectedCategory !== "all") {
       filteredItems = filteredItems.filter(
-        (item) => item.categoryId === selectedCategory,
-      )
+        (item) => item.categoryId === selectedCategory
+      );
     }
 
     if (!showUnavailable) {
-      filteredItems = filteredItems.filter((item) => item.available)
+      filteredItems = filteredItems.filter((item) => item.available);
     }
 
-    setTotalItems(filteredItems.length)
+    setTotalItems(filteredItems.length);
 
-    const startIndex = (currentPage - 1) * itemsPerPage
-    const endIndex = startIndex + itemsPerPage
-    setDisplayedItems(filteredItems.slice(startIndex, endIndex))
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    setDisplayedItems(filteredItems.slice(startIndex, endIndex));
   }, [
     allItems,
     searchTerm,
@@ -108,108 +107,104 @@ function RouteComponent() {
     showUnavailable,
     currentPage,
     itemsPerPage,
-  ])
+  ]);
 
   const openModal = (
-    mode: 'create' | 'edit' = 'create',
-    type: 'category' | 'item' = 'category',
-    data: Item | Category | null = null,
+    mode: "create" | "edit" = "create",
+    type: "category" | "item" = "category",
+    data: Item | Category | null = null
   ) => {
-    if (mode === 'edit') {
-      setEditMode(true)
-      setEditItemData(data)
-      setEditType(type)
+    if (mode === "edit") {
+      setEditMode(true);
+      setEditItemData(data);
+      setEditType(type);
     } else {
-      setEditMode(false)
-      setEditItemData(null)
-      setEditType('category')
+      setEditMode(false);
+      setEditItemData(null);
+      setEditType("category");
     }
-    setIsOpen(true)
-  }
+    setIsOpen(true);
+  };
 
   const closeModal = () => {
-    setIsOpen(false)
-    setEditMode(false)
-    setEditItemData(null)
-  }
+    setIsOpen(false);
+    setEditMode(false);
+    setEditItemData(null);
+  };
 
   const handleSuccess = () => {
-    fetchData()
-    closeModal()
-  }
+    fetchData();
+    closeModal();
+  };
 
   const handlePagination = (page: number) => {
-    setCurrentPage(page)
-  }
+    setCurrentPage(page);
+  };
 
-  const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage))
+  const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
 
   const handleToggleAvailability = async (
     itemId: string,
-    currentAvailability: boolean,
+    currentAvailability: boolean
   ) => {
     try {
-      const formData = new FormData()
-      formData.append('available', String(!currentAvailability))
+      const formData = new FormData();
+      formData.append("available", String(!currentAvailability));
 
       await axios.put(
         `http://localhost:3000/agents/update/menu/item/restaurant/${itemId}`,
         formData,
         {
           headers: {
-            'Content-Type': 'multipart/form-data',
+            "Content-Type": "multipart/form-data",
           },
-        },
-      )
+        }
+      );
 
       console.log(
-        `Toggling availability for item ${itemId} to ${!currentAvailability}`,
-      )
-      fetchData()
+        `Toggling availability for item ${itemId} to ${!currentAvailability}`
+      );
+      fetchData();
     } catch (error) {
-      console.error('Error updating item availability:', error)
+      console.error("Error updating item availability:", error);
     }
-  }
+  };
 
-  const handleDeleteItem = async (itemId: string) => {
-    if (confirm('¿Estás seguro de que deseas eliminar este elemento?')) {
-      try {
-        console.log(`Deleting item ${itemId}`)
-        fetchData()
-      } catch (error) {
-        console.error('Error deleting item:', error)
-      }
-    }
-  }
+  // const handleDeleteItem = async (itemId: string) => {
+  //   if (confirm("¿Estás seguro de que deseas eliminar este elemento?")) {
+  //     try {
+  //       console.log(`Deleting item ${itemId}`);
+  //       fetchData();
+  //     } catch (error) {
+  //       console.error("Error deleting item:", error);
+  //     }
+  //   }
+  // };
 
   const handleEditItem = (item: Item) => {
-    openModal('edit', 'item', item)
-  }
+    openModal("edit", "item", item);
+  };
 
-  const handleEditCategory = (category: Category) => {
-    openModal('edit', 'category', category)
-  }
+  // const handleEditCategory = (category: Category) => {
+  //   openModal("edit", "category", category);
+  // };
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(e.target.value)
-    setCurrentPage(1)
-  }
+    setSearchTerm(e.target.value);
+    setCurrentPage(1);
+  };
 
   const handleCategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSelectedCategory(e.target.value)
-    setCurrentPage(1)
-  }
+    setSelectedCategory(e.target.value);
+    setCurrentPage(1);
+  };
 
   const handleShowUnavailableChange = (
-    e: React.ChangeEvent<HTMLInputElement>,
+    e: React.ChangeEvent<HTMLInputElement>
   ) => {
-    setShowUnavailable(e.target.checked)
-    setCurrentPage(1)
-  }
-
-  // if (isLoading) {
-  //   return <div className="flex justify-center items-center h-64">Cargando menú...</div>;
-  // }
+    setShowUnavailable(e.target.checked);
+    setCurrentPage(1);
+  };
 
   return (
     <>
@@ -232,7 +227,7 @@ function RouteComponent() {
             </div>
             <Button
               icon={<LuPlus size={18} />}
-              onClick={() => openModal('create', 'item')}
+              onClick={() => openModal("create", "item")}
             >
               Agregar elemento de menú
             </Button>
@@ -288,7 +283,7 @@ function RouteComponent() {
               </div>
 
               {/* Botón de editar categoría */}
-              {selectedCategory !== 'all' && (
+              {selectedCategory !== "all" && (
                 <Button
                   variant="outline"
                   //   onClick={() =>
@@ -423,7 +418,7 @@ function RouteComponent() {
 
                       <div className="flex gap-2">
                         <select
-                          value={item.available ? 'available' : 'unavailable'}
+                          value={item.available ? "available" : "unavailable"}
                           onChange={() =>
                             handleToggleAvailability(item.id, item.available)
                           }
@@ -466,5 +461,5 @@ function RouteComponent() {
         </div>
       )}
     </>
-  )
+  );
 }

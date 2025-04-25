@@ -10,7 +10,6 @@ import {
   X,
   Search,
   Star,
-  Clock,
   Info,
   Layers,
   Check,
@@ -61,9 +60,9 @@ function BannerAssignmentPage() {
   const [selectedCollections, setSelectedCollections] = useState<number[]>([]);
   const [image, setImage] = useState<string | null>(null);
   const [, setImageFile] = useState<File | null>(null);
-  const [searchTerm, setSearchTerm] = useState("");
+  // const [searchTerm, setSearchTerm] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [showPromotionOptions, setShowPromotionOptions] = useState(false);
+  const [showPromotionOptions] = useState(false);
   const [position, setPosition] = useState<"top" | "bottom">("top");
   const [priority, setPriority] = useState<number>(1);
   const [selectedTargetType, setSelectedTargetType] = useState("collection");
@@ -228,15 +227,15 @@ function BannerAssignmentPage() {
   };
 
   // Toggle category selection
-  const toggleCategory = (categoryId: number) => {
-    setSelectedCategories((prev) => {
-      if (prev.includes(categoryId)) {
-        return prev.filter((id) => id !== categoryId);
-      } else {
-        return [...prev, categoryId];
-      }
-    });
-  };
+  // const toggleCategory = (categoryId: number) => {
+  //   setSelectedCategories((prev) => {
+  //     if (prev.includes(categoryId)) {
+  //       return prev.filter((id) => id !== categoryId);
+  //     } else {
+  //       return [...prev, categoryId];
+  //     }
+  //   });
+  // };
 
   // Validate form
   const validateForm = () => {
@@ -627,7 +626,7 @@ function BannerAssignmentPage() {
                               </td>
                               <td className="px-3 py-2 whitespace-nowrap">
                                 <div className="text-sm text-gray-700">
-                                  {collection.visits}
+                                  {/* {collection.visits} */}
                                 </div>
                               </td>
                             </tr>
@@ -679,7 +678,7 @@ function BannerAssignmentPage() {
                                 {category.name}
                               </h3>
                               <p className="text-xs text-gray-500">
-                                {category.count} colecciones
+                                {/* {category.} colecciones */}
                               </p>
                             </div>
                           </div>

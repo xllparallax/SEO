@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { cn } from "../../../lib";
 import { Loader } from "lucide-react";
 import { Link, LinkProps } from "@tanstack/react-router";

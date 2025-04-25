@@ -4,16 +4,16 @@ import {
   ProductSearch,
 } from "../../../../pricing/comparison/types";
 import { Button } from "../../../../components/ui/button";
+import AlertDialog from "../../../../components/ui/alert-dialog";
 import { Download, Save } from "lucide-react";
 import { ComparisonTable } from "../../../../pricing/comparison/components/comparision-table";
+import { AnimatePresence } from "framer-motion";
+import { InputText, Label } from "../../../../components/ui/input";
 import { useDownloadReport } from "../../../../pricing/comparison/hooks/use-dowload-report";
 import { useMemo, useState } from "react";
 import { ProductFilterOptions } from "../../../../components/pricing/types";
 import { useGetComparisonProducts } from "../../../../pricing/comparison/hooks/use-get-comparison-p";
 import { createFileRoute, useSearch } from "@tanstack/react-router";
-import AlertDialog from "../../../../components/ui/alert-dialog";
-import { AnimatePresence } from "framer-motion";
-import { InputText, Label } from "../../../../components/ui/input";
 
 export const Route = createFileRoute(
   "/_authenticated/(retail)/pricing/comparison"
@@ -34,13 +34,6 @@ function PricinComparisionPage() {
   const handleChangeReportName = (e: React.ChangeEvent<HTMLInputElement>) => {
     setReportName(e.target.value);
   };
-
-  // const handleSaveReport = () => {
-  //   // Aquí puedes agregar la lógica para guardar el reporte
-  //   console.log("Guardando reporte:", { name: reportName, ids: mappingIds });
-  //   setOpen(false);
-  //   setReportName("");
-  // };
 
   const search = useSearch({
     from: "/_authenticated/(retail)/pricing/comparison",
@@ -63,7 +56,7 @@ function PricinComparisionPage() {
   const availableMarketplaces = useMemo(
     () => [
       "olimpica",
-      "mercadolibre",
+      // "mercadolibre",
       "exito",
       "falabella",
       "alkosto",

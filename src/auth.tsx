@@ -2,6 +2,7 @@
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, createContext } from "react";
 import { router } from "./main";
+import { http } from "./http";
 
 type Session = {
   id: string;
@@ -61,7 +62,7 @@ export function authOptions() {
   return queryOptions({
     queryKey: ["auth"],
     queryFn: async () => {
-      const res = await fetch("http://localhost:3000/get-session", {
+      const res = await http("/get-session", {
         method: "GET",
         credentials: "include",
       });

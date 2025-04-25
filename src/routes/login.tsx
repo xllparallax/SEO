@@ -9,7 +9,7 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
 
   const handleGoogleSignIn = async () => {
-    window.location.href = "http://localhost:3000/auth/google/login";
+    window.location.href = `${import.meta.env.VITE_API_BASE_URL}/auth/google/login`;
   };
 
   return (

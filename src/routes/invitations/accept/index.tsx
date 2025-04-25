@@ -24,7 +24,7 @@ function AcceptInvitation() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/auth/google?token=${token}`,
+        `${import.meta.env.VITE_API_BASE_URL}/auth/google?token=${token}`,
         {
           method: "GET",
           headers: { "Content-Type": "application/json" },

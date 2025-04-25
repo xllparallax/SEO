@@ -1,7 +1,8 @@
 import { queryOptions } from "@tanstack/react-query";
+import { http } from "../src/http";
 
 async function getCurrentUser() {
-  const res = await fetch("http://localhost:3000/get-session", {
+  const res = await http("/get-session", {
     method: "GET",
     credentials: "include",
     headers: {

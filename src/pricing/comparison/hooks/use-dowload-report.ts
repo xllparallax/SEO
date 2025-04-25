@@ -103,20 +103,5 @@ export function useDownloadReport() {
     },
   });
 
-  const getReport = useQuery({
-    queryKey: ["get-report"],
-    queryFn: async () => {
-      try {
-        const response = await http("/pricing/get-report", {
-          method: "GET",
-        });
-        return response;
-      } catch (error) {
-        console.error("Error durante la descarga (fetch):", error);
-        throw error;
-      }
-    },
-  });
-
-  return { dowloadReport, saveReport, getReport };
+  return { dowloadReport, saveReport };
 }

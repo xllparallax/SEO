@@ -36,8 +36,6 @@ export function ComparisonTable({
   isLoading,
   selectedMarketplaces,
 }: ComparisonTableProps) {
-  console.log(products);
-
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedOffers, setSelectedOffers] = useState<{
     productName: string;

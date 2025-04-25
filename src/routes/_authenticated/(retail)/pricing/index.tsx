@@ -65,11 +65,11 @@ function RouteComponent() {
     });
   }, [selectedProductIds, navigate]);
 
-  const handleSelectReport = (reportId: string) => {
-    //@ts-ignore
-    navigate({ to: "/productos", search: { reportId } });
-    setIsReportsDrawerOpen(false);
-  };
+  // const handleSelectReport = (reportId: string) => {
+  //   //@ts-ignore
+  //   navigate({ to: "/productos", search: { reportId } });
+  //   setIsReportsDrawerOpen(false);
+  // };
 
   return (
     <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
@@ -142,7 +142,7 @@ function RouteComponent() {
           <SavedReportsDrawer
             isOpen={isReportsDrawerOpen}
             onClose={() => setIsReportsDrawerOpen(false)}
-            onSelectReport={handleSelectReport}
+            // onSelectReport={handleSelectReport}
           />
         </div>
       </div>

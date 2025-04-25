@@ -12,7 +12,7 @@ export function MyReportsPricing({ onClick }: Props) {
       onClick={onClick}
       className="text-xs px-3 py-2"
     >
-      Mis informes
+      Informes
     </Button>
   );
 }

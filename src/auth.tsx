@@ -4,6 +4,7 @@ import { useEffect, createContext } from "react";
 import { router } from "./main";
 import { http } from "./http";
 
+
 type Session = {
   id: string;
   userId: string;

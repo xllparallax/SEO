@@ -38,7 +38,7 @@ export function StatsCard({
           </p>
 
           {change && (
-            <div className="mt-2 flex items-center text-sm">
+            <div className="mt-2 flex items-center text-sm gap-2">
               {trend === "up" ? (
                 <div className="flex items-center gap-2">
                   <div className="flex items-center justify-center w-4 h-4 rounded-full bg-green-100">

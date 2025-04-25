@@ -139,6 +139,7 @@ export interface Column {
   header: string;
   accessor: string;
   cell?: (value: any, row: any) => React.ReactNode;
+  width?: string;
 }
 
 export interface Category {

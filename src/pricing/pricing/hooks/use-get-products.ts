@@ -9,7 +9,8 @@ export function useGetProductsComparison(filters: {
   marketplaces?: string;
   minPrice?: string;
   maxPrice?: string;
-  [key: string]: string | undefined;
+  sale_direct?: boolean;
+  [key: string]: string | undefined | boolean;
 }) {
   return useQuery({
     queryKey: ["get-products-comparison", filters],

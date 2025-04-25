@@ -70,7 +70,6 @@ export function CategoryPriceLineChart(): JSX.Element {
     const totalItems = ctx.chart.data.labels?.length || 1;
     const position = index / totalItems;
 
-    // Blue-based color palette
     const colors = [
       { pos: 0, color: "rgba(59, 130, 246, 0.85)" },
       { pos: 0.25, color: "rgba(66, 138, 245, 0.85)" },

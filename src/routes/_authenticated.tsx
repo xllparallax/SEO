@@ -228,7 +228,7 @@ function Sidebar() {
   const isSidebarHome = isHome || isSeo || isAgents || isRetail;
 
   return (
-    <aside className="h-screen w-64 bg-white">
+    <aside className="h-screen w-48 bg-white">
       <div className="p-2 h-[3.5rem]">
         <div className="flex items-center">
           <Button

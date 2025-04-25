@@ -11,6 +11,7 @@ interface Props {
   minPrice: string;
   maxPrice: string;
   quantity: string;
+  sale_direct: boolean;
   selectedProductIds: number[];
   setSelectedProductIds: React.Dispatch<React.SetStateAction<number[]>>;
   handleStartComparison: () => void;
@@ -24,6 +25,7 @@ export function ViewListPricing({
   minPrice,
   maxPrice,
   quantity,
+  sale_direct,
   selectedProductIds,
   setSelectedProductIds,
   handleStartComparison,
@@ -36,9 +38,8 @@ export function ViewListPricing({
     marketplaces,
     minPrice,
     maxPrice,
+    sale_direct,
   });
-
-  console.log(data);
 
   return isLoading ? (
     <div className="flex justify-center items-center h-64">

@@ -10,6 +10,7 @@ import OlimpicaLg from "../../../../public/olimpica-logo.webp";
 
 type MarketplaceOffer = {
   price: number;
+  maxPrice?: number; // Added maxPrice property
   currency: string;
   extractionDate: string;
   productUrl: string;
@@ -251,28 +252,38 @@ export function ComparisonTable({
                     return (
                       <td
                         key={idx}
-                        className={`py-4 px-6 text-center border-l border-gray-200 ${
+                        className={`p-3 text-center border-l border-gray-200 ${
                           isOlimpica ? "bg-indigo-50 shadow-inner" : ""
                         }`}
                       >
                         {bestOffer ? (
                           <div className="w-full flex flex-col items-start space-y-2">
-                            <div
-                              className={`w-full flex items-center justify-between text-md font-medium ${isLowestPrice ? "text-green-500" : ""} ${isHighestPrice ? "text-red-500" : ""}`}
-                            >
-                              <p>{formatCurrency(bestOffer.price)}</p>
-                              <div className="flex gap-1">
-                                {isLowestPrice && (
-                                  <span className="text-[10px] bg-green-100 px-2 py-0.5 rounded-2xl font-semibold text-green-500">
-                                    Mínimo
-                                  </span>
-                                )}
-                                {isHighestPrice && (
-                                  <span className="text-[10px] bg-red-100 px-2 py-0.5 rounded-2xl font-semibold text-red-500">
-                                    Máximo
-                                  </span>
-                                )}
+                            <div className="w-full flex flex-col items-start">
+                              <div
+                                className={`w-full flex items-center justify-between text-lg font-medium ${isLowestPrice ? "text-green-500" : ""} ${isHighestPrice ? "text-red-500" : ""}`}
+                              >
+                                <p>{formatCurrency(bestOffer.price)}</p>
+                                <div className="flex gap-1">
+                                  {isLowestPrice && (
+                                    <span className="text-[10px] bg-green-100 px-2 py-0.5 rounded-2xl font-semibold text-green-500">
+                                      Mínimo
+                                    </span>
+                                  )}
+                                  {isHighestPrice && (
+                                    <span className="text-[10px] bg-red-100 px-2 py-0.5 rounded-2xl font-semibold text-red-500">
+                                      Máximo
+                                    </span>
+                                  )}
+                                </div>
                               </div>
+
+                              {bestOffer.maxPrice && (
+                                <div className="w-full flex items-center mt-1">
+                                  <p className="text-xs text-gray-500">
+                                    {formatCurrency(bestOffer.maxPrice)}
+                                  </p>
+                                </div>
+                              )}
                             </div>
 
                             <div className="flex flex-col items-start text-xs mt-2">
@@ -384,6 +395,14 @@ export function ComparisonTable({
                         {formatCurrency(selectedOffers.mainOffer.price)}
                       </span>
                     </div>
+                    {/* Show maxPrice in sidebar if available */}
+                    {selectedOffers.mainOffer.maxPrice && (
+                      <div className="flex items-center mt-1">
+                        <span className="text-xs text-gray-500">
+                          {formatCurrency(selectedOffers.mainOffer.maxPrice)}
+                        </span>
+                      </div>
+                    )}
                     <div className="text-xs mt-2 text-gray-600">
                       Vendedor:{" "}
                       {selectedOffers.mainOffer.sellerName ||
@@ -419,6 +438,14 @@ export function ComparisonTable({
                             {formatCurrency(offer.price)}
                           </span>
                         </div>
+                        {/* Show maxPrice for other offers too */}
+                        {offer.maxPrice && (
+                          <div className="flex items-center mt-1">
+                            <span className="text-xs text-gray-500">
+                              {formatCurrency(offer.maxPrice)}
+                            </span>
+                          </div>
+                        )}
                         <div className="text-xs mt-2 text-gray-600">
                           Vendedor:{" "}
                           {offer.sellerName || selectedOffers.marketplace}

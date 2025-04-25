@@ -6,8 +6,10 @@ import {
   Bell,
   Calendar,
   ChevronLeft,
+  ChevronsLeftRight,
   Clock,
   Home,
+  Joystick,
   LayoutGrid,
   Megaphone,
   MessagesSquare,
@@ -17,14 +19,14 @@ import {
   ShoppingBag,
   Users,
 } from "lucide-react";
-import { NewUnifiedMenu } from "../components/user";
-import { Link } from "../components/ui/link";
 import { Can } from "../components/can";
-import { Button } from "../components/ui/button";
+import { Link } from "../components/ui/link";
 import { Logo } from "../components/logo";
+import { Button } from "../components/ui/button";
 import { ReactNode } from "react";
 import { RiRobot3Line } from "react-icons/ri";
 import { useAuth } from "../auth";
+import { NewUnifiedMenu } from "../components/user";
 
 export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ context }) => {
@@ -65,7 +67,7 @@ export const Route = createFileRoute("/_authenticated")({
 
 function Navbar() {
   return (
-    <header className="w-full bg-white h-[3.5rem] p-4 flex justify-between items-center border-b border-gray-200">
+    <header className="w-full bg-white h-[3.5rem] p-4 flex justify-between items-center">
       <div className="flex items-center">
         <button className="bg-white p-2 rounded-full hover:shadow-md transition-all mr-2 relative">
           <Bell size={16} className="text-gray-600" />
@@ -253,10 +255,21 @@ function Sidebar() {
           title="Pricing"
           links={[
             {
-              to: "/pricing",
+              to: "/pricing/dashboard",
               label: "Dashboard",
               icon: (
                 <LayoutGrid
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/pricing/dashboard",
+            },
+            {
+              to: "/pricing",
+              label: "Inicio",
+              icon: (
+                <ShoppingBag
                   size={18}
                   className="group-hover:scale-110 transition-transform"
                 />
@@ -267,7 +280,7 @@ function Sidebar() {
               to: "/pricing/comparison",
               label: "Comparación",
               icon: (
-                <BarChart
+                <ChevronsLeftRight
                   size={18}
                   className="group-hover:scale-110 transition-transform"
                 />
@@ -319,6 +332,48 @@ function Sidebar() {
                 />
               ),
               active: pathname === "/admin/users",
+            },
+          ]}
+        />
+      )}
+
+      {pathname.startsWith("/super_admin") && (
+        <SidebarSection
+          backTo="/"
+          title="Suoer Administración"
+          links={[
+            {
+              to: "/super_admin/dashboard",
+              label: "Dashboard",
+              icon: (
+                <LayoutGrid
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/super_admin/dashboard",
+            },
+            {
+              to: "/super_admin/organizations",
+              label: "Organizaciones",
+              icon: (
+                <BarChart
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/super_admin/organizations",
+            },
+            {
+              to: "/super_admin/automatizations",
+              label: "Automatizaciones",
+              icon: (
+                <Joystick
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/super_admin/automatizations",
             },
           ]}
         />

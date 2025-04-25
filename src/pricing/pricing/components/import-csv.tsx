@@ -1,9 +1,9 @@
 import { Button } from "../../../components/ui/button";
-import { Modal } from "../../../components/ui/alert-dialog";
 import { useRef, useState } from "react";
 import { Download, Import } from "lucide-react";
 import { AlertNotification } from "../../../components/alerts";
 import { useExportCsvPricing } from "../hooks/use-export-csv";
+import { Modal } from "../../../components/ui/modal";
 
 export function ImportCSVPricing() {
   const { exportCsv, isPending } = useExportCsvPricing();

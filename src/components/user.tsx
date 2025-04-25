@@ -1,8 +1,8 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { ChevronDown, LogOut, Settings, User } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "../auth";
+import { Link } from "./ui/link";
+import { Box, ChevronDown, LogOut, User } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 export function NewUnifiedMenu() {
   const { data } = useAuth();
@@ -80,7 +80,7 @@ export function NewUnifiedMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute right-0 w-80 mt-2 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden z-10"
+            className="absolute right-0 w-64 mt-2 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden z-10"
           >
             <div className="p-3 border-b border-gray-100">
               <input
@@ -122,21 +122,45 @@ export function NewUnifiedMenu() {
             </div>
 
             <div className="border-t border-gray-100 p-2 text-xs">
-              <a
-                href="#"
+              {/* <Link
+                to="/user/profile"
                 className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
               >
                 <User size={14} /> Perfil
-              </a>
-              <a
+              </Link> */}
+              {/* {data?.user?.role === "super_admin" && (
+                <Link
+                  to="/super_admin/dashboard"
+                  className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+                >
+                  <Box size={14} />
+                  Administración Global
+                </Link>
+              )} */}
+              {/* <a
                 href="#"
                 className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
               >
-                <Settings size={14} /> Configuración
-              </a>
+              </a> */}
+
+              {/* <a
+                href="#"
+                className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+              >
+                <Settings size={14} /> Administrador
+              </a> */}
+              {/* {data?.user?.role === "admin" && (
+                <Link
+                  to="/admin/dashboard"
+                  className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+                >
+                  <Box size={14} />
+                  Administración
+                </Link>
+              )} */}
               <button
                 onClick={() => {
-                  window.location.href = "http://localhost:3000/auth/logout";
+                  window.location.href = `${import.meta.env.VITE_API_BASE_URL}/auth/logout`;
                 }}
                 className="w-full flex items-center gap-3 p-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
               >

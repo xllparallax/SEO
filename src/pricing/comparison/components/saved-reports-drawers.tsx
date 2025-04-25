@@ -1,7 +1,7 @@
+import { X } from "lucide-react";
 import { Button } from "../../../components/ui/button";
 import { useEffect } from "react";
-import { X } from "lucide-react";
-// import { fetchUserReports } from "../services/reportService";
+import { useDownloadReport } from "../hooks/use-dowload-report";
 
 interface SavedReportsDrawerProps {
   isOpen: boolean;
@@ -12,11 +12,8 @@ interface SavedReportsDrawerProps {
 const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
   isOpen,
   onClose,
-  // onSelectReport,
 }) => {
-  // const [reports, setReports] = useState<ComparisonReport[]>([]);
-  // const [isLoading, setIsLoading] = useState(false);
-  // const [searchTerm, setSearchTerm] = useState("");
+  const {} = useDownloadReport();
 
   useEffect(() => {
     if (isOpen) {
@@ -25,7 +22,6 @@ const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
   }, [isOpen]);
 
   const loadReports = async () => {
-    // setIsLoading(true);
     try {
       //   const userReports = await fetchUserReports();
       //   setReports(userReports);
@@ -35,21 +31,6 @@ const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
       // setIsLoading(false);
     }
   };
-
-  // const formatDate = (dateString: string) => {
-  //   const date = new Date(dateString);
-  //   return new Intl.DateTimeFormat("es-CO", {
-  //     year: "numeric",
-  //     month: "short",
-  //     day: "numeric",
-  //     hour: "2-digit",
-  //     minute: "2-digit",
-  //   }).format(date);
-  // };
-
-  // const filteredReports = reports.filter((report) =>
-  //   report.nombre.toLowerCase().includes(searchTerm.toLowerCase())
-  // );
 
   return (
     <>

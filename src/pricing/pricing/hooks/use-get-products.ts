@@ -1,5 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
 import { http } from "../../../http";
+import { useQuery } from "@tanstack/react-query";
 
 export function useGetProductsComparison(filters: {
   name?: string;
@@ -9,7 +9,9 @@ export function useGetProductsComparison(filters: {
   marketplaces?: string;
   minPrice?: string;
   maxPrice?: string;
-  [key: string]: string | undefined;
+  sale_direct?: boolean;
+  all_marketplaces?: boolean;
+  [key: string]: string | undefined | boolean;
 }) {
   return useQuery({
     queryKey: ["get-products-comparison", filters],
@@ -17,8 +19,12 @@ export function useGetProductsComparison(filters: {
       const searchParams = new URLSearchParams();
 
       for (const [key, value] of Object.entries(filters)) {
-        if (value) {
-          searchParams.append(key, value);
+        if (value !== undefined && value !== null) {
+          if (typeof value === "boolean") {
+            searchParams.append(key, value.toString());
+          } else {
+            searchParams.append(key, value as string);
+          }
         }
       }
 

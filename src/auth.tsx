@@ -4,7 +4,6 @@ import { useEffect, createContext } from "react";
 import { router } from "./main";
 import { http } from "./http";
 
-
 type Session = {
   id: string;
   userId: string;
@@ -63,18 +62,16 @@ export function authOptions() {
   return queryOptions({
     queryKey: ["auth"],
     queryFn: async () => {
-      const res = await http("/get-session", {
+      const data = await http("/get-session", {
         method: "GET",
         credentials: "include",
       });
-
-      const data = await res.json();
 
       if (data.message === "No hay sesión activa.") {
         return null;
       }
 
-      return data;
+      return data.data;
     },
     staleTime: 1000 * 60 * 5,
     refetchOnWindowFocus: false,

@@ -2,7 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { http } from "../src/http";
 
 async function getCurrentUser() {
-  const res = await http("/get-session", {
+  const data = await http("/get-session", {
     method: "GET",
     credentials: "include",
     headers: {
@@ -10,13 +10,11 @@ async function getCurrentUser() {
     },
   });
 
-  const json = await res.json();
-
-  if (json.message === "No hay sesión activa.") {
+  if (data.message === "No hay sesión activa.") {
     return null;
   }
 
-  return json;
+  return data.data;
 }
 
 export const userQueryOptions = queryOptions({

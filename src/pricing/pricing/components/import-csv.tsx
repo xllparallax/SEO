@@ -50,7 +50,7 @@ export function ImportCSVPricing() {
         onClose={() => setOpen(!open)}
         className="w-82"
       >
-        <div className="w-full flex flex-col gap-7">
+        <div className="p-4 w-full flex flex-col gap-7">
           <span className="text-xs">
             Descarga la plantilla o sube tu archivo Excel.
           </span>

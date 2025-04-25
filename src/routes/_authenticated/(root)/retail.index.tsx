@@ -6,6 +6,7 @@ import { ArrowRight, BarChart2, Grid, List, ShoppingBag } from "lucide-react";
 import { cloneElement, useState } from "react";
 import { GoBackButton } from "../../../components/ui/button-go-back";
 import { Title } from "../../../components/ui/title";
+import { Button } from "../../../components/ui/button";
 
 type ViewMode = "grid" | "list";
 
@@ -155,9 +156,9 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
 }) => {
   if (viewMode === "list") {
     return (
-      <div
-        // as="link"
-        // to={`/${id}`}
+      <Button
+        as="link"
+        to="/pricing"
         className={`
         rounded-xl overflow-hidden 
         transition-all duration-300 hover:shadow-md bg-white
@@ -182,14 +183,14 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
             <ArrowRight className="w-4 h-4 ml-1" />
           </button>
         </div>
-      </div>
+      </Button>
     );
   }
 
   return (
-    <div
-      // as="link"
-      // to={`/${id}`}
+    <Button
+      as="link"
+      to="/pricing"
       className={`hover:bg-transparent
       group relative rounded-xl overflow-hidden 
       transition-all duration-300 hover:shadow-lg bg-white border border-gray-200
@@ -221,6 +222,6 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
           <ArrowRight className="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1" />
         </div>
       </div>
-    </div>
+    </Button>
   );
 };

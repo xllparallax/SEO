@@ -12,6 +12,7 @@ interface Props {
   maxPrice: string;
   quantity: string;
   sale_direct: boolean;
+  all_marketplaces: boolean;
   selectedProductIds: number[];
   setSelectedProductIds: React.Dispatch<React.SetStateAction<number[]>>;
   handleStartComparison: () => void;
@@ -26,6 +27,7 @@ export function ViewListPricing({
   maxPrice,
   quantity,
   sale_direct,
+  all_marketplaces,
   selectedProductIds,
   setSelectedProductIds,
   handleStartComparison,
@@ -39,6 +41,7 @@ export function ViewListPricing({
     minPrice,
     maxPrice,
     sale_direct,
+    all_marketplaces,
   });
 
   return isLoading ? (

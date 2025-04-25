@@ -3,13 +3,16 @@ import {
   ProductSearch,
 } from "../../../../pricing/comparison/types";
 import { Button } from "../../../../components/ui/button";
-import { Download } from "lucide-react";
+import { Download, Save } from "lucide-react";
 import { ComparisonTable } from "../../../../pricing/comparison/components/comparision-table";
+import { useDownloadReport } from "../../../../pricing/comparison/hooks/use-dowload-report";
 import { useMemo, useState } from "react";
 import { ProductFilterOptions } from "../../../../components/pricing/types";
 import { useGetComparisonProducts } from "../../../../pricing/comparison/hooks/use-get-comparison-p";
 import { createFileRoute, useSearch } from "@tanstack/react-router";
-import { useDownloadReport } from "../../../../pricing/comparison/hooks/use-dowload-report";
+import AlertDialog from "../../../../components/ui/alert-dialog";
+import { AnimatePresence } from "framer-motion";
+import { InputText, Label } from "../../../../components/ui/input";
 
 export const Route = createFileRoute(
   "/_authenticated/(retail)/pricing/comparison"
@@ -24,6 +27,20 @@ export const Route = createFileRoute(
 });
 
 function PricinComparisionPage() {
+  const [open, setOpen] = useState<boolean>(false);
+  const [reportName, setReportName] = useState<string>("");
+
+  const handleChangeReportName = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setReportName(e.target.value);
+  };
+
+  const handleSaveReport = () => {
+    // Aquí puedes agregar la lógica para guardar el reporte
+    console.log("Guardando reporte:", { name: reportName, ids: mappingIds });
+    setOpen(false);
+    setReportName("");
+  };
+
   const search = useSearch({
     from: "/_authenticated/(retail)/pricing/comparison",
   });
@@ -40,7 +57,7 @@ function PricinComparisionPage() {
 
   const { data, isLoading } = useGetComparisonProducts({ ids, urls });
 
-  const { dowloadReport } = useDownloadReport();
+  const { dowloadReport, saveReport, getReport } = useDownloadReport();
 
   const availableMarketplaces = useMemo(
     () => [
@@ -123,15 +140,61 @@ function PricinComparisionPage() {
               ))}
             </div>
           </div>
-          <Button
-            icon={<Download size={16} />}
-            isLoading={dowloadReport.isPending}
-            onClick={() => dowloadReport.mutate(mappingIds)}
-            variant={"outline"}
-            className="px-3 py-2 text-xs border-green-500 text-green-500 hover:bg-green-500"
-          >
-            Descargar Reporte
-          </Button>
+          <div className="flex gap-3">
+            <Button
+              icon={<Download size={16} />}
+              isLoading={dowloadReport.isPending}
+              onClick={() => dowloadReport.mutate(mappingIds)}
+              variant={"outline"}
+              className="px-3 py-2 text-xs border-green-500 text-green-500 hover:bg-green-500"
+            >
+              Descargar Reporte
+            </Button>
+            <Button
+              icon={<Save size={16} />}
+              isLoading={dowloadReport.isPending}
+              onClick={() => setOpen(!open)}
+              className="px-3 py-2 text-xs bg-green-500 text-white hover:bg-green-600"
+            >
+              Guardar Reporte
+            </Button>
+            <AlertDialog
+              open={open}
+              onClose={() => setOpen(false)}
+              className="h-auto w-96"
+              title="Guardar Reporte"
+              description={
+                <div className="w-full mt-4">
+                  <AnimatePresence mode="wait">
+                    <div className="flex flex-col mb-5">
+                      <Label>Nombre del informe</Label>
+                      <InputText
+                        name="name"
+                        value={reportName}
+                        onChange={handleChangeReportName}
+                        className="border-none bg-gray-100 text-xs"
+                        placeholder="Nombre del informe"
+                      />
+                    </div>
+                    <div className="flex w-full items-center justify-end">
+                      <Button
+                        isLoading={saveReport.isPending}
+                        onClick={() =>
+                          saveReport.mutate({
+                            name: reportName,
+                            ids: mappingIds,
+                          })
+                        }
+                        className="px-3 py-1.5 text-xs"
+                      >
+                        Guardar
+                      </Button>
+                    </div>
+                  </AnimatePresence>
+                </div>
+              }
+            ></AlertDialog>
+          </div>
         </div>
         <ComparisonTable
           products={data}

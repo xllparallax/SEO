@@ -6,10 +6,10 @@ import {
   createFileRoute,
 } from "@tanstack/react-router";
 import { Filter } from "lucide-react";
-import { useCallback, useState } from "react";
-import { QueryFilterPricing } from "../../../../pricing/pricing/components/query-filter";
-// import { MyReportsPricing } from "../../../../pricing/comparison/components/my-reports";
+import { MyReportsPricing } from "../../../../pricing/comparison/components/my-reports";
 import { ImportCSVPricing } from "../../../../pricing/pricing/components/import-csv";
+import { QueryFilterPricing } from "../../../../pricing/pricing/components/query-filter";
+import { useCallback, useState } from "react";
 // import { ExportCSVPricing } from "../../../../pricing/pricing/components/export-csv";
 import { QuantityProductsPricing } from "../../../../pricing/pricing/components/quantity-products";
 import { Button } from "../../../../components/ui/button";
@@ -25,6 +25,7 @@ type PricingFilterProps = {
   minPrice: string;
   maxPrice: string;
   sale_direct: boolean;
+  all_marketplaces: boolean;
 };
 
 export const Route = createFileRoute("/_authenticated/(retail)/pricing/")({
@@ -38,6 +39,7 @@ export const Route = createFileRoute("/_authenticated/(retail)/pricing/")({
       minPrice: search.minPrice as string,
       maxPrice: search.maxPrice as string,
       sale_direct: search.sale_direct as boolean,
+      all_marketplaces: search.all_marketplaces as boolean,
     };
   },
 });
@@ -87,7 +89,7 @@ function RouteComponent() {
             <QueryFilterPricing name={filters.name} />
 
             <div className="flex gap-4 items-center">
-              {/* <MyReportsPricing onClick={() => setIsReportsDrawerOpen(true)} /> */}
+              <MyReportsPricing onClick={() => setIsReportsDrawerOpen(true)} />
               <ImportCSVPricing />
               {/* {selectedProductIds.length > 0 && <ExportCSVPricing />} */}
               <QuantityProductsPricing
@@ -120,6 +122,7 @@ function RouteComponent() {
               maxPrice={filters.maxPrice}
               marketplace={filters.marketplace}
               sale_direct={filters.sale_direct}
+              all_marketplaces={filters.all_marketplaces}
             />
           )}
           <ViewListPricing
@@ -131,6 +134,7 @@ function RouteComponent() {
             maxPrice={filters.maxPrice}
             quantity={quantityProducts}
             sale_direct={filters.sale_direct}
+            all_marketplaces={filters.all_marketplaces}
             selectedProductIds={selectedProductIds}
             setSelectedProductIds={setSelectedProductIds}
             handleStartComparison={handleStartComparison}

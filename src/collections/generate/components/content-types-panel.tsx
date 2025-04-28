@@ -41,7 +41,7 @@ const ContentTypesPanel: React.FC<ContentTypesPanelProps> = ({
   snippetMutation,
 }) => {
   return (
-    <div className="md:sticky md:top-5 bg-white rounded-xl p-6">
+    <div>
       <h2 className="text-md font-semibold text-gray-700 mb-4">
         Contenidos a Generar
       </h2>
@@ -49,7 +49,7 @@ const ContentTypesPanel: React.FC<ContentTypesPanelProps> = ({
         {contentTypes.map((type) => (
           <div
             key={type.id}
-            className="flex rounded-lg bg-transparent hover:bg-gray-50 transition-colors p-4"
+            className="flex rounded-lg bg-transparent hover:bg-gray-50 transition-colors p-4 border border-gray-200"
           >
             <div>
               <ContentTypeButton

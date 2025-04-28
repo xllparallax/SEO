@@ -1,49 +1,55 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import {
-  redirect,
-  Outlet,
-  useLocation,
-  useNavigate,
-} from "@tanstack/react-router";
+import { redirect, Outlet, useLocation } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
-import { userQueryOptions } from "../../lib/api";
 import {
   BarChart,
   Bell,
   Calendar,
   ChevronLeft,
+  ChevronsLeftRight,
+  Clock,
   Home,
-  Image,
+  Joystick,
   LayoutGrid,
-  Menu,
+  Megaphone,
   MessagesSquare,
+  Plus,
   Search,
   Shield,
   ShoppingBag,
-  Store,
   Users,
-  Workflow,
 } from "lucide-react";
-import { NewUnifiedMenu } from "../components/user";
-import { Link } from "../components/ui/link";
 import { Can } from "../components/can";
-import { Button } from "../components/ui/button";
+import { Link } from "../components/ui/link";
 import { Logo } from "../components/logo";
+import { Button } from "../components/ui/button";
 import { ReactNode } from "react";
 import { RiRobot3Line } from "react-icons/ri";
-import { authClient } from "../../lib/auth-client";
+import { useAuth } from "../auth";
+import { NewUnifiedMenu } from "../components/user";
 
 export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ context }) => {
-    const queryClient = context.queryClient;
-    try {
-      const user = await queryClient.fetchQuery(userQueryOptions);
-      if (!user) {
-        throw new Error("Not credentials");
+    let shouldRedirect = false;
+
+    if (context.auth.status === "PENDING") {
+      const data = await context.auth.ensureData();
+
+      if (!data) {
+        shouldRedirect = true;
       }
-    } catch (error) {
-      console.log({ error });
-      throw redirect({ to: "/login" });
+    }
+
+    if (context.auth.status === "UNAUTHENTICATED") {
+      shouldRedirect = true;
+    }
+
+    console.log({ shouldRedirect });
+
+    if (shouldRedirect) {
+      throw redirect({
+        to: "/login",
+      });
     }
   },
   component: () => (
@@ -61,10 +67,10 @@ export const Route = createFileRoute("/_authenticated")({
 
 function Navbar() {
   return (
-    <header className="w-full bg-white h-[3.5rem] p-4 flex justify-between items-center border-b border-gray-200">
+    <header className="w-full bg-white h-[3.5rem] p-4 flex justify-between items-center">
       <div className="flex items-center">
         <button className="bg-white p-2 rounded-full hover:shadow-md transition-all mr-2 relative">
-          <Bell size={20} className="text-gray-600" />
+          <Bell size={16} className="text-gray-600" />
         </button>
       </div>
 
@@ -218,9 +224,6 @@ function SidebarHome() {
 
 function Sidebar() {
   const pathname = useLocation().pathname;
-  const navigate = useNavigate();
-  const { data } = authClient.useSession();
-  const agentId = data?.user?.agentId;
 
   const isHome = pathname === "/";
   const isSeo = pathname === "/seo";
@@ -229,7 +232,7 @@ function Sidebar() {
   const isSidebarHome = isHome || isSeo || isAgents || isRetail;
 
   return (
-    <aside className="h-screen w-64 bg-white border-r border-gray-200">
+    <aside className="h-screen w-60 bg-white border-r border-gray-200">
       <div className="p-2 border-b border-gray-200 h-[3.5rem]">
         <div className="flex items-center">
           <Button
@@ -251,10 +254,21 @@ function Sidebar() {
           title="Pricing"
           links={[
             {
-              to: "/pricing",
+              to: "/pricing/dashboard",
               label: "Dashboard",
               icon: (
                 <LayoutGrid
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/pricing/dashboard",
+            },
+            {
+              to: "/pricing",
+              label: "Inicio",
+              icon: (
+                <ShoppingBag
                   size={18}
                   className="group-hover:scale-110 transition-transform"
                 />
@@ -265,7 +279,7 @@ function Sidebar() {
               to: "/pricing/comparison",
               label: "Comparación",
               icon: (
-                <BarChart
+                <ChevronsLeftRight
                   size={18}
                   className="group-hover:scale-110 transition-transform"
                 />
@@ -276,47 +290,9 @@ function Sidebar() {
         />
       )}
 
-      {pathname.startsWith("/collections") && (
-        <SidebarSection
-          backTo="/seo"
-          title="Colecciones"
-          links={[
-            {
-              to: "/collections",
-              label: "Dashboard",
-              icon: (
-                <LayoutGrid
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/collections",
-            },
-            {
-              to: "/collections/events",
-              label: "Eventos",
-              icon: (
-                <Calendar
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/collections/events",
-            },
-            {
-              to: "/collections/banners",
-              label: "Banners",
-              icon: (
-                <Image
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/collections/banners",
-            },
-          ]}
-        />
-      )}
+      {pathname.startsWith("/collections") && <ContextualCollectionsSidebar />}
+
+      {pathname.startsWith("/recipes") && <ContextualRecipesSidebar />}
 
       {pathname.startsWith("/admin") && (
         <SidebarSection
@@ -360,121 +336,604 @@ function Sidebar() {
         />
       )}
 
+      {pathname.startsWith("/super_admin") && (
+        <SidebarSection
+          backTo="/"
+          title="Suoer Administración"
+          links={[
+            {
+              to: "/super_admin/dashboard",
+              label: "Dashboard",
+              icon: (
+                <LayoutGrid
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/super_admin/dashboard",
+            },
+            {
+              to: "/super_admin/organizations",
+              label: "Organizaciones",
+              icon: (
+                <BarChart
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/super_admin/organizations",
+            },
+            {
+              to: "/super_admin/automatizations",
+              label: "Automatizaciones",
+              icon: (
+                <Joystick
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/super_admin/automatizations",
+            },
+          ]}
+        />
+      )}
+
       {pathname.startsWith("/restaurants") && (
-        <div className="flex flex-col h-full">
-          <div className="p-4 border-b border-gray-100">
-            <Button
-              as="link"
-              to="/agents"
-              className="flex items-center bg-transparent text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm"
-              icon={<ChevronLeft className="w-4 h-4" />}
-            >
-              <span className="ml-1">Volver</span>
-            </Button>
+        <SideBarRestaurants />
+        // <div className="flex flex-col">
+        //   <div className="p-4 border-b border-gray-100">
+        //     <Button
+        //       as="link"
+        //       to="/agents"
+        //       className="flex items-center bg-transparent text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm"
+        //       icon={<ChevronLeft className="w-4 h-4" />}
+        //     >
+        //       <span className="ml-1">Volver</span>
+        //     </Button>
+        //   </div>
+
+        //   <div className="p-4 border-gray-100">
+        //     <div className="flex items-center mb-4">
+        //       <h2 className="font-semibold text-gray-800 text-lg">
+        //         Restaurantes
+        //       </h2>
+        //     </div>
+
+        //     <nav className="flex flex-col gap-2">
+        //       <Can role="user">
+        //         <Button
+        //           as="link"
+        //           icon={<LayoutGrid className="w-4 h-4" />}
+        //           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/restaurants-dashboard" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+        //         >
+        //           <span className="ml-2">Dashboard</span>
+        //         </Button>
+        //       </Can>
+
+        //       <Can role="super_admin">
+        //         <Button
+        //           as="link"
+        //           to="/restaurants/dashboard"
+        //           icon={<LayoutGrid className="w-4 h-4" />}
+        //           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/dashboard" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+        //         >
+        //           <span className="ml-2">Dashboard</span>
+        //         </Button>
+        //       </Can>
+
+        //       <Can role="user">
+        //         <Button
+        //           as="link"
+        //           to="/restaurants/menu"
+        //           icon={<Menu className="w-4 h-4" />}
+        //           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/menu" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+        //         >
+        //           <span className="ml-2">Menú</span>
+        //         </Button>
+        //       </Can>
+
+        //       <Can role="super_admin">
+        //         <Button
+        //           as="link"
+        //           to="/restaurants/restaurants"
+        //           icon={<Store className="w-4 h-4" />}
+        //           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/restaurants" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+        //         >
+        //           <span className="ml-2">Restaurantes</span>
+        //         </Button>
+        //       </Can>
+
+        //       <Can role="user">
+        //         <Button
+        //           onClick={() => {
+        //             navigate({
+        //               to: `/restaurants/agents/${agentId}/config`,
+        //             });
+        //           }}
+        //           icon={<RiRobot3Line className="w-4 h-4" />}
+        //           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname.includes("/agents") ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+        //         >
+        //           <span className="ml-2">Agente</span>
+        //         </Button>
+        //       </Can>
+
+        //       <Can role="super_admin">
+        //         <Button
+        //           as="link"
+        //           to="/restaurants"
+        //           icon={<RiRobot3Line className="w-4 h-4" />}
+        //           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+        //         >
+        //           <span className="ml-2">Agentes</span>
+        //         </Button>
+        //       </Can>
+
+        //       {/* <Can role="super_admin">
+        //         <Button
+        //           as="link"
+        //           to="/restaurants/n8n"
+        //           icon={<Workflow className="w-4 h-4" />}
+        //           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/n8n" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+        //         >
+        //           <span className="ml-2">N8N</span>
+        //         </Button>
+        //       </Can> */}
+
+        //       {/* <Can role="user"> */}
+        //       <Button
+        //         as="link"
+        //         to="/restaurants/messages"
+        //         icon={<MessagesSquare className="w-4 h-4" />}
+        //         className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/messages" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
+        //       >
+        //         <span className="ml-2">Mensajes</span>
+        //       </Button>
+        //       {/* </Can> */}
+        //     </nav>
+        //   </div>
+        // </div>
+      )}
+    </aside>
+  );
+}
+
+function ContextualRecipesSidebar() {
+  const currentPath = useLocation().pathname;
+
+  const getContextualActions = () => {
+    if (
+      currentPath === "/collections" ||
+      currentPath === "/collections/generate" ||
+      currentPath === "/collections/schedule"
+    ) {
+      return [
+        {
+          label: "Generar colección",
+          icon: (
+            <Plus
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/generate",
+        },
+        {
+          label: "Programar colección",
+          icon: (
+            <Clock
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/schedule",
+        },
+      ];
+    }
+
+    if (currentPath.includes("/collections/events")) {
+      return [
+        {
+          label: "Crear nuevo evento",
+          icon: (
+            <Plus
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/events/create",
+        },
+      ];
+    }
+
+    if (currentPath.includes("/collections/sponsorship")) {
+      return [
+        {
+          label: "Patrocinar banner",
+          icon: (
+            <Clock
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/sponsorship/banners",
+        },
+      ];
+    }
+
+    return [];
+  };
+
+  // Obtener las acciones para la ruta actual
+  const contextualActions = getContextualActions();
+
+  return (
+    <div>
+      <div className="p-2 border-b border-gray-100">
+        <Button
+          as="link"
+          to="/seo"
+          className="w-full font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group"
+          icon={<ChevronLeft size={16} />}
+        >
+          <span className="ml-1">Volver</span>
+        </Button>
+      </div>
+
+      <div className="flex items-center px-4 py-2">
+        <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+          Colecciones
+        </h2>
+      </div>
+
+      <nav className="p-4 flex flex-col gap-2 border-gray-100">
+        <Button
+          as="link"
+          to="/collections"
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+            currentPath === "/collections" ? "bg-blue-50 text-blue-600" : ""
+          }`}
+          icon={
+            <LayoutGrid
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          }
+        >
+          <span>Dashboard</span>
+        </Button>
+
+        <Button
+          as="link"
+          to="/collections/events"
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+            currentPath === "/collections/events"
+              ? "bg-blue-50 text-blue-600"
+              : ""
+          }`}
+          icon={
+            <Calendar
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          }
+        >
+          <span>Eventos</span>
+        </Button>
+
+        <Button
+          as="link"
+          to="/collections/sponsorship"
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+            currentPath === "/collections/sponsorship"
+              ? "bg-blue-50 text-blue-600"
+              : ""
+          }`}
+          icon={
+            <Megaphone
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          }
+        >
+          <span>Patrocinios</span>
+        </Button>
+      </nav>
+
+      {contextualActions.length > 0 && (
+        <div className="mt-auto border-t border-gray-200 pt-2 pb-4">
+          <div className="px-4 py-2">
+            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+              Acciones para{" "}
+              {currentPath.startsWith("/collections/events")
+                ? "Eventos"
+                : currentPath.startsWith("/collections/banners")
+                  ? "Banners"
+                  : "Dashboard"}
+            </h3>
           </div>
 
-          <div className="p-4 border-gray-100">
-            <div className="flex items-center mb-4">
-              <h2 className="font-semibold text-gray-800 text-lg">
-                Restaurantes
-              </h2>
-            </div>
-
-            <nav className="flex flex-col gap-2">
-              <Can role="user">
-                <Button
-                  as="link"
-                  // to="/restaurants/restaurants-dashboard"
-                  icon={<LayoutGrid className="w-4 h-4" />}
-                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/restaurants-dashboard" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-                >
-                  <span className="ml-2">Dashboard</span>
-                </Button>
-              </Can>
-
-              <Can role="super_admin">
-                <Button
-                  as="link"
-                  to="/restaurants/dashboard"
-                  icon={<LayoutGrid className="w-4 h-4" />}
-                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/dashboard" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-                >
-                  <span className="ml-2">Dashboard</span>
-                </Button>
-              </Can>
-
-              <Can role="user">
-                <Button
-                  as="link"
-                  to="/restaurants/menu"
-                  icon={<Menu className="w-4 h-4" />}
-                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/menu" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-                >
-                  <span className="ml-2">Menú</span>
-                </Button>
-              </Can>
-
-              <Can role="super_admin">
-                <Button
-                  as="link"
-                  to="/restaurants/restaurants"
-                  icon={<Store className="w-4 h-4" />}
-                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/restaurants" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-                >
-                  <span className="ml-2">Restaurantes</span>
-                </Button>
-              </Can>
-
-              <Can role="user">
-                <Button
-                  onClick={() => {
-                    navigate({
-                      to: `/restaurants/agents/${agentId}/config`,
-                    });
-                  }}
-                  icon={<RiRobot3Line className="w-4 h-4" />}
-                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname.includes("/agents") ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-                >
-                  <span className="ml-2">Agente</span>
-                </Button>
-              </Can>
-
-              <Can role="super_admin">
-                <Button
-                  as="link"
-                  to="/restaurants"
-                  icon={<RiRobot3Line className="w-4 h-4" />}
-                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-                >
-                  <span className="ml-2">Agentes</span>
-                </Button>
-              </Can>
-
-              <Can role="super_admin">
-                <Button
-                  as="link"
-                  // to="/restaurants/n8n"
-                  icon={<Workflow className="w-4 h-4" />}
-                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/n8n" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-                >
-                  <span className="ml-2">N8N</span>
-                </Button>
-              </Can>
-
-              <Can role="user">
-                <Button
-                  as="link"
-                  to="/restaurants/messages"
-                  icon={<MessagesSquare className="w-4 h-4" />}
-                  className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/messages" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-                >
-                  <span className="ml-2">Mensajes</span>
-                </Button>
-              </Can>
-            </nav>
+          <div className="flex flex-col gap-2 px-3">
+            {contextualActions.map((action, index) => (
+              <Button
+                as="link"
+                key={index}
+                //@ts-ignore
+                to={action.path}
+                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+                  currentPath === action.path ? "bg-blue-50 text-blue-600" : ""
+                }`}
+                icon={action.icon}
+              >
+                <span>{action.label}</span>
+              </Button>
+            ))}
           </div>
         </div>
       )}
-    </aside>
+    </div>
+  );
+}
+
+function ContextualCollectionsSidebar() {
+  const currentPath = useLocation().pathname;
+
+  const getContextualActions = () => {
+    if (
+      currentPath === "/collections" ||
+      currentPath === "/collections/generate" ||
+      currentPath === "/collections/schedule"
+    ) {
+      return [
+        {
+          label: "Generar colección",
+          icon: (
+            <Plus
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/generate",
+        },
+        {
+          label: "Programar colección",
+          icon: (
+            <Clock
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/schedule",
+        },
+      ];
+    }
+
+    if (currentPath.includes("/collections/events")) {
+      return [
+        {
+          label: "Crear nuevo evento",
+          icon: (
+            <Plus
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/events/create",
+        },
+      ];
+    }
+
+    if (currentPath.includes("/collections/sponsorship")) {
+      return [
+        {
+          label: "Patrocinar banner",
+          icon: (
+            <Clock
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/collections/sponsorship/banners",
+        },
+      ];
+    }
+
+    return [];
+  };
+
+  // Obtener las acciones para la ruta actual
+  const contextualActions = getContextualActions();
+
+  return (
+    <div>
+      <div className="p-2 border-b border-gray-100">
+        <Button
+          as="link"
+          to="/seo"
+          className="w-full font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group"
+          icon={<ChevronLeft size={16} />}
+        >
+          <span className="ml-1">Volver</span>
+        </Button>
+      </div>
+
+      <div className="flex items-center px-4 py-2">
+        <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+          Colecciones
+        </h2>
+      </div>
+
+      <nav className="p-4 flex flex-col gap-2 border-gray-100">
+        <Button
+          as="link"
+          to="/collections"
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+            currentPath === "/collections" ? "bg-blue-50 text-blue-600" : ""
+          }`}
+          icon={
+            <LayoutGrid
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          }
+        >
+          <span>Dashboard</span>
+        </Button>
+
+        <Button
+          as="link"
+          to="/collections/events"
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+            currentPath === "/collections/events"
+              ? "bg-blue-50 text-blue-600"
+              : ""
+          }`}
+          icon={
+            <Calendar
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          }
+        >
+          <span>Eventos</span>
+        </Button>
+
+        <Button
+          as="link"
+          to="/collections/sponsorship"
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+            currentPath === "/collections/sponsorship"
+              ? "bg-blue-50 text-blue-600"
+              : ""
+          }`}
+          icon={
+            <Megaphone
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          }
+        >
+          <span>Patrocinios</span>
+        </Button>
+      </nav>
+
+      {contextualActions.length > 0 && (
+        <div className="mt-auto border-t border-gray-200 pt-2 pb-4">
+          <div className="px-4 py-2">
+            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+              Acciones para{" "}
+              {currentPath.startsWith("/collections/events")
+                ? "Eventos"
+                : currentPath.startsWith("/collections/banners")
+                  ? "Banners"
+                  : "Dashboard"}
+            </h3>
+          </div>
+
+          <div className="flex flex-col gap-2 px-3">
+            {contextualActions.map((action, index) => (
+              <Button
+                as="link"
+                key={index}
+                //@ts-ignore
+                to={action.path}
+                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+                  currentPath === action.path ? "bg-blue-50 text-blue-600" : ""
+                }`}
+                icon={action.icon}
+              >
+                <span>{action.label}</span>
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SideBarRestaurants() {
+  const currentPath = useLocation().pathname;
+  const { data } = useAuth();
+
+  const agentId = "ee3c08f8-50e3-4c9d-bac7-64014ac65bda";
+
+  return (
+    <div className="flex flex-col">
+      <div className="p-2 border-b border-gray-100">
+        <Button
+          as="link"
+          to="/agents"
+          className="w-full font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group"
+          icon={<ChevronLeft size={16} />}
+        >
+          <span className="ml-1">Volver</span>
+        </Button>
+      </div>
+
+      <div className="p-4 border-gray-100">
+        <div className="flex items-center mb-4">
+          <h2 className="font-semibold text-gray-700 text-sm">Restaurantes</h2>
+        </div>
+        <nav className="flex flex-col gap-2">
+          <Can role="super_admin">
+            <Button
+              as="link"
+              to="/restaurants"
+              icon={<RiRobot3Line className="w-4 h-4" />}
+              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+                currentPath === "/restaurants" ||
+                currentPath.startsWith("/restaurants/agents")
+                  ? "bg-blue-50 text-blue-600"
+                  : ""
+              }`}
+            >
+              <span>Agentes</span>
+            </Button>
+          </Can>
+          {data?.user?.role !== "super_admin" && (
+            <Button
+              as="link"
+              //@ts-ignore
+              to={`/restaurants/agents/${agentId}/config`}
+              icon={<RiRobot3Line className="w-4 h-4" />}
+              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+                currentPath === "/restaurants" ||
+                currentPath.startsWith("/restaurants/agents")
+                  ? "bg-blue-50 text-blue-600"
+                  : ""
+              }`}
+            >
+              <span>Agente</span>
+            </Button>
+          )}
+
+          <Button
+            as="link"
+            to="/restaurants/messages"
+            icon={<MessagesSquare className="w-4 h-4" />}
+            className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+              currentPath === "/restaurants/messages"
+                ? "bg-blue-50 text-blue-600"
+                : ""
+            }`}
+          >
+            <span>Mensajes</span>
+          </Button>
+
+          <Button
+            as="link"
+            to="/restaurants/menu"
+            icon={<RiRobot3Line className="w-4 h-4" />}
+            className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+              currentPath === "/restaurants/menu"
+                ? "bg-blue-50 text-blue-600"
+                : ""
+            }`}
+          >
+            <span>Menú</span>
+          </Button>
+        </nav>
+      </div>
+    </div>
   );
 }

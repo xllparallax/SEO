@@ -1,12 +1,19 @@
-import { createFileRoute, useSearch } from "@tanstack/react-router";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   ProductIds,
   ProductSearch,
 } from "../../../../pricing/comparison/types";
-import { useGetComparisonProducts } from "../../../../pricing/comparison/hooks/use-get-comparison-p";
+import { Button } from "../../../../components/ui/button";
+import AlertDialog from "../../../../components/ui/alert-dialog";
+import { Download, Save } from "lucide-react";
+import { ComparisonTable } from "../../../../pricing/comparison/components/comparision-table";
+import { AnimatePresence } from "framer-motion";
+import { InputText, Label } from "../../../../components/ui/input";
+import { useDownloadReport } from "../../../../pricing/comparison/hooks/use-dowload-report";
 import { useMemo, useState } from "react";
 import { ProductFilterOptions } from "../../../../components/pricing/types";
-import { ComparisonTable } from "../../../../pricing/comparison/components/comparision-table";
+import { useGetComparisonProducts } from "../../../../pricing/comparison/hooks/use-get-comparison-p";
+import { createFileRoute, useSearch } from "@tanstack/react-router";
 
 export const Route = createFileRoute(
   "/_authenticated/(retail)/pricing/comparison"
@@ -21,6 +28,13 @@ export const Route = createFileRoute(
 });
 
 function PricinComparisionPage() {
+  const [open, setOpen] = useState<boolean>(false);
+  const [reportName, setReportName] = useState<string>("");
+
+  const handleChangeReportName = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setReportName(e.target.value);
+  };
+
   const search = useSearch({
     from: "/_authenticated/(retail)/pricing/comparison",
   });
@@ -37,10 +51,12 @@ function PricinComparisionPage() {
 
   const { data, isLoading } = useGetComparisonProducts({ ids, urls });
 
+  const { dowloadReport, saveReport } = useDownloadReport();
+
   const availableMarketplaces = useMemo(
     () => [
       "olimpica",
-      "mercadolibre",
+      // "mercadolibre",
       "exito",
       "falabella",
       "alkosto",
@@ -61,6 +77,8 @@ function PricinComparisionPage() {
     [availableMarketplaces, filters.marketplace]
   );
 
+  const mappingIds = data?.map((product: any) => product.mappingId) || [];
+
   return (
     <div className="p-6 flex-1 flex flex-col gap-4">
       <div className="rounded-xl bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
@@ -73,46 +91,103 @@ function PricinComparisionPage() {
       </div>
 
       <div className="flex flex-col flex-1">
-        <div className="bg-white rounded-lg p-4 mb-6">
-          <h3 className="text-xs mb-6 text-gray-600 font-semibold">
-            Marketplaces a comparar
-          </h3>
-          <div className="flex flex-wrap items-center gap-4">
-            {availableMarketplaces.map((mp) => (
-              <label
-                key={mp}
-                className="inline-flex items-center space-x-2 cursor-pointer p-2 rounded-md hover:bg-gray-100 transition-colors duration-200"
-              >
-                <input
-                  type="checkbox"
-                  className="form-checkbox h-4 w-4 text-indigo-600 transition-colors duration-200"
-                  checked={
-                    mp === "Olímpica" ||
-                    (filters.marketplace
-                      ? filters.marketplace.includes(mp)
-                      : false)
-                  }
-                  disabled={mp === "olimpica"}
-                  onChange={(e) => {
-                    if (mp === "olimpica") return;
-                    if (e.target.checked) {
-                      setFilters((prev) => ({
-                        ...prev,
-                        marketplace: [...(prev.marketplace || []), mp],
-                      }));
-                    } else {
-                      setFilters((prev) => ({
-                        ...prev,
-                        marketplace: (prev.marketplace || []).filter(
-                          (m) => m !== mp
-                        ),
-                      }));
+        <div className="w-full flex items-center justify-between bg-white rounded-lg p-4 mb-6">
+          <div>
+            <h3 className="text-xs mb-6 text-gray-600 font-semibold">
+              Marketplaces a comparar
+            </h3>
+            <div className="flex flex-wrap items-center gap-4">
+              {availableMarketplaces.map((mp) => (
+                <label
+                  key={mp}
+                  className="inline-flex items-center space-x-2 cursor-pointer p-2 rounded-md hover:bg-gray-100 transition-colors duration-200"
+                >
+                  <input
+                    type="checkbox"
+                    className="form-checkbox h-4 w-4 text-indigo-600 transition-colors duration-200"
+                    checked={
+                      mp === "Olímpica" ||
+                      (filters.marketplace
+                        ? filters.marketplace.includes(mp)
+                        : false)
                     }
-                  }}
-                />
-                <span className="text-xs capitalize text-gray-600">{mp}</span>
-              </label>
-            ))}
+                    disabled={mp === "olimpica"}
+                    onChange={(e) => {
+                      if (mp === "olimpica") return;
+                      if (e.target.checked) {
+                        setFilters((prev) => ({
+                          ...prev,
+                          marketplace: [...(prev.marketplace || []), mp],
+                        }));
+                      } else {
+                        setFilters((prev) => ({
+                          ...prev,
+                          marketplace: (prev.marketplace || []).filter(
+                            (m) => m !== mp
+                          ),
+                        }));
+                      }
+                    }}
+                  />
+                  <span className="text-xs capitalize text-gray-600">{mp}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <Button
+              icon={<Download size={16} />}
+              isLoading={dowloadReport.isPending}
+              onClick={() => dowloadReport.mutate(mappingIds)}
+              variant={"outline"}
+              className="px-3 py-2 text-xs border-green-500 text-green-500 hover:bg-green-500"
+            >
+              Descargar Reporte
+            </Button>
+            <Button
+              icon={<Save size={16} />}
+              isLoading={dowloadReport.isPending}
+              onClick={() => setOpen(!open)}
+              className="px-3 py-2 text-xs bg-green-500 text-white hover:bg-green-600"
+            >
+              Guardar Reporte
+            </Button>
+            <AlertDialog
+              open={open}
+              onClose={() => setOpen(false)}
+              className="h-auto w-96"
+              title="Guardar Reporte"
+              description={
+                <div className="w-full mt-4">
+                  <AnimatePresence mode="wait">
+                    <div className="flex flex-col mb-5">
+                      <Label>Nombre del informe</Label>
+                      <InputText
+                        name="name"
+                        value={reportName}
+                        onChange={handleChangeReportName}
+                        className="border-none bg-gray-100 text-xs"
+                        placeholder="Nombre del informe"
+                      />
+                    </div>
+                    <div className="flex w-full items-center justify-end">
+                      <Button
+                        isLoading={saveReport.isPending}
+                        onClick={() =>
+                          saveReport.mutate({
+                            name: reportName,
+                            ids: mappingIds,
+                          })
+                        }
+                        className="px-3 py-1.5 text-xs"
+                      >
+                        Guardar
+                      </Button>
+                    </div>
+                  </AnimatePresence>
+                </div>
+              }
+            ></AlertDialog>
           </div>
         </div>
         <ComparisonTable

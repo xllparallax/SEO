@@ -46,7 +46,8 @@ export function QueryFilterPricing({ name }: { name: string }) {
       searchQuery={searchQuery}
       onClear={handleClear}
       onChange={handleChange}
-      placeholder="Buscar por nombre o referencia..."
+      placeholder="Buscar por referencia..."
+      bgInput="bg-white"
     />
   );
 }

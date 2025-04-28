@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+/* eslint-disable prefer-const */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Column } from "./types";
 import { useState } from "react";
 import { useRouter } from "@tanstack/react-router";
@@ -33,6 +36,7 @@ const DataTable = ({
   meta,
 }: DataTableProps) => {
   const router = useRouter();
+
   const [searchTerm, setSearchTerm] = useState("");
   const [sortColumn, setSortColumn] = useState("");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
@@ -83,7 +87,7 @@ const DataTable = ({
   const handlePageChange = (newPage: number) => {
     const pageStr = newPage.toString().replace(/"/g, "");
     router.navigate({
-      // @ts-expect-error Type 'string' is not assignable to type 'number'.
+      //@ts-ignore
       search: (prev) => ({ ...prev, page: pageStr }),
     });
   };
@@ -200,9 +204,9 @@ const DataTable = ({
   };
 
   return (
-    <div className="bg-white rounded-xl border border-gray-100">
+    <div className="bg-white rounded-lg">
       {(title || searchable) && (
-        <div className="p-6 border-b border-gray-200 flex items-center justify-between">
+        <div className="p-6 flex items-center justify-between">
           {title && (
             <h2 className="text-xl font-semibold text-gray-900">{title}</h2>
           )}

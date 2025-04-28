@@ -1,15 +1,12 @@
 import { useState, useEffect, useRef } from "react";
-import { createFileRoute, useMatch, useParams } from "@tanstack/react-router";
+import { createFileRoute, useParams } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   LuSave,
-  LuPlay,
-  LuHistory,
   LuCode,
   LuSparkles,
   LuCpu,
   LuMessageSquare,
-  LuStore,
   LuPalette,
   LuKey,
   LuEyeOff,
@@ -17,22 +14,8 @@ import {
   LuSendHorizontal,
   LuFilePen,
 } from "react-icons/lu";
-// import Card, {
-//   CardHeader,
-//   CardTitle,
-//   CardContent,
-//   CardFooter,
-// } from '../../../../components/ui/card'
-// import { Button } from '../../../../components/ui/button'
-// import { InputText } from '../../../../components/ui/input'
-// import Badge from '../../../../components/ui/badge'
-// import { AgentConfig } from '../../../../types/agents'
-// import axios from 'axios'
-// import { Can } from '../../../../components/auth/can'
-// import { authClient } from '../../../../../lib/auth-client'
 import clsx from "clsx";
 import { InputText } from "../../../../../components/ui/input";
-import { authClient } from "../../../../../../lib/auth-client";
 import axios from "axios";
 import { AgentConfig } from "../../../../../types/agents";
 import Card, {
@@ -46,6 +29,7 @@ import { Can } from "../../../../../components/can";
 import Badge from "../../../../../components/ui/badge";
 // import ScheduleSelectorList from "../../../../components/restaurants/ScheduleSelectorList";
 import restLoading from '../../../../../../public/restaurants-loading.svg'
+import { useAuth } from "../../../../../auth";
 
 export const Route = createFileRoute(
   "/_authenticated/(agents)/restaurants/agents/$agentId/config"
@@ -131,12 +115,16 @@ function RouteComponent() {
   const { agentId } = useParams({
     from: "/_authenticated/(agents)/restaurants/agents/$agentId/config",
   });
+  // const { data } = authClient.useSession()
 
-  const { data } = authClient.useSession()
+  // const [activeTab, setActiveTab] = useState('personality')
+  // const [selectedModel, setSelectedModel] = useState<string | null>(null)
+  // const [customAgent, setCustomAgent] = useState()
+  const { data } = useAuth();
 
-  const [activeTab, setActiveTab] = useState('personality')
-  const [selectedModel, setSelectedModel] = useState<string | null>(null)
-  const [customAgent, setCustomAgent] = useState()
+  const [activeTab, setActiveTab] = useState("instructions");
+  const [selectedModel, setSelectedModel] = useState<string | null>(null);
+  // const [customAgent, setCustomAgent] = useState();
   const [showKey, setShowKey] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([
@@ -212,7 +200,8 @@ function RouteComponent() {
     retry: 2,
   });
 
-  const { data: providers, error: providersError, isLoading: providersLoading } = useQuery<Provider[]>({
+  // const { data: providers, error: providersError, isLoading: providersLoading } = useQuery<Provider[]>({
+  const { data: providers } = useQuery<Provider[]>({
     queryKey: ["providersList"],
     queryFn: async () => {
       const response = await axios.get(`${URL}/agents/all/provider`);
@@ -362,6 +351,14 @@ function RouteComponent() {
     return () => clearTimeout(timer);
   }, []);
 
+  const communicationStyles = [
+    { id: "formal", name: "Formal" },
+    { id: "friendly", name: "Friendly" },
+    { id: "casual", name: "Casual" },
+    { id: "enthusiastic", name: "Enthusiastic" },
+    { id: "professional", name: "Professional" },
+  ];
+
   const sendMessageMutation = useMutation({
     mutationFn: async (newMessage: string) => {
       const response = await axios.post(`${URL}/agents/chat`, {
@@ -416,14 +413,6 @@ function RouteComponent() {
 
     setMessage("")
   }
-
-  const communicationStyles = [
-    { id: 'formal', name: 'Formal' },
-    { id: 'friendly', name: 'Amistoso' },
-    { id: 'casual', name: 'Casual' },
-    { id: 'enthusiastic', name: 'Entusiasta' },
-    { id: 'professional', name: 'Profesional' }
-  ];
 
   const renderPersonalityTab = () => (
     <div className='p-6'>

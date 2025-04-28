@@ -1,11 +1,12 @@
 import { AlertNotification } from "./components/alerts";
 
-
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
 
-type HttpOptions = RequestInit & { responseType?: "json" | "blob" };
+type HttpOptions = RequestInit & {
+  responseType?: "json" | "blob" | "text"; // Añadimos "text" como opción
+};
 
 export async function http<T = any>(
   path: string,
@@ -34,11 +35,16 @@ export async function http<T = any>(
   });
 
   if (!res.ok) {
-    throw new Error(`HTTP error! status: ${res.status}`);
+    const errorText = await res.text();
+    throw new Error(`HTTP error! status: ${res.status} - ${errorText}`);
   }
 
   if (options?.responseType === "blob") {
     return res.blob() as Promise<T>;
+  }
+
+  if (options?.responseType === "text") {
+    return res.text() as Promise<T>;
   }
 
   return res.json();

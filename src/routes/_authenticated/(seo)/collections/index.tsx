@@ -1,5 +1,5 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Plus, Calendar, ChevronDown, Upload } from "lucide-react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Plus, Calendar, ChevronDown, Layers } from "lucide-react";
 import { useState } from "react";
 import { MdCategory, MdPublish, MdVisibility } from "react-icons/md";
 import { Card } from "../../../../components/collections";
@@ -85,21 +85,18 @@ function RouteComponent() {
   });
 
   return (
-    <section className="flex flex-col">
-      <div className="relative bg-linear-to-r from-indigo-500 to-indigo-600">
-        <div className="max-w-6xl mx-auto h-44  flex items-start justify-between gap-3 py-10">
+    <section className="h-full flex flex-col gap-4 p-6">
+      <div className="relative bg-linear-to-r from-indigo-500 to-indigo-600 rounded-xl">
+        <div className="h-44 px-4 flex items-start justify-between gap-3 py-10">
           <div>
             <p className="text-3xl font-bold text-white">Colecciones</p>
             <span className="text-sm text-white font-semibold tracking-wide">
               Gestiona y optimiza tus colecciones de productos para un mejor
               SEO.
             </span>
-            {/* <div className="absolute top-0 right-0">
-              <Layers
-                className="absolute -right-7 text-indigo-500"
-                size={170}
-              />
-            </div> */}
+            <div className="absolute top-0 right-0">
+              <Layers className="absolute right-0 text-indigo-500" size={170} />
+            </div>
           </div>
           <div className="relative">
             <button
@@ -117,8 +114,8 @@ function RouteComponent() {
                 <div className="px-4 py-2 text-xs text-gray-500 border-b border-gray-200">
                   CREAR COLECCIÓN
                 </div>
-                <button
-                  // onClick={handleCreateCollection}
+                <Link
+                  to="/collections/generate"
                   className="w-full px-4 py-3 text-left flex items-center hover:bg-gray-50"
                 >
                   <Plus className="w-4 h-4 mr-3 text-blue-600" />
@@ -130,9 +127,9 @@ function RouteComponent() {
                       Diseña tu colección paso a paso
                     </div>
                   </div>
-                </button>
-                <button
-                  // onClick={handleScheduleCollection}
+                </Link>
+                <Link
+                  to="/collections/schedule"
                   className="w-full px-4 py-3 text-left flex items-center hover:bg-gray-50"
                 >
                   <Calendar className="w-4 h-4 mr-3 text-blue-600" />
@@ -144,8 +141,8 @@ function RouteComponent() {
                       Generar automáticamente según calendario
                     </div>
                   </div>
-                </button>
-                <div className="px-4 py-2 text-xs text-gray-500 border-b border-t border-gray-200">
+                </Link>
+                {/* <div className="px-4 py-2 text-xs text-gray-500 border-b border-t border-gray-200">
                   IMPORTAR
                 </div>
                 <button className="w-full px-4 py-3 text-left flex items-center hover:bg-gray-50">
@@ -158,13 +155,13 @@ function RouteComponent() {
                       Cargar colecciones desde archivo
                     </div>
                   </div>
-                </button>
+                </button> */}
               </div>
             )}
           </div>
         </div>
       </div>
-      <div className="p-6 pt-4 flex-1">
+      <div className="flex-1">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <Card className="bg-white border border-gray-200 rounded-lg p-5">
             <div className="flex justify-between items-center">
@@ -295,47 +292,6 @@ function RouteComponent() {
             }
           />
         )}
-
-        {/* <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-          <div className="flex justify-between items-center mb-4">
-            <Title>Colecciones Destacadas</Title>
-            <button className="text-sm text-indigo-600 hover:text-indigo-800 flex items-center">
-              Ver todas
-              <ArrowUpRight size={14} className="ml-1" />
-            </button>
-          </div>
-          <div className="space-y-4">
-            {collections?.filter(
-            (collection) => collection.status === "published"
-          )?.length > 0 ? (
-            collections
-              ?.filter((collection) => collection.status === "published")
-              ?.slice(0, 3)
-              ?.map((collection) => (
-                <div
-                  key={collection.id}
-                  className="flex items-center justify-between p-3 border border-gray-100 rounded-lg hover:bg-gray-50"
-                >
-                  <div>
-                    <h3 className="font-medium">{collection.name}</h3>
-                  </div>
-                  <div className="text-right">
-                    <p className="font-medium text-indigo-600">
-                      {collection.traffic}
-                    </p>
-                    <p className="text-sm text-gray-500">visitas/mes</p>
-                  </div>
-                </div>
-              ))
-          ) : (
-            <div className="text-center text-gray-500 py-6">
-              <p className="text-sm">
-                No hay colecciones destacadas por el momento.
-              </p>
-            </div>
-          )}
-          </div>
-        </div> */}
       </div>
     </section>
   );

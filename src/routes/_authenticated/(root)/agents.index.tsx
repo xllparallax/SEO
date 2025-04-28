@@ -1,18 +1,18 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Grid, List, MessageCircle, RotateCcw, Store } from "lucide-react";
-import { http } from "../../../http";
 import { cloneElement, useState } from "react";
 import { GoBackButton } from "../../../components/ui/button-go-back";
 import { Title } from "../../../components/ui/title";
-import { authClient } from "../../../../lib/auth-client";
+import { useAuth } from "../../../auth";
 
 type ViewMode = "grid" | "list";
 
 export const Route = createFileRoute("/_authenticated/(root)/agents/")({
   component: SEOPage,
   loader: async () => {
-    const response = await http("/automations/seo");
-    return response[0];
+    // const response = await http("/automations/seo");
+
+    return [];
   },
 });
 
@@ -21,12 +21,6 @@ export const Route = createFileRoute("/_authenticated/(root)/agents/")({
 function SEOPage() {
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const navigate = useNavigate();
-  const { data } = authClient.useSession();
-  const agentId = data?.user?.agentId || "";
-  const userRole = data?.user?.role || "default";
-  
-  // Determinar si el usuario es super_admin
-  const isSuperAdmin = userRole === "super_admin";
 
   const categoryContent = {
     agents: {
@@ -48,7 +42,7 @@ function SEOPage() {
         },
         {
           id: "restaurants",
-          path: isSuperAdmin ? `/restaurants` : `/restaurants/agents/${agentId}/config`,
+          // path: isSuperAdmin ? `/restaurants` : `/restaurants/agents/${agentId}/config`,
           title: "Restaurantes",
           description:
             "Optimiza la atención al cliente, gestión de reservas y toma de pedidos con agentes virtuales inteligentes.",
@@ -127,17 +121,15 @@ function SEOPage() {
         {content.services.map((service) => (
           <ServiceCard
             key={service.id}
-            id={service.id}
-            path={service.path}
             title={service.title}
             description={service.description}
             icon={service.icon}
-            isRecommended={service.id === content.recommended}
+            // isRecommended={service.id === content.recommended}
             viewMode={viewMode}
             gradient={content.gradient}
             bgColor={content.bgColor}
-            textColor={content.textColor}
-            onNavigate={navigate}
+            // textColor={content.textColor}
+            id={service.id}
           />
         ))}
       </div>
@@ -146,8 +138,6 @@ function SEOPage() {
 }
 
 interface ServiceCardProps {
-  id: string;
-  path: string;
   title: string;
   description: string;
   icon: React.ReactNode;
@@ -156,84 +146,104 @@ interface ServiceCardProps {
   gradient?: string;
   bgColor?: string;
   textColor?: string;
-  onNavigate: (options: { to: string }) => void;
+  id: string;
 }
 
 const ServiceCard: React.FC<ServiceCardProps> = ({
-  id,
-  path,
   title,
   description,
   icon,
+  // isRecommended = false,
   viewMode = "grid",
   gradient = "",
   bgColor = "",
-  textColor = "",
-  onNavigate,
+  // textColor = "",
+  // id,
 }) => {
-  const handleNavigate = () => {
-    onNavigate({ to: path });
-  };
+  const { data } = useAuth();
+  const navigate = useNavigate();
 
   if (viewMode === "list") {
     return (
-      <div
+      <button
+        onClick={() => {
+          if (data?.user?.role !== "super_admin") {
+            navigate({
+              //@ts-ignore
+              to: `/restaurants/agents/ee3c08f8-50e3-4c9d-bac7-64014ac65bda/config`,
+            });
+          }
+        }}
         className={`
         rounded-xl overflow-hidden cursor-pointer
         transition-all duration-300 hover:shadow-md bg-white
       `}
-        onClick={handleNavigate}
+      // onClick={navigate}
       >
         <div className="p-6 flex items-center">
           <div className={`shrink-0 ${bgColor} p-3 rounded-lg mr-4`}>
-            {cloneElement(icon as React.ReactElement, {
+            {/* {cloneElement(icon as React.ReactElement, {
               className: `w-6 h-6 ${textColor}`,
+            })} */}
+            {cloneElement(icon as React.ReactElement, {
+              className: `w-6 h-6`,
             })}
           </div>
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center mb-1">
-              <h3 className="text-lg font-bold truncate dark:text-white">
-                {title}
-              </h3>
+              <h3 className="text-lg font-bold truncate ">{title}</h3>
             </div>
-            <p className="text-gray-600 dark:text-gray-300 text-sm line-clamp-1">
-              {description}
-            </p>
+            <p className="text-gray-600 text-sm line-clamp-1">{description}</p>
           </div>
 
-          <button 
-            className="shrink-0 ml-4 px-4 py-2 rounded-lg bg-white border border-indigo-200 dark:border-gray-600 text-indigo-600 dark:text-indigo-400 transition-all duration-300 flex items-center"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleNavigate();
-            }}
-          >
+          <button className="shrink-0 ml-4 px-4 py-2 rounded-lg bg-white border border-indigo-200  text-indigo-600 transition-all duration-300 flex items-center">
             <span>Usar</span>
             <ArrowRight className="w-4 h-4 ml-1" />
           </button>
         </div>
-      </div>
+      </button>
     );
   }
 
   return (
-    <div
-      className={`
-      group relative rounded-xl overflow-hidden cursor-pointer
+    <button
+      onClick={() => {
+        if (data?.user?.role !== "super_admin") {
+          navigate({
+            //@ts-ignore
+            to: `/restaurants/agents/ee3c08f8-50e3-4c9d-bac7-64014ac65bda/config`,
+          });
+        }
+
+        if (data?.user?.role === "super_admin") {
+          navigate({
+            to: `/restaurants`,
+          });
+        }
+      }}
+      className={`hover:bg-transparent
+      group relative rounded-xl overflow-hidden 
       transition-all duration-300 hover:shadow-lg bg-white border border-gray-200
     `}
-      onClick={handleNavigate}
+    // onClick={handleNavigate}
     >
       <div className="absolute inset-0"></div>
 
       <div className="relative z-10 p-6">
         <div className="flex justify-between items-start mb-5">
-          <div
+          {/* <div
             className={`p-3 ${bgColor} rounded-lg transform transition-transform duration-300 group-hover:scale-110`}
           >
             {cloneElement(icon as React.ReactElement, {
               className: `w-6 h-6 ${textColor}`,
+            })}
+          </div> */}
+          <div
+            className={`p-3 bg-indigo-100 rounded-lg transform transition-transform duration-300 group-hover:scale-110`}
+          >
+            {cloneElement(icon as React.ReactElement, {
+              className: `w-6 h-6 text-indigo-600`,
             })}
           </div>
         </div>
@@ -244,21 +254,13 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
         >
           {title}
         </h3>
-        <p className="text-gray-600 dark:text-gray-300 text-sm mb-6">
-          {description}
-        </p>
+        <p className="text-gray-600 text-sm mb-6">{description}</p>
 
-        <button 
-          className="w-full border border-gray-200 flex items-center justify-center space-x-2 px-5 py-2.5"
-          onClick={(e) => {
-            e.stopPropagation();
-            handleNavigate();
-          }}
-        >
+        <div className="w-full text-black border border-gray-200 flex items-center justify-center space-x-2 px-5 py-2.5 ">
           <span>Usar ahora</span>
           <ArrowRight className="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1" />
-        </button>
+        </div>
       </div>
-    </div>
+    </button>
   );
 };

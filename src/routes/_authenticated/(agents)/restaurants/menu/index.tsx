@@ -18,6 +18,7 @@ import { Card } from '../../../../../components/collections'
 import { CardContent } from '../../../../../components/ui/card'
 import restLoading from '../../../../../../public/restaurants-loading.svg'
 import MenuExcelUploader from '../../../../../components/restaurants/MenuExcelUploader'
+import { useAuth } from '../../../../../auth'
 
 export const Route = createFileRoute(
   '/_authenticated/(agents)/restaurants/menu/',
@@ -28,7 +29,8 @@ export const Route = createFileRoute(
 function RouteComponent() {
   const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
 
-  const { data } = authClient.useSession()
+  // const { data } = authClient.useSession()
+  const { data } = useAuth()
   const [isOpen, setIsOpen] = useState(false);
   const [itemMenu, setItemMenu] = useState<MenuRestaurant | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -45,7 +47,7 @@ function RouteComponent() {
   const [editType, setEditType] = useState<'category' | 'item'>('item');
   const [isExcelUploaderOpen, setIsExcelUploaderOpen] = useState(false);
 
-  const organizationId = data?.user?.organizationId || undefined
+  const organizationId = data?.session?.activeOrganizationId || undefined;
 
   const fetchData = async () => {
     // console.log("User session: ", data?.user?.organizationId )

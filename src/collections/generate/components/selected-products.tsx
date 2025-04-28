@@ -130,7 +130,7 @@ export function SelectProducts({
     const loadProductsData = async () => {
       if (
         collection.selectedProducts &&
-        collection.selectedProducts.length > 0
+        collection?.selectedProducts?.length > 0
       ) {
         // const productsData: Product[] = await fetchProductsData(
         //   collection.selectedProducts
@@ -210,7 +210,7 @@ export function SelectProducts({
                 el orden.
               </p>
             </div>
-            {collection.selectedProducts.length > 0 && (
+            {collection.selectedProducts?.length > 0 && (
               <Button
                 variant="outline"
                 icon={<Tag size={15} />}

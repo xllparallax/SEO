@@ -16,14 +16,6 @@ export function ComparisonDataTablePricing({
   selectedProductIds,
   setSelectedProductIds,
 }: Props) {
-  const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat("es-CO", {
-      style: "currency",
-      currency: "COP",
-      minimumFractionDigits: 0,
-    }).format(value);
-  };
-
   const toggleProductSelection = (productId: number) => {
     setSelectedProductIds((prev) =>
       prev.includes(productId)
@@ -43,6 +35,7 @@ export function ComparisonDataTablePricing({
     {
       header: "Producto",
       accessor: "name",
+      width: "1000px",
       cell: (value: string, row: any) => {
         const isOlimpica = hasOlimpica(row.marketplaces);
 
@@ -66,11 +59,13 @@ export function ComparisonDataTablePricing({
                 <ShoppingBag className="h-8 w-8 text-gray-200" />
               </div>
             )}
-            <div className="flex flex-col gap-1 flex-1 min-w-0">
-              <h3 className="text-xs font-medium text-gray-600 line-clamp-1">
-                {value}
+            <div className="flex flex-col gap-1 min-w-0">
+              <h3 className="text-xs text-gray-600 line-clamp-1">
+                {row.productName}
               </h3>
-              <span className="text-xs text-gray-400">{row.seller}</span>
+              <span className="text-xs capitalize text-gray-500 line-clamp-1">
+                {row.normalizedBrand}
+              </span>
             </div>
           </div>
         );
@@ -79,11 +74,12 @@ export function ComparisonDataTablePricing({
     {
       header: "Referencia",
       accessor: "model",
+      width: "15%",
       cell: (_: any, row: any) => {
         return (
           <div className="flex items-center gap-2">
             <span className="text-xs text-gray-500 bg-white px-2 py-1 rounded-md">
-              {row.model}
+              {row.normalizedModel}
             </span>
           </div>
         );
@@ -91,13 +87,76 @@ export function ComparisonDataTablePricing({
     },
     {
       header: "Precio",
-      accessor: "price",
-      cell: (_: number, row: any) => {
+      accessor: "priceData",
+      // width: "20%",
+      cell: (value) => {
+        if (!value)
+          return <span className="text-xs text-gray-400">No disponible</span>;
+
+        let priceToShow = null;
+        let currency = "COP";
+
+        try {
+          const priceData =
+            typeof value === "string" ? JSON.parse(value) : value;
+
+          if (priceData) {
+            currency = priceData.currency || "COP";
+
+            if (
+              priceData.sale_price !== undefined ||
+              priceData.original_price !== undefined
+            ) {
+              const salePrice = priceData.sale_price;
+              const originalPrice = priceData.original_price;
+
+              if (!salePrice && originalPrice) {
+                priceToShow = originalPrice;
+              } else if (salePrice && originalPrice) {
+                priceToShow = Math.min(salePrice, originalPrice);
+              } else if (salePrice) {
+                priceToShow = salePrice;
+              }
+            } else if (
+              priceData.price_otros_medios !== undefined ||
+              priceData.price_antes !== undefined
+            ) {
+              const discountPrice = priceData.price_otros_medios;
+              const normalPrice = priceData.price_antes;
+
+              if (discountPrice && normalPrice) {
+                priceToShow = Math.min(discountPrice, normalPrice);
+              } else if (discountPrice) {
+                priceToShow = discountPrice;
+              } else if (normalPrice) {
+                priceToShow = normalPrice;
+              }
+            }
+
+            if (currency === "$") currency = "COP";
+          }
+        } catch (error) {
+          console.error("Error al procesar datos de precio:", error);
+        }
+
+        const formatCurrency = (value: number) => {
+          return new Intl.NumberFormat("es-CO", {
+            style: "currency",
+            currency: currency,
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0,
+          }).format(value);
+        };
+
         return (
-          <div className="flex flex-col items-start gap-1">
-            <span className={`text-xs font-semibold `}>
-              {formatCurrency(row.price)}
-            </span>
+          <div className="flex items-center gap-2">
+            {priceToShow ? (
+              <span className="text-xs font-medium text-gray-700">
+                {formatCurrency(priceToShow)}
+              </span>
+            ) : (
+              <span className="text-xs text-gray-400">No disponible</span>
+            )}
           </div>
         );
       },
@@ -105,6 +164,7 @@ export function ComparisonDataTablePricing({
     {
       header: "Marketplace",
       accessor: "marketplaces",
+      width: "20%",
       cell: (_: any, row: any) => {
         return (
           <div className="flex flex-wrap gap-2">
@@ -120,19 +180,23 @@ export function ComparisonDataTablePricing({
         );
       },
     },
+
     {
       header: "Acciones",
       accessor: "id",
-      cell: (value: number) => (
+      width: "20%",
+      cell: (_, row) => (
         <button
-          onClick={() => toggleProductSelection(value)}
+          onClick={() => toggleProductSelection(row.mappingId)}
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-            selectedProductIds.includes(value)
+            selectedProductIds.includes(row.mappingId)
               ? "bg-blue-50 text-blue-600 hover:bg-blue-200"
               : "bg-gray-50 text-gray-600 hover:bg-gray-200"
           }`}
         >
-          {selectedProductIds.includes(value) ? "Seleccionado" : "Comparar"}
+          {selectedProductIds.includes(row.mappingId)
+            ? "Seleccionado"
+            : "Comparar"}
         </button>
       ),
     },

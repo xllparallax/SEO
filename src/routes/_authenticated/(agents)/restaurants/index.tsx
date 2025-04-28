@@ -7,6 +7,7 @@ import { authClient } from "../../../../../lib/auth-client";
 import { Button } from "../../../../components/ui/button";
 import { LuPlus, LuX } from "react-icons/lu";
 import restLoading from "../../../../../public/restaurants-loading.svg"
+import { useAuth } from "../../../../auth";
 
 export const Route = createFileRoute("/_authenticated/(agents)/restaurants/")({
   component: RouteComponent,
@@ -15,7 +16,9 @@ export const Route = createFileRoute("/_authenticated/(agents)/restaurants/")({
 function RouteComponent() {
   const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
 
-  const { data } = authClient.useSession()
+  // const { data } = authClient.useSession()
+  const { data } = useAuth()
+
   const [sessionReady, setSessionReady] = useState(false);
 
   const [agents, setAgents] = useState<Agent[]>([])
@@ -41,7 +44,7 @@ function RouteComponent() {
   })
 
   const role = data?.user?.role
-  const agentId = data?.user?.agentId
+  const agentId = data?.session?.activeAgentId
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
@@ -188,8 +191,7 @@ function RouteComponent() {
 
   return (
     <>
-      {/* {data?.user?.agentId} */}
-      <div className="p-6 flex-1 flex flex-col h-full gap-4">
+      <div className=" p-6">
         <div className="flex flex-col items-center justify-center mb-6 lg:flex-row lg:justify-between">
           <div className="flex flex-col items-center sm:flex-col sm:items-start">
             <h1 className="text-2xl font-semibold">Configuración de Agentes</h1>

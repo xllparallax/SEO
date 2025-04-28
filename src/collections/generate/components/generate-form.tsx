@@ -106,7 +106,10 @@ export function GenerateCollectionForm({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="w-full">
           <div className="flex items-center gap-2">
-            <Label className="text-xs">Nombre *</Label>
+            <Label className="text-xs">
+              Nombre
+              <span className="ml-1 text-red-500">*</span>
+            </Label>
             <InfoTooltip message="Asigna un nombre único y descriptivo para tu colección. Te ayudará a identificarla fácilmente." />
           </div>
           <div className="relative flex gap-2">
@@ -115,7 +118,7 @@ export function GenerateCollectionForm({
                 value={collection.name}
                 name="name"
                 onChange={handleOnChange}
-                className="pl-10 border-none bg-gray-100 text-xs"
+                className="pl-10"
                 placeholder="Nombre de la colección..."
               />
               <Search
@@ -128,7 +131,10 @@ export function GenerateCollectionForm({
 
         <div className="w-full">
           <div className="flex items-center gap-2">
-            <Label className="text-xs">Intención de Búsqueda *</Label>
+            <Label className="text-xs">
+              Intención de Búsqueda
+              <span className="ml-1 text-red-500">*</span>
+            </Label>
             <InfoTooltip message="Describe qué buscan tus usuarios para guiar la generación de contenido SEO." />
           </div>
           <div className="relative flex gap-2">
@@ -137,7 +143,7 @@ export function GenerateCollectionForm({
                 value={collection.searchQuery}
                 name="searchQuery"
                 onChange={handleOnChange}
-                className="pl-10 border-none bg-gray-100 text-xs"
+                className="pl-10"
                 placeholder="Palabras clave para búsqueda..."
               />
               <Search
@@ -150,16 +156,19 @@ export function GenerateCollectionForm({
 
         <div className="w-full">
           <div className="flex items-center gap-2">
-            <Label className="text-xs">Url *</Label>
+            <Label className="text-xs">
+              URL
+              <span className="ml-1 text-red-500">*</span>
+            </Label>
             <InfoTooltip message="Se genera automáticamente en base a la intención de búsqueda. Mantenla limpia para mejorar la experiencia de usuario y el SEO." />
           </div>
           <div className="relative flex gap-2">
             <div className="relative flex-1">
               <InputText
                 value={collection.url}
-                name="url"
+                name="URL"
                 onChange={handleOnChange}
-                className="pl-10 border-none bg-gray-100 text-xs"
+                className="pl-10"
                 placeholder="Url de la colección..."
               />
               <Search
@@ -179,7 +188,7 @@ export function GenerateCollectionForm({
             value={collection.referenceText}
             name="referenceText"
             // onChange={handleOnChange}
-            className="border-none bg-gray-100 text-xs"
+            className="text-xs"
             placeholder="Texto de referencia para una generación más precisa..."
           />
         </div>
@@ -202,14 +211,8 @@ export function GenerateCollectionForm({
             <InfoTooltip message="Agrega uno o más enlaces relacionados con la colección. Estos pueden ser hipervínculos a productos, páginas de referencia o cualquier recurso adicional que complemente la información de la colección (opcional)." />
           </div>
           <div className="flex items-center justify-center gap-3">
-            <InputText
-              className="border-none bg-gray-100 text-xs"
-              placeholder="Agregar hyperlink..."
-            />
-            <InputText
-              className="border-none bg-gray-100 text-xs"
-              placeholder="Aregar link..."
-            />
+            <InputText placeholder="Agregar hyperlink..." />
+            <InputText placeholder="Aregar link..." />
           </div>
         </div>
 

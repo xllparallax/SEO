@@ -27,9 +27,9 @@ export function RecentProductsTablePricing() {
   const productColumns: Column[] = [
     {
       header: "Producto",
-      accessor: "name",
+      accessor: "productName",
       cell: (value: string, row: any) => (
-        <div className="flex items-center">
+        <div className="flex items-center overflow-hidden">
           {row.imageUrl ? (
             <img
               src={row.imageUrl}
@@ -42,7 +42,9 @@ export function RecentProductsTablePricing() {
             </div>
           )}
           <div className="flex flex-col gap-1 capitalize">
-            <div className="font-medium text-gray-700 text-xs">{value}</div>
+            <div className="font-medium text-gray-700 text-xs line-clamp-1">
+              {value}
+            </div>
             <div className="text-gray-500 text-xs">{row.seller}</div>
           </div>
         </div>
@@ -78,19 +80,24 @@ export function RecentProductsTablePricing() {
       accessor: "marketplaces",
       cell: (_: any, row: any) => {
         return (
-          <div className="flex flex-wrap gap-1">
-            <span className="px-2 py-1 rounded-full text-xs bg-gray-100 text-gray-800 capitalize">
-              {row.marketplace}
-            </span>
+          <div className="flex flex-wrap gap-2">
+            {row.marketplaces.map((mp: any) => (
+              <span
+                key={mp}
+                className="text-xs capitalize text-gray-500 bg-gray-100 px-2 py-1 rounded-lg"
+              >
+                {mp}
+              </span>
+            ))}
           </div>
         );
       },
     },
     {
       header: "Referencia",
-      accessor: "model",
+      accessor: "normalizedModel",
       cell: (_: any, row: any) => {
-        const ref = row.model;
+        const ref = row.normalizedModel;
 
         if (!ref || ref.length === 0) return "No disponible";
 
@@ -108,9 +115,11 @@ export function RecentProductsTablePricing() {
   return (
     <Card className="w-full h-auto flex flex-col gap-5 bg-white rounded-xl">
       <div className="w-full flex items-center justify-between">
-        <div className="w-full flex justify-between text-gray-500">
-          <p className="text-xs font-semibold">Productos recientes</p>
-          <BetweenHorizontalStart size={17} />
+        <div className="w-full flex gap-3 items-center justify-start text-gray-500">
+          <div className="flex items-center gap-2 bg-green-100 rounded-lg p-2">
+            <BetweenHorizontalStart size={14} className="text-green-600" />
+          </div>
+          <p className="text-xs text-gray-700">Productos recientes</p>
         </div>
       </div>
       <div className="h-auto">

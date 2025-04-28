@@ -303,18 +303,18 @@ export function Snippet({ data, onEdit }: SnippetProps) {
     let context = "";
 
     if (type === "section") {
-      context = `Título actual: "${data.title}"\nIntroducción: "${data.introduction}"\nSecciones existentes: ${data.content.map((s) => s.subtitle).join(", ")}`;
+      context = `Título actual: "${data.title}"\nIntroducción: "${data.introduction}"\nSecciones existentes: ${data?.content?.map((s) => s.subtitle).join(", ")}`;
     } else if (type === "question") {
-      context = `Preguntas existentes: ${data.faq.map((faq) => faq.question).join(", ")}`;
+      context = `Preguntas existentes: ${data?.faq?.map((faq) => faq.question).join(", ")}`;
     } else if (type === "item" && typeof sectionIndex === "number") {
       const section = data.content[sectionIndex];
       context = `Sección: "${section.subtitle}"\nContenido: "${section.paragraph}"\nItems existentes: ${section.list?.items.join(", ")}`;
     } else if (type === "title") {
-      context = `Introducción actual: "${data.introduction}"\nContenido: ${data.content.map((s) => s.subtitle).join(", ")}`;
+      context = `Introducción actual: "${data.introduction}"\nContenido: ${data?.content?.map((s) => s.subtitle).join(", ")}`;
     } else if (type === "introduction") {
-      context = `Título: "${data.title}"\nSecciones: ${data.content.map((s) => s.subtitle).join(", ")}`;
+      context = `Título: "${data.title}"\nSecciones: ${data?.content?.map((s) => s.subtitle).join(", ")}`;
     } else if (type === "conclusion") {
-      context = `Título: "${data.title}"\nIntroducción: "${data.introduction}"\nSecciones: ${data.content.map((s) => s.subtitle).join(", ")}`;
+      context = `Título: "${data.title}"\nIntroducción: "${data.introduction}"\nSecciones: ${data?.content?.map((s) => s.subtitle).join(", ")}`;
     }
 
     setAIDialog({
@@ -385,7 +385,7 @@ export function Snippet({ data, onEdit }: SnippetProps) {
 
       <div className="mt-4">
         <h3 className="text-lg font-semibold">Contenido</h3>
-        {data.content.map((section, index) => (
+        {data?.content?.map((section, index) => (
           <div key={index} className="mt-2 p-4 bg-gray-100 rounded-lg">
             <div className="flex justify-between items-center mb-1">
               <Label>Subtítulo</Label>
@@ -510,7 +510,7 @@ export function Snippet({ data, onEdit }: SnippetProps) {
         <div className="flex justify-between items-center">
           <Title level="h3">Preguntas Frecuentes</Title>
         </div>
-        {data.faq.map((faq, index) => (
+        {data?.faq?.map((faq, index) => (
           <div key={index} className="mt-2 p-4 bg-gray-100 rounded-lg">
             <div className="flex justify-between items-center">
               <Label>Pregunta</Label>

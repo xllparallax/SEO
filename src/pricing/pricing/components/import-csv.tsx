@@ -1,9 +1,9 @@
 import { Button } from "../../../components/ui/button";
-import AlertDialog from "../../../components/ui/alert-dialog";
 import { useRef, useState } from "react";
 import { Download, Import } from "lucide-react";
 import { AlertNotification } from "../../../components/alerts";
 import { useExportCsvPricing } from "../hooks/use-export-csv";
+import { Modal } from "../../../components/ui/modal";
 
 export function ImportCSVPricing() {
   const { exportCsv, isPending } = useExportCsvPricing();
@@ -44,48 +44,47 @@ export function ImportCSVPricing() {
       >
         Subir Archivo
       </Button>
-      <AlertDialog
+      <Modal
         open={open}
-        title="Importar Excel"
+        // title="Importar Excel"
         onClose={() => setOpen(!open)}
-        description={
-          <div className="w-full flex flex-col gap-7">
-            <span className="text-xs">
-              Descarga la plantilla o sube tu archivo Excel.
-            </span>
-            <div className="flex justify-end gap-2 w-full">
-              <Button
-                icon={<Download size={16} />}
-                className="text-xs px-3 py-2"
-                onClick={() =>
-                  window.open(
-                    "https://docs.google.com/spreadsheets/d/1QjcdxfMvD13GDWJ1B10CRxNTfhKsX78-/export?format=xlsx"
-                  )
-                }
-              >
-                Descargar
-              </Button>
-              <Button
-                variant={"outline"}
-                isLoading={isPending}
-                icon={<Import size={16} />}
-                className="text-xs px-3 py-2 border-green-500 text-green-500 hover:bg-green-500"
-                onClick={handleUploadClick}
-              >
-                Subir
-              </Button>
-              <input
-                type="file"
-                accept=".xlsx,.xls"
-                ref={fileInputRef}
-                onChange={handleFileChange}
-                className="hidden"
-              />
-            </div>
-          </div>
-        }
         className="w-82"
-      ></AlertDialog>
+      >
+        <div className="w-full flex flex-col gap-7">
+          <span className="text-xs">
+            Descarga la plantilla o sube tu archivo Excel.
+          </span>
+          <div className="flex justify-end gap-2 w-full">
+            <Button
+              icon={<Download size={16} />}
+              className="text-xs px-3 py-2"
+              onClick={() =>
+                window.open(
+                  "https://docs.google.com/spreadsheets/d/1QjcdxfMvD13GDWJ1B10CRxNTfhKsX78-/export?format=xlsx"
+                )
+              }
+            >
+              Descargar
+            </Button>
+            <Button
+              variant={"outline"}
+              isLoading={isPending}
+              icon={<Import size={16} />}
+              className="text-xs px-3 py-2 border-green-500 text-green-500 hover:bg-green-500"
+              onClick={handleUploadClick}
+            >
+              Subir
+            </Button>
+            <input
+              type="file"
+              accept=".xlsx,.xls"
+              ref={fileInputRef}
+              onChange={handleFileChange}
+              className="hidden"
+            />
+          </div>
+        </div>
+      </Modal>
     </>
   );
 }

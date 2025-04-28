@@ -10,7 +10,7 @@ interface TextareaProps
 }
 
 const textareaVariants = cva(
-  "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none",
+  "w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none",
   {
     variants: {
       state: {

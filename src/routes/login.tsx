@@ -1,8 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Link, redirect } from "@tanstack/react-router";
-import { authClient } from "../../lib/auth-client";
+import { Link } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
-import { userQueryOptions } from "../../lib/api";
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "../components/logo";
@@ -11,15 +9,7 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
 
   const handleGoogleSignIn = async () => {
-    await authClient.signIn.social({
-      provider: "google",
-      callbackURL: window.location.origin,
-      fetchOptions: {
-        onError: () => {
-          window.history.pushState({}, "", "/login");
-        },
-      },
-    });
+    window.location.href = `${import.meta.env.VITE_API_BASE_URL}/auth/google/login`;
   };
 
   return (
@@ -196,14 +186,14 @@ function Login() {
 }
 
 export const Route = createFileRoute("/login")({
-  beforeLoad: async ({ context }) => {
-    const queryClient = context.queryClient;
+  // beforeLoad: async ({ context }) => {
+  //   const queryClient = context.queryClient;
 
-    const data = await queryClient.ensureQueryData(userQueryOptions);
+  //   const data = await queryClient.ensureQueryData(userQueryOptions);
 
-    if (data?.user) {
-      throw redirect({ to: "/" });
-    }
-  },
+  //   if (data?.user) {
+  //     throw redirect({ to: "/" });
+  //   }
+  // },
   component: Login,
 });

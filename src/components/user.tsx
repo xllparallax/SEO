@@ -1,11 +1,10 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { ChevronDown, LogOut, Settings, User } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { authClient } from "../../lib/auth-client";
+import { useAuth } from "../auth";
+import { ChevronDown, LogOut } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 export function NewUnifiedMenu() {
-  const { data } = authClient.useSession();
+  const { data } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
@@ -22,6 +21,8 @@ export function NewUnifiedMenu() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  console.log({ data });
+
   return (
     <div className="relative" ref={menuRef}>
       <button
@@ -29,13 +30,13 @@ export function NewUnifiedMenu() {
         className="group flex items-center gap-3 p-4 rounded-2xl border-gray-200 hover:border-gray-300 transition-all duration-200 cursor-pointer"
       >
         <div className="flex items-center gap-2">
-          <div className="flex items-center justify-center w-6 h-6 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 group-hover:from-blue-100 group-hover:to-indigo-100 transition-colors">
+          {/* <div className="flex items-center justify-center w-6 h-6 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 group-hover:from-blue-100 group-hover:to-indigo-100 transition-colors">
             <img
               src="https://storage.googleapis.com/banners_collections/olimpica.lgoo.png"
               alt=""
               className="rounded-full"
             />
-          </div>
+          </div> */}
           <span className="text-xs font-medium text-gray-700">
             {/* {data?.user?.organizations?.[0].name} */}
           </span>
@@ -78,7 +79,7 @@ export function NewUnifiedMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute right-0 w-80 mt-2 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden z-10"
+            className="absolute right-0 w-64 mt-2 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden z-10"
           >
             <div className="p-3 border-b border-gray-100">
               <input
@@ -120,23 +121,45 @@ export function NewUnifiedMenu() {
             </div>
 
             <div className="border-t border-gray-100 p-2 text-xs">
-              <a
-                href="#"
+              {/* <Link
+                to="/user/profile"
                 className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
               >
                 <User size={14} /> Perfil
-              </a>
-              <a
+              </Link> */}
+              {/* {data?.user?.role === "super_admin" && (
+                <Link
+                  to="/super_admin/dashboard"
+                  className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+                >
+                  <Box size={14} />
+                  Administración Global
+                </Link>
+              )} */}
+              {/* <a
                 href="#"
                 className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
               >
-                <Settings size={14} /> Configuración
-              </a>
+              </a> */}
+
+              {/* <a
+                href="#"
+                className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+              >
+                <Settings size={14} /> Administrador
+              </a> */}
+              {/* {data?.user?.role === "admin" && (
+                <Link
+                  to="/admin/dashboard"
+                  className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+                >
+                  <Box size={14} />
+                  Administración
+                </Link>
+              )} */}
               <button
                 onClick={() => {
-                  authClient.signOut().then(() => {
-                    window.location.reload();
-                  });
+                  window.location.href = `${import.meta.env.VITE_API_BASE_URL}/auth/logout`;
                 }}
                 className="w-full flex items-center gap-3 p-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
               >

@@ -1,55 +1,49 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+import { Clock, FileClock, FileText, X } from "lucide-react";
 import { Button } from "../../../components/ui/button";
-import { useEffect } from "react";
-import { X } from "lucide-react";
-// import { fetchUserReports } from "../services/reportService";
+import { useGetReports } from "../hooks/use-get-reports";
+import { useNavigate } from "@tanstack/react-router";
+
+interface Report {
+  id: string;
+  name: string;
+  mapping_ids?: string[];
+  created_at: string;
+}
 
 interface SavedReportsDrawerProps {
   isOpen: boolean;
   onClose: () => void;
-  onSelectReport: (reportId: string) => void;
 }
 
 const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
   isOpen,
   onClose,
-  // onSelectReport,
 }) => {
-  // const [reports, setReports] = useState<ComparisonReport[]>([]);
-  // const [isLoading, setIsLoading] = useState(false);
-  // const [searchTerm, setSearchTerm] = useState("");
+  const navigate = useNavigate();
+  const { data, isLoading } = useGetReports();
 
-  useEffect(() => {
-    if (isOpen) {
-      loadReports();
-    }
-  }, [isOpen]);
-
-  const loadReports = async () => {
-    // setIsLoading(true);
-    try {
-      //   const userReports = await fetchUserReports();
-      //   setReports(userReports);
-    } catch (error) {
-      console.error("Error loading user reports:", error);
-    } finally {
-      // setIsLoading(false);
+  const handleSelectReport = (report: Report) => {
+    if (report.mapping_ids && report.mapping_ids.length > 0) {
+      navigate({
+        to: "/pricing/comparison",
+        search: {
+          //@ts-ignore
+          ids: report.mapping_ids.join(","),
+        },
+      });
+      onClose();
     }
   };
 
-  // const formatDate = (dateString: string) => {
-  //   const date = new Date(dateString);
-  //   return new Intl.DateTimeFormat("es-CO", {
-  //     year: "numeric",
-  //     month: "short",
-  //     day: "numeric",
-  //     hour: "2-digit",
-  //     minute: "2-digit",
-  //   }).format(date);
-  // };
-
-  // const filteredReports = reports.filter((report) =>
-  //   report.nombre.toLowerCase().includes(searchTerm.toLowerCase())
-  // );
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString("es-ES", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  };
 
   return (
     <>
@@ -61,15 +55,18 @@ const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
       )}
 
       <div
-        onClick={(e) => e.stopPropagation()} // Prevenir que los clicks dentro del sidebar lo cierren
+        onClick={(e) => e.stopPropagation()}
         className={`fixed inset-y-0 right-0 w-80 bg-white shadow-lg transform transition-transform duration-300 z-40 ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <div className="flex flex-col h-full">
           <div className="p-4 flex justify-between items-center">
-            <h2 className="text-md font-semibold text-gray-700 flex items-center">
-              Mis Informes
+            <h2 className="text-sm text-gray-600 flex items-center gap-2">
+              <div className="flex items-center justify-center w-6 h-6 rounded-lg bg-purple-50">
+                <FileText size={14} className="text-purple-500" />
+              </div>
+              Informes
             </h2>
             <Button
               onClick={onClose}
@@ -78,59 +75,48 @@ const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
               <X size={17} className="text-gray-600" />
             </Button>
           </div>
-          {/* 
-          {filteredReports.length > 0 && (
-            <div className="p-3">
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                  <Search className="h-4 w-4 text-gray-400" />
-                </div>
-                <input
-                  type="text"
-                  className="pl-10 w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block p-2"
-                  placeholder="Buscar informes..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-              </div>
-            </div>
-          )} */}
-
-          <div className="flex-1 overflow-y-auto">
-            {/* {isLoading ? (
+          <div className="flex-1 overflow-y-aut">
+            {isLoading ? (
               <div className="flex justify-center items-center h-full">
                 <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-500"></div>
               </div>
-            ) : filteredReports.length > 0 ? (
-              <ul className="divide-y divide-gray-200">
-                {filteredReports.map((report) => (
-                  <li key={report.id} className="hover:bg-gray-50">
-                    <button
-                      onClick={() => onSelectReport(report.id)}
-                      className="w-full text-left p-4 flex items-center justify-between"
-                    >
-                      <div className="flex items-start space-x-3">
-                        <FileClock className="h-5 w-5 text-indigo-500 mt-0.5" />
-                        <div>
-                          <p className="text-sm font-medium text-gray-900">
-                            {report.nombre}
-                          </p>
-                          <div className="flex items-center text-xs text-gray-500 mt-1">
-                            <Clock className="h-3 w-3 mr-1" />
-                            <span>{formatDate(report.createdAt)}</span>
-                          </div>
-                          {report.productIds && (
-                            <p className="text-xs text-gray-500 mt-1">
-                              {report.productIds.length} productos
-                            </p>
-                          )}
-                        </div>
+            ) : data?.data && data.data.length > 0 ? (
+              <div className="p-4 space-y-2">
+                {data.data.map((report: Report) => (
+                  <div
+                    key={report.id}
+                    className="cursor-pointer transition-all duration-200 group"
+                    onClick={() => handleSelectReport(report)}
+                  >
+                    <div className="w-full text-left p-4 bg-white rounded-lg border border-gray-200 group-hover:border-indigo-200">
+                      <div className="flex items-center justify-between mb-3">
+                        <h3 className="text-sm font-semibold text-gray-900 ">
+                          {report.name}
+                        </h3>
+                        <span className="bg-indigo-50 text-indigo-600 text-xs px-2 py-1 rounded-full font-medium">
+                          Informe
+                        </span>
                       </div>
-                      <ChevronRight className="h-5 w-5 text-gray-400" />
-                    </button>
-                  </li>
+
+                      <div className="flex items-center text-xs text-gray-500 mb-2">
+                        <Clock className="h-3 w-3 mr-1 text-gray-400" />
+                        <span>{formatDate(report.created_at)}</span>
+                      </div>
+
+                      {report.mapping_ids && (
+                        <div className="flex items-center justify-between">
+                          <p className="text-xs text-gray-500">
+                            {report.mapping_ids.length} productos
+                          </p>
+                          <div className="text-xs px-2 py-1 bg-green-50 text-green-600 rounded-full">
+                            Ver detalles
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 ))}
-              </ul>
+              </div>
             ) : (
               <div className="flex flex-col items-center justify-center h-full p-4 text-center gap-4">
                 <FileClock size={35} className="text-gray-300 mb-2" />
@@ -141,7 +127,7 @@ const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
                   Guarda tus comparaciones para acceder a ellas fácilmente
                 </p>
               </div>
-            )} */}
+            )}
           </div>
         </div>
       </div>

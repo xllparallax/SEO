@@ -6,10 +6,10 @@ import {
   createFileRoute,
 } from "@tanstack/react-router";
 import { Filter } from "lucide-react";
-import { useCallback, useState } from "react";
-import { QueryFilterPricing } from "../../../../pricing/pricing/components/query-filter";
 import { MyReportsPricing } from "../../../../pricing/comparison/components/my-reports";
 import { ImportCSVPricing } from "../../../../pricing/pricing/components/import-csv";
+import { QueryFilterPricing } from "../../../../pricing/pricing/components/query-filter";
+import { useCallback, useState } from "react";
 // import { ExportCSVPricing } from "../../../../pricing/pricing/components/export-csv";
 import { QuantityProductsPricing } from "../../../../pricing/pricing/components/quantity-products";
 import { Button } from "../../../../components/ui/button";
@@ -24,6 +24,8 @@ type PricingFilterProps = {
   page: string;
   minPrice: string;
   maxPrice: string;
+  sale_direct: boolean;
+  all_marketplaces: boolean;
 };
 
 export const Route = createFileRoute("/_authenticated/(retail)/pricing/")({
@@ -36,6 +38,8 @@ export const Route = createFileRoute("/_authenticated/(retail)/pricing/")({
       page: search.page as string,
       minPrice: search.minPrice as string,
       maxPrice: search.maxPrice as string,
+      sale_direct: search.sale_direct as boolean,
+      all_marketplaces: search.all_marketplaces as boolean,
     };
   },
 });
@@ -61,11 +65,11 @@ function RouteComponent() {
     });
   }, [selectedProductIds, navigate]);
 
-  const handleSelectReport = (reportId: string) => {
-    //@ts-ignore
-    navigate({ to: "/productos", search: { reportId } });
-    setIsReportsDrawerOpen(false);
-  };
+  // const handleSelectReport = (reportId: string) => {
+  //   //@ts-ignore
+  //   navigate({ to: "/productos", search: { reportId } });
+  //   setIsReportsDrawerOpen(false);
+  // };
 
   return (
     <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
@@ -117,6 +121,8 @@ function RouteComponent() {
               minPrice={filters.minPrice}
               maxPrice={filters.maxPrice}
               marketplace={filters.marketplace}
+              sale_direct={filters.sale_direct}
+              all_marketplaces={filters.all_marketplaces}
             />
           )}
           <ViewListPricing
@@ -127,6 +133,8 @@ function RouteComponent() {
             minPrice={filters.minPrice}
             maxPrice={filters.maxPrice}
             quantity={quantityProducts}
+            sale_direct={filters.sale_direct}
+            all_marketplaces={filters.all_marketplaces}
             selectedProductIds={selectedProductIds}
             setSelectedProductIds={setSelectedProductIds}
             handleStartComparison={handleStartComparison}
@@ -134,7 +142,7 @@ function RouteComponent() {
           <SavedReportsDrawer
             isOpen={isReportsDrawerOpen}
             onClose={() => setIsReportsDrawerOpen(false)}
-            onSelectReport={handleSelectReport}
+            // onSelectReport={handleSelectReport}
           />
         </div>
       </div>

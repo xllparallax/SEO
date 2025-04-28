@@ -1,7 +1,7 @@
 import { LuExternalLink, LuMessageSquare } from "react-icons/lu";
-import Card, { CardContent } from '../ui/card';
-import Badge from '../ui/badge';
-import { Button } from '../ui/button';
+import Card, { CardContent } from "../ui/card";
+import Badge from "../ui/badge";
+import { Button } from "../ui/button";
 
 interface Agent {
   agentId: string;
@@ -21,9 +21,9 @@ interface AgentCardProps {
 export function OrganizationCard({ agent, onView }: AgentCardProps) {
   const getStatusBadge = (status?: string | null) => {
     switch (status) {
-      case 'activate':
+      case "activate":
         return <Badge variant="success">Activo</Badge>;
-      case 'desactivate':
+      case "desactivate":
         return <Badge variant="error">Inactivo</Badge>;
       default:
         return <Badge variant="warning">Pendiente</Badge>;
@@ -40,7 +40,7 @@ export function OrganizationCard({ agent, onView }: AgentCardProps) {
   };
 
   return (
-    <Card className="h-full">
+    <Card>
       <CardContent className="p-0">
         <div className="relative h-24 bg-gradient-to-r from-[#1E3A8A] via-[#1E40AF] to-[#7E22CE] rounded-t-lg">
           <div className="absolute -bottom-8 left-4">
@@ -85,8 +85,9 @@ export function OrganizationCard({ agent, onView }: AgentCardProps) {
               variant="outline"
               className="cursor-pointer hover:text-white"
               onClick={() => onView(agent.agentId)}
+              icon={<LuExternalLink size={14} className="ml-1" />}
             >
-              Ver <LuExternalLink size={14} className="ml-1" />
+              Ver
             </Button>
           </div>
         </div>

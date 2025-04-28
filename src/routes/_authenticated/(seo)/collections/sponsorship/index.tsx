@@ -20,7 +20,7 @@ import {
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute(
-  "/_authenticated/(seo)/collections/banners/"
+  "/_authenticated/(seo)/collections/sponsorship/"
 )({
   component: BannersPage,
 });
@@ -196,9 +196,8 @@ function BannersPage() {
 
   return (
     <>
-      {/* Main content area */}
-      <section className="flex-1 py-6 px-6">
-        <div className="bg-amber-600 py-8 px-6">
+      <section className="flex flex-col gap-4 flex-1 py-6 px-6">
+        <div className="bg-amber-600 py-8 px-6 rounded-xl">
           <div className="max-w-6xl mx-auto">
             <div className="flex items-start justify-between">
               <div>
@@ -215,7 +214,7 @@ function BannersPage() {
               </div>
 
               <Link
-                to="/collections/banners/program"
+                to="/collections/sponsorship/banners"
                 // onClick={handleCreateBanner}
                 className="bg-white text-amber-600 rounded-md px-4 py-2 flex items-center hover:bg-amber-50 shadow-sm"
               >
@@ -226,7 +225,6 @@ function BannersPage() {
           </div>
         </div>
 
-        {/* Stats cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm relative overflow-hidden">
             <div className="absolute top-0 right-0 h-full w-1 bg-amber-500"></div>

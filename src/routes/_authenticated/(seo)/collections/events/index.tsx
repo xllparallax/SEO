@@ -55,8 +55,8 @@ function EventsPage() {
   const [searchQuery, setSearchQuery] = useState("");
 
   return (
-    <div className="p-6 pt-4 flex-1">
-      <div className="bg-purple-600 py-8 px-6">
+    <div className="flex flex-col gap-4 p-6 pt-4 flex-1">
+      <div className="bg-purple-600 py-8 px-6 rounded-xl">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-start justify-between">
             <div>

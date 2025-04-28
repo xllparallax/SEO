@@ -13,6 +13,7 @@ import {
 } from "react-icons/lu";
 import { AlertCircle, CheckCircle, Clock, RefreshCw } from 'lucide-react';
 import { Button } from "../../../../../components/ui/button";
+import { useAuth } from "../../../../../auth";
 
 export const Route = createFileRoute(
   "/_authenticated/(agents)/restaurants/messages/"
@@ -54,9 +55,11 @@ interface Conversation {
 function RouteComponent() {
   const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
 
-  const { data: sessionData } = authClient.useSession();
-  const agentId = sessionData?.user?.agentId;
-  const organizationId = sessionData?.user?.organizationId;
+  // const { data: sessionData } = authClient.useSession();
+  const { data } = useAuth();
+
+  const organizationId = data?.session?.activeOrganizationId;
+  const agentId = data?.session?.activeAgentId;
 
   // Estados
   const [conversations, setConversations] = useState<Conversation[]>([]);

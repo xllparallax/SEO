@@ -1,12 +1,15 @@
 import { useState, useEffect, useRef } from "react";
-import { createFileRoute, useParams } from "@tanstack/react-router";
+import { createFileRoute, useMatch, useParams } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   LuSave,
+  LuPlay,
+  LuHistory,
   LuCode,
   LuSparkles,
   LuCpu,
   LuMessageSquare,
+  LuStore,
   LuPalette,
   LuKey,
   LuEyeOff,
@@ -16,6 +19,7 @@ import {
 } from "react-icons/lu";
 import clsx from "clsx";
 import { InputText } from "../../../../../components/ui/input";
+import { authClient } from "../../../../../../lib/auth-client";
 import axios from "axios";
 import { AgentConfig } from "../../../../../types/agents";
 import Card, {
@@ -115,16 +119,13 @@ function RouteComponent() {
   const { agentId } = useParams({
     from: "/_authenticated/(agents)/restaurants/agents/$agentId/config",
   });
-  // const { data } = authClient.useSession()
 
-  // const [activeTab, setActiveTab] = useState('personality')
-  // const [selectedModel, setSelectedModel] = useState<string | null>(null)
-  // const [customAgent, setCustomAgent] = useState()
+  // const { data } = authClient.useSession()
   const { data } = useAuth();
 
-  const [activeTab, setActiveTab] = useState("instructions");
-  const [selectedModel, setSelectedModel] = useState<string | null>(null);
-  // const [customAgent, setCustomAgent] = useState();
+  const [activeTab, setActiveTab] = useState('personality')
+  const [selectedModel, setSelectedModel] = useState<string | null>(null)
+  const [customAgent, setCustomAgent] = useState()
   const [showKey, setShowKey] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([
@@ -142,7 +143,11 @@ function RouteComponent() {
   const chatContainerRef = useRef<HTMLDivElement | null>(null)
   const queryClient = useQueryClient()
 
-  const userRole = (data?.user?.role || "default") as string;
+  const userRole = (data?.user?.role || undefined) as string
+  const isBasicUser = (role: string | undefined) => ['admin', 'user'].includes(role ?? '');
+
+  // const userRole = (data?.user?.role || undefined) as string;
+  // const userRole = "user" as string;
 
   const [formData, setFormData] = useState<FullAgentFormData>({
     provider: "",
@@ -200,8 +205,7 @@ function RouteComponent() {
     retry: 2,
   });
 
-  // const { data: providers, error: providersError, isLoading: providersLoading } = useQuery<Provider[]>({
-  const { data: providers } = useQuery<Provider[]>({
+  const { data: providers, error: providersError, isLoading: providersLoading } = useQuery<Provider[]>({
     queryKey: ["providersList"],
     queryFn: async () => {
       const response = await axios.get(`${URL}/agents/all/provider`);
@@ -351,14 +355,6 @@ function RouteComponent() {
     return () => clearTimeout(timer);
   }, []);
 
-  const communicationStyles = [
-    { id: "formal", name: "Formal" },
-    { id: "friendly", name: "Friendly" },
-    { id: "casual", name: "Casual" },
-    { id: "enthusiastic", name: "Enthusiastic" },
-    { id: "professional", name: "Professional" },
-  ];
-
   const sendMessageMutation = useMutation({
     mutationFn: async (newMessage: string) => {
       const response = await axios.post(`${URL}/agents/chat`, {
@@ -413,6 +409,14 @@ function RouteComponent() {
 
     setMessage("")
   }
+
+  const communicationStyles = [
+    { id: 'formal', name: 'Formal' },
+    { id: 'friendly', name: 'Amistoso' },
+    { id: 'casual', name: 'Casual' },
+    { id: 'enthusiastic', name: 'Entusiasta' },
+    { id: 'professional', name: 'Profesional' }
+  ];
 
   const renderPersonalityTab = () => (
     <div className='p-6'>
@@ -935,7 +939,7 @@ function RouteComponent() {
     </div>
   )
 
-  if ((!agentId || agentId === 'undefined' || agentId === 'null') && userRole === 'user') {
+  if ((!agentId || agentId === 'undefined' || agentId === 'null') && isBasicUser(userRole)) {
     return (
       <div className="w-full flex flex-col items-center justify-center h-[70vh] text-center px-4">
         <h2 className="text-xl font-semibold text-black mb-2">
@@ -971,8 +975,8 @@ function RouteComponent() {
           <div
             className={clsx(
               // 'w-full',
-              userRole !== 'user' && 'grid grid-cols-1 lg:grid-cols-3 gap-6',
-              userRole === 'user' && 'flex justify-center'
+              isBasicUser(userRole) && 'flex justify-center',
+              userRole === 'super_admin' && 'grid grid-cols-1 lg:grid-cols-3 gap-6',
             )}
           >
             {getConfigAgent ? (
@@ -980,7 +984,7 @@ function RouteComponent() {
                 <div
                   className={clsx(
                     'space-y-6',
-                    userRole === 'user' ? 'w-full max-w-6xl mx-auto' : 'lg:col-span-2'
+                    isBasicUser(userRole) ? 'w-full max-w-6xl mx-auto' : 'lg:col-span-2'
                   )}
                 >
                   <Card>

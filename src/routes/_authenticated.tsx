@@ -8,10 +8,12 @@ import {
   ChevronLeft,
   ChevronsLeftRight,
   Clock,
+  Contact,
   Home,
   Joystick,
   LayoutGrid,
   Megaphone,
+  Menu,
   MessagesSquare,
   Plus,
   Search,
@@ -589,9 +591,8 @@ function ContextualRecipesSidebar() {
         <Button
           as="link"
           to="/collections"
-          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-            currentPath === "/collections" ? "bg-blue-50 text-blue-600" : ""
-          }`}
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === "/collections" ? "bg-blue-50 text-blue-600" : ""
+            }`}
           icon={
             <LayoutGrid
               size={18}
@@ -605,11 +606,10 @@ function ContextualRecipesSidebar() {
         <Button
           as="link"
           to="/collections/events"
-          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-            currentPath === "/collections/events"
-              ? "bg-blue-50 text-blue-600"
-              : ""
-          }`}
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === "/collections/events"
+            ? "bg-blue-50 text-blue-600"
+            : ""
+            }`}
           icon={
             <Calendar
               size={18}
@@ -623,11 +623,10 @@ function ContextualRecipesSidebar() {
         <Button
           as="link"
           to="/collections/sponsorship"
-          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-            currentPath === "/collections/sponsorship"
-              ? "bg-blue-50 text-blue-600"
-              : ""
-          }`}
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === "/collections/sponsorship"
+            ? "bg-blue-50 text-blue-600"
+            : ""
+            }`}
           icon={
             <Megaphone
               size={18}
@@ -659,9 +658,8 @@ function ContextualRecipesSidebar() {
                 key={index}
                 //@ts-ignore
                 to={action.path}
-                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-                  currentPath === action.path ? "bg-blue-50 text-blue-600" : ""
-                }`}
+                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === action.path ? "bg-blue-50 text-blue-600" : ""
+                  }`}
                 icon={action.icon}
               >
                 <span>{action.label}</span>
@@ -766,9 +764,8 @@ function ContextualCollectionsSidebar() {
         <Button
           as="link"
           to="/collections"
-          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-            currentPath === "/collections" ? "bg-blue-50 text-blue-600" : ""
-          }`}
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === "/collections" ? "bg-blue-50 text-blue-600" : ""
+            }`}
           icon={
             <LayoutGrid
               size={18}
@@ -782,11 +779,10 @@ function ContextualCollectionsSidebar() {
         <Button
           as="link"
           to="/collections/events"
-          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-            currentPath === "/collections/events"
-              ? "bg-blue-50 text-blue-600"
-              : ""
-          }`}
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === "/collections/events"
+            ? "bg-blue-50 text-blue-600"
+            : ""
+            }`}
           icon={
             <Calendar
               size={18}
@@ -800,11 +796,10 @@ function ContextualCollectionsSidebar() {
         <Button
           as="link"
           to="/collections/sponsorship"
-          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-            currentPath === "/collections/sponsorship"
-              ? "bg-blue-50 text-blue-600"
-              : ""
-          }`}
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === "/collections/sponsorship"
+            ? "bg-blue-50 text-blue-600"
+            : ""
+            }`}
           icon={
             <Megaphone
               size={18}
@@ -836,9 +831,8 @@ function ContextualCollectionsSidebar() {
                 key={index}
                 //@ts-ignore
                 to={action.path}
-                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-                  currentPath === action.path ? "bg-blue-50 text-blue-600" : ""
-                }`}
+                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === action.path ? "bg-blue-50 text-blue-600" : ""
+                  }`}
                 icon={action.icon}
               >
                 <span>{action.label}</span>
@@ -855,7 +849,9 @@ function SideBarRestaurants() {
   const currentPath = useLocation().pathname;
   const { data } = useAuth();
 
-  const agentId = "ee3c08f8-50e3-4c9d-bac7-64014ac65bda";
+  // const agentId = "ee3c08f8-50e3-4c9d-bac7-64014ac65bda";
+  const organizationId = data?.session?.activeOrganizationId || undefined
+  const agentId = data?.session?.activeAgentId || undefined
 
   return (
     <div className="flex flex-col">
@@ -880,58 +876,86 @@ function SideBarRestaurants() {
               as="link"
               to="/restaurants"
               icon={<RiRobot3Line className="w-4 h-4" />}
-              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-                currentPath === "/restaurants" ||
+              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === "/restaurants" ||
                 currentPath.startsWith("/restaurants/agents")
-                  ? "bg-blue-50 text-blue-600"
-                  : ""
-              }`}
+                ? "bg-blue-50 text-blue-600"
+                : ""
+                }`}
             >
               <span>Agentes</span>
             </Button>
           </Can>
           {data?.user?.role !== "super_admin" && (
-            <Button
-              as="link"
-              //@ts-ignore
-              to={`/restaurants/agents/${agentId}/config`}
-              icon={<RiRobot3Line className="w-4 h-4" />}
-              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-                currentPath === "/restaurants" ||
-                currentPath.startsWith("/restaurants/agents")
+            <>
+              <Button
+                as="link"
+                //@ts-ignore
+                to={`/restaurants/dashboard/${organizationId}/restaurant`}
+                icon={<LayoutGrid className="w-4 h-4" />}
+                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === "/restaurants/dashboard" ||
+                  currentPath.startsWith("/restaurants/dashboard")
                   ? "bg-blue-50 text-blue-600"
                   : ""
-              }`}
-            >
-              <span>Agente</span>
-            </Button>
+                  }`}
+              >
+                <span>Dashboard</span>
+              </Button>
+
+              <Button
+                as="link"
+                to="/restaurants/menu"
+                icon={<Menu className="w-4 h-4" />}
+                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === "/restaurants/menu"
+                  ? "bg-blue-50 text-blue-600"
+                  : ""
+                  }`}
+              >
+                <span>Menú</span>
+              </Button>
+
+              <Button
+                as="link"
+                //@ts-ignore
+                to={`/restaurants/agents/${agentId}/config`}
+                icon={<RiRobot3Line className="w-4 h-4" />}
+                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === "/restaurants" ||
+                  currentPath.startsWith("/restaurants/agents")
+                  ? "bg-blue-50 text-blue-600"
+                  : ""
+                  }`}
+              >
+                <span>Agente</span>
+              </Button>
+
+              <Button
+                as="link"
+                to="/restaurants/messages"
+                icon={<MessagesSquare className="w-4 h-4" />}
+                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === "/restaurants/messages"
+                  ? "bg-blue-50 text-blue-600"
+                  : ""
+                  }`}
+              >
+                <span>Mensajes</span>
+              </Button>
+
+              <Button
+                as="link"
+                to="/restaurants/contacts"
+                icon={<Contact className="w-4 h-4" />}
+                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === "/restaurants/contacts"
+                  ? "bg-blue-50 text-blue-600"
+                  : ""
+                  }`}
+              >
+                <span>Contactos</span>
+              </Button>
+
+            </>
           )}
 
-          <Button
-            as="link"
-            to="/restaurants/messages"
-            icon={<MessagesSquare className="w-4 h-4" />}
-            className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-              currentPath === "/restaurants/messages"
-                ? "bg-blue-50 text-blue-600"
-                : ""
-            }`}
-          >
-            <span>Mensajes</span>
-          </Button>
 
-          <Button
-            as="link"
-            to="/restaurants/menu"
-            icon={<RiRobot3Line className="w-4 h-4" />}
-            className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-              currentPath === "/restaurants/menu"
-                ? "bg-blue-50 text-blue-600"
-                : ""
-            }`}
-          >
-            <span>Menú</span>
-          </Button>
+
         </nav>
       </div>
     </div>

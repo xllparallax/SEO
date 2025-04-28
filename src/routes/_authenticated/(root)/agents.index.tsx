@@ -163,6 +163,10 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   const { data } = useAuth();
   const navigate = useNavigate();
 
+  const agentId = data?.session?.activeAgentId || undefined
+  const organizationId = data?.session?.activeOrganizationId || undefined
+  // const agentId = "ee3c08f8-50e3-4c9d-bac7-64014ac65bda"
+
   if (viewMode === "list") {
     return (
       <button
@@ -170,7 +174,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
           if (data?.user?.role !== "super_admin") {
             navigate({
               //@ts-ignore
-              to: `/restaurants/agents/ee3c08f8-50e3-4c9d-bac7-64014ac65bda/config`,
+              to: `/restaurants/dashboard/${organizationId}/restaurant`,
             });
           }
         }}
@@ -212,7 +216,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
         if (data?.user?.role !== "super_admin") {
           navigate({
             //@ts-ignore
-            to: `/restaurants/agents/ee3c08f8-50e3-4c9d-bac7-64014ac65bda/config`,
+            to: `/restaurants/dashboard/${organizationId}/restaurant`,
           });
         }
 

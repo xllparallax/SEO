@@ -1032,25 +1032,25 @@ function RouteComponent() {
                               id: 'instructions',
                               label: 'Instrucciones',
                               icon: <LuMessageSquare size={16} />,
-                              allowedRoles: ['super_admin', 'admin']
+                              allowedRoles: ['super_admin']
                             },
                             {
                               id: 'functions',
                               label: 'Funciones',
                               icon: <LuCode size={16} />,
-                              allowedRoles: ['super_admin', 'admin']
+                              allowedRoles: ['super_admin']
                             },
                             {
                               id: 'parameters',
                               label: 'Parámetros',
                               icon: <LuSparkles size={16} />,
-                              allowedRoles: ['super_admin', 'admin']
+                              allowedRoles: ['super_admin']
                             },
                             {
                               id: 'apikeys',
                               label: 'API Keys',
                               icon: <LuKey size={16} />,
-                              allowedRoles: ['super_admin', 'admin']
+                              allowedRoles: ['super_admin']
                             },
                           ]
                             .filter((tab) => tab.allowedRoles.includes(userRole))

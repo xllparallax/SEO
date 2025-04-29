@@ -1,10 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "../../../../components/ui/button";
-import { redirect } from "@tanstack/react-router";
-import { authClient } from "../../../../../lib/auth-client";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { InputText, Label } from "../../../../components/ui/input";
-import { userQueryOptions } from "../../../../../lib/api";
 import { useState, useEffect } from "react";
 import {
   X,
@@ -19,25 +16,18 @@ import {
   LogOut,
   AlertTriangle,
 } from "lucide-react";
+import { useAuth } from "../../../../auth";
+import { z } from "zod";
+import { useMutation } from "@tanstack/react-query";
+import { AlertCircle, Mail, ArrowRight } from "lucide-react";
+import axios from "axios";
 
 export const Route = createFileRoute("/_authenticated/(root)/user/profile")({
-  beforeLoad: async ({ context }) => {
-    const queryClient = context.queryClient;
-    try {
-      const user = await queryClient.fetchQuery(userQueryOptions);
-      if (!user) {
-        throw new Error("Not credentials");
-      }
-    } catch (error) {
-      console.log({ error });
-      throw redirect({ to: "/login" });
-    }
-  },
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const { data } = authClient.useSession();
+  const { data } = useAuth();
 
   const [activeSection, setActiveSection] = useState("general");
   const [isEditing, setIsEditing] = useState(false);
@@ -61,8 +51,8 @@ function RouteComponent() {
     if (data?.user) {
       setFormData((prevData) => ({
         ...prevData,
-        name: data.user.name || "",
-        email: data.user.email || "",
+        name: data?.user?.name || "",
+        email: data?.user?.email || "",
       }));
     }
   }, [data]);
@@ -278,11 +268,11 @@ function RouteComponent() {
 
                 <div className="mt-4 border-t border-gray-100 pt-3">
                   <button
-                    onClick={() => {
-                      authClient.signOut().then(() => {
-                        window.location.reload();
-                      });
-                    }}
+                    // onClick={() => {
+                    //   authClient.signOut().then(() => {
+                    //     window.location.reload();
+                    //   });
+                    // }}
                     className="cursor-pointer flex items-center w-full px-3 py-2 rounded-md text-xs text-red-600 hover:bg-red-50"
                   >
                     <LogOut size={14} className="mr-2" />
@@ -425,7 +415,8 @@ function RouteComponent() {
                 </div>
 
                 <motion.div variants={containerVarinats}>
-                  {user.registrationType === "email" ? (
+                  {/* <ForgotPassword /> */}
+                  {/* {user.registrationType === "email" ? (
                     <motion.div variants={itemVariants} className="mb-6">
                       <div className="p-5 bg-white border border-gray-200 rounded-lg">
                         <h3 className="text-sm font-medium text-gray-700 mb-3 flex items-center">
@@ -434,7 +425,7 @@ function RouteComponent() {
                         </h3>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          {/* <div>
+                          <div>
                             <Label
                               htmlFor="currentPassword"
                               className="block text-xs font-medium text-gray-700 mb-1.5"
@@ -450,7 +441,7 @@ function RouteComponent() {
                             />
                           </div>
 
-                          <div></div> */}
+                          <div></div>
 
                           <div>
                             <Label
@@ -570,7 +561,7 @@ function RouteComponent() {
                         </div>
                       </div>
                     </motion.div>
-                  )}
+                  )} */}
                 </motion.div>
               </motion.div>
             )}

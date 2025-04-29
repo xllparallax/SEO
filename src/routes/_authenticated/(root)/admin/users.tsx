@@ -29,22 +29,6 @@ interface User {
 }
 
 export const Route = createFileRoute("/_authenticated/(root)/admin/users")({
-  // beforeLoad: async ({ context }) => {
-  //   const queryClient = context.queryClient;
-  //   try {
-  //     const data = await queryClient.fetchQuery(userQueryOptions);
-  //     if (!data) {
-  //       throw new Error("User not found");
-  //     }
-
-  //     if (data.user.role !== "admin") {
-  //       throw redirect({ to: "/" });
-  //     }
-  //   } catch (error) {
-  //     console.log({ error });
-  //     throw redirect({ to: "/login" });
-  //   }
-  // },
   component: RouteComponent,
 });
 
@@ -228,15 +212,6 @@ function RouteComponent() {
         return null;
     }
   };
-
-  // const formatDate = (dateString: string) => {
-  //   const date = new Date(dateString);
-  //   return new Intl.DateTimeFormat("es", {
-  //     day: "2-digit",
-  //     month: "short",
-  //     year: "numeric",
-  //   }).format(date);
-  // };
 
   return (
     <div

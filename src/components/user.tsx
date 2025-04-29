@@ -1,9 +1,10 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "../auth";
-import { ChevronDown, LogOut } from "lucide-react";
+import { ChevronDown, LogOut, User } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
+import { Link } from "@tanstack/react-router";
+import { apiClient } from "../http";
 
 export function NewUnifiedMenu() {
   const { data } = useAuth();
@@ -26,16 +27,22 @@ export function NewUnifiedMenu() {
   const { mutate } = useMutation({
     mutationKey: ["logout"],
     mutationFn: async () => {
-      await axios.post(
-        "http://localhost:3000/auth/logout",
-        {},
-        { withCredentials: true }
-      );
+      await apiClient.post("/auth/logout", {}, { withCredentials: true });
     },
     onSuccess: () => {
       window.location.href = "/";
     },
   });
+
+  const closeMenu = () => {
+    setIsOpen(false);
+    setSearchTerm("");
+  };
+
+  const handleLogout = () => {
+    closeMenu();
+    mutate();
+  };
 
   return (
     <div className="relative" ref={menuRef}>
@@ -93,8 +100,15 @@ export function NewUnifiedMenu() {
             </div>
 
             <div className="border-t border-gray-100 p-2 text-xs">
+              <Link
+                to="/user/profile"
+                onClick={closeMenu}
+                className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+              >
+                <User size={14} /> Perfil
+              </Link>
               <button
-                onClick={() => mutate()}
+                onClick={handleLogout}
                 className="w-full flex items-center gap-3 p-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
               >
                 <LogOut size={14} /> Cerrar sesión

@@ -29,27 +29,29 @@ import { useAuth } from "../auth";
 import { NewUnifiedMenu } from "../components/user";
 
 export const Route = createFileRoute("/_authenticated")({
-  beforeLoad: async ({ context }) => {
-    let shouldRedirect = false;
+  beforeLoad: async ({ context, location }) => {
+    const isAdminLocation = location.pathname.startsWith("/admin");
 
     if (context.auth.status === "PENDING") {
       const data = await context.auth.ensureData();
 
       if (!data) {
-        shouldRedirect = true;
+        throw redirect({
+          to: "/login",
+        });
       }
-    }
 
-    if (context.auth.status === "UNAUTHENTICATED") {
-      shouldRedirect = true;
-    }
+      console.log({ data });
 
-    console.log({ shouldRedirect });
+      const userRole = data?.data?.user?.role;
+      const isAdmin = userRole === "admin" || userRole === "super_admin";
 
-    if (shouldRedirect) {
-      throw redirect({
-        to: "/login",
-      });
+      if (isAdminLocation && !isAdmin) {
+        console.log("No es admin o el rol es nulo. Redirigiendo...");
+        throw redirect({
+          to: "/",
+        });
+      }
     }
   },
   component: () => (
@@ -64,6 +66,20 @@ export const Route = createFileRoute("/_authenticated")({
     </div>
   ),
 });
+
+type SidebarLink = {
+  label: string;
+  to: string;
+  icon: ReactNode;
+  active: boolean;
+};
+
+type Props = {
+  backTo: string;
+  backLabel?: string;
+  title?: string;
+  links: SidebarLink[];
+};
 
 function Navbar() {
   return (
@@ -80,20 +96,6 @@ function Navbar() {
     </header>
   );
 }
-
-type SidebarLink = {
-  label: string;
-  to: string;
-  icon: ReactNode;
-  active: boolean;
-};
-
-type Props = {
-  backTo: string;
-  backLabel?: string;
-  title?: string;
-  links: SidebarLink[];
-};
 
 export function SidebarSection({
   backTo,

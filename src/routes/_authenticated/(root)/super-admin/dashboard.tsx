@@ -1,33 +1,33 @@
-import { motion } from "framer-motion";
-import { redirect } from "@tanstack/react-router";
-import { StatsCard } from "../../../../components/user/profile/stats-card";
-import { createFileRoute } from "@tanstack/react-router";
-import { userQueryOptions } from "../../../../../lib/api";
-import { OrganizationsChart } from "../../../../components/super_admin/organizations-chart";
-import { RecentOrganizations } from "../../../../components/super_admin/recent-organizations";
-import { Activity, ArrowUpRight, Building2, Users } from "lucide-react";
+import { motion } from 'framer-motion'
+import { redirect } from '@tanstack/react-router'
+import { StatsCard } from '../../../../components/user/profile/stats-card'
+import { createFileRoute } from '@tanstack/react-router'
+import { userQueryOptions } from '../../../../../lib/api'
+import { OrganizationsChart } from '../../../../components/super_admin/organizations-chart'
+import { RecentOrganizations } from '../../../../components/super_admin/recent-organizations'
+import { Activity, ArrowUpRight, Building2, Users } from 'lucide-react'
 
 export const Route = createFileRoute(
-  "/_authenticated/(root)/super_admin/dashboard"
+  '/_authenticated/(root)/super-admin/dashboard',
 )({
   beforeLoad: async ({ context }) => {
-    const queryClient = context.queryClient;
+    const queryClient = context.queryClient
     try {
-      const data = await queryClient.fetchQuery(userQueryOptions);
+      const data = await queryClient.fetchQuery(userQueryOptions)
       if (!data) {
-        throw new Error("User not found");
+        throw new Error('User not found')
       }
 
-      if (data.user.role !== "super_admin") {
-        throw redirect({ to: "/" });
+      if (data.user.role !== 'super_admin') {
+        throw redirect({ to: '/' })
       }
     } catch (error) {
-      console.log({ error });
-      throw redirect({ to: "/login" });
+      console.log({ error })
+      throw redirect({ to: '/login' })
     }
   },
   component: RouteComponent,
-});
+})
 
 function RouteComponent() {
   const containerVariants = {
@@ -38,17 +38,17 @@ function RouteComponent() {
         staggerChildren: 0.1,
       },
     },
-  };
+  }
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0 },
-  };
+  }
 
   return (
     <div
       className="w-full h-full overflow-y-auto"
-      style={{ scrollbarWidth: "none" }}
+      style={{ scrollbarWidth: 'none' }}
     >
       <div className="h-full w-full flex flex-col gap-8 items-start justify-start p-10">
         <div className="flex flex-col items-start justify-between space-y-2 md:flex-row md:items-center md:space-y-0">
@@ -182,5 +182,5 @@ function RouteComponent() {
         </motion.div>
       </div>
     </div>
-  );
+  )
 }

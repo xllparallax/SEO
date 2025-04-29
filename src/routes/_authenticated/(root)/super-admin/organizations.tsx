@@ -19,24 +19,8 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 
 export const Route = createFileRoute(
-  "/_authenticated/(root)/super_admin/organizations"
+  "/_authenticated/(root)/super-admin/organizations"
 )({
-  beforeLoad: async ({ context }) => {
-    const queryClient = context.queryClient;
-    try {
-      const data = await queryClient.fetchQuery(userQueryOptions);
-      if (!data) {
-        throw new Error("User not found");
-      }
-
-      if (data.user.role !== "super_admin") {
-        throw redirect({ to: "/" });
-      }
-    } catch (error) {
-      console.log({ error });
-      throw redirect({ to: "/login" });
-    }
-  },
   component: RouteComponent,
 });
 

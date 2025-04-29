@@ -54,6 +54,7 @@ import { Route as AuthenticatedseoCollectionsBannersProgramImport } from './rout
 import { Route as AuthenticatedseoCollectionsCollectionIdEditImport } from './routes/_authenticated/(seo)/collections/$collectionId.edit'
 import { Route as AuthenticatedrootSuperadminOrganizationsIdImport } from './routes/_authenticated/(root)/super_admin/organizations.$id'
 import { Route as AuthenticatedretailPricingReportsReportIdImport } from './routes/_authenticated/(retail)/pricing/reports.$reportId'
+import { Route as AuthenticatedretailPricingProductsMappingIdPriceHistoryImport } from './routes/_authenticated/(retail)/pricing/products/$mappingId.price-history'
 import { Route as AuthenticatedagentsRestaurantsAgentsAgentIdConfigImport } from './routes/_authenticated/(agents)/restaurants/agents/$agentId.config'
 
 // Create/Update Routes
@@ -350,6 +351,13 @@ const AuthenticatedretailPricingReportsReportIdRoute =
   AuthenticatedretailPricingReportsReportIdImport.update({
     id: '/(retail)/pricing/reports/$reportId',
     path: '/pricing/reports/$reportId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute =
+  AuthenticatedretailPricingProductsMappingIdPriceHistoryImport.update({
+    id: '/(retail)/pricing/products/$mappingId/price-history',
+    path: '/pricing/products/$mappingId/price-history',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
@@ -672,6 +680,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigImport
       parentRoute: typeof AuthenticatedImport
     }
+    '/_authenticated/(retail)/pricing/products/$mappingId/price-history': {
+      id: '/_authenticated/(retail)/pricing/products/$mappingId/price-history'
+      path: '/pricing/products/$mappingId/price-history'
+      fullPath: '/pricing/products/$mappingId/price-history'
+      preLoaderRoute: typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryImport
+      parentRoute: typeof AuthenticatedImport
+    }
   }
 }
 
@@ -733,6 +748,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedseoCollectionsBannersIndexRoute: typeof AuthenticatedseoCollectionsBannersIndexRoute
   AuthenticatedseoCollectionsEventsIndexRoute: typeof AuthenticatedseoCollectionsEventsIndexRoute
   AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute: typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
+  AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute: typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
@@ -801,6 +817,8 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
     AuthenticatedseoCollectionsEventsIndexRoute,
   AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute:
     AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute,
+  AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute:
+    AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
@@ -852,6 +870,7 @@ export interface FileRoutesByFullPath {
   '/collections/banners': typeof AuthenticatedseoCollectionsBannersIndexRoute
   '/collections/events': typeof AuthenticatedseoCollectionsEventsIndexRoute
   '/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
+  '/pricing/products/$mappingId/price-history': typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
 }
 
 export interface FileRoutesByTo {
@@ -898,6 +917,7 @@ export interface FileRoutesByTo {
   '/collections/banners': typeof AuthenticatedseoCollectionsBannersIndexRoute
   '/collections/events': typeof AuthenticatedseoCollectionsEventsIndexRoute
   '/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
+  '/pricing/products/$mappingId/price-history': typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
 }
 
 export interface FileRoutesById {
@@ -946,6 +966,7 @@ export interface FileRoutesById {
   '/_authenticated/(seo)/collections/banners/': typeof AuthenticatedseoCollectionsBannersIndexRoute
   '/_authenticated/(seo)/collections/events/': typeof AuthenticatedseoCollectionsEventsIndexRoute
   '/_authenticated/(agents)/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
+  '/_authenticated/(retail)/pricing/products/$mappingId/price-history': typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
 }
 
 export interface FileRouteTypes {
@@ -995,6 +1016,7 @@ export interface FileRouteTypes {
     | '/collections/banners'
     | '/collections/events'
     | '/restaurants/agents/$agentId/config'
+    | '/pricing/products/$mappingId/price-history'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
@@ -1040,6 +1062,7 @@ export interface FileRouteTypes {
     | '/collections/banners'
     | '/collections/events'
     | '/restaurants/agents/$agentId/config'
+    | '/pricing/products/$mappingId/price-history'
   id:
     | '__root__'
     | '/_authenticated'
@@ -1086,6 +1109,7 @@ export interface FileRouteTypes {
     | '/_authenticated/(seo)/collections/banners/'
     | '/_authenticated/(seo)/collections/events/'
     | '/_authenticated/(agents)/restaurants/agents/$agentId/config'
+    | '/_authenticated/(retail)/pricing/products/$mappingId/price-history'
   fileRoutesById: FileRoutesById
 }
 
@@ -1158,7 +1182,8 @@ export const routeTree = rootRoute
         "/_authenticated/(agents)/restaurants/settings/",
         "/_authenticated/(seo)/collections/banners/",
         "/_authenticated/(seo)/collections/events/",
-        "/_authenticated/(agents)/restaurants/agents/$agentId/config"
+        "/_authenticated/(agents)/restaurants/agents/$agentId/config",
+        "/_authenticated/(retail)/pricing/products/$mappingId/price-history"
       ]
     },
     "/login": {
@@ -1332,6 +1357,10 @@ export const routeTree = rootRoute
     },
     "/_authenticated/(agents)/restaurants/agents/$agentId/config": {
       "filePath": "_authenticated/(agents)/restaurants/agents/$agentId.config.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(retail)/pricing/products/$mappingId/price-history": {
+      "filePath": "_authenticated/(retail)/pricing/products/$mappingId.price-history.tsx",
       "parent": "/_authenticated"
     }
   }

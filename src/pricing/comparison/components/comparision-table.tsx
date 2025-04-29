@@ -342,127 +342,135 @@ export function ComparisonTable({
         </div>
       )}
 
-      <div
-        className={`fixed top-0 right-0 h-full bg-white w-80 shadow-xl z-50 transition-transform duration-300 transform ${
-          sidebarOpen ? "translate-x-0" : "translate-x-full"
-        } overflow-y-auto`}
-        ref={sidebarRef}
-      >
-        {selectedOffers && (
-          <div className="p-4 h-full flex flex-col">
-            <div className="pb-4 border-b border-gray-200">
-              <div className="flex justify-between items-center mb-5">
-                <h3 className="text-xs font-medium text-gray-700">
-                  Más ofertas
-                </h3>
-                <button
-                  onClick={() => setSidebarOpen(false)}
-                  className="text-gray-400 hover:text-gray-600"
-                >
-                  <X size={20} />
-                </button>
+      <>
+        {sidebarOpen && (
+          <div
+            onClick={() => setSidebarOpen(false)}
+            className="fixed inset-0 bg-black/15 backdrop-blur-xs z-30"
+          ></div>
+        )}
+        <div
+          className={`fixed top-0 right-0 h-full bg-white w-80 shadow-xl z-30 transition-transform duration-300 transform ${
+            sidebarOpen ? "translate-x-0" : "translate-x-full"
+          } overflow-y-auto`}
+          ref={sidebarRef}
+        >
+          {selectedOffers && (
+            <div className="p-4 h-full flex flex-col">
+              <div className="pb-4 border-b border-gray-200">
+                <div className="flex justify-between items-center mb-5">
+                  <h3 className="text-xs font-medium text-gray-700">
+                    Más ofertas
+                  </h3>
+                  <button
+                    onClick={() => setSidebarOpen(false)}
+                    className="text-gray-400 hover:text-gray-600"
+                  >
+                    <X size={20} />
+                  </button>
+                </div>
+                <h4 className="text-xs text-gray-700 font-medium line-clamp-2">
+                  {selectedOffers.productName}
+                </h4>
+                <p className="text-xs text-gray-500 mt-1 capitalize">
+                  Marketplace: {selectedOffers.marketplace}
+                </p>
               </div>
-              <h4 className="text-xs text-gray-700 font-medium line-clamp-2">
-                {selectedOffers.productName}
-              </h4>
-              <p className="text-xs text-gray-500 mt-1 capitalize">
-                Marketplace: {selectedOffers.marketplace}
-              </p>
-            </div>
 
-            <div
-              className="py-4 flex-1 overflow-y-auto"
-              style={{ scrollbarWidth: "none" }}
-            >
-              {selectedOffers.mainOffer && (
-                <div className="mb-4">
-                  <h4 className="text-xs font-medium text-gray-700 mb-2">
-                    Mejor oferta
-                  </h4>
-                  <div className="bg-indigo-50 p-3 rounded-lg border border-indigo-100">
-                    <div className="flex justify-between items-center">
-                      <span className="font-bold text-indigo-700">
-                        {formatCurrency(selectedOffers.mainOffer.price)}
-                      </span>
-                    </div>
-                    {/* Show maxPrice in sidebar if available */}
-                    {selectedOffers.mainOffer.maxPrice && (
-                      <div className="flex items-center mt-1">
-                        <span className="text-xs text-gray-500">
-                          {formatCurrency(selectedOffers.mainOffer.maxPrice)}
+              <div
+                className="py-4 flex-1 overflow-y-auto"
+                style={{ scrollbarWidth: "none" }}
+              >
+                {selectedOffers.mainOffer && (
+                  <div className="mb-4">
+                    <h4 className="text-xs font-medium text-gray-700 mb-2">
+                      Mejor oferta
+                    </h4>
+                    <div className="bg-indigo-50 p-3 rounded-lg border border-indigo-100">
+                      <div className="flex justify-between items-center">
+                        <span className="font-bold text-indigo-700">
+                          {formatCurrency(selectedOffers.mainOffer.price)}
                         </span>
                       </div>
-                    )}
-                    <div className="text-xs mt-2 text-gray-600 capitalize">
-                      Vendedor:{" "}
-                      {selectedOffers.mainOffer.sellerName ||
-                        selectedOffers.marketplace}
-                    </div>
-                    {selectedOffers.mainOffer.productUrl && (
-                      <a
-                        href={selectedOffers.mainOffer.productUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-2 text-xs flex items-center gap-1 text-indigo-600 hover:text-indigo-800"
-                      >
-                        Ver producto <ExternalLink size={12} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {selectedOffers.otherOffers.length > 0 ? (
-                <>
-                  <h4 className="text-xs font-medium text-gray-700 mb-2">
-                    Otras ofertas ({selectedOffers.otherOffers.length})
-                  </h4>
-                  <div className="space-y-3">
-                    {selectedOffers?.otherOffers?.map((offer, idx) => (
-                      <div
-                        key={idx}
-                        className="bg-gray-50 p-3 rounded-lg border border-gray-100"
-                      >
-                        <div className="flex justify-between items-center">
-                          <span className="font-medium text-gray-800">
-                            {formatCurrency(offer.price)}
+                      {/* Show maxPrice in sidebar if available */}
+                      {selectedOffers.mainOffer.maxPrice && (
+                        <div className="flex items-center mt-1">
+                          <span className="text-xs text-gray-500">
+                            {formatCurrency(selectedOffers.mainOffer.maxPrice)}
                           </span>
                         </div>
-                        {/* Show maxPrice for other offers too */}
-                        {offer.maxPrice && (
-                          <div className="flex items-center mt-1">
-                            <span className="text-xs text-gray-500">
-                              {formatCurrency(offer.maxPrice)}
+                      )}
+                      <div className="text-xs mt-2 text-gray-600 capitalize">
+                        Vendedor:{" "}
+                        {selectedOffers.mainOffer.sellerName ||
+                          selectedOffers.marketplace}
+                      </div>
+                      {selectedOffers.mainOffer.productUrl && (
+                        <a
+                          href={selectedOffers.mainOffer.productUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 text-xs flex items-center gap-1 text-indigo-600 hover:text-indigo-800"
+                        >
+                          Ver producto <ExternalLink size={12} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {selectedOffers.otherOffers.length > 0 ? (
+                  <>
+                    <h4 className="text-xs font-medium text-gray-700 mb-2">
+                      Otras ofertas ({selectedOffers.otherOffers.length})
+                    </h4>
+                    <div className="space-y-3">
+                      {selectedOffers?.otherOffers?.map((offer, idx) => (
+                        <div
+                          key={idx}
+                          className="bg-gray-50 p-3 rounded-lg border border-gray-100"
+                        >
+                          <div className="flex justify-between items-center">
+                            <span className="font-medium text-gray-800">
+                              {formatCurrency(offer.price)}
                             </span>
                           </div>
-                        )}
-                        <div className="text-xs mt-2 text-gray-600">
-                          Vendedor:{" "}
-                          {offer.sellerName || selectedOffers.marketplace}
+                          {/* Show maxPrice for other offers too */}
+                          {offer.maxPrice && (
+                            <div className="flex items-center mt-1">
+                              <span className="text-xs text-gray-500">
+                                {formatCurrency(offer.maxPrice)}
+                              </span>
+                            </div>
+                          )}
+                          <div className="text-xs mt-2 text-gray-600">
+                            Vendedor:{" "}
+                            {offer.sellerName || selectedOffers.marketplace}
+                          </div>
+                          {offer.productUrl && (
+                            <a
+                              href={offer.productUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-2 text-xs flex items-center gap-1 text-blue-600 hover:text-blue-800"
+                            >
+                              Ver producto <ExternalLink size={12} />
+                            </a>
+                          )}
                         </div>
-                        {offer.productUrl && (
-                          <a
-                            href={offer.productUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-2 text-xs flex items-center gap-1 text-blue-600 hover:text-blue-800"
-                          >
-                            Ver producto <ExternalLink size={12} />
-                          </a>
-                        )}
-                      </div>
-                    ))}
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <div className="text-center text-gray-500 py-8">
+                    No hay ofertas adicionales disponibles
                   </div>
-                </>
-              ) : (
-                <div className="text-center text-gray-500 py-8">
-                  No hay ofertas adicionales disponibles
-                </div>
-              )}
+                )}
+              </div>
             </div>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      </>
 
       {sidebarOpen && (
         <div

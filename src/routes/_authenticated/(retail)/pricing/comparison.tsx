@@ -86,6 +86,8 @@ function PricinComparisionPage() {
 
   const mappingIds = data?.map((product: any) => product.mappingId) || [];
 
+  const hasDataToExport = data && data.length > 0 && mappingIds.length > 0;
+
   return (
     <div className="p-6 flex-1 flex flex-col gap-4">
       <div className="rounded-xl bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
@@ -141,64 +143,66 @@ function PricinComparisionPage() {
               ))}
             </div>
           </div>
-          <div className="flex gap-3">
-            <Button
-              icon={<Download size={16} />}
-              isLoading={dowloadReport.isPending}
-              onClick={() =>
-                dowloadReport.mutate({ ids: mappingIds, sale_direct })
-              }
-              variant={"outline"}
-              className="px-3 py-2 text-xs border-green-500 text-green-500 hover:bg-green-500"
-            >
-              Descargar Reporte
-            </Button>
-            <Button
-              icon={<Save size={16} />}
-              isLoading={saveReport.isPending}
-              onClick={() => setOpen(!open)}
-              className="px-3 py-2 text-xs bg-green-500 text-white hover:bg-green-600"
-            >
-              Guardar Reporte
-            </Button>
-            <AlertDialog
-              open={open}
-              onClose={() => setOpen(false)}
-              className="h-auto w-96"
-              title="Guardar Reporte"
-              description={
-                <div className="w-full mt-4">
-                  <AnimatePresence mode="wait">
-                    <div className="flex flex-col mb-5">
-                      <Label>Nombre del informe</Label>
-                      <InputText
-                        name="name"
-                        value={reportName}
-                        onChange={handleChangeReportName}
-                        className="border-none bg-gray-100 text-xs"
-                        placeholder="Nombre del informe"
-                      />
-                    </div>
-                    <div className="flex w-full items-center justify-end">
-                      <Button
-                        isLoading={saveReport.isPending}
-                        onClick={() =>
-                          saveReport.mutate({
-                            name: reportName,
-                            ids: mappingIds,
-                            sale_direct,
-                          })
-                        }
-                        className="px-3 py-1.5 text-xs"
-                      >
-                        Guardar
-                      </Button>
-                    </div>
-                  </AnimatePresence>
-                </div>
-              }
-            ></AlertDialog>
-          </div>
+          {hasDataToExport && (
+            <div className="flex gap-3">
+              <Button
+                icon={<Download size={16} />}
+                isLoading={dowloadReport.isPending}
+                onClick={() =>
+                  dowloadReport.mutate({ ids: mappingIds, sale_direct })
+                }
+                variant={"outline"}
+                className="px-3 py-2 text-xs border-green-500 text-green-500 hover:bg-green-500"
+              >
+                Descargar Reporte
+              </Button>
+              <Button
+                icon={<Save size={16} />}
+                isLoading={saveReport.isPending}
+                onClick={() => setOpen(!open)}
+                className="px-3 py-2 text-xs bg-green-500 text-white hover:bg-green-600"
+              >
+                Guardar Reporte
+              </Button>
+              <AlertDialog
+                open={open}
+                onClose={() => setOpen(false)}
+                className="h-auto w-96"
+                title="Guardar Reporte"
+                description={
+                  <div className="w-full mt-4">
+                    <AnimatePresence mode="wait">
+                      <div className="flex flex-col mb-5">
+                        <Label>Nombre del informe</Label>
+                        <InputText
+                          name="name"
+                          value={reportName}
+                          onChange={handleChangeReportName}
+                          className="border-none bg-gray-100 text-xs"
+                          placeholder="Nombre del informe"
+                        />
+                      </div>
+                      <div className="flex w-full items-center justify-end">
+                        <Button
+                          isLoading={saveReport.isPending}
+                          onClick={() =>
+                            saveReport.mutate({
+                              name: reportName,
+                              ids: mappingIds,
+                              sale_direct,
+                            })
+                          }
+                          className="px-3 py-1.5 text-xs"
+                        >
+                          Guardar
+                        </Button>
+                      </div>
+                    </AnimatePresence>
+                  </div>
+                }
+              ></AlertDialog>
+            </div>
+          )}
         </div>
         <ComparisonTable
           products={data}

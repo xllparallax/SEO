@@ -244,17 +244,6 @@ function Sidebar() {
           title="Pricing"
           links={[
             {
-              to: "/pricing/dashboard",
-              label: "Dashboard",
-              icon: (
-                <LayoutGrid
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/pricing/dashboard",
-            },
-            {
               to: "/pricing",
               label: "Inicio",
               icon: (
@@ -264,6 +253,17 @@ function Sidebar() {
                 />
               ),
               active: pathname === "/pricing",
+            },
+            {
+              to: "/pricing/dashboard",
+              label: "Dashboard",
+              icon: (
+                <LayoutGrid
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              ),
+              active: pathname === "/pricing/dashboard",
             },
             {
               to: "/pricing/comparison",

@@ -7,7 +7,7 @@ export const BASE_URL =
 const TIMEOUT = 10000; // 10 segundos
 
 type HttpOptions = RequestInit & {
-  responseType?: "json" | "blob" | "text"; // Añadimos "text" como opción
+  responseType?: "json" | "blob" | "text";
 };
 
 export const apiClient = axios.create({

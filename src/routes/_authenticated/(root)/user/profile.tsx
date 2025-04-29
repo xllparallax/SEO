@@ -1,7 +1,8 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { motion } from "framer-motion";
 import { Button } from "../../../../components/ui/button";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { InputText, Label } from "../../../../components/ui/input";
+import { createFileRoute } from "@tanstack/react-router";
+import { InputText } from "../../../../components/ui/input";
 import { useState, useEffect } from "react";
 import {
   X,
@@ -14,13 +15,8 @@ import {
   AtSign,
   Camera,
   LogOut,
-  AlertTriangle,
 } from "lucide-react";
 import { useAuth } from "../../../../auth";
-import { z } from "zod";
-import { useMutation } from "@tanstack/react-query";
-import { AlertCircle, Mail, ArrowRight } from "lucide-react";
-import axios from "axios";
 
 export const Route = createFileRoute("/_authenticated/(root)/user/profile")({
   component: RouteComponent,
@@ -41,7 +37,7 @@ function RouteComponent() {
   });
 
   const [passwordsMatch, setPasswordsMatch] = useState(true);
-  const [passwordError, setPasswordError] = useState("");
+  const [_, setPasswordError] = useState("");
 
   const user = {
     registrationType: "google",
@@ -128,20 +124,20 @@ function RouteComponent() {
     setIsEditing(false);
   };
 
-  const handleUpdatePassword = () => {
-    if (!passwordsMatch || !formData.currentPassword) {
-      return;
-    }
+  // const handleUpdatePassword = () => {
+  //   if (!passwordsMatch || !formData.currentPassword) {
+  //     return;
+  //   }
 
-    console.log("Actualizando contraseña");
+  //   console.log("Actualizando contraseña");
 
-    setFormData((prevData) => ({
-      ...prevData,
-      currentPassword: "",
-      newPassword: "",
-      confirmPassword: "",
-    }));
-  };
+  //   setFormData((prevData) => ({
+  //     ...prevData,
+  //     currentPassword: "",
+  //     newPassword: "",
+  //     confirmPassword: "",
+  //   }));
+  // };
 
   const containerVarinats = {
     hidden: { opacity: 0 },

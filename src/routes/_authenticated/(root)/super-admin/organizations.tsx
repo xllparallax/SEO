@@ -3,8 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "../../../../components/ui/button";
 import { useState, useEffect } from "react";
 import { InputSearch } from "../../../../components/ui/input-search";
-import { userQueryOptions } from "../../../../../lib/api";
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
   Check,
   Clock,
@@ -43,7 +42,6 @@ function RouteComponent() {
   const [selectedIndustry, setSelectedIndustry] = useState("All");
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Simulate loading
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoaded(true);

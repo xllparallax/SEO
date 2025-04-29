@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Link, redirect } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
@@ -9,6 +9,7 @@ import { useMutation } from "@tanstack/react-query";
 import { Button } from "../components/ui/button";
 import axios from "axios";
 import { AlertNotification } from "../components/alerts";
+import { apiClient } from "../http";
 
 type UserSignIn = {
   email: string;
@@ -29,8 +30,8 @@ function Login() {
   } = useMutation({
     mutationKey: ["signIn"],
     mutationFn: async (data: UserSignIn) => {
-      await axios.post(
-        "http://localhost:3000/auth/sign-in",
+      await apiClient.post(
+        "/auth/sign-in",
         {
           email: data.email,
           password: data.password,

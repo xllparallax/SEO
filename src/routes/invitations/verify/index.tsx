@@ -6,6 +6,7 @@ import { InputText } from "../../../components/ui/input";
 import { Button } from "../../../components/ui/button";
 import Card from "../../../components/ui/card";
 import { Loader } from "lucide-react";
+import { apiClient } from "../../../http";
 
 export const Route = createFileRoute("/invitations/verify/")({
   component: RouteComponent,
@@ -50,8 +51,8 @@ function RouteComponent() {
     queryKey: ["invitation", search.token],
     queryFn: async () => {
       try {
-        const response = await axios.get<{ data: VerificationData }>(
-          `http://localhost:3000/invitations/verify?token=${search.token}`
+        const response = await apiClient.get<{ data: VerificationData }>(
+          `/invitations/verify?token=${search.token}`
         );
 
         setStatus("valid");
@@ -101,7 +102,7 @@ function RouteComponent() {
     onSuccess: () => {
       setStatus("completed");
 
-      navigate({ to: "/" });
+      navigate({ to: "/login" });
     },
     onError: (error) => {
       if (axios.isAxiosError(error)) {

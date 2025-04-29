@@ -1,22 +1,22 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "../auth";
-import { ChevronDown, LogOut, User } from "lucide-react";
+import { ChevronDown, LogOut } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+// import { Link } from "@tanstack/react-router";
 import { apiClient } from "../http";
 
 export function NewUnifiedMenu() {
   const { data } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
+  // const [searchTerm, setSearchTerm] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setIsOpen(false);
-        setSearchTerm("");
+        // setSearchTerm("");
       }
     }
 
@@ -36,7 +36,7 @@ export function NewUnifiedMenu() {
 
   const closeMenu = () => {
     setIsOpen(false);
-    setSearchTerm("");
+    // setSearchTerm("");
   };
 
   const handleLogout = () => {
@@ -89,7 +89,7 @@ export function NewUnifiedMenu() {
             transition={{ duration: 0.15, ease: "easeOut" }}
             className="absolute right-0 w-64 mt-2 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden z-10"
           >
-            <div className="p-3 border-b border-gray-100">
+            {/* <div className="p-3 border-b border-gray-100">
               <input
                 type="text"
                 value={searchTerm}
@@ -97,16 +97,16 @@ export function NewUnifiedMenu() {
                 placeholder="Buscar organización..."
                 className="w-full px-3 py-2 text-xs bg-gray-50 rounded-lg border-0 focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-400"
               />
-            </div>
+            </div> */}
 
             <div className="border-t border-gray-100 p-2 text-xs">
-              <Link
+              {/* <Link
                 to="/user/profile"
                 onClick={closeMenu}
                 className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
               >
                 <User size={14} /> Perfil
-              </Link>
+              </Link> */}
               <button
                 onClick={handleLogout}
                 className="w-full flex items-center gap-3 p-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors cursor-pointer"

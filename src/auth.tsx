@@ -45,10 +45,8 @@ export type SessionState = {
 type AuthUtils = {
   ensureData: () => Promise<
     | {
-        data: {
-          session: Session | null;
-          user: User | null;
-        };
+        session: Session | null;
+        user: User | null;
       }
     | undefined
   >;

@@ -57,10 +57,9 @@ export function DistributionMarketplaceChart({
 
     const colorPalette = [
       "rgba(88, 156, 1734, 0.8)",
-      "rgba(175, 145, 1836, 0.8)",
       "rgba(133, 180, 1495, 0.8)",
-      "rgba(124, 167, 1848, 0.8)",
       "rgba(192, 154, 1584, 0.8)",
+      "rgba(175, 145, 1836, 0.8)",
     ];
 
     const datasets: ChartDataset[] = categories.map((cat, index) => {
@@ -130,8 +129,8 @@ export function DistributionMarketplaceChart({
         boxHeight: 8,
         usePointStyle: true,
         callbacks: {
-          title: (items: any) => items[0].label,
-          label: (context: any) => {
+          title: (items: { label: string }[]) => items[0].label,
+          label: (context: { dataset: { label: string }; raw: number }) => {
             return `${context.dataset.label}: ${context.raw.toLocaleString()}`;
           },
         },
@@ -139,6 +138,7 @@ export function DistributionMarketplaceChart({
     },
     scales: {
       x: {
+        stacked: true,
         grid: {
           display: false,
         },
@@ -155,6 +155,7 @@ export function DistributionMarketplaceChart({
         },
       },
       y: {
+        stacked: true,
         grid: {
           color: "rgba(0, 0, 0, 0.03)",
           drawBorder: false,

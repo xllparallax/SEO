@@ -1,6 +1,11 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { Outlet, redirect, useLocation } from "@tanstack/react-router";
-import { createFileRoute } from "@tanstack/react-router";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import {
+  createFileRoute,
+  Outlet,
+  redirect,
+  useLocation,
+} from "@tanstack/react-router";
 import {
   BarChart,
   Bell,
@@ -13,11 +18,11 @@ import {
   LayoutGrid,
   Megaphone,
   MessagesSquare,
-  Plus,
   Search,
-  Shield,
-  ShoppingBag,
   Users,
+  ShoppingBag,
+  Shield,
+  Plus,
 } from "lucide-react";
 import { Can } from "../components/can";
 import { Link } from "../components/ui/link";
@@ -41,13 +46,10 @@ export const Route = createFileRoute("/_authenticated")({
         });
       }
 
-      console.log({ data });
-
-      const userRole = data?.data?.user?.role;
+      const userRole = data?.user?.role;
       const isAdmin = userRole === "admin" || userRole === "super_admin";
 
       if (isAdminLocation && !isAdmin) {
-        console.log("No es admin o el rol es nulo. Redirigiendo...");
         throw redirect({
           to: "/",
         });
@@ -108,33 +110,27 @@ export function SidebarSection({
       <div className="p-2 border-b border-gray-100">
         <Button
           as="link"
-          //@ts-ignore
-          to={backTo}
+          to={backTo as any}
           className="w-full font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group"
           icon={<ChevronLeft size={16} />}
         >
           <span className="ml-1">{backLabel}</span>
         </Button>
       </div>
-
       <div className="p-4 border-gray-100">
         {title && (
           <div className="flex items-center mb-4">
-            <h2 className="font-semibold text-gray-700 text-sm">{title}</h2>
+            <h2 className="font-semibold text-gray-600 text-sm">{title}</h2>
           </div>
         )}
-
         <nav className="flex flex-col gap-2">
           {links.map(({ to, icon, label, active }) => (
             <Button
               key={to}
               as="link"
-              //@ts-ignore
-              to={to}
+              to={to as any}
               icon={icon}
-              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-                active ? "bg-blue-50 text-blue-600" : ""
-              }`}
+              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${active ? "bg-blue-50 text-blue-600" : ""}`}
             >
               <span>{label}</span>
             </Button>
@@ -210,7 +206,7 @@ function SidebarHome() {
             ADMINISTRACIÓN
           </p>
           <Link
-            to="/admin"
+            to="/admin/users"
             className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm ${pathname === "/admin" ? "bg-blue-50 text-blue-600" : ""}`}
           >
             <Shield
@@ -302,28 +298,28 @@ function Sidebar() {
           backTo="/"
           title="Administración"
           links={[
-            {
-              to: "/admin",
-              label: "Dashboard",
-              icon: (
-                <LayoutGrid
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/admin",
-            },
-            {
-              to: "/admin/organizations",
-              label: "Organizaciones",
-              icon: (
-                <BarChart
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/admin/organizations",
-            },
+            // {
+            //   to: "/admin",
+            //   label: "Dashboard",
+            //   icon: (
+            //     <LayoutGrid
+            //       size={18}
+            //       className="group-hover:scale-110 transition-transform"
+            //     />
+            //   ),
+            //   active: pathname === "/admin",
+            // },
+            // {
+            //   to: "/admin/organizations",
+            //   label: "Organizaciones",
+            //   icon: (
+            //     <BarChart
+            //       size={18}
+            //       className="group-hover:scale-110 transition-transform"
+            //     />
+            //   ),
+            //   active: pathname === "/admin/organizations",
+            // },
             {
               to: "/admin/users",
               label: "Usuarios",

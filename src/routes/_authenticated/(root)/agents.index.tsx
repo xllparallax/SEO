@@ -159,8 +159,8 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
         onClick={() => {
           if (data?.user?.role !== "super_admin") {
             navigate({
-              //@ts-ignore
-              to: `/restaurants/agents/ee3c08f8-50e3-4c9d-bac7-64014ac65bda/config`,
+              to: "/restaurants/agents/$agentId/config",
+              params: { agentId: "ee3c08f8-50e3-4c9d-bac7-64014ac65bda" },
             });
           }
         }}
@@ -197,8 +197,8 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
       onClick={() => {
         if (data?.user?.role !== "super_admin") {
           navigate({
-            //@ts-ignore
-            to: `/restaurants/agents/ee3c08f8-50e3-4c9d-bac7-64014ac65bda/config`,
+            to: "/restaurants/agents/$agentId/config",
+            params: { agentId: "ee3c08f8-50e3-4c9d-bac7-64014ac65bda" },
           });
         }
 

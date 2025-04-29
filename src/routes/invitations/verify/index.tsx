@@ -87,15 +87,12 @@ function RouteComponent() {
     mutationFn: async () => {
       if (!verificationData) throw new Error("No hay datos de verificación");
 
-      const response = await axios.post(
-        "http://localhost:3000/auth/registration/complete",
-        {
-          email: verificationData.email,
-          verificationToken: verificationData.token,
-          password: formData.password,
-          name: formData.name,
-        }
-      );
+      const response = await apiClient.post("/auth/registration/complete", {
+        email: verificationData.email,
+        verificationToken: verificationData.token,
+        password: formData.password,
+        name: formData.name,
+      });
 
       return response.data;
     },

@@ -1,13 +1,21 @@
-import { Clock, FileClock, FileText, X } from "lucide-react";
 import { Button } from "../../../components/ui/button";
-import { useGetReports } from "../hooks/use-get-reports";
 import { useNavigate } from "@tanstack/react-router";
+import { useGetReports } from "../hooks/use-get-reports";
+import {
+  X,
+  Clock,
+  FileText,
+  FileClock,
+  ShoppingBag,
+  ChevronRight,
+} from "lucide-react";
 
 interface Report {
   id: string;
   name: string;
   mapping_ids?: string[];
   created_at: string;
+  sale_direct?: boolean;
 }
 
 interface SavedReportsDrawerProps {
@@ -25,10 +33,7 @@ const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
   const handleSelectReport = (report: Report) => {
     if (report.mapping_ids && report.mapping_ids.length > 0) {
       navigate({
-        to: "/pricing/comparison",
-        search: {
-          ids: report.mapping_ids.join(","),
-        },
+        to: `/pricing/reports/${report.id}`,
       });
       onClose();
     }
@@ -48,7 +53,7 @@ const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 bg-black opacity-25 z-30"
+          className="fixed inset-0 bg-black/15 backdrop-blur-xs z-30"
         ></div>
       )}
 
@@ -59,58 +64,63 @@ const SavedReportsDrawer: React.FC<SavedReportsDrawerProps> = ({
         }`}
       >
         <div className="flex flex-col h-full">
-          <div className="p-4 flex justify-between items-center">
+          <div className="p-4 flex justify-between items-center border-b border-gray-100">
             <h2 className="text-sm text-gray-600 flex items-center gap-2">
-              <div className="flex items-center justify-center w-6 h-6 rounded-lg bg-purple-50">
+              <div className="flex items-center justify-center w-6 h-6 rounded-lg bg-purple-100">
                 <FileText size={14} className="text-purple-500" />
               </div>
               Informes
             </h2>
             <Button
               onClick={onClose}
-              className="rounded-full p-1 bg-transparent hover:bg-gray-200"
+              className="rounded-full p-1 bg-transparent hover:bg-gray-100"
             >
               <X size={17} className="text-gray-600" />
             </Button>
           </div>
-          <div className="flex-1 overflow-y-aut">
+          <div className="flex-1 overflow-y-auto">
             {isLoading ? (
               <div className="flex justify-center items-center h-full">
                 <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-500"></div>
               </div>
             ) : data?.data && data.data.length > 0 ? (
-              <div className="p-4 space-y-2">
+              <div className="p-4 space-y-4">
                 {data.data.map((report: Report) => (
                   <div
                     key={report.id}
                     className="cursor-pointer transition-all duration-200 group"
                     onClick={() => handleSelectReport(report)}
                   >
-                    <div className="w-full text-left p-4 bg-white rounded-lg border border-gray-200 group-hover:border-indigo-200">
-                      <div className="flex items-center justify-between mb-3">
-                        <h3 className="text-sm font-semibold text-gray-900 ">
-                          {report.name}
-                        </h3>
-                        <span className="bg-indigo-50 text-indigo-600 text-xs px-2 py-1 rounded-full font-medium">
-                          Informe
-                        </span>
-                      </div>
-
-                      <div className="flex items-center text-xs text-gray-500 mb-2">
-                        <Clock className="h-3 w-3 mr-1 text-gray-400" />
-                        <span>{formatDate(report.created_at)}</span>
-                      </div>
-
-                      {report.mapping_ids && (
+                    <div className="flex items-center justify-between w-full text-left p-4 bg-gray-50 rounded-lg group-hover:bg-indigo-50 group-hover:border-indigo-200 hover:shadow-sm">
+                      <div className="flex flex-col gap-2">
                         <div className="flex items-center justify-between">
-                          <p className="text-xs text-gray-500">
-                            {report.mapping_ids.length} productos
-                          </p>
-                          <div className="text-xs px-2 py-1 bg-green-50 text-green-600 rounded-full">
-                            Ver detalles
-                          </div>
+                          <h3 className="text-sm text-indigo-800">
+                            {report.name}
+                          </h3>
                         </div>
-                      )}
+
+                        <div className="flex items-center justify-center gap-1 text-xs text-gray-500">
+                          <Clock className="h-3 w-3 text-gray-400" />
+                          <span>{formatDate(report.created_at)}</span>
+                        </div>
+
+                        {report.sale_direct && (
+                          <div className="flex items-center gap-1 text-xs text-purple-600 bg-purple-100 rounded-full px-2 py-1 w-fit">
+                            <ShoppingBag size={12} />
+                            <span>Venta Directa</span>
+                          </div>
+                        )}
+                        {report.mapping_ids && (
+                          <div className="flex items-center justify-between">
+                            <p className="text-xs text-gray-600">
+                              {report.mapping_ids.length} productos
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex items-center justify-center bg-indigo-100 w-8 h-8 rounded-full">
+                        <ChevronRight size={18} className="text-indigo-500" />
+                      </div>
                     </div>
                   </div>
                 ))}

@@ -108,7 +108,7 @@ const DataTable = ({
     );
 
     let startPage = Math.max(1, page - halfVisible);
-    let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+    const endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
 
     if (endPage - startPage + 1 < maxVisiblePages) {
       startPage = Math.max(1, endPage - maxVisiblePages + 1);
@@ -185,17 +185,18 @@ const DataTable = ({
   const getColumnWidthClass = (accessor: string, index: number) => {
     switch (accessor) {
       case "name":
-        return "w-64";
+        return "35%";
       case "model":
-        return "w-32";
+        return "15%";
       case "price":
-        return "w-28";
+      case "priceData":
+        return "15%";
       case "marketplaces":
-        return "w-48";
+        return "20%";
       case "id":
-        return "w-32";
+        return "15%";
       default:
-        return index === 0 ? "w-64" : "w-auto";
+        return index === 0 ? "35%" : "w-auto";
     }
   };
 

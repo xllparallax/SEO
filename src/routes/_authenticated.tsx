@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Outlet, useNavigate, useLocation } from "@tanstack/react-router";
 import {
   Bell,
@@ -18,7 +19,6 @@ import {
   ShoppingBag,
   MessagesSquare,
   ChevronsLeftRight,
-  BaggageClaim,
 } from "lucide-react";
 import { Can } from "../components/can";
 import { Link } from "../components/ui/link";
@@ -98,33 +98,27 @@ export function SidebarSection({
       <div className="p-2 border-b border-gray-100">
         <Button
           as="link"
-          //@ts-ignore
-          to={backTo}
+          to={backTo as any}
           className="w-full font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group"
           icon={<ChevronLeft size={16} />}
         >
           <span className="ml-1">{backLabel}</span>
         </Button>
       </div>
-
       <div className="p-4 border-gray-100">
         {title && (
           <div className="flex items-center mb-4">
-            <h2 className="font-semibold text-gray-700 text-sm">{title}</h2>
+            <h2 className="font-semibold text-gray-600 text-sm">{title}</h2>
           </div>
         )}
-
         <nav className="flex flex-col gap-2">
           {links.map(({ to, icon, label, active }) => (
             <Button
               key={to}
               as="link"
-              //@ts-ignore
-              to={to}
+              to={to as any}
               icon={icon}
-              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
-                active ? "bg-blue-50 text-blue-600" : ""
-              }`}
+              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${active ? "bg-blue-50 text-blue-600" : ""}`}
             >
               <span>{label}</span>
             </Button>

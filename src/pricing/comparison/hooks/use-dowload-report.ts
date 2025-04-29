@@ -1,5 +1,5 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
 import { http } from "../../../http";
+import { useMutation } from "@tanstack/react-query";
 import {
   AlertNotification,
   SuccessNotification,
@@ -8,58 +8,42 @@ import {
 export function useDownloadReport() {
   const dowloadReport = useMutation({
     mutationKey: ["download-report"],
-    mutationFn: async (ids: string[]) => {
+    mutationFn: async ({
+      ids,
+      sale_direct,
+    }: {
+      ids: string[];
+      sale_direct?: boolean;
+    }) => {
       try {
         const params = new URLSearchParams();
         ids.forEach((id) => params.append("ids", id));
 
-        const baseUrl =
-          import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
-        const url = `${baseUrl}/pricing/download-report?${params.toString()}`;
-
-        const response = await fetch(url, {
-          method: "GET",
-        });
-
-        if (!response.ok) {
-          let errorBody = "";
-          try {
-            const errorData = await response.clone().json();
-            errorBody = JSON.stringify(errorData);
-          } catch (e) {
-            try {
-              errorBody = await response.text();
-            } catch (e2) {
-              errorBody = String(e2);
-            }
-          }
-          throw new Error(
-            `Error HTTP: ${response.status} ${response.statusText}. ${errorBody}`
-          );
+        if (sale_direct === true) {
+          params.append("sale_direct", "true");
         }
 
-        const blob = await response.blob();
+        const response = await http<Blob>(
+          `/pricing/download-report?${params.toString()}`,
+          {
+            method: "GET",
+            responseType: "blob",
+          }
+        );
 
-        if (!(blob instanceof Blob) || blob.size === 0) {
+        if (!(response instanceof Blob) || response.size === 0) {
           throw new Error(
             "La respuesta recibida no es un Blob válido o está vacío."
           );
         }
 
-        const downloadUrl = window.URL.createObjectURL(blob);
+        const downloadUrl = window.URL.createObjectURL(response);
 
         const link = document.createElement("a");
         link.href = downloadUrl;
 
-        let filename = `comparacion_precios_${new Date().toISOString().split("T")[0]}.xlsx`;
-        const disposition = response.headers.get("Content-Disposition");
-        if (disposition && disposition.includes("attachment")) {
-          const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
-          const matches = filenameRegex.exec(disposition);
-          if (matches?.[1]) {
-            filename = matches[1].replace(/['"]/g, "");
-          }
-        }
+        const filename = `comparacion_precios_${new Date().toISOString().split("T")[0]}.xlsx`;
+
         link.download = filename;
 
         document.body.appendChild(link);
@@ -69,13 +53,16 @@ export function useDownloadReport() {
           if (link.parentNode) {
             link.parentNode.removeChild(link);
           }
+
           window.URL.revokeObjectURL(downloadUrl);
-          console.log("Descarga iniciada y recursos limpiados (fetch).");
         }, 100);
 
         return { success: true };
       } catch (error) {
-        console.error("Error durante la descarga (fetch):", error);
+        console.error("Error durante la descarga:", error);
+        AlertNotification({
+          message: "Error al descargar el reporte.",
+        });
         throw error;
       }
     },
@@ -83,11 +70,19 @@ export function useDownloadReport() {
 
   const saveReport = useMutation({
     mutationKey: ["save-report"],
-    mutationFn: async ({ name, ids }: { name: string; ids: string[] }) => {
+    mutationFn: async ({
+      name,
+      ids,
+      sale_direct,
+    }: {
+      name: string;
+      ids: string[];
+      sale_direct?: boolean;
+    }) => {
       try {
         const response = await http("/pricing/save-report", {
           method: "POST",
-          body: JSON.stringify({ name, ids }),
+          body: JSON.stringify({ name, ids, sale_direct }),
         });
         return response;
       } catch (error) {

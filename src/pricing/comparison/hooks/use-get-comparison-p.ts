@@ -6,9 +6,11 @@ import { ProductIds } from "../types";
 export function useGetComparisonProducts({
   ids,
   urls,
+  sale_direct,
 }: {
   ids?: ProductIds;
   urls?: ProductIds;
+  sale_direct?: boolean;
 }) {
   return useQuery({
     queryKey: ["get-products-comparison", ids, urls],
@@ -25,6 +27,10 @@ export function useGetComparisonProducts({
         urls.forEach((url) => params.append("urls", url.toString()));
       } else if (urls) {
         params.append("urls", urls);
+      }
+
+      if (sale_direct) {
+        params.append("sale_direct", String(sale_direct));
       }
 
       const url = `/pricing/products/comparison?${params.toString()}`;

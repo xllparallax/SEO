@@ -5,7 +5,7 @@ export const BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
 
 type HttpOptions = RequestInit & {
-  responseType?: "json" | "blob" | "text"; // Añadimos "text" como opción
+  responseType?: "json" | "blob" | "text";
 };
 
 export async function http<T = any>(

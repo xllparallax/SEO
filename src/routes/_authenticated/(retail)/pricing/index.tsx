@@ -1,21 +1,19 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   useSearch,
   useNavigate,
   createFileRoute,
 } from "@tanstack/react-router";
+import { Button } from "../../../../components/ui/button";
 import { Filter } from "lucide-react";
+import { ViewListPricing } from "../../../../pricing/pricing/components/view-list";
+import SavedReportsDrawer from "../../../../pricing/comparison/components/saved-reports-drawers";
 import { MyReportsPricing } from "../../../../pricing/comparison/components/my-reports";
 import { ImportCSVPricing } from "../../../../pricing/pricing/components/import-csv";
 import { QueryFilterPricing } from "../../../../pricing/pricing/components/query-filter";
-import { useCallback, useState } from "react";
-// import { ExportCSVPricing } from "../../../../pricing/pricing/components/export-csv";
-import { QuantityProductsPricing } from "../../../../pricing/pricing/components/quantity-products";
-import { Button } from "../../../../components/ui/button";
 import { FiltersMainPricing } from "../../../../pricing/pricing/components/filters-main";
-import { ViewListPricing } from "../../../../pricing/pricing/components/view-list";
-import SavedReportsDrawer from "../../../../pricing/comparison/components/saved-reports-drawers";
+import { useCallback, useState } from "react";
+import { QuantityProductsPricing } from "../../../../pricing/pricing/components/quantity-products";
 
 type PricingFilterProps = {
   name: string;
@@ -59,26 +57,33 @@ function RouteComponent() {
   const handleStartComparison = useCallback(() => {
     if (selectedProductIds.length === 0) return;
 
+    interface ComparisonSearchParams {
+      ids: string;
+      sale_direct?: boolean;
+    }
+
+    const searchParams: ComparisonSearchParams = {
+      ids: selectedProductIds.join(","),
+    };
+
+    if (filters && filters.sale_direct === true) {
+      searchParams.sale_direct = true;
+    }
+
     navigate({
       to: "/pricing/comparison",
-      search: { ids: selectedProductIds.join(",") as unknown as any },
+      search: searchParams as any,
     });
-  }, [selectedProductIds, navigate]);
-
-  // const handleSelectReport = (reportId: string) => {
-  //   //@ts-ignore
-  //   navigate({ to: "/productos", search: { reportId } });
-  //   setIsReportsDrawerOpen(false);
-  // };
+  }, [selectedProductIds, navigate, filters]);
 
   return (
     <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
       <div className="bg-linear-to-r rounded-xl from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
         <div className="w-full flex flex-col gap-3">
-          <p className="text-3xl font-bold text-white">
+          <p className="text-2xl font-bold text-white">
             Comparación de Productos
           </p>
-          <span className="text-sm text-white font-semibold tracking-wide">
+          <span className="text-xs text-white font-semibold tracking-wide">
             Compara los precios de tus productos en diferentes marketplaces.
           </span>
         </div>
@@ -91,7 +96,6 @@ function RouteComponent() {
             <div className="flex gap-4 items-center">
               <MyReportsPricing onClick={() => setIsReportsDrawerOpen(true)} />
               <ImportCSVPricing />
-              {/* {selectedProductIds.length > 0 && <ExportCSVPricing />} */}
               <QuantityProductsPricing
                 quantity={quantityProducts}
                 setQuantity={setQuantityProducts}
@@ -142,7 +146,6 @@ function RouteComponent() {
           <SavedReportsDrawer
             isOpen={isReportsDrawerOpen}
             onClose={() => setIsReportsDrawerOpen(false)}
-            // onSelectReport={handleSelectReport}
           />
         </div>
       </div>

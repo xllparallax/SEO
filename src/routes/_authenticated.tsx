@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { redirect, Outlet, useLocation } from "@tanstack/react-router";
+import { Outlet, redirect, useLocation } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   BarChart,
@@ -67,7 +67,7 @@ export const Route = createFileRoute("/_authenticated")({
 
 function Navbar() {
   return (
-    <header className="w-full bg-white h-[3.5rem] p-4 flex justify-between items-center">
+    <header className="w-full bg-white h-[3.5rem] border-b-2 border-gray-200 p-4 flex justify-between items-center">
       <div className="flex items-center">
         <button className="bg-white p-2 rounded-full hover:shadow-md transition-all mr-2 relative">
           <Bell size={16} className="text-gray-600" />

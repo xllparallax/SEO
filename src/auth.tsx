@@ -62,7 +62,7 @@ export function authOptions() {
   return queryOptions({
     queryKey: ["auth"],
     queryFn: async () => {
-      const data = await http("/get-session", {
+      const data = await http("/session", {
         method: "GET",
         credentials: "include",
       });

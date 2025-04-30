@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import OlimLogo from "../../../../public/olimpica-logo.webp";
-import logoExito from "../../../../public/exito-logo.webp";
+import { Link } from "@tanstack/react-router";
 import { Column } from "../../../components/pricing/types";
 import DataTable from "../../../components/pricing/datatable";
+import logoExito from "../../../../public/exito-logo.webp";
 import logoJumbo from "../../../../public/jumbo-logo.webp";
 import logoAlkosto from "../../../../public/alksoto-logo.webp";
 import logoOlimpica from "../../../../public/olimpica-logo.webp";
@@ -47,9 +47,11 @@ export function ComparisonDataTablePricing({
           <div className="relative flex items-center gap-4">
             {isOlimpica && (
               <img
-                src={OlimLogo}
+                src={logoOlimpica}
                 alt="Olimpica"
                 className="absolute top-0 w-5 h-5 rounded-full border-2 border-white"
+                draggable={false}
+                loading="lazy"
               />
             )}
             {row.imageUrl ? (
@@ -57,6 +59,8 @@ export function ComparisonDataTablePricing({
                 src={row.imageUrl}
                 alt={value}
                 className="w-10 h-10 object-contain"
+                draggable={false}
+                loading="lazy"
               />
             ) : (
               <div className="w-10 h-10 bg-gray-50 rounded-lg flex items-center justify-center">
@@ -64,9 +68,14 @@ export function ComparisonDataTablePricing({
               </div>
             )}
             <div className="flex flex-col gap-1 min-w-0">
-              <h3 className="text-xs text-gray-600 line-clamp-1">
-                {row.productName}
-              </h3>
+              <Link
+                // @ts-expect-error ts-migrate(2769) FIXME: No overload matches this call.
+                to={`/pricing/products/${row?.mappingId}/price-history`}
+              >
+                <h3 className="text-xs text-gray-600 line-clamp-1 cursor-pointer hover:text-indigo-500 hover:underline">
+                  {row.productName}
+                </h3>
+              </Link>
               <span className="text-xs capitalize text-gray-500 line-clamp-1">
                 {row.normalizedBrand}
               </span>
@@ -189,30 +198,35 @@ export function ComparisonDataTablePricing({
                   <img
                     src={logoOlimpica}
                     className="w-3.5 h-3.5 rounded-full"
+                    loading="lazy"
                     draggable={false}
                   />
                 ) : row.marketplaces[idx].toLowerCase() === "falabella" ? (
                   <img
                     src={logoFalabella}
                     className="w-3.5 h-3.5 rounded-full"
+                    loading="lazy"
                     draggable={false}
                   />
                 ) : row.marketplaces[idx].toLowerCase() === "jumbo" ? (
                   <img
                     src={logoJumbo}
                     className="w-3.5 h-3.5 rounded-full"
+                    loading="lazy"
                     draggable={false}
                   />
                 ) : row.marketplaces[idx].toLowerCase() === "exito" ? (
                   <img
                     src={logoExito}
                     className="w-3.5 h-3.5 rounded-full"
+                    loading="lazy"
                     draggable={false}
                   />
                 ) : (
                   <img
                     src={logoAlkosto}
                     className="w-3.5 h-3.5 rounded-full"
+                    loading="lazy"
                     draggable={false}
                   />
                 )}

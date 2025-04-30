@@ -1,16 +1,17 @@
+import { Link } from "@tanstack/react-router";
+import OlimpicaLg from "../../../../public/olimpica-logo.webp";
 import { useState, useEffect, useRef } from "react";
 import {
   Camera,
-  ExternalLink,
   ShoppingBag,
+  ExternalLink,
   MoreHorizontal,
   X,
 } from "lucide-react";
-import OlimpicaLg from "../../../../public/olimpica-logo.webp";
 
 type MarketplaceOffer = {
   price: number;
-  maxPrice?: number; // Added maxPrice property
+  maxPrice?: number;
   currency: string;
   extractionDate: string;
   productUrl: string;
@@ -213,9 +214,14 @@ export function ComparisonTable({
                           </div>
                         )}
                         <div>
-                          <h3 className="text-xs font-medium line-clamp-2">
-                            {product?.productName}
-                          </h3>
+                          <Link
+                            // @ts-expect-error ts-migrate(2769) FIXME: No overload matches this call.
+                            to={`/pricing/products/${product?.mappingId}/price-history`}
+                          >
+                            <h3 className="text-xs font-medium line-clamp-2 hover:text-indigo-500 hover:underline">
+                              {product?.productName}
+                            </h3>
+                          </Link>
                         </div>
                       </div>
                     </div>

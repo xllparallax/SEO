@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Bar } from "react-chartjs-2";
 import { http } from "../../../http";
 import { Card } from "../../../components/collections";
@@ -137,7 +138,8 @@ export function CategoryPriceLineChart(): JSX.Element {
         datasets: [
           {
             data: sortedData.map((item) => item.avgPrice),
-            backgroundColor: (ctx) => getGradientColor(ctx, ctx.dataIndex),
+            backgroundColor: (ctx: ScriptableContext<"bar">) =>
+              getGradientColor(ctx, ctx.dataIndex),
             hoverBackgroundColor: hoverColor,
             borderRadius: 4,
             borderSkipped: false,

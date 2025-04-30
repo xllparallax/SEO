@@ -76,11 +76,7 @@ export function StatsCard({
           )}
         </div>
       </div>
-      <div
-        className={`rounded-lg ${bgColor} p-2 text-primary-500 group-hover:bg-primary-100`}
-      >
-        {icon}
-      </div>
+      <div className={`rounded-lg ${bgColor} p-2`}>{icon}</div>
     </div>
   );
 }

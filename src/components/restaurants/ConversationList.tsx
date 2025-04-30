@@ -44,12 +44,12 @@ const ConversationList: React.FC<ConversationListProps> = ({
 
   const getStatusBadge = (status: string) => {
     switch (status) {
-      case "active":
-        return <Badge variant="primary">Active</Badge>;
-      case "resolved":
-        return <Badge variant="success">Resolved</Badge>;
-      case "transferred":
-        return <Badge variant="warning">Transferred</Badge>;
+      case "bot":
+        return <Badge className='bg-blue-100 text-blue-800'>Activo</Badge>;
+      case "human":
+        return <Badge className='bg-red-100 text-red-800'>Transferido</Badge>;
+      case "pending":
+        return <Badge className='bg-yellow-100 text-yellow-800'>Pendiente</Badge>;
       default:
         return <Badge>{status}</Badge>;
     }
@@ -66,11 +66,11 @@ const ConversationList: React.FC<ConversationListProps> = ({
 
   return (
     <div className="bg-white rounded-card shadow-card overflow-hidden">
-      <div className="p-4 border-b border-gray-200">
+      {/* <div className="p-4 border-b border-gray-200">
         <h3 className="text-lg font-semibold text-text-dark">
           Recent Conversations
         </h3>
-      </div>
+      </div> */}
 
       <div className="divide-y divide-gray-200">
         {conversations.length === 0 ? (
@@ -81,16 +81,18 @@ const ConversationList: React.FC<ConversationListProps> = ({
           conversations.map((conversation) => (
             <div
               key={conversation.id}
-              className={`p-4 hover:bg-gray-50 cursor-pointer transition-colors ${
-                selectedId === conversation.id ? "bg-primary-light/10" : ""
-              }`}
+              className={`p-4 hover:bg-gray-50 cursor-pointer transition-colors ${selectedId === conversation.id ? "bg-primary-light/10" : ""
+                }`}
               onClick={() => onSelect(conversation.id)}
             >
               <div className="flex justify-between items-start">
                 <div className="flex items-center">
-                  <span className="text-xl mr-2" aria-hidden="true">
-                    {getChannelIcon(conversation.channel)}
-                  </span>
+                  <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 mr-3">
+                    <span className="font-bold">
+                      {/* {getChannelIcon(conversation.channel)} */}
+                      {conversation.customerName.charAt(0)}
+                    </span>
+                  </div>
                   <div>
                     <h4 className="font-medium text-text-dark">
                       {conversation.customerName}
@@ -109,21 +111,21 @@ const ConversationList: React.FC<ConversationListProps> = ({
                 </div>
 
                 <div className="flex flex-col items-end">
-                  <div className="text-xs text-text-light mb-1">
+                  {/* <div className="text-xs text-text-light mb-1">
                     {formatTime(conversation.lastMessageTime)}
-                  </div>
+                  </div> */}
                   {getStatusBadge(conversation.status)}
                 </div>
               </div>
 
-              <div className="flex justify-between items-center mt-2 text-xs text-text-light">
-                <div className="flex items-center">
+              <div className="flex justify-between items-center text-xs text-text-light">
+                <div className="flex items-center mt-2">
                   <Clock size={12} className="mr-1" />
                   <span>Started {formatTime(conversation.startTime)}</span>
                 </div>
                 <div className="flex items-center">
                   <User size={12} className="mr-1" />
-                  <span>Customer</span>
+                  <span>Cliente</span>
                 </div>
               </div>
             </div>

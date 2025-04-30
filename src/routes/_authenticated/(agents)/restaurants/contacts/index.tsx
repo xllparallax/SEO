@@ -1,4 +1,16 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { Card } from "../../../../../components/collections";
+import {
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "../../../../../components/ui/card";
+import { useState, useEffect, useRef } from 'react';
+import Badge from '../../../../../components/ui/badge';
+import { Button } from '../../../../../components/ui/button';
+import { Eye, Search, Calendar, Phone, MessageSquare, Filter, Loader, X, AlertCircle, CheckCircle, Clock, RefreshCw, ChevronLeft } from 'lucide-react';
+import { useAuth } from '../../../../../auth';
+import restLoading from '../../../../../../public/restaurants-loading.svg'
 
 export const Route = createFileRoute(
   '/_authenticated/(agents)/restaurants/contacts/',
@@ -6,6 +18,498 @@ export const Route = createFileRoute(
   component: RouteComponent,
 })
 
+
+// Tipos de datos para TypeScript
+
+interface Conversation {
+  id: string;
+  senderId: string;
+  username: string;
+  avatar: string;
+  lastMessage: string;
+  messageCount: number;
+  numberUser: string;
+  topic: string;
+  status: "Active" | "Resolved" | "Transferred" | "Pending";
+  conversationValue: "pending" | "resolved";
+  statusConversation: "bot" | "pending" | "human";
+  channel: "WhatsApp" | "Facebook" | "Web" | "Instagram";
+  startTime: string;
+  started: string;
+  lastUpdated: string;
+  channelConfigId?: string;
+  messages: Message[];
+  isUnread?: boolean;
+  lastMessageTimestamp: number;
+}
+
+interface Message {
+  id: string;
+  conversationId: string;
+  channelConfigId: string;
+  message: string;
+  sender: "user" | "agent";
+  createdAt: string;
+}
+
+interface ConversationWithMessages {
+  conversationId: string;
+  senderId: string;
+  nameUser?: string;
+  numberUser?: string;
+  conversationValue: string;
+  statu: string;
+  started: string;
+  channelConfigId: string;
+  messages: Message[];
+}
+
+
+// function useFe
+
 function RouteComponent() {
-  return <div>Hello "/_authenticated/(agents)/restaurants/contacts/"!</div>
+
+  const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+  const { data } = useAuth()
+
+  // Este ID debería venir de algún contexto de autenticación o de parámetros de ruta
+  const AGENT_ID = data?.session?.activeAgentId || undefined
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [conversations, setConversations] = useState<ConversationWithMessages[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [selectedConversation, setSelectedConversation] = useState<ConversationWithMessages | null>(null);
+  const chatContainerRef = useRef<HTMLDivElement>(null);
+
+  // Hook para detectar tecla Escape
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // Hook para cargar los datos
+  useEffect(() => {
+    const fetchConversations = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch(`${URL}/agents/conversation/get/all/${AGENT_ID}`);
+
+        if (!response.ok) {
+          throw new Error(`Error: ${response.status}`);
+        }
+
+        const data = await response.json();
+        setConversations(data);
+        console.log("Conversations data: ", data)
+        setLoading(false);
+      } catch (err) {
+        console.error("Error fetching conversations:", err);
+        // setError(err.message || 'Error desconocido');
+        setLoading(false);
+      }
+    };
+
+    fetchConversations();
+  }, [URL, AGENT_ID]);
+
+  // Hook para scroll al final del chat cuando se carga o cambia la conversación
+  useEffect(() => {
+    if (isOpen && chatContainerRef.current) {
+      // Esperar un momento para que el contenido se renderice completamente
+      setTimeout(() => {
+        if (chatContainerRef.current) {
+          chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+        }
+      }, 100);
+    }
+  }, [isOpen, selectedConversation]);
+
+  const openModal = (conversation: ConversationWithMessages) => {
+    setSelectedConversation(conversation);
+    setIsOpen(true);
+  }
+
+  const closeModal = () => {
+    setIsOpen(false);
+  }
+
+  // Filtrar conversaciones
+  const filteredConversations = conversations.filter((conversation) => {
+    const matchesSearch =
+      (conversation.nameUser?.toLowerCase().includes(searchTerm.toLowerCase()) || false) ||
+      (conversation.numberUser?.includes(searchTerm) || false);
+
+    const matchesStatus = statusFilter === 'all' || conversation.statu === statusFilter;
+
+    return matchesSearch && matchesStatus;
+  });
+
+  // Ordenar por fecha más reciente
+  const sortedConversations = [...filteredConversations].sort((a, b) => {
+    return new Date(b.started).getTime() - new Date(a.started).getTime();
+  });
+
+  // Formatear fecha
+  const formatDate = (dateString: string | undefined): string => {
+    if (!dateString || dateString === 'N/A') return 'Sin fecha';
+
+    try {
+      const date: Date = new Date(dateString);
+      return date.toLocaleString('es-CO', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      });
+    } catch (e) {
+      return 'Fecha inválida';
+    }
+  };
+
+  // Obtener badge de estado
+  interface StatusBadgeProps {
+    status: 'pending' | 'resolved' | 'bot' | 'human' | string;
+  }
+
+  const getStatusBadge = (status: StatusBadgeProps['status']): JSX.Element => {
+    switch (status) {
+      case 'pending':
+        return <Badge className='bg-yellow-100 text-yellow-800'>Pendiente</Badge>;
+      case 'resolved':
+        return <Badge className='bg-gray-100 text-gray-800'>Resuelto</Badge>;
+      case 'bot':
+        return <Badge className='bg-blue-100 text-blue-800'>Activo</Badge>;
+      case 'human':
+        return <Badge className='bg-red-100 text-red-800'>Transferido</Badge>;
+      default:
+        return <Badge>{status}</Badge>;
+    }
+  };
+
+
+  const getStatusColorNav = (value: string) => {
+    switch (value) {
+      case "bot":
+        return "border-blue-500 shadow-blue-200 text-blue-800";
+      case "human":
+        return "border-red-500 shadow-red-200 text-red-800";
+      case "pending":
+        return "border-yellow-500 shadow-yellow-200 text-yellow-800";
+      default:
+        return "border-gray-500 shadow-gray-200 text-gray-800";
+    }
+  };
+
+  const getStatusIcon = (value: string) => {
+    switch (value) {
+      case "bot":
+        return <CheckCircle className="w-4 h-4 text-blue-500" />;
+      case "human":
+        return <RefreshCw className="w-4 h-4 text-red-500" />;
+      case "pending":
+        return <Clock className="w-4 h-4 text-yellow-500" />;
+      default:
+        return <AlertCircle className="w-4 h-4 text-gray-500" />;
+    }
+  };
+
+  // Ver detalle de conversación
+  const handleViewConversation = (conversation: ConversationWithMessages) => {
+    openModal(conversation);
+
+    // Programar el scroll al final del chat después de que se abra el modal
+    setTimeout(() => {
+      if (chatContainerRef.current) {
+        chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+      }
+    }, 300); // Un poco más de tiempo para asegurar que todo se haya renderizado
+  };
+
+  if (loading) {
+    return (
+      <div className="p-6 flex-1 flex flex-col items-center justify-center h-full">
+        <img
+          src={restLoading}
+          alt="Cargando menú..."
+          className="w-36 h-36 animate-spin"
+          style={{ animationDuration: '3s' }}
+          draggable="false"
+        />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="p-6 flex-1 flex flex-col items-center justify-center h-full">
+        <div className="text-error mb-2">
+          <X size={40} />
+        </div>
+        <p className="text-error font-medium">Error al cargar los datos</p>
+        <p className="text-sm text-gray-500 mt-1">{error}</p>
+        <Button
+          variant="outline"
+          className="mt-4"
+          onClick={() => window.location.reload()}
+        >
+          Reintentar
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
+      <div className="mb-6 flex flex-col items-center sm:flex-col sm:items-start">
+        <h1 className="text-2xl font-semibold text-black">Gestión de contactos</h1>
+        <p className="text-gray-500 text-center">
+          Visor de conversaciones y gestión de contactos para restaurante
+        </p>
+      </div>
+
+      {/* Filtros */}
+      <div className="mb-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="relative">
+          <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+            <Search size={18} className="text-gray-400" />
+          </div>
+          <input
+            type="text"
+            className="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg block w-full pl-10 p-2.5"
+            placeholder="Buscar por nombre o número"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-gray-500">Estado:</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {[
+              { label: "Todos", value: "all", icon: <AlertCircle className="w-4 h-4" /> },
+              { label: "Activo", value: "bot", icon: <CheckCircle className="w-4 h-4" /> },
+              { label: "Pendiente", value: "pending", icon: <Clock className="w-4 h-4" /> },
+              { label: "Transferido", value: "human", icon: <RefreshCw className="w-4 h-4" /> },
+            ].map((item) => (
+              <div key={item.value} className="relative flex justify-center">
+                <button
+                  onClick={() => setStatusFilter(item.value)}
+                  className={`flex items-center gap-1 py-2 px-2 border-b-2 font-medium text-xs transition-all duration-200 ease-in-out w-full justify-center ${statusFilter === item.value
+                    ? `shadow-sm ${getStatusColorNav(item.value)}`
+                    : 'border-transparent text-gray-500 hover:text-gray-300 hover:border-gray-300'
+                    }`}
+                  aria-label={item.label}
+                >
+                  <span className="flex items-center justify-center">
+                    {getStatusIcon(item.value)}
+                  </span>
+                  <span className="truncate">{item.label}</span>
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Contactos</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {conversations.length === 0 ? (
+            <div className="text-center py-6">
+              <p className="text-gray-500">No se encontraron conversaciones</p>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-gray-200">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
+                      Nombre
+                    </th>
+                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
+                      Número
+                    </th>
+                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
+                      Estado
+                    </th>
+                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
+                      Mensajes
+                    </th>
+                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
+                      Conversación Iniciada
+                    </th>
+                    <th scope="col" className="px-6 py-3 text-right text-xs font-medium text-text-light uppercase tracking-wider">
+                      Acción
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  {sortedConversations.map((conversation) => (
+                    <tr key={conversation.conversationId} className="hover:bg-gray-50">
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center">
+                          <div className="flex-shrink-0 h-10 w-10">
+                            <div className="h-10 w-10 rounded-full bg-gray-200 flex items-center justify-center text-primary font-bold">
+                              {conversation.nameUser ? conversation.nameUser.charAt(0).toUpperCase() : '?'}
+                            </div>
+                          </div>
+                          <div className="ml-4">
+                            <div className="text-sm font-medium text-text-dark">
+                              {conversation.nameUser || 'Sin nombre'}
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="flex items-center text-sm text-text-dark">
+                          <Phone size={14} className="mr-1 text-gray-400" />
+                          <span>{conversation.numberUser || 'Sin número'}</span>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        {getStatusBadge(conversation.statu)}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-text-light">
+                        <div className="flex items-center">
+                          <MessageSquare size={14} className="mr-1 text-gray-400" />
+                          <span>{conversation.messages?.length || 0}</span>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-text-light">
+                        <div className="flex items-center">
+                          <Calendar size={14} className="mr-1 text-gray-400" />
+                          <span>{formatDate(conversation.started)}</span>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        <div className="flex justify-end space-x-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleViewConversation(conversation)}
+                          >
+                            {/* <Eye size={14} className="mr-1" /> */}
+                            Ver
+                          </Button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Modal de Chat estilo WhatsApp */}
+      {isOpen && selectedConversation && (
+        <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl w-full max-w-3xl h-[80vh] flex flex-col">
+            {/* Cabecera del chat */}
+            <div className="p-3 border-b border-gray-200 flex w-full justify-between items-center bg-white text-[#111821] rounded-t-lg">
+
+              <div className="flex items-center">
+                <div className="flex-shrink-0 h-10 w-10 mr-3">
+                  <div className="h-10 w-10 rounded-full bg-gray-200 flex items-center justify-center text-[#111821] font-bold">
+                    {selectedConversation.nameUser ? selectedConversation.nameUser.charAt(0).toUpperCase() : '?'}
+                  </div>
+                </div>
+                <div>
+                  <h3 className="font-medium text-[#111821]">{selectedConversation.nameUser || 'Sin nombre'}</h3>
+                  <div className="flex items-center text-xs text-[#111821]">
+                    <Phone size={12} className="mr-1" />
+                    <span>{selectedConversation.numberUser || 'Sin número'}</span>
+                    <span className="mx-2">•</span>
+                    {getStatusBadge(selectedConversation.statu)}
+                  </div>
+                </div>
+              </div>
+
+              <div className='flex items-center'>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="mr-2"
+                  onClick={closeModal}
+                >
+                  <X size={20} />
+                </Button>
+              </div>
+            </div>
+
+            {/* Contenido del chat */}
+            <div
+              ref={chatContainerRef}
+              className="flex-grow overflow-y-auto bg-[#efeae2]"
+              style={{
+                backgroundImage: "url('https://wiftucmoxgpvkxbyhrmk.supabase.co/storage/v1/object/public/tucan-img/tucan-marketing-digital/bg-whatsapp.png')",
+                backgroundSize: "contain",
+                backgroundRepeat: "repeat",
+                backgroundPosition: "center",
+                position: "relative",
+                minHeight: "200px",
+              }}
+            >
+              <div className="px-4 py-6 space-y-3">
+                {selectedConversation.messages && selectedConversation.messages.length > 0 ? (
+                  [...selectedConversation.messages]
+                    .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
+                    .map((message) => (
+                      <div
+                        key={message.id}
+                        className={`flex ${message.sender === 'user' ? 'justify-start' : 'justify-end'}`}
+                      >
+                        {message.sender === 'user' && (
+                          <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 mr-2">
+                            {selectedConversation.nameUser?.charAt(0) || "?"}
+                          </div>
+                        )}
+
+                        <div className={`max-w-[70%] ${message.sender === 'user' ? 'order-2' : 'order-1'}`}>
+                          <div
+                            className={`relative text-sm rounded-lg p-2 leading-snug ${message.sender === 'user'
+                                ? 'bg-white text-[#111821] rounded-tl-none shadow-sm'
+                                : 'bg-[#d9fdd3] text-[#111821] rounded-br-none'
+                              }`}
+                          >
+                            <div className="pr-16 whitespace-pre-wrap break-words">{message.message}</div>
+                            <span className="absolute bottom-1 right-2 text-[11px] text-gray-500 whitespace-nowrap">
+                              {formatDate(message.createdAt).split(',')[1]}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    ))
+                ) : (
+                  <div className="flex items-center justify-center h-40">
+                    <p className="text-gray-500 bg-white/80 px-4 py-2 rounded-lg shadow-sm">No hay mensajes en esta conversación</p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Pie de chat (modo solo visualización) */}
+            <div className="p-3 border-t bg-gray-50 rounded-b-lg flex justify-center items-center text-gray-500 text-sm">
+              <MessageSquare size={16} className="mr-2" />
+              Modo visualización - No se pueden enviar mensajes
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
 }

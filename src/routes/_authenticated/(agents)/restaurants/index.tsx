@@ -117,7 +117,6 @@ function RouteComponent() {
 
         setAgents(agentsRes.data)
         setProviders(providersRes.data)
-        console.log(providersRes.data)
         setOrganizations(organizationRes.data)
       } catch (error) {
         console.error('Error cargando datos:', error)

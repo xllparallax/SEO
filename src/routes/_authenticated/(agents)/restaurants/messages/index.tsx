@@ -52,6 +52,10 @@ interface Conversation {
   lastMessageTimestamp: number;
 }
 
+interface TimestampChecker {
+  (timestamp: string | null | undefined): boolean;
+}
+
 function RouteComponent() {
   const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
 
@@ -274,13 +278,38 @@ function RouteComponent() {
     return matchesSearch && matchesStatus && matchesChannel;
   });
 
+  const isMessageOlderThan24Hours: TimestampChecker = (timestamp) => {
+    if (!timestamp) return false;
+
+    const lastMessageTime = new Date(timestamp).getTime();
+    const currentTime = new Date().getTime();
+
+    // Calcular la diferencia en milisegundos
+    const differenceMs = currentTime - lastMessageTime;
+
+    // 24 horas en milisegundos = 24 * 60 * 60 * 1000 = 86400000
+    return differenceMs > 86400000;
+    // return differenceMs > 60000;
+  };
+
   // Manejar envío de mensajes
   const handleSendMessage = async () => {
     if (!selectedConversation || newMessage.trim() === "") return;
 
     // No permitir enviar si no está en estado "human"
     if (selectedConversation.statusConversation !== "human") {
-      console.warn("❌ No puedes enviar mensajes si no has tomado el control (Take Over)");
+      console.warn("No puedes enviar mensajes si no has tomado el control (Take Over)");
+      return;
+    }
+
+    // Obtener el timestamp del último mensaje
+    const lastMessage = selectedConversation.messages[selectedConversation.messages.length - 1];
+    const lastMessageTimestamp = lastMessage ? lastMessage.timestamp : null;
+
+    // Verificar si han pasado más de 24 horas desde el último mensaje
+    if (isMessageOlderThan24Hours(lastMessageTimestamp)) {
+      console.warn("❌ No se pueden enviar mensajes a conversaciones inactivas por más de 24 horas");
+      // Opcionalmente, aquí podrías mostrar una notificación al usuario
       return;
     }
 
@@ -334,6 +363,7 @@ function RouteComponent() {
           status: true,
           value: newValue,
           userPhone: selectedConversation.numberUser,
+          senderId: selectedConversation.senderId,
         }),
       });
 
@@ -409,7 +439,7 @@ function RouteComponent() {
   // Configurar WebSocket
   useEffect(() => {
     const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-    const ws = new WebSocket(`${protocol}://nebula-server-test-843813356799.us-central1.run.app`);
+    const ws = new WebSocket(`${protocol}://nebula-server-843813356799.us-central1.run.app`);
     // const ws = new WebSocket(`${URL}`);
 
     ws.onopen = () => {
@@ -745,8 +775,8 @@ function RouteComponent() {
                     <button
                       onClick={() => setStatusFilter(item.value)}
                       className={`flex items-center gap-1 py-2 px-2 border-b-2 font-medium text-xs transition-all duration-200 ease-in-out w-full justify-center ${statusFilter === item.value
-                          ? `shadow-sm ${getStatusColorNav(item.value)}`
-                          : 'border-transparent text-gray-500 hover:text-gray-300 hover:border-gray-300'
+                        ? `shadow-sm ${getStatusColorNav(item.value)}`
+                        : 'border-transparent text-gray-500 hover:text-gray-300 hover:border-gray-300'
                         }`}
                       aria-label={item.label}
                     >
@@ -759,7 +789,7 @@ function RouteComponent() {
                 ))}
               </div>
 
-            {/* <div className="flex items-center gap-2">
+              {/* <div className="flex items-center gap-2">
                 <select
                   value={channelFilter}
                   onChange={(e) => setChannelFilter(e.target.value)}
@@ -773,226 +803,277 @@ function RouteComponent() {
                 </select>
                 <LuFilter size={16} className="text-gray-400" />
               </div> */}
+            </div>
+
           </div>
 
-        </div>
+          <div className="flex-1 overflow-y-auto bg-white rounded-b-lg shadow-sm max-h-[calc(100vh-16rem)]">
+            <h3 className="flex p-2 font-medium text-xs justify-center items-center text-gray-700 border-b shadow-xs border-gray-200">Conversaciones recientes</h3>
 
-        <div className="flex-1 overflow-y-auto bg-white rounded-b-lg shadow-sm max-h-[calc(100vh-16rem)]">
-          <h3 className="flex p-2 font-medium text-xs justify-center items-center text-gray-700 border-b shadow-xs border-gray-200">Conversaciones recientes</h3>
-
-          {filteredConversations.length === 0 ? (
-            <div className="p-4 text-center text-gray-500">No se encontraron conversaciones</div>
-          ) : (
-            <div>
-              {filteredConversations.map((conversation) => (
-                <div
-                  key={conversation.id}
-                  onClick={() => {
-                    setSelectedConversation(conversation);
-                    setConversations((prev) =>
-                      prev.map((conv) =>
-                        conv.id === conversation.id ? { ...conv, isUnread: false } : conv
-                      )
-                    );
-                  }}
-                  className={`p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer transition-colors
+            {filteredConversations.length === 0 ? (
+              <div className="p-4 text-center text-gray-500">No se encontraron conversaciones</div>
+            ) : (
+              <div>
+                {filteredConversations.map((conversation) => (
+                  <div
+                    key={conversation.id}
+                    onClick={() => {
+                      setSelectedConversation(conversation);
+                      setConversations((prev) =>
+                        prev.map((conv) =>
+                          conv.id === conversation.id ? { ...conv, isUnread: false } : conv
+                        )
+                      );
+                    }}
+                    className={`p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer transition-colors
                       ${selectedConversation?.id === conversation.id ? "bg-gray-100" : ""}
                       ${conversation.isUnread ? "bg-blue-50" : ""}
                     `}
-                >
-                  <div className="flex justify-between items-start mb-1">
-                    <div className="flex items-center">
-                      <div className="relative mr-3">
-                        <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600">
-                          {conversation.username.charAt(0)}
+                  >
+                    <div className="flex justify-between items-start mb-1">
+                      <div className="flex items-center">
+                        <div className="relative mr-3">
+                          <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600">
+                            {conversation.username.charAt(0)}
+                          </div>
+                          {conversation.isUnread && (
+                            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-600 rounded-full border border-white shadow-sm"></span>
+                          )}
                         </div>
-                        {conversation.isUnread && (
-                          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-600 rounded-full border border-white shadow-sm"></span>
-                        )}
-                      </div>
 
+                        <div>
+                          <h4 className="font-medium text-sm">{conversation.username}</h4>
+                          <div className="flex items-center text-sm text-gray-500">
+                            <span className="mr-2 text-[13px]">{conversation.messageCount} mensajes</span>
+                            <span>•</span>
+                            <span className="ml-2">
+                              {getChannelIcon(conversation.channel)}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-500 mt-2">{conversation.lastUpdated}</div>
+                    </div>
+
+                    <div className="flex justify-between items-center mt-2">
+                      <div className="flex items-center text-xs text-gray-500">
+                        <LuClock size={12} className="mr-1" />
+                        <span>Started {conversation.started}</span>
+                      </div>
                       <div>
-                        <h4 className="font-medium text-sm">{conversation.username}</h4>
-                        <div className="flex items-center text-sm text-gray-500">
-                          <span className="mr-2 text-[13px]">{conversation.messageCount} mensajes</span>
-                          <span>•</span>
-                          <span className="ml-2">
-                            {getChannelIcon(conversation.channel)}
-                          </span>
-                        </div>
+                        <span
+                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(conversation.status)}`}
+                        >
+                          {
+                            conversation.status === "Active" ? "Activo"
+                              : conversation.status === "Pending" ? "Pendiente" : "Transferido"
+                          }
+                        </span>
                       </div>
                     </div>
-                    <div className="text-xs text-gray-500 mt-2">{conversation.lastUpdated}</div>
                   </div>
-
-                  <div className="flex justify-between items-center mt-2">
-                    <div className="flex items-center text-xs text-gray-500">
-                      <LuClock size={12} className="mr-1" />
-                      <span>Started {conversation.started}</span>
-                    </div>
-                    <div>
-                      <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(conversation.status)}`}
-                      >
-                        {
-                          conversation.status === "Active" ? "Activo"
-                            : conversation.status === "Pending" ? "Pendiente" : "Transferido"
-                        }
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Panel de chat */}
-      <div className="lg:col-span-3 flex flex-col bg-white rounded-lg shadow-sm h-full overflow-hidden">
-        {selectedConversation ? (
-          <>
-            {/* Cabecera del chat */}
-            <div className="p-4 border-b border-gray-200 flex justify-between items-center">
-              <div className="flex items-center">
-                <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 mr-3">
-                  {selectedConversation.username.charAt(0)}
-                </div>
-                <div>
-                  <h3 className="font-medium text-md">{selectedConversation.username}</h3>
-                  <div className="flex items-center text-xs text-gray-500">
-                    <span className="flex items-center">
-                      {getChannelIcon(selectedConversation.channel)}
-                      <span className="ml-1">{selectedConversation.channel}</span>
-                    </span>
-                    <span className="mx-2">•</span>
-                    <span>Started {selectedConversation.started}</span>
-                  </div>
-                </div>
+                ))}
               </div>
-              <div className="flex items-center space-x-2">
-                {/* <span
+            )}
+          </div>
+        </div>
+
+        {/* Panel de chat */}
+        <div className="lg:col-span-3 flex flex-col bg-white rounded-lg shadow-sm h-full overflow-hidden">
+          {selectedConversation ? (
+            <>
+              {/* Cabecera del chat */}
+              <div className="p-4 border-b border-gray-200 flex justify-between items-center">
+                <div className="flex items-center">
+                  <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 mr-3">
+                    {selectedConversation.username.charAt(0)}
+                  </div>
+                  <div>
+                    <h3 className="font-medium text-md">{selectedConversation.username}</h3>
+                    <div className="flex items-center text-xs text-gray-500">
+                      <span className="flex items-center">
+                        {getChannelIcon(selectedConversation.channel)}
+                        <span className="ml-1">{selectedConversation.channel}</span>
+                      </span>
+                      <span className="mx-2">•</span>
+                      <span>Started {selectedConversation.started}</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-2">
+                  {/* <span
                     className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(selectedConversation.status)}`}
                   >
                     {selectedConversation.status}
                   </span> */}
-                <Button variant="outline" size="sm" onClick={handleStatusChange}>
-                  {
-                    selectedConversation.statusConversation === "human"
-                      ? "Give Up"
-                      : selectedConversation.statusConversation === "pending"
-                        ? "Over Control"
-                        : "Take Over"
-                  }
-                </Button>
-
-                {selectedConversation.statusConversation === "human" && (
-                  <Button variant="outline" size="sm" className="bg-main text-white" onClick={handleResolvedConversation}>
-                    Resolved
+                  <Button variant="outline" size="sm" onClick={handleStatusChange}>
+                    {
+                      selectedConversation.statusConversation === "human"
+                        ? "Abandonar chat"
+                        : selectedConversation.statusConversation === "pending"
+                          ? "Controlar chat"
+                          : "Tomar el chat"
+                    }
                   </Button>
-                )}
-              </div>
-            </div>
 
-            {/* Mensajes */}
-            <div
-              className="flex-1 overflow-y-auto bg-[#efeae2] p-4"
-              style={{
-                backgroundImage: "url('https://wiftucmoxgpvkxbyhrmk.supabase.co/storage/v1/object/public/tucan-img/tucan-marketing-digital/bg-whatsapp.png')",
-                backgroundSize: "contain",
-                backgroundRepeat: "repeat",
-                backgroundPosition: "center",
-                position: "relative",
-                minHeight: "200px"
-              }}
-            >
-              {selectedConversation.messages.map((message) => (
-                <div
-                  key={message.id}
-                  className={`mb-4 flex ${message.sender === "agent" ? "justify-end" : "justify-start"}`}
-                >
-                  {message.sender === "user" && (
-                    <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 mr-2">
-                      {selectedConversation.username.charAt(0)}
-                    </div>
+                  {selectedConversation.statusConversation === "human" && (
+                    <Button variant="outline" size="sm" className="bg-main text-white" onClick={handleResolvedConversation}>
+                      Resolved
+                    </Button>
                   )}
+                </div>
+              </div>
 
-                  <div className={`max-w-[70%] ${message.sender === "agent" ? "order-1" : "order-2"}`}>
-                    <div
-                      className={`relative text-sm rounded-lg p-2 leading-snug ${message.sender === "agent"
-                        ? "bg-[#d9fdd3] text-[#111821] rounded-br-none"
-                        : "bg-white text-[#111821] rounded-tl-none shadow-sm"
-                        }`}
-                    >
-                      <div className="pr-16 whitespace-pre-wrap break-words">
-                        {message.content}
+              {/* Mensajes */}
+              <div
+                className="flex-1 overflow-y-auto bg-[#efeae2] p-4"
+                style={{
+                  backgroundImage: "url('https://wiftucmoxgpvkxbyhrmk.supabase.co/storage/v1/object/public/tucan-img/tucan-marketing-digital/bg-whatsapp.png')",
+                  backgroundSize: "contain",
+                  backgroundRepeat: "repeat",
+                  backgroundPosition: "center",
+                  position: "relative",
+                  minHeight: "200px"
+                }}
+              >
+                {selectedConversation.messages.map((message) => (
+                  <div
+                    key={message.id}
+                    className={`mb-4 flex ${message.sender === "agent" ? "justify-end" : "justify-start"}`}
+                  >
+                    {message.sender === "user" && (
+                      <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 mr-2">
+                        {selectedConversation.username.charAt(0)}
                       </div>
+                    )}
 
-                      <span className="absolute bottom-1 right-2 text-[11px] text-gray-500 whitespace-nowrap">
-                        {formatMessageTime(message.timestamp)}
-                      </span>
+                    <div className={`max-w-[70%] ${message.sender === "agent" ? "order-1" : "order-2"}`}>
+                      <div
+                        className={`relative text-sm rounded-lg p-2 leading-snug ${message.sender === "agent"
+                          ? "bg-[#d9fdd3] text-[#111821] rounded-br-none"
+                          : "bg-white text-[#111821] rounded-tl-none shadow-sm"
+                          }`}
+                      >
+                        <div className="pr-16 whitespace-pre-wrap break-words">
+                          {message.content}
+                        </div>
+
+                        <span className="absolute bottom-1 right-2 text-[11px] text-gray-500 whitespace-nowrap">
+                          {formatMessageTime(message.timestamp)}
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
 
-              {/* Este div invisible marca el fondo para hacer scroll automático */}
-              <div
-                ref={messagesEndRef}
-                style={{
-                  height: "1px",
-                  opacity: 0,
-                }}
-              />
-            </div>
-
-            {/* Input para enviar mensajes */}
-            <div className="p-4 border-t border-gray-200 mt-auto">
-              <div className="flex space-x-2">
-                <input
-                  value={newMessage}
-                  onChange={(e) => setNewMessage(e.target.value)}
-                  disabled={selectedConversation.statusConversation !== "human"}
-                  placeholder="Escribe un mensaje..."
-                  className="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light disabled:opacity-50"
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) {
-                      e.preventDefault();
-                      handleSendMessage();
-                    }
+                {/* Este div invisible marca el fondo para hacer scroll automático */}
+                <div
+                  ref={messagesEndRef}
+                  style={{
+                    height: "1px",
+                    opacity: 0,
                   }}
                 />
-
-                <Button onClick={handleSendMessage} disabled={selectedConversation.statusConversation !== "human"}>
-                  Enviar
-                </Button>
               </div>
-            </div>
-          </>
+
+              {/* Input para enviar mensajes */}
+              <div className="p-4 border-t border-gray-200 mt-auto">
+                {/* <div className="flex space-x-2">
+                  <input
+                    value={newMessage}
+                    onChange={(e) => setNewMessage(e.target.value)}
+                    disabled={selectedConversation.statusConversation !== "human"}
+                    placeholder="Escribe un mensaje..."
+                    className="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light disabled:opacity-50"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey) {
+                        e.preventDefault();
+                        handleSendMessage();
+                      }
+                    }}
+                  />
+
+                  <Button onClick={handleSendMessage} disabled={selectedConversation.statusConversation !== "human"}>
+                    Enviar
+                  </Button>
+                </div> */}
+
+                <div className="flex flex-col space-y-2">
+                  {/* Mensaje de advertencia si la conversación está inactiva por más de 24 horas */}
+                  {selectedConversation && selectedConversation.messages.length > 0 &&
+                    isMessageOlderThan24Hours(selectedConversation.messages[selectedConversation.messages.length - 1].timestamp) && (
+                      <div className="bg-yellow-50 border border-yellow-200 rounded p-2 text-sm text-yellow-800">
+                        <div className="flex items-center">
+                          <AlertCircle className="w-4 h-4 mr-2" />
+                          Esta conversación ha estado inactiva por más de 24 horas y no se pueden enviar nuevos mensajes.
+                        </div>
+                      </div>
+                    )}
+
+                  <div className="flex space-x-2">
+                    <input
+                      value={newMessage}
+                      onChange={(e) => setNewMessage(e.target.value)}
+                      disabled={
+                        selectedConversation.statusConversation !== "human" ||
+                        (selectedConversation.messages.length > 0 &&
+                          isMessageOlderThan24Hours(selectedConversation.messages[selectedConversation.messages.length - 1].timestamp))
+                      }
+                      placeholder={
+                        selectedConversation.statusConversation !== "human"
+                          ? "Debes tomar el control para enviar mensajes..."
+                          : (selectedConversation.messages.length > 0 &&
+                            isMessageOlderThan24Hours(selectedConversation.messages[selectedConversation.messages.length - 1].timestamp))
+                            ? "Conversación inactiva por más de 24h..."
+                            : "Escribe un mensaje..."
+                      }
+                      className="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light disabled:opacity-50"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && !e.shiftKey) {
+                          e.preventDefault();
+                          handleSendMessage();
+                        }
+                      }}
+                    />
+
+                    <Button
+                      onClick={handleSendMessage}
+                      disabled={
+                        selectedConversation.statusConversation !== "human" ||
+                        (selectedConversation.messages.length > 0 &&
+                          isMessageOlderThan24Hours(selectedConversation.messages[selectedConversation.messages.length - 1].timestamp))
+                      }
+                    >
+                      Enviar
+                    </Button>
+                  </div>
+                </div>
+              </div>
+        </>
         ) : (
-          <div className="flex flex-col items-center justify-center h-full text-gray-500">
-            <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-10 w-10 text-gray-400"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                />
-              </svg>
-            </div>
-            <h3 className="text-xl font-medium mb-2">No conversation selected</h3>
-            <p className="text-center max-w-md">
-              Select a conversation from the list to view the messages and interact with the customer.
-            </p>
+        <div className="flex flex-col items-center justify-center h-full text-gray-500">
+          <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-10 w-10 text-gray-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+              />
+            </svg>
           </div>
-        )}
+          <h3 className="text-xl font-medium mb-2">No conversation selected</h3>
+          <p className="text-center max-w-md">
+            Select a conversation from the list to view the messages and interact with the customer.
+          </p>
+        </div>
+          )}
       </div>
     </div>
     </div >

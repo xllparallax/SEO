@@ -1,10 +1,11 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "../auth";
-import { ChevronDown, LogOut } from "lucide-react";
+import { ChevronDown, LogOut, User } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 // import { Link } from "@tanstack/react-router";
 import { apiClient } from "../http";
+import { Link } from "@tanstack/react-router";
 
 export function NewUnifiedMenu() {
   const { data } = useAuth();
@@ -100,13 +101,13 @@ export function NewUnifiedMenu() {
             </div> */}
 
             <div className="border-t border-gray-100 p-2 text-xs">
-              {/* <Link
+              <Link
                 to="/user/profile"
                 onClick={closeMenu}
                 className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
               >
                 <User size={14} /> Perfil
-              </Link> */}
+              </Link>
               <button
                 onClick={handleLogout}
                 className="w-full flex items-center gap-3 p-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors cursor-pointer"

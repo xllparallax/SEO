@@ -34,6 +34,7 @@ const rootElement = document.getElementById("root")!;
 
 function InnerApp() {
   const auth = useAuth();
+
   return <RouterProvider router={router} context={{ auth }} />;
 }
 

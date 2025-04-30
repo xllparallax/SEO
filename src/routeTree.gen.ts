@@ -35,13 +35,13 @@ import { Route as AuthenticatedrootUserProfileImport } from './routes/_authentic
 import { Route as AuthenticatedrootSuperAdminOrganizationsImport } from './routes/_authenticated/(root)/super-admin/organizations'
 import { Route as AuthenticatedrootSuperAdminDashboardImport } from './routes/_authenticated/(root)/super-admin/dashboard'
 import { Route as AuthenticatedrootSuperAdminAutomatizationsImport } from './routes/_authenticated/(root)/super-admin/automatizations'
-import { Route as AuthenticatedrootAdminUsersImport } from './routes/_authenticated/(root)/admin/users'
 import { Route as AuthenticatedrootAdminOrganizationsImport } from './routes/_authenticated/(root)/admin/organizations'
 import { Route as AuthenticatedretailPricingSellersImport } from './routes/_authenticated/(retail)/pricing/sellers'
 import { Route as AuthenticatedretailPricingDashboardImport } from './routes/_authenticated/(retail)/pricing/dashboard'
 import { Route as AuthenticatedretailPricingComparisonImport } from './routes/_authenticated/(retail)/pricing/comparison'
 import { Route as AuthenticatedseoCollectionsSponsorshipIndexImport } from './routes/_authenticated/(seo)/collections/sponsorship/index'
 import { Route as AuthenticatedseoCollectionsEventsIndexImport } from './routes/_authenticated/(seo)/collections/events/index'
+import { Route as AuthenticatedrootAdminUsersIndexImport } from './routes/_authenticated/(root)/admin/users.index'
 import { Route as AuthenticatedagentsRestaurantsSettingsIndexImport } from './routes/_authenticated/(agents)/restaurants/settings/index'
 import { Route as AuthenticatedagentsRestaurantsRestaurantsIndexImport } from './routes/_authenticated/(agents)/restaurants/restaurants/index'
 import { Route as AuthenticatedagentsRestaurantsMessagesIndexImport } from './routes/_authenticated/(agents)/restaurants/messages/index'
@@ -52,6 +52,7 @@ import { Route as AuthenticatedseoCollectionsEventsCreateImport } from './routes
 import { Route as AuthenticatedseoCollectionsEventEventIdImport } from './routes/_authenticated/(seo)/collections/event.$eventId'
 import { Route as AuthenticatedseoCollectionsCollectionIdEditImport } from './routes/_authenticated/(seo)/collections/$collectionId.edit'
 import { Route as AuthenticatedrootSuperAdminOrganizationsIdImport } from './routes/_authenticated/(root)/super-admin/organizations.$id'
+import { Route as AuthenticatedrootAdminUsersUserIdImport } from './routes/_authenticated/(root)/admin/users.$userId'
 import { Route as AuthenticatedretailPricingReportsReportIdImport } from './routes/_authenticated/(retail)/pricing/reports.$reportId'
 import { Route as AuthenticatedseoCollectionsSponsorshipBannersIndexImport } from './routes/_authenticated/(seo)/collections/sponsorship/banners/index'
 import { Route as AuthenticatedagentsRestaurantsAgentsAgentIdConfigImport } from './routes/_authenticated/(agents)/restaurants/agents/$agentId.config'
@@ -219,13 +220,6 @@ const AuthenticatedrootSuperAdminAutomatizationsRoute =
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
-const AuthenticatedrootAdminUsersRoute =
-  AuthenticatedrootAdminUsersImport.update({
-    id: '/(root)/admin/users',
-    path: '/admin/users',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
 const AuthenticatedrootAdminOrganizationsRoute =
   AuthenticatedrootAdminOrganizationsImport.update({
     id: '/(root)/admin/organizations',
@@ -265,6 +259,13 @@ const AuthenticatedseoCollectionsEventsIndexRoute =
   AuthenticatedseoCollectionsEventsIndexImport.update({
     id: '/(seo)/collections/events/',
     path: '/collections/events/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedrootAdminUsersIndexRoute =
+  AuthenticatedrootAdminUsersIndexImport.update({
+    id: '/(root)/admin/users/',
+    path: '/admin/users/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
@@ -336,6 +337,13 @@ const AuthenticatedrootSuperAdminOrganizationsIdRoute =
     id: '/$id',
     path: '/$id',
     getParentRoute: () => AuthenticatedrootSuperAdminOrganizationsRoute,
+  } as any)
+
+const AuthenticatedrootAdminUsersUserIdRoute =
+  AuthenticatedrootAdminUsersUserIdImport.update({
+    id: '/(root)/admin/users/$userId',
+    path: '/admin/users/$userId',
+    getParentRoute: () => AuthenticatedRoute,
   } as any)
 
 const AuthenticatedretailPricingReportsReportIdRoute =
@@ -431,13 +439,6 @@ declare module '@tanstack/react-router' {
       path: '/admin/organizations'
       fullPath: '/admin/organizations'
       preLoaderRoute: typeof AuthenticatedrootAdminOrganizationsImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(root)/admin/users': {
-      id: '/_authenticated/(root)/admin/users'
-      path: '/admin/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof AuthenticatedrootAdminUsersImport
       parentRoute: typeof AuthenticatedImport
     }
     '/_authenticated/(root)/super-admin/automatizations': {
@@ -573,6 +574,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedretailPricingReportsReportIdImport
       parentRoute: typeof AuthenticatedImport
     }
+    '/_authenticated/(root)/admin/users/$userId': {
+      id: '/_authenticated/(root)/admin/users/$userId'
+      path: '/admin/users/$userId'
+      fullPath: '/admin/users/$userId'
+      preLoaderRoute: typeof AuthenticatedrootAdminUsersUserIdImport
+      parentRoute: typeof AuthenticatedImport
+    }
     '/_authenticated/(root)/super-admin/organizations/$id': {
       id: '/_authenticated/(root)/super-admin/organizations/$id'
       path: '/$id'
@@ -643,6 +651,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedagentsRestaurantsSettingsIndexImport
       parentRoute: typeof AuthenticatedImport
     }
+    '/_authenticated/(root)/admin/users/': {
+      id: '/_authenticated/(root)/admin/users/'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AuthenticatedrootAdminUsersIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
     '/_authenticated/(seo)/collections/events/': {
       id: '/_authenticated/(seo)/collections/events/'
       path: '/collections/events'
@@ -698,7 +713,6 @@ interface AuthenticatedRouteChildren {
   AuthenticatedretailPricingDashboardRoute: typeof AuthenticatedretailPricingDashboardRoute
   AuthenticatedretailPricingSellersRoute: typeof AuthenticatedretailPricingSellersRoute
   AuthenticatedrootAdminOrganizationsRoute: typeof AuthenticatedrootAdminOrganizationsRoute
-  AuthenticatedrootAdminUsersRoute: typeof AuthenticatedrootAdminUsersRoute
   AuthenticatedrootSuperAdminAutomatizationsRoute: typeof AuthenticatedrootSuperAdminAutomatizationsRoute
   AuthenticatedrootSuperAdminDashboardRoute: typeof AuthenticatedrootSuperAdminDashboardRoute
   AuthenticatedrootSuperAdminOrganizationsRoute: typeof AuthenticatedrootSuperAdminOrganizationsRouteWithChildren
@@ -718,6 +732,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedseoOnPageIndexRoute: typeof AuthenticatedseoOnPageIndexRoute
   AuthenticatedseoRecipesIndexRoute: typeof AuthenticatedseoRecipesIndexRoute
   AuthenticatedretailPricingReportsReportIdRoute: typeof AuthenticatedretailPricingReportsReportIdRoute
+  AuthenticatedrootAdminUsersUserIdRoute: typeof AuthenticatedrootAdminUsersUserIdRoute
   AuthenticatedseoCollectionsCollectionIdEditRoute: typeof AuthenticatedseoCollectionsCollectionIdEditRoute
   AuthenticatedseoCollectionsEventEventIdRoute: typeof AuthenticatedseoCollectionsEventEventIdRoute
   AuthenticatedseoCollectionsEventsCreateRoute: typeof AuthenticatedseoCollectionsEventsCreateRoute
@@ -727,6 +742,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedagentsRestaurantsMessagesIndexRoute: typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
   AuthenticatedagentsRestaurantsRestaurantsIndexRoute: typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
   AuthenticatedagentsRestaurantsSettingsIndexRoute: typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
+  AuthenticatedrootAdminUsersIndexRoute: typeof AuthenticatedrootAdminUsersIndexRoute
   AuthenticatedseoCollectionsEventsIndexRoute: typeof AuthenticatedseoCollectionsEventsIndexRoute
   AuthenticatedseoCollectionsSponsorshipIndexRoute: typeof AuthenticatedseoCollectionsSponsorshipIndexRoute
   AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute: typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
@@ -744,7 +760,6 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
     AuthenticatedretailPricingSellersRoute,
   AuthenticatedrootAdminOrganizationsRoute:
     AuthenticatedrootAdminOrganizationsRoute,
-  AuthenticatedrootAdminUsersRoute: AuthenticatedrootAdminUsersRoute,
   AuthenticatedrootSuperAdminAutomatizationsRoute:
     AuthenticatedrootSuperAdminAutomatizationsRoute,
   AuthenticatedrootSuperAdminDashboardRoute:
@@ -772,6 +787,8 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedseoRecipesIndexRoute: AuthenticatedseoRecipesIndexRoute,
   AuthenticatedretailPricingReportsReportIdRoute:
     AuthenticatedretailPricingReportsReportIdRoute,
+  AuthenticatedrootAdminUsersUserIdRoute:
+    AuthenticatedrootAdminUsersUserIdRoute,
   AuthenticatedseoCollectionsCollectionIdEditRoute:
     AuthenticatedseoCollectionsCollectionIdEditRoute,
   AuthenticatedseoCollectionsEventEventIdRoute:
@@ -790,6 +807,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
     AuthenticatedagentsRestaurantsRestaurantsIndexRoute,
   AuthenticatedagentsRestaurantsSettingsIndexRoute:
     AuthenticatedagentsRestaurantsSettingsIndexRoute,
+  AuthenticatedrootAdminUsersIndexRoute: AuthenticatedrootAdminUsersIndexRoute,
   AuthenticatedseoCollectionsEventsIndexRoute:
     AuthenticatedseoCollectionsEventsIndexRoute,
   AuthenticatedseoCollectionsSponsorshipIndexRoute:
@@ -815,7 +833,6 @@ export interface FileRoutesByFullPath {
   '/pricing/dashboard': typeof AuthenticatedretailPricingDashboardRoute
   '/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
   '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsRoute
-  '/admin/users': typeof AuthenticatedrootAdminUsersRoute
   '/super-admin/automatizations': typeof AuthenticatedrootSuperAdminAutomatizationsRoute
   '/super-admin/dashboard': typeof AuthenticatedrootSuperAdminDashboardRoute
   '/super-admin/organizations': typeof AuthenticatedrootSuperAdminOrganizationsRouteWithChildren
@@ -835,6 +852,7 @@ export interface FileRoutesByFullPath {
   '/on-page': typeof AuthenticatedseoOnPageIndexRoute
   '/recipes': typeof AuthenticatedseoRecipesIndexRoute
   '/pricing/reports/$reportId': typeof AuthenticatedretailPricingReportsReportIdRoute
+  '/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
   '/super-admin/organizations/$id': typeof AuthenticatedrootSuperAdminOrganizationsIdRoute
   '/collections/$collectionId/edit': typeof AuthenticatedseoCollectionsCollectionIdEditRoute
   '/collections/event/$eventId': typeof AuthenticatedseoCollectionsEventEventIdRoute
@@ -845,6 +863,7 @@ export interface FileRoutesByFullPath {
   '/restaurants/messages': typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
   '/restaurants/restaurants': typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
   '/restaurants/settings': typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
+  '/admin/users': typeof AuthenticatedrootAdminUsersIndexRoute
   '/collections/events': typeof AuthenticatedseoCollectionsEventsIndexRoute
   '/collections/sponsorship': typeof AuthenticatedseoCollectionsSponsorshipIndexRoute
   '/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
@@ -861,7 +880,6 @@ export interface FileRoutesByTo {
   '/pricing/dashboard': typeof AuthenticatedretailPricingDashboardRoute
   '/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
   '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsRoute
-  '/admin/users': typeof AuthenticatedrootAdminUsersRoute
   '/super-admin/automatizations': typeof AuthenticatedrootSuperAdminAutomatizationsRoute
   '/super-admin/dashboard': typeof AuthenticatedrootSuperAdminDashboardRoute
   '/super-admin/organizations': typeof AuthenticatedrootSuperAdminOrganizationsRouteWithChildren
@@ -881,6 +899,7 @@ export interface FileRoutesByTo {
   '/on-page': typeof AuthenticatedseoOnPageIndexRoute
   '/recipes': typeof AuthenticatedseoRecipesIndexRoute
   '/pricing/reports/$reportId': typeof AuthenticatedretailPricingReportsReportIdRoute
+  '/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
   '/super-admin/organizations/$id': typeof AuthenticatedrootSuperAdminOrganizationsIdRoute
   '/collections/$collectionId/edit': typeof AuthenticatedseoCollectionsCollectionIdEditRoute
   '/collections/event/$eventId': typeof AuthenticatedseoCollectionsEventEventIdRoute
@@ -891,6 +910,7 @@ export interface FileRoutesByTo {
   '/restaurants/messages': typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
   '/restaurants/restaurants': typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
   '/restaurants/settings': typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
+  '/admin/users': typeof AuthenticatedrootAdminUsersIndexRoute
   '/collections/events': typeof AuthenticatedseoCollectionsEventsIndexRoute
   '/collections/sponsorship': typeof AuthenticatedseoCollectionsSponsorshipIndexRoute
   '/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
@@ -909,7 +929,6 @@ export interface FileRoutesById {
   '/_authenticated/(retail)/pricing/dashboard': typeof AuthenticatedretailPricingDashboardRoute
   '/_authenticated/(retail)/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
   '/_authenticated/(root)/admin/organizations': typeof AuthenticatedrootAdminOrganizationsRoute
-  '/_authenticated/(root)/admin/users': typeof AuthenticatedrootAdminUsersRoute
   '/_authenticated/(root)/super-admin/automatizations': typeof AuthenticatedrootSuperAdminAutomatizationsRoute
   '/_authenticated/(root)/super-admin/dashboard': typeof AuthenticatedrootSuperAdminDashboardRoute
   '/_authenticated/(root)/super-admin/organizations': typeof AuthenticatedrootSuperAdminOrganizationsRouteWithChildren
@@ -929,6 +948,7 @@ export interface FileRoutesById {
   '/_authenticated/(seo)/on-page/': typeof AuthenticatedseoOnPageIndexRoute
   '/_authenticated/(seo)/recipes/': typeof AuthenticatedseoRecipesIndexRoute
   '/_authenticated/(retail)/pricing/reports/$reportId': typeof AuthenticatedretailPricingReportsReportIdRoute
+  '/_authenticated/(root)/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
   '/_authenticated/(root)/super-admin/organizations/$id': typeof AuthenticatedrootSuperAdminOrganizationsIdRoute
   '/_authenticated/(seo)/collections/$collectionId/edit': typeof AuthenticatedseoCollectionsCollectionIdEditRoute
   '/_authenticated/(seo)/collections/event/$eventId': typeof AuthenticatedseoCollectionsEventEventIdRoute
@@ -939,6 +959,7 @@ export interface FileRoutesById {
   '/_authenticated/(agents)/restaurants/messages/': typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
   '/_authenticated/(agents)/restaurants/restaurants/': typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
   '/_authenticated/(agents)/restaurants/settings/': typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
+  '/_authenticated/(root)/admin/users/': typeof AuthenticatedrootAdminUsersIndexRoute
   '/_authenticated/(seo)/collections/events/': typeof AuthenticatedseoCollectionsEventsIndexRoute
   '/_authenticated/(seo)/collections/sponsorship/': typeof AuthenticatedseoCollectionsSponsorshipIndexRoute
   '/_authenticated/(agents)/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
@@ -958,7 +979,6 @@ export interface FileRouteTypes {
     | '/pricing/dashboard'
     | '/pricing/sellers'
     | '/admin/organizations'
-    | '/admin/users'
     | '/super-admin/automatizations'
     | '/super-admin/dashboard'
     | '/super-admin/organizations'
@@ -978,6 +998,7 @@ export interface FileRouteTypes {
     | '/on-page'
     | '/recipes'
     | '/pricing/reports/$reportId'
+    | '/admin/users/$userId'
     | '/super-admin/organizations/$id'
     | '/collections/$collectionId/edit'
     | '/collections/event/$eventId'
@@ -988,6 +1009,7 @@ export interface FileRouteTypes {
     | '/restaurants/messages'
     | '/restaurants/restaurants'
     | '/restaurants/settings'
+    | '/admin/users'
     | '/collections/events'
     | '/collections/sponsorship'
     | '/restaurants/agents/$agentId/config'
@@ -1003,7 +1025,6 @@ export interface FileRouteTypes {
     | '/pricing/dashboard'
     | '/pricing/sellers'
     | '/admin/organizations'
-    | '/admin/users'
     | '/super-admin/automatizations'
     | '/super-admin/dashboard'
     | '/super-admin/organizations'
@@ -1023,6 +1044,7 @@ export interface FileRouteTypes {
     | '/on-page'
     | '/recipes'
     | '/pricing/reports/$reportId'
+    | '/admin/users/$userId'
     | '/super-admin/organizations/$id'
     | '/collections/$collectionId/edit'
     | '/collections/event/$eventId'
@@ -1033,6 +1055,7 @@ export interface FileRouteTypes {
     | '/restaurants/messages'
     | '/restaurants/restaurants'
     | '/restaurants/settings'
+    | '/admin/users'
     | '/collections/events'
     | '/collections/sponsorship'
     | '/restaurants/agents/$agentId/config'
@@ -1049,7 +1072,6 @@ export interface FileRouteTypes {
     | '/_authenticated/(retail)/pricing/dashboard'
     | '/_authenticated/(retail)/pricing/sellers'
     | '/_authenticated/(root)/admin/organizations'
-    | '/_authenticated/(root)/admin/users'
     | '/_authenticated/(root)/super-admin/automatizations'
     | '/_authenticated/(root)/super-admin/dashboard'
     | '/_authenticated/(root)/super-admin/organizations'
@@ -1069,6 +1091,7 @@ export interface FileRouteTypes {
     | '/_authenticated/(seo)/on-page/'
     | '/_authenticated/(seo)/recipes/'
     | '/_authenticated/(retail)/pricing/reports/$reportId'
+    | '/_authenticated/(root)/admin/users/$userId'
     | '/_authenticated/(root)/super-admin/organizations/$id'
     | '/_authenticated/(seo)/collections/$collectionId/edit'
     | '/_authenticated/(seo)/collections/event/$eventId'
@@ -1079,6 +1102,7 @@ export interface FileRouteTypes {
     | '/_authenticated/(agents)/restaurants/messages/'
     | '/_authenticated/(agents)/restaurants/restaurants/'
     | '/_authenticated/(agents)/restaurants/settings/'
+    | '/_authenticated/(root)/admin/users/'
     | '/_authenticated/(seo)/collections/events/'
     | '/_authenticated/(seo)/collections/sponsorship/'
     | '/_authenticated/(agents)/restaurants/agents/$agentId/config'
@@ -1125,7 +1149,6 @@ export const routeTree = rootRoute
         "/_authenticated/(retail)/pricing/dashboard",
         "/_authenticated/(retail)/pricing/sellers",
         "/_authenticated/(root)/admin/organizations",
-        "/_authenticated/(root)/admin/users",
         "/_authenticated/(root)/super-admin/automatizations",
         "/_authenticated/(root)/super-admin/dashboard",
         "/_authenticated/(root)/super-admin/organizations",
@@ -1145,6 +1168,7 @@ export const routeTree = rootRoute
         "/_authenticated/(seo)/on-page/",
         "/_authenticated/(seo)/recipes/",
         "/_authenticated/(retail)/pricing/reports/$reportId",
+        "/_authenticated/(root)/admin/users/$userId",
         "/_authenticated/(seo)/collections/$collectionId/edit",
         "/_authenticated/(seo)/collections/event/$eventId",
         "/_authenticated/(seo)/collections/events/create",
@@ -1154,6 +1178,7 @@ export const routeTree = rootRoute
         "/_authenticated/(agents)/restaurants/messages/",
         "/_authenticated/(agents)/restaurants/restaurants/",
         "/_authenticated/(agents)/restaurants/settings/",
+        "/_authenticated/(root)/admin/users/",
         "/_authenticated/(seo)/collections/events/",
         "/_authenticated/(seo)/collections/sponsorship/",
         "/_authenticated/(agents)/restaurants/agents/$agentId/config",
@@ -1191,10 +1216,6 @@ export const routeTree = rootRoute
     },
     "/_authenticated/(root)/admin/organizations": {
       "filePath": "_authenticated/(root)/admin/organizations.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(root)/admin/users": {
-      "filePath": "_authenticated/(root)/admin/users.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/(root)/super-admin/automatizations": {
@@ -1276,6 +1297,10 @@ export const routeTree = rootRoute
       "filePath": "_authenticated/(retail)/pricing/reports.$reportId.tsx",
       "parent": "/_authenticated"
     },
+    "/_authenticated/(root)/admin/users/$userId": {
+      "filePath": "_authenticated/(root)/admin/users.$userId.tsx",
+      "parent": "/_authenticated"
+    },
     "/_authenticated/(root)/super-admin/organizations/$id": {
       "filePath": "_authenticated/(root)/super-admin/organizations.$id.tsx",
       "parent": "/_authenticated/(root)/super-admin/organizations"
@@ -1314,6 +1339,10 @@ export const routeTree = rootRoute
     },
     "/_authenticated/(agents)/restaurants/settings/": {
       "filePath": "_authenticated/(agents)/restaurants/settings/index.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(root)/admin/users/": {
+      "filePath": "_authenticated/(root)/admin/users.index.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/(seo)/collections/events/": {

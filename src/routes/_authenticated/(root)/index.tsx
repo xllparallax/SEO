@@ -51,7 +51,7 @@ function App() {
   const { data } = useAuth();
 
   return (
-    <div className="p-6 md:p-10 max-w-7xl mx-auto">
+    <div className="flex flex-col flex-1 pt-6 h-full sm:px-4 md:pt-10 max-w-7xl mx-auto">
       <div className="relative mb-16 p-8 md:p-12 rounded-3xl overflow-hidden -z-10">
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/90 to-purple-600/90 animate-gradient"></div>
         <div className="absolute inset-0">

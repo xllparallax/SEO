@@ -15,8 +15,12 @@ import {
   AtSign,
   Camera,
   LogOut,
+  AlertTriangle,
 } from "lucide-react";
 import { useAuth } from "../../../../auth";
+import { apiClient } from "../../../../http";
+import { useMutation } from "@tanstack/react-query";
+import { SuccessNotification } from "../../../../components/alerts";
 
 export const Route = createFileRoute("/_authenticated/(root)/user/profile")({
   component: RouteComponent,
@@ -350,24 +354,26 @@ function RouteComponent() {
                     >
                       Correo electrónico
                     </label>
-                    <div className="relative">
-                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
-                        <AtSign size={14} />
-                      </span>
-                      <InputText
-                        type="email"
-                        id="email"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        readOnly={
-                          !isEditing || user.registrationType === "google"
-                        }
-                        className={`w-full pl-9 pr-3 py-2 text-xs ${
-                          !isEditing || user.registrationType === "google"
-                            ? "border-gray-200 bg-gray-50 cursor-not-allowed"
-                            : "border-gray-300 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
-                        }`}
-                      />
+                    <div>
+                      <div className="relative">
+                        <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+                          <AtSign size={14} />
+                        </span>
+                        <InputText
+                          type="email"
+                          id="email"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          readOnly={
+                            !isEditing || user.registrationType === "google"
+                          }
+                          className={`w-full pl-9 pr-3 py-2 text-xs ${
+                            !isEditing || user.registrationType === "google"
+                              ? "border-gray-200 bg-gray-50 cursor-not-allowed"
+                              : "border-gray-300 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
+                          }`}
+                        />
+                      </div>
                       {user.registrationType === "google" && (
                         <p className="mt-1 text-[10px] text-gray-500">
                           Este campo no se puede editar porque iniciaste sesión
@@ -411,6 +417,7 @@ function RouteComponent() {
                 </div>
 
                 <motion.div variants={containerVarinats}>
+                  <PasswordChangeForm />
                   {/* <ForgotPassword /> */}
                   {/* {user.registrationType === "email" ? (
                     <motion.div variants={itemVariants} className="mb-6">
@@ -567,3 +574,195 @@ function RouteComponent() {
     </div>
   );
 }
+
+const PasswordChangeForm = () => {
+  const [formData, setFormData] = useState({
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  });
+
+  const [passwordsMatch, setPasswordsMatch] = useState(true);
+  const [passwordError, setPasswordError] = useState("");
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+
+    if (name === "newPassword" || name === "confirmPassword") {
+      validatePasswords({
+        newPassword: name === "newPassword" ? value : formData.newPassword,
+        confirmPassword:
+          name === "confirmPassword" ? value : formData.confirmPassword,
+      });
+    }
+  };
+
+  const validatePasswords = ({
+    newPassword,
+    confirmPassword,
+  }: {
+    newPassword: string;
+    confirmPassword: string;
+  }) => {
+    if (newPassword === "" && confirmPassword === "") {
+      setPasswordsMatch(true);
+      setPasswordError("");
+      return;
+    }
+
+    if (newPassword.length < 6) {
+      setPasswordsMatch(false);
+      setPasswordError("La contraseña debe tener al menos 6 caracteres");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setPasswordsMatch(false);
+      setPasswordError("Las contraseñas no coinciden");
+    } else {
+      setPasswordsMatch(true);
+      setPasswordError("");
+    }
+  };
+
+  const { mutateAsync: changePassword, isPending } = useMutation({
+    mutationFn: async (data: {
+      currentPassword: string;
+      newPassword: string;
+      confirmPassword: string;
+    }) => {
+      await apiClient.post("/auth/change-password", {
+        currentPassword: data.currentPassword,
+        newPassword: data.newPassword,
+        confirmPassword: data.confirmPassword,
+      });
+    },
+    onSuccess: () => {
+      SuccessNotification({ message: "Contraseña actualizada" });
+    },
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    await changePassword({
+      confirmPassword: formData.confirmPassword,
+      currentPassword: formData.currentPassword,
+      newPassword: formData.newPassword,
+    });
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 },
+  };
+
+  return (
+    <motion.div variants={itemVariants} className="mb-6">
+      <form
+        onSubmit={handleSubmit}
+        className="p-5 bg-white border border-gray-200 rounded-lg"
+      >
+        <h3 className="text-sm font-medium text-gray-700 mb-3 flex items-center">
+          <Lock size={14} className="mr-2 text-indigo-500" />
+          Cambiar contraseña
+        </h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label
+              htmlFor="currentPassword"
+              className="block text-xs font-medium text-gray-700 mb-1.5"
+            >
+              Contraseña actual
+            </label>
+            <InputText
+              type="password"
+              name="currentPassword"
+              value={formData.currentPassword}
+              onChange={handleInputChange}
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-xs"
+            />
+          </div>
+
+          <div className="hidden md:block"></div>
+
+          <div>
+            <label
+              htmlFor="newPassword"
+              className="block text-xs font-medium text-gray-700 mb-1.5"
+            >
+              Nueva contraseña
+            </label>
+            <InputText
+              type="password"
+              value={formData.newPassword}
+              onChange={handleInputChange}
+              name="newPassword"
+              className={`w-full px-3 py-2 border rounded-md text-xs ${
+                !passwordsMatch && formData.newPassword
+                  ? "border-red-300 focus:ring-red-500 focus:border-red-500"
+                  : "border-gray-300 focus:ring-indigo-500 focus:border-indigo-500"
+              }`}
+            />
+            {!passwordsMatch && formData.newPassword && (
+              <div className="mt-1 flex items-center">
+                <AlertTriangle size={10} className="text-red-500 mr-1" />
+                <p className="text-[10px] text-red-500">{passwordError}</p>
+              </div>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="confirmPassword"
+              className="block text-xs font-medium text-gray-700 mb-1.5"
+            >
+              Confirmar nueva contraseña
+            </label>
+            <InputText
+              type="password"
+              name="confirmPassword"
+              value={formData.confirmPassword}
+              onChange={handleInputChange}
+              className={`w-full px-3 py-2 border rounded-md text-xs ${
+                !passwordsMatch && formData.confirmPassword
+                  ? "border-red-300 focus:ring-red-500 focus:border-red-500"
+                  : "border-gray-300 focus:ring-indigo-500 focus:border-indigo-500"
+              }`}
+            />
+            {!passwordsMatch && formData.confirmPassword && (
+              <div className="mt-1 flex items-center">
+                <AlertTriangle size={10} className="text-red-500 mr-1" />
+                <p className="text-[10px] text-red-500">{passwordError}</p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-4 flex justify-end">
+          <Button
+            disabled={
+              !passwordsMatch ||
+              !formData.currentPassword ||
+              !formData.newPassword
+            }
+            className={`px-3 py-1.5 rounded-md text-xs font-medium ${
+              passwordsMatch && formData.currentPassword && formData.newPassword
+                ? ""
+                : "opacity-60 cursor-not-allowed"
+            }`}
+            isLoading={isPending}
+          >
+            Actualizar contraseña
+          </Button>
+        </div>
+      </form>
+    </motion.div>
+  );
+};

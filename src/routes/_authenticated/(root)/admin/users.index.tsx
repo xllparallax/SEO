@@ -1,49 +1,43 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 // import { InputSearch } from "../../../../components/ui/input-search";
-import { createFileRoute } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
-import { X, Check, Users, Search, Shield, UserCog } from "lucide-react";
-import { ModalInviteUser } from "../../../../components/admin/modal-invite-user";
-import { useQuery } from "@tanstack/react-query";
-import { apiClient } from "../../../../http";
-import { Avatar } from "../../../../components/ui/avatar";
+import { createFileRoute, Link } from '@tanstack/react-router'
+import { AnimatePresence, motion } from 'framer-motion'
+import {
+  X,
+  Check,
+  Users,
+  Search,
+  Shield,
+  UserCog,
+  MoreHorizontal,
+} from 'lucide-react'
+import { ModalInviteUser } from '../../../../components/admin/modal-invite-user'
+import { useQuery } from '@tanstack/react-query'
+import { apiClient } from '../../../../http'
+import { Avatar } from '../../../../components/ui/avatar'
 
 interface User {
-  id: string;
-  name: string;
-  email: string;
-  image: string | null;
-  createdAt: string;
-  role: string | null;
-  isActive: boolean;
+  id: string
+  name: string
+  email: string
+  image: string | null
+  createdAt: string
+  role: string | null
+  isActive: boolean
 }
 
-export const Route = createFileRoute("/_authenticated/(root)/admin/users")({
+export const Route = createFileRoute('/_authenticated/(root)/admin/users/')({
   component: RouteComponent,
-});
+})
 
 function RouteComponent() {
   const { data: users, isLoading } = useQuery({
-    queryKey: ["users"],
+    queryKey: ['users'],
     queryFn: async () => {
-      const users = await apiClient.get<User[]>("/users");
-      return users.data;
+      const users = await apiClient.get<User[]>('/users')
+      return users.data
     },
-  });
-
-  // const filteredUsers = users.filter((user) => {
-  //   const matchesSearch =
-  //     user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-  //     user.email.toLowerCase().includes(searchTerm.toLowerCase());
-
-  //   const matchesStatus =
-  //     selectedStatus === "All" || user.status === selectedStatus.toLowerCase();
-
-  //   const matchesRole =
-  //     selectedRole === "All" || user.role === selectedRole.toLowerCase();
-
-  //   return matchesSearch && matchesStatus && matchesRole;
-  // });
+  })
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -53,17 +47,17 @@ function RouteComponent() {
         staggerChildren: 0.1,
       },
     },
-  };
+  }
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0 },
-  };
+  }
 
   const fadeInVariants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { duration: 0.4 } },
-  };
+  }
 
   const getStatusBadge = (status: boolean) => {
     switch (status) {
@@ -78,7 +72,7 @@ function RouteComponent() {
             <Check size={12} className="mr-1" />
             Activo
           </motion.span>
-        );
+        )
       case false:
         return (
           <motion.span
@@ -90,7 +84,7 @@ function RouteComponent() {
             <X size={12} className="mr-1" />
             Inactivo
           </motion.span>
-        );
+        )
       // case "invited":
       //   return (
       //     <motion.span
@@ -104,47 +98,47 @@ function RouteComponent() {
       //     </motion.span>
       //   );
       default:
-        return null;
+        return null
     }
-  };
+  }
 
   const getRoleBadge = (role: string) => {
     switch (role) {
-      case "super_admin":
+      case 'super_admin':
         return (
           <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-purple-50 text-purple-600">
             <Shield size={12} className="mr-1" />
             Admin
           </span>
-        );
+        )
 
-      case "admin":
+      case 'admin':
         return (
           <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-purple-50 text-purple-600">
             <Shield size={12} className="mr-1" />
             Admin
           </span>
-        );
+        )
 
-      case "user":
+      case 'user':
         return (
           <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-600">
             <Users size={12} className="mr-1" />
             Usuario
           </span>
-        );
+        )
 
-      case "viewer":
+      case 'viewer':
         return (
           <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-50 text-gray-600">
             <UserCog size={12} className="mr-1" />
             Visor
           </span>
-        );
+        )
       default:
-        return null;
+        return null
     }
-  };
+  }
 
   return (
     <div className="flex flex-col gap-8 items-start justify-start p-10">
@@ -291,8 +285,11 @@ function RouteComponent() {
                     <span>Estado</span>
                   </div>
                 </th>
-
-                {/* <th className="px-6 py-4 text-right">Acciones</th> */}
+                <th className="flex justify-end px-6 py-4 transition-colors hover:bg-gray-100">
+                  <div className="flex items-center gap-1">
+                    <span>Acciones</span>
+                  </div>
+                </th>
               </tr>
             </thead>
 
@@ -310,7 +307,7 @@ function RouteComponent() {
                       custom={index}
                       variants={itemVariants}
                       whileHover={{
-                        backgroundColor: "rgba(249, 250, 251, 1)",
+                        backgroundColor: 'rgba(249, 250, 251, 1)',
                         transition: { duration: 0.1 },
                       }}
                       className="transition-colors"
@@ -320,7 +317,7 @@ function RouteComponent() {
                           <motion.div
                             whileHover={{ scale: 1.1 }}
                             transition={{
-                              type: "spring",
+                              type: 'spring',
                               stiffness: 400,
                               damping: 10,
                             }}
@@ -345,16 +342,16 @@ function RouteComponent() {
                         {getStatusBadge(user.isActive)}
                       </td>
 
-                      {/* <td className="px-6 py-4 text-right">
+                      <td className="px-6 py-4 text-right">
                         <div className="flex justify-end">
                           <motion.div
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                           >
                             <Link
-                              @ts-ignore
-                              to={`/admin/users/${user.id}`}
+                              to="/admin/users/$userId"
                               className="mr-2 rounded-md px-3 py-1.5 text-xs bg-gray-50 border border-gray-200 text-gray-700 hover:bg-gray-100 transition-colors"
+                              params={{ userId: user.id }}
                             >
                               Ver
                             </Link>
@@ -363,7 +360,7 @@ function RouteComponent() {
                             <motion.button
                               whileHover={{
                                 scale: 1.1,
-                                backgroundColor: "rgba(243, 244, 246, 1)",
+                                backgroundColor: 'rgba(243, 244, 246, 1)',
                               }}
                               whileTap={{ scale: 0.95 }}
                               className="rounded-md p-1 text-gray-500 transition-colors"
@@ -379,7 +376,7 @@ function RouteComponent() {
                             >
                               <div className="py-1 rounded-md overflow-hidden">
                                 <Link
-                                  @ts-ignore
+                                  // @ts-ignore
                                   to={`/admin/users/${user.id}/edit`}
                                   className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
                                 >
@@ -391,9 +388,9 @@ function RouteComponent() {
                                     console.log(`Cambiar estado ${user.id}`)
                                   }
                                 >
-                                  {user.status === "active"
-                                      ? "Desactivar"
-                                      : "Activar"}
+                                  {/* {user.status === "active"
+                                    ? "Desactivar"
+                                    : "Activar"} */}
                                 </button>
                                 <button
                                   className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
@@ -407,7 +404,7 @@ function RouteComponent() {
                             </motion.div>
                           </div>
                         </div>
-                      </td> */}
+                      </td>
                     </motion.tr>
                   ))}
                 </motion.tbody>
@@ -472,5 +469,5 @@ function RouteComponent() {
         </div>
       </motion.div>
     </div>
-  );
+  )
 }

@@ -43,10 +43,7 @@ const tableVariants = {
 
 function RouteComponent() {
   return (
-    <div
-      className="w-full h-full flex flex-col overflow-y-auto"
-      style={{ scrollbarWidth: "none" }}
-    >
+    <div className="w-full h-full flex flex-col overflow-y-auto">
       <div className="h-full w-full flex flex-col gap-8 items-start justify-start p-5">
         <div className="bg-linear-to-r rounded-xl from-indigo-500 to-indigo-600 w-full flex flex-col items-start justify-end gap-3 px-5 py-10">
           <div className="w-full flex flex-col gap-3">

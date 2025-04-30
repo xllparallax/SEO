@@ -228,7 +228,10 @@ function Sidebar() {
   const isSeo = pathname === "/seo";
   const isAgents = pathname === "/agents";
   const isRetail = pathname === "/retail";
-  const isSidebarHome = isHome || isSeo || isAgents || isRetail;
+  const isSidebarHome =
+    isHome || isSeo || isAgents || isRetail || pathname?.startsWith("/user");
+
+  console.log({ isSidebarHome });
 
   return (
     <aside className="h-screen w-60 bg-white border-r border-gray-200">
@@ -247,7 +250,7 @@ function Sidebar() {
 
       {isSidebarHome && <SidebarHome />}
 
-      {pathname.startsWith("/pricing") && (
+      {pathname?.startsWith("/pricing") && (
         <SidebarSection
           backTo="/retail"
           title="Pricing"
@@ -289,11 +292,11 @@ function Sidebar() {
         />
       )}
 
-      {pathname.startsWith("/collections") && <ContextualCollectionsSidebar />}
+      {pathname?.startsWith("/collections") && <ContextualCollectionsSidebar />}
 
-      {pathname.startsWith("/recipes") && <ContextualRecipesSidebar />}
+      {pathname?.startsWith("/recipes") && <ContextualRecipesSidebar />}
 
-      {pathname.startsWith("/admin") && (
+      {pathname?.startsWith("/admin") && (
         <SidebarSection
           backTo="/"
           title="Administración"
@@ -335,7 +338,7 @@ function Sidebar() {
         />
       )}
 
-      {pathname.startsWith("/super_admin") && (
+      {pathname?.startsWith("/super_admin") && (
         <SidebarSection
           backTo="/"
           title="Suoer Administración"
@@ -377,121 +380,7 @@ function Sidebar() {
         />
       )}
 
-      {pathname.startsWith("/restaurants") && (
-        <SideBarRestaurants />
-        // <div className="flex flex-col">
-        //   <div className="p-4 border-b border-gray-100">
-        //     <Button
-        //       as="link"
-        //       to="/agents"
-        //       className="flex items-center bg-transparent text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm"
-        //       icon={<ChevronLeft className="w-4 h-4" />}
-        //     >
-        //       <span className="ml-1">Volver</span>
-        //     </Button>
-        //   </div>
-
-        //   <div className="p-4 border-gray-100">
-        //     <div className="flex items-center mb-4">
-        //       <h2 className="font-semibold text-gray-800 text-lg">
-        //         Restaurantes
-        //       </h2>
-        //     </div>
-
-        //     <nav className="flex flex-col gap-2">
-        //       <Can role="user">
-        //         <Button
-        //           as="link"
-        //           icon={<LayoutGrid className="w-4 h-4" />}
-        //           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/restaurants-dashboard" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-        //         >
-        //           <span className="ml-2">Dashboard</span>
-        //         </Button>
-        //       </Can>
-
-        //       <Can role="super_admin">
-        //         <Button
-        //           as="link"
-        //           to="/restaurants/dashboard"
-        //           icon={<LayoutGrid className="w-4 h-4" />}
-        //           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/dashboard" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-        //         >
-        //           <span className="ml-2">Dashboard</span>
-        //         </Button>
-        //       </Can>
-
-        //       <Can role="user">
-        //         <Button
-        //           as="link"
-        //           to="/restaurants/menu"
-        //           icon={<Menu className="w-4 h-4" />}
-        //           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/menu" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-        //         >
-        //           <span className="ml-2">Menú</span>
-        //         </Button>
-        //       </Can>
-
-        //       <Can role="super_admin">
-        //         <Button
-        //           as="link"
-        //           to="/restaurants/restaurants"
-        //           icon={<Store className="w-4 h-4" />}
-        //           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/restaurants" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-        //         >
-        //           <span className="ml-2">Restaurantes</span>
-        //         </Button>
-        //       </Can>
-
-        //       <Can role="user">
-        //         <Button
-        //           onClick={() => {
-        //             navigate({
-        //               to: `/restaurants/agents/${agentId}/config`,
-        //             });
-        //           }}
-        //           icon={<RiRobot3Line className="w-4 h-4" />}
-        //           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname.includes("/agents") ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-        //         >
-        //           <span className="ml-2">Agente</span>
-        //         </Button>
-        //       </Can>
-
-        //       <Can role="super_admin">
-        //         <Button
-        //           as="link"
-        //           to="/restaurants"
-        //           icon={<RiRobot3Line className="w-4 h-4" />}
-        //           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-        //         >
-        //           <span className="ml-2">Agentes</span>
-        //         </Button>
-        //       </Can>
-
-        //       {/* <Can role="super_admin">
-        //         <Button
-        //           as="link"
-        //           to="/restaurants/n8n"
-        //           icon={<Workflow className="w-4 h-4" />}
-        //           className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/n8n" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-        //         >
-        //           <span className="ml-2">N8N</span>
-        //         </Button>
-        //       </Can> */}
-
-        //       {/* <Can role="user"> */}
-        //       <Button
-        //         as="link"
-        //         to="/restaurants/messages"
-        //         icon={<MessagesSquare className="w-4 h-4" />}
-        //         className={`flex items-center text-gray-700 px-3 py-2 hover:bg-gray-50 rounded-lg text-sm bg-transparent ${pathname === "/restaurants/messages" ? "bg-indigo-50 text-indigo-600 font-medium" : ""}`}
-        //       >
-        //         <span className="ml-2">Mensajes</span>
-        //       </Button>
-        //       {/* </Can> */}
-        //     </nav>
-        //   </div>
-        // </div>
-      )}
+      {pathname?.startsWith("/restaurants") && <SideBarRestaurants />}
     </aside>
   );
 }

@@ -1,10 +1,8 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { motion } from "framer-motion";
 import { Button } from "../../../../components/ui/button";
-import { redirect } from "@tanstack/react-router";
-import { authClient } from "../../../../../lib/auth-client";
 import { createFileRoute } from "@tanstack/react-router";
-import { InputText, Label } from "../../../../components/ui/input";
-import { userQueryOptions } from "../../../../../lib/api";
+import { InputText } from "../../../../components/ui/input";
 import { useState, useEffect } from "react";
 import {
   X,
@@ -17,27 +15,15 @@ import {
   AtSign,
   Camera,
   LogOut,
-  AlertTriangle,
 } from "lucide-react";
+import { useAuth } from "../../../../auth";
 
 export const Route = createFileRoute("/_authenticated/(root)/user/profile")({
-  beforeLoad: async ({ context }) => {
-    const queryClient = context.queryClient;
-    try {
-      const user = await queryClient.fetchQuery(userQueryOptions);
-      if (!user) {
-        throw new Error("Not credentials");
-      }
-    } catch (error) {
-      console.log({ error });
-      throw redirect({ to: "/login" });
-    }
-  },
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const { data } = authClient.useSession();
+  const { data } = useAuth();
 
   const [activeSection, setActiveSection] = useState("general");
   const [isEditing, setIsEditing] = useState(false);
@@ -51,7 +37,7 @@ function RouteComponent() {
   });
 
   const [passwordsMatch, setPasswordsMatch] = useState(true);
-  const [passwordError, setPasswordError] = useState("");
+  const [_, setPasswordError] = useState("");
 
   const user = {
     registrationType: "google",
@@ -61,8 +47,8 @@ function RouteComponent() {
     if (data?.user) {
       setFormData((prevData) => ({
         ...prevData,
-        name: data.user.name || "",
-        email: data.user.email || "",
+        name: data?.user?.name || "",
+        email: data?.user?.email || "",
       }));
     }
   }, [data]);
@@ -138,20 +124,20 @@ function RouteComponent() {
     setIsEditing(false);
   };
 
-  const handleUpdatePassword = () => {
-    if (!passwordsMatch || !formData.currentPassword) {
-      return;
-    }
+  // const handleUpdatePassword = () => {
+  //   if (!passwordsMatch || !formData.currentPassword) {
+  //     return;
+  //   }
 
-    console.log("Actualizando contraseña");
+  //   console.log("Actualizando contraseña");
 
-    setFormData((prevData) => ({
-      ...prevData,
-      currentPassword: "",
-      newPassword: "",
-      confirmPassword: "",
-    }));
-  };
+  //   setFormData((prevData) => ({
+  //     ...prevData,
+  //     currentPassword: "",
+  //     newPassword: "",
+  //     confirmPassword: "",
+  //   }));
+  // };
 
   const containerVarinats = {
     hidden: { opacity: 0 },
@@ -278,11 +264,11 @@ function RouteComponent() {
 
                 <div className="mt-4 border-t border-gray-100 pt-3">
                   <button
-                    onClick={() => {
-                      authClient.signOut().then(() => {
-                        window.location.reload();
-                      });
-                    }}
+                    // onClick={() => {
+                    //   authClient.signOut().then(() => {
+                    //     window.location.reload();
+                    //   });
+                    // }}
                     className="cursor-pointer flex items-center w-full px-3 py-2 rounded-md text-xs text-red-600 hover:bg-red-50"
                   >
                     <LogOut size={14} className="mr-2" />
@@ -425,7 +411,8 @@ function RouteComponent() {
                 </div>
 
                 <motion.div variants={containerVarinats}>
-                  {user.registrationType === "email" ? (
+                  {/* <ForgotPassword /> */}
+                  {/* {user.registrationType === "email" ? (
                     <motion.div variants={itemVariants} className="mb-6">
                       <div className="p-5 bg-white border border-gray-200 rounded-lg">
                         <h3 className="text-sm font-medium text-gray-700 mb-3 flex items-center">
@@ -434,7 +421,7 @@ function RouteComponent() {
                         </h3>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          {/* <div>
+                          <div>
                             <Label
                               htmlFor="currentPassword"
                               className="block text-xs font-medium text-gray-700 mb-1.5"
@@ -450,7 +437,7 @@ function RouteComponent() {
                             />
                           </div>
 
-                          <div></div> */}
+                          <div></div>
 
                           <div>
                             <Label
@@ -570,7 +557,7 @@ function RouteComponent() {
                         </div>
                       </div>
                     </motion.div>
-                  )}
+                  )} */}
                 </motion.div>
               </motion.div>
             )}

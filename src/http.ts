@@ -1,12 +1,24 @@
+import axios from "axios";
 import { AlertNotification } from "./components/alerts";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+const TIMEOUT = 10000; // 10 segundos
 
 type HttpOptions = RequestInit & {
-  responseType?: "json" | "blob" | "text"; // Añadimos "text" como opción
+  responseType?: "json" | "blob" | "text";
 };
+
+export const apiClient = axios.create({
+  baseURL: BASE_URL,
+  timeout: TIMEOUT,
+  headers: {
+    "Content-Type": "application/json",
+    Accept: "application/json",
+  },
+  withCredentials: true,
+});
 
 export async function http<T = any>(
   path: string,

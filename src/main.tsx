@@ -5,7 +5,6 @@ import { StrictMode } from "react";
 import { SnackbarProvider } from "notistack";
 import { Link, RouterProvider, createRouter } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
 import "./App.css";
 import { AuthProvider, useAuth } from "./auth";
 

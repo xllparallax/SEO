@@ -1,7 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import OlimLogo from "../../../../public/olimpica-logo.webp";
+import logoExito from "../../../../public/exito-logo.webp";
 import { Column } from "../../../components/pricing/types";
 import DataTable from "../../../components/pricing/datatable";
+import logoJumbo from "../../../../public/jumbo-logo.webp";
+import logoAlkosto from "../../../../public/alksoto-logo.webp";
+import logoOlimpica from "../../../../public/olimpica-logo.webp";
+import logoFalabella from "../../../../public/falabella-logo.webp";
 import { ShoppingBag } from "lucide-react";
 
 interface Props {
@@ -35,7 +40,6 @@ export function ComparisonDataTablePricing({
     {
       header: "Producto",
       accessor: "name",
-      width: "1000px",
       cell: (value: string, row: any) => {
         const isOlimpica = hasOlimpica(row.marketplaces);
 
@@ -88,7 +92,6 @@ export function ComparisonDataTablePricing({
     {
       header: "Precio",
       accessor: "priceData",
-      // width: "20%",
       cell: (value) => {
         if (!value)
           return <span className="text-xs text-gray-400">No disponible</span>;
@@ -164,40 +167,80 @@ export function ComparisonDataTablePricing({
     {
       header: "Marketplace",
       accessor: "marketplaces",
-      width: "20%",
       cell: (_: any, row: any) => {
         return (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2.5">
             {row.marketplaces?.map((mp: string, idx: number) => (
-              <span
+              <div
                 key={idx}
-                className="inline-flex items-center capitalize px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-400"
+                className={`inline-flex gap-1.5 items-center capitalize px-2.5 py-1 ${
+                  row.marketplaces[idx].toLowerCase() === "olimpica"
+                    ? "bg-red-50 border-red-200"
+                    : row.marketplaces[idx].toLowerCase() === "falabella"
+                      ? "bg-green-50 border-green-200"
+                      : row.marketplaces[idx].toLowerCase() === "jumbo"
+                        ? "bg-green-50 border-green-400"
+                        : row.marketplaces[idx].toLowerCase() === "exito"
+                          ? "bg-yellow-50 border-yellow-200"
+                          : "bg-orange-50 border-orange-200"
+                } rounded-full text-xs font-medium text-gray-500`}
               >
-                {mp}
-              </span>
+                {row.marketplaces[idx].toLowerCase() === "olimpica" ? (
+                  <img
+                    src={logoOlimpica}
+                    className="w-3.5 h-3.5 rounded-full"
+                    draggable={false}
+                  />
+                ) : row.marketplaces[idx].toLowerCase() === "falabella" ? (
+                  <img
+                    src={logoFalabella}
+                    className="w-3.5 h-3.5 rounded-full"
+                    draggable={false}
+                  />
+                ) : row.marketplaces[idx].toLowerCase() === "jumbo" ? (
+                  <img
+                    src={logoJumbo}
+                    className="w-3.5 h-3.5 rounded-full"
+                    draggable={false}
+                  />
+                ) : row.marketplaces[idx].toLowerCase() === "exito" ? (
+                  <img
+                    src={logoExito}
+                    className="w-3.5 h-3.5 rounded-full"
+                    draggable={false}
+                  />
+                ) : (
+                  <img
+                    src={logoAlkosto}
+                    className="w-3.5 h-3.5 rounded-full"
+                    draggable={false}
+                  />
+                )}
+                <span>{mp}</span>
+              </div>
             ))}
           </div>
         );
       },
     },
-
     {
       header: "Acciones",
       accessor: "id",
-      width: "20%",
       cell: (_, row) => (
-        <button
-          onClick={() => toggleProductSelection(row.mappingId)}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-            selectedProductIds.includes(row.mappingId)
-              ? "bg-blue-50 text-blue-600 hover:bg-blue-200"
-              : "bg-gray-50 text-gray-600 hover:bg-gray-200"
-          }`}
-        >
-          {selectedProductIds.includes(row.mappingId)
-            ? "Seleccionado"
-            : "Comparar"}
-        </button>
+        <div className="flex justify-end">
+          <button
+            onClick={() => toggleProductSelection(row.mappingId)}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              selectedProductIds.includes(row.mappingId)
+                ? "bg-blue-50 text-blue-600 hover:bg-blue-200"
+                : "bg-gray-50 text-gray-600 hover:bg-gray-200"
+            }`}
+          >
+            {selectedProductIds.includes(row.mappingId)
+              ? "Seleccionado"
+              : "Comparar"}
+          </button>
+        </div>
       ),
     },
   ];

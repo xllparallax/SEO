@@ -1,6 +1,11 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { redirect, Outlet, useLocation } from "@tanstack/react-router";
-import { createFileRoute } from "@tanstack/react-router";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import {
+  createFileRoute,
+  Outlet,
+  redirect,
+  useLocation,
+} from "@tanstack/react-router";
 import {
   BarChart,
   Bell,
@@ -15,11 +20,11 @@ import {
   Megaphone,
   Menu,
   MessagesSquare,
-  Plus,
   Search,
-  Shield,
-  ShoppingBag,
   Users,
+  ShoppingBag,
+  Shield,
+  Plus,
 } from "lucide-react";
 import { Can } from "../components/can";
 import { Link } from "../components/ui/link";
@@ -31,27 +36,26 @@ import { useAuth } from "../auth";
 import { NewUnifiedMenu } from "../components/user";
 
 export const Route = createFileRoute("/_authenticated")({
-  beforeLoad: async ({ context }) => {
-    let shouldRedirect = false;
+  beforeLoad: async ({ context, location }) => {
+    const isAdminLocation = location.pathname.startsWith("/admin");
 
     if (context.auth.status === "PENDING") {
       const data = await context.auth.ensureData();
 
       if (!data) {
-        shouldRedirect = true;
+        throw redirect({
+          to: "/login",
+        });
       }
-    }
 
-    if (context.auth.status === "UNAUTHENTICATED") {
-      shouldRedirect = true;
-    }
+      const userRole = data?.user?.role;
+      const isAdmin = userRole === "admin" || userRole === "super_admin";
 
-    console.log({ shouldRedirect });
-
-    if (shouldRedirect) {
-      throw redirect({
-        to: "/login",
-      });
+      if (isAdminLocation && !isAdmin) {
+        throw redirect({
+          to: "/",
+        });
+      }
     }
   },
   component: () => (
@@ -67,22 +71,6 @@ export const Route = createFileRoute("/_authenticated")({
   ),
 });
 
-function Navbar() {
-  return (
-    <header className="w-full bg-white h-[3.5rem] p-4 flex justify-between items-center">
-      <div className="flex items-center">
-        <button className="bg-white p-2 rounded-full hover:shadow-md transition-all mr-2 relative">
-          <Bell size={16} className="text-gray-600" />
-        </button>
-      </div>
-
-      <div className="flex items-center space-x-4">
-        <NewUnifiedMenu />
-      </div>
-    </header>
-  );
-}
-
 type SidebarLink = {
   label: string;
   to: string;
@@ -97,6 +85,22 @@ type Props = {
   links: SidebarLink[];
 };
 
+function Navbar() {
+  return (
+    <header className="w-full bg-white h-[3.5rem] border-b-2 border-gray-200 p-4 flex justify-between items-center">
+      <div className="flex items-center">
+        <button className="bg-white p-2 rounded-full hover:shadow-md transition-all mr-2 relative">
+          <Bell size={16} className="text-gray-600" />
+        </button>
+      </div>
+
+      <div className="flex items-center space-x-4">
+        <NewUnifiedMenu />
+      </div>
+    </header>
+  );
+}
+
 export function SidebarSection({
   backTo,
   backLabel = "Volver",
@@ -108,32 +112,27 @@ export function SidebarSection({
       <div className="p-2 border-b border-gray-100">
         <Button
           as="link"
-          //@ts-ignore
-          to={backTo}
+          to={backTo as any}
           className="w-full font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group"
           icon={<ChevronLeft size={16} />}
         >
           <span className="ml-1">{backLabel}</span>
         </Button>
       </div>
-
       <div className="p-4 border-gray-100">
         {title && (
           <div className="flex items-center mb-4">
-            <h2 className="font-semibold text-gray-700 text-sm">{title}</h2>
+            <h2 className="font-semibold text-gray-600 text-sm">{title}</h2>
           </div>
         )}
-
         <nav className="flex flex-col gap-2">
           {links.map(({ to, icon, label, active }) => (
             <Button
               key={to}
               as="link"
-              //@ts-ignore
-              to={to}
+              to={to as any}
               icon={icon}
-              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${active ? "bg-blue-50 text-blue-600" : ""
-                }`}
+              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${active ? "bg-blue-50 text-blue-600" : ""}`}
             >
               <span>{label}</span>
             </Button>
@@ -209,7 +208,7 @@ function SidebarHome() {
             ADMINISTRACIÓN
           </p>
           <Link
-            to="/admin"
+            to="/admin/users"
             className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm ${pathname === "/admin" ? "bg-blue-50 text-blue-600" : ""}`}
           >
             <Shield
@@ -301,28 +300,28 @@ function Sidebar() {
           backTo="/"
           title="Administración"
           links={[
-            {
-              to: "/admin",
-              label: "Dashboard",
-              icon: (
-                <LayoutGrid
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/admin",
-            },
-            {
-              to: "/admin/organizations",
-              label: "Organizaciones",
-              icon: (
-                <BarChart
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/admin/organizations",
-            },
+            // {
+            //   to: "/admin",
+            //   label: "Dashboard",
+            //   icon: (
+            //     <LayoutGrid
+            //       size={18}
+            //       className="group-hover:scale-110 transition-transform"
+            //     />
+            //   ),
+            //   active: pathname === "/admin",
+            // },
+            // {
+            //   to: "/admin/organizations",
+            //   label: "Organizaciones",
+            //   icon: (
+            //     <BarChart
+            //       size={18}
+            //       className="group-hover:scale-110 transition-transform"
+            //     />
+            //   ),
+            //   active: pathname === "/admin/organizations",
+            // },
             {
               to: "/admin/users",
               label: "Usuarios",

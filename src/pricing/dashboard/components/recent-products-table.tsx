@@ -1,10 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { http } from "../../../http";
 import { Card } from "../../../components/collections";
 import DataTable from "../../../components/pricing/datatable";
+import { Column } from "../../../components/pricing/types";
+import logoExito from "../../../../public/exito-logo.webp";
+import logoJumbo from "../../../../public/jumbo-logo.webp";
+import logoAlkosto from "../../../../public/alksoto-logo.webp";
+import logoOlimpica from "../../../../public/olimpica-logo.webp";
+import logoFalabella from "../../../../public/falabella-logo.webp";
 import { useQuery } from "@tanstack/react-query";
 import { BetweenHorizontalStart, ShoppingBag } from "lucide-react";
-import { Column } from "../../../components/pricing/types";
-import { http } from "../../../http";
 
 export function RecentProductsTablePricing() {
   const { data } = useQuery({
@@ -80,14 +85,55 @@ export function RecentProductsTablePricing() {
       accessor: "marketplaces",
       cell: (_: any, row: any) => {
         return (
-          <div className="flex flex-wrap gap-2">
-            {row.marketplaces.map((mp: any) => (
-              <span
-                key={mp}
-                className="text-xs capitalize text-gray-500 bg-gray-100 px-2 py-1 rounded-lg"
+          <div className="flex flex-wrap gap-2.5">
+            {row.marketplaces?.map((mp: string, idx: number) => (
+              <div
+                key={idx}
+                className={`inline-flex gap-1.5 items-center capitalize px-2.5 py-1 ${
+                  row.marketplaces[idx].toLowerCase() === "olimpica"
+                    ? "bg-red-50 border-red-200"
+                    : row.marketplaces[idx].toLowerCase() === "falabella"
+                      ? "bg-green-50 border-green-200"
+                      : row.marketplaces[idx].toLowerCase() === "jumbo"
+                        ? "bg-green-50 border-green-400"
+                        : row.marketplaces[idx].toLowerCase() === "exito"
+                          ? "bg-yellow-50 border-yellow-200"
+                          : "bg-orange-50 border-orange-200"
+                } rounded-full text-xs font-medium text-gray-500`}
               >
-                {mp}
-              </span>
+                {row.marketplaces[idx].toLowerCase() === "olimpica" ? (
+                  <img
+                    src={logoOlimpica}
+                    className="w-3.5 h-3.5 rounded-full"
+                    draggable={false}
+                  />
+                ) : row.marketplaces[idx].toLowerCase() === "falabella" ? (
+                  <img
+                    src={logoFalabella}
+                    className="w-3.5 h-3.5 rounded-full"
+                    draggable={false}
+                  />
+                ) : row.marketplaces[idx].toLowerCase() === "jumbo" ? (
+                  <img
+                    src={logoJumbo}
+                    className="w-3.5 h-3.5 rounded-full"
+                    draggable={false}
+                  />
+                ) : row.marketplaces[idx].toLowerCase() === "exito" ? (
+                  <img
+                    src={logoExito}
+                    className="w-3.5 h-3.5 rounded-full"
+                    draggable={false}
+                  />
+                ) : (
+                  <img
+                    src={logoAlkosto}
+                    className="w-3.5 h-3.5 rounded-full"
+                    draggable={false}
+                  />
+                )}
+                <span>{mp}</span>
+              </div>
             ))}
           </div>
         );

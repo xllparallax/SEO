@@ -46,10 +46,8 @@ export type SessionState = {
 type AuthUtils = {
   ensureData: () => Promise<
     | {
-        data: {
-          session: Session | null;
-          user: User | null;
-        };
+        session: Session | null;
+        user: User | null;
       }
     | undefined
   >;
@@ -63,7 +61,7 @@ export function authOptions() {
   return queryOptions({
     queryKey: ["auth"],
     queryFn: async () => {
-      const data = await http("/get-session", {
+      const data = await http("/session", {
         method: "GET",
         credentials: "include",
       });

@@ -3,8 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "../../../../components/ui/button";
 import { useState, useEffect } from "react";
 import { InputSearch } from "../../../../components/ui/input-search";
-import { userQueryOptions } from "../../../../../lib/api";
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
   Check,
   Clock,
@@ -19,24 +18,8 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 
 export const Route = createFileRoute(
-  "/_authenticated/(root)/super_admin/organizations"
+  "/_authenticated/(root)/super-admin/organizations"
 )({
-  beforeLoad: async ({ context }) => {
-    const queryClient = context.queryClient;
-    try {
-      const data = await queryClient.fetchQuery(userQueryOptions);
-      if (!data) {
-        throw new Error("User not found");
-      }
-
-      if (data.user.role !== "super_admin") {
-        throw redirect({ to: "/" });
-      }
-    } catch (error) {
-      console.log({ error });
-      throw redirect({ to: "/login" });
-    }
-  },
   component: RouteComponent,
 });
 
@@ -59,7 +42,6 @@ function RouteComponent() {
   const [selectedIndustry, setSelectedIndustry] = useState("All");
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Simulate loading
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoaded(true);

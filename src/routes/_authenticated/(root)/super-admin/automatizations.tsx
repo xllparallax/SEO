@@ -1,40 +1,40 @@
-import { Search } from "lucide-react";
-import { useState } from "react";
-import { InputSearch } from "../../../../components/ui/input-search";
-import { userQueryOptions } from "../../../../../lib/api";
-import { motion } from "framer-motion";
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { Search } from 'lucide-react'
+import { useState } from 'react'
+import { InputSearch } from '../../../../components/ui/input-search'
+import { userQueryOptions } from '../../../../../lib/api'
+import { motion } from 'framer-motion'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
 export const Route = createFileRoute(
-  "/_authenticated/(root)/super_admin/automatizations"
+  '/_authenticated/(root)/super-admin/automatizations',
 )({
   beforeLoad: async ({ context }) => {
-    const queryClient = context.queryClient;
+    const queryClient = context.queryClient
     try {
-      const data = await queryClient.fetchQuery(userQueryOptions);
+      const data = await queryClient.fetchQuery(userQueryOptions)
       if (!data) {
-        throw new Error("User not found");
+        throw new Error('User not found')
       }
 
-      if (data.user.role !== "super_admin") {
-        throw redirect({ to: "/" });
+      if (data.user.role !== 'super_admin') {
+        throw redirect({ to: '/' })
       }
     } catch (error) {
-      console.log({ error });
-      throw redirect({ to: "/login" });
+      console.log({ error })
+      throw redirect({ to: '/login' })
     }
   },
   component: RouteComponent,
-});
+})
 
 function RouteComponent() {
-  const [searchTerm, setSearchTerm] = useState<string>("");
-  const [selectedStatus, setSelectedStatus] = useState<string>("All");
+  const [searchTerm, setSearchTerm] = useState<string>('')
+  const [selectedStatus, setSelectedStatus] = useState<string>('All')
 
   return (
     <div
       className="w-full h-full overflow-y-auto bg-gray-50"
-      style={{ scrollbarWidth: "none" }}
+      style={{ scrollbarWidth: 'none' }}
     >
       <motion.div
         initial={{ opacity: 0 }}
@@ -61,8 +61,8 @@ function RouteComponent() {
         >
           <div className="p-6 flex flex-col sm:flex-row justify-between gap-4">
             <motion.div
-              initial={{ opacity: 0, width: "90%" }}
-              animate={{ opacity: 1, width: "100%" }}
+              initial={{ opacity: 0, width: '90%' }}
+              animate={{ opacity: 1, width: '100%' }}
               transition={{ duration: 0.5 }}
               className="relative flex-1 max-w-md"
             >
@@ -85,7 +85,7 @@ function RouteComponent() {
             >
               <motion.select
                 whileHover={{ scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 10 }}
                 className="py-2 px-3 text-xs border border-gray-200 rounded-md focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
@@ -100,5 +100,5 @@ function RouteComponent() {
         </motion.div>
       </motion.div>
     </div>
-  );
+  )
 }

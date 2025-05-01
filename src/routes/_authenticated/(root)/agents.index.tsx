@@ -32,14 +32,14 @@ function SEOPage() {
       textColor: "text-blue-600",
       bgColor: "bg-blue-50",
       services: [
-        {
-          id: "returns",
-          path: `/returns`,
-          title: "Gestión de Reversas",
-          description:
-            "Automatiza el proceso de devoluciones y cambios con asistentes virtuales inteligentes.",
-          icon: <RotateCcw />,
-        },
+        // {
+        //   id: "returns",
+        //   path: `/returns`,
+        //   title: "Gestión de Reversas",
+        //   description:
+        //     "Automatiza el proceso de devoluciones y cambios con asistentes virtuales inteligentes.",
+        //   icon: <RotateCcw />,
+        // },
         {
           id: "restaurants",
           // path: isSuperAdmin ? `/restaurants` : `/restaurants/agents/${agentId}/config`,

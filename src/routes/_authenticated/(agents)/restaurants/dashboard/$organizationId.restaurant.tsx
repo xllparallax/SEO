@@ -202,6 +202,7 @@ function RouteComponent() {
   const { data } = useAuth();
 
   const agentId = data?.session?.activeAgentId || undefined
+  const ORGANIZATION_ID = data?.session?.activeOrganizationId || undefined
 
   const { organizationId } = useParams({
     from: '/_authenticated/(agents)/restaurants/dashboard/$organizationId/restaurant',
@@ -212,7 +213,7 @@ function RouteComponent() {
     data: dashboardStats,
     isLoading: isLoadingStats,
     isError: isErrorStats
-  } = useDashboardStats(organizationId, agentId);
+  } = useDashboardStats(ORGANIZATION_ID, agentId);
 
   // Consulta mejorada con TanStack Query
   const {
@@ -221,15 +222,15 @@ function RouteComponent() {
     isError: isErrorAgentInfo,
     error: errorAgentInfo
   } = useQuery<OrganizationAgent[]>({
-    queryKey: ["agentConfig", organizationId],
+    queryKey: ["agentConfig", ORGANIZATION_ID],
     queryFn: async () => {
-      if (!organizationId) throw new Error("No hay organizationId");
-      console.log(`Obteniendo información para organización: ${organizationId}`);
-      const response = await axios.get(`${URL}/agents/organization/info/${organizationId}`);
+      if (!ORGANIZATION_ID) throw new Error("No hay organizationId");
+      console.log(`Obteniendo información para organización: ${ORGANIZATION_ID}`);
+      const response = await axios.get(`${URL}/agents/organization/info/${ORGANIZATION_ID}`);
       console.log("Datos recibidos:", response.data);
       return response.data;
     },
-    enabled: !!organizationId,
+    enabled: !!ORGANIZATION_ID,
     retry: 2,
     staleTime: 5 * 60 * 1000, // 5 minutos de caché
   });
@@ -239,21 +240,21 @@ function RouteComponent() {
     data: metricsChanges,
     isLoading: isLoadingChanges,
     isError: isErrorChanges
-  } = useMetricsChanges(organizationId, agentId);
+  } = useMetricsChanges(ORGANIZATION_ID, agentId);
 
   // Obtener temas principales
   const {
     data: topTopics,
     isLoading: isLoadingTopics,
     isError: isErrorTopics
-  } = useTopTopics(organizationId, agentId);
+  } = useTopTopics(ORGANIZATION_ID, agentId);
 
   // Obtener conversaciones recientes
   const {
     data: recentConversations,
     isLoading: isLoadingConversations,
     isError: isErrorConversations
-  } = useRecentConversations(organizationId, agentId);
+  } = useRecentConversations(ORGANIZATION_ID, agentId);
 
   // Estado de carga y error global
   const isLoading = isLoadingStats || isLoadingAgentInfo || isLoadingChanges || isLoadingTopics || isLoadingConversations;

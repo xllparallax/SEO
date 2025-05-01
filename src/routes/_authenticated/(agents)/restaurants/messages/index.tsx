@@ -439,7 +439,7 @@ function RouteComponent() {
   // Configurar WebSocket
   useEffect(() => {
     const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-    const ws = new WebSocket(`${protocol}://nebula-server-843813356799.us-central1.run.app`);
+    const ws = new WebSocket(`${protocol}://nebula-server-test-843813356799.us-central1.run.app`); 
     // const ws = new WebSocket(`${URL}`); //TODO: Cambiar a servidor local
 
     ws.onopen = () => {

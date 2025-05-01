@@ -26,7 +26,7 @@ import {
 import { useAuth } from '../../../../../auth';
 import restLoading from '../../../../../../public/restaurants-loading.svg'
 import { 
-  useQuery
+  useQuery,
 } from '@tanstack/react-query';
 
 export const Route = createFileRoute(
@@ -416,7 +416,7 @@ function RouteComponent() {
                             size="sm"
                             onClick={() => handleViewConversation(conversation)}
                           >
-                            {/* <Eye size={14} className="mr-1" /> */}
+                            <Eye size={14} className="mr-1" />
                             Ver
                           </Button>
                         </div>

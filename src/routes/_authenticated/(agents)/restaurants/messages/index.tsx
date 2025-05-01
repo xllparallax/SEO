@@ -918,7 +918,7 @@ function RouteComponent() {
 
                   {selectedConversation.statusConversation === "human" && (
                     <Button variant="outline" size="sm" className="bg-main text-white" onClick={handleResolvedConversation}>
-                      Resolved
+                      Resuelto
                     </Button>
                   )}
                 </div>

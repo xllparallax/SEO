@@ -8,9 +8,26 @@ import {
 import { useState, useEffect, useRef } from 'react';
 import Badge from '../../../../../components/ui/badge';
 import { Button } from '../../../../../components/ui/button';
-import { Eye, Search, Calendar, Phone, MessageSquare, Filter, Loader, X, AlertCircle, CheckCircle, Clock, RefreshCw, ChevronLeft } from 'lucide-react';
+import {
+  Eye, 
+  Search, 
+  Calendar, 
+  Phone, 
+  MessageSquare, 
+  Filter, 
+  Loader, 
+  X, 
+  AlertCircle, 
+  CheckCircle, 
+  Clock, 
+  RefreshCw, 
+  ChevronLeft
+} from 'lucide-react';
 import { useAuth } from '../../../../../auth';
 import restLoading from '../../../../../../public/restaurants-loading.svg'
+import { 
+  useQuery
+} from '@tanstack/react-query';
 
 export const Route = createFileRoute(
   '/_authenticated/(agents)/restaurants/contacts/',
@@ -18,9 +35,7 @@ export const Route = createFileRoute(
   component: RouteComponent,
 })
 
-
 // Tipos de datos para TypeScript
-
 interface Conversation {
   id: string;
   senderId: string;
@@ -64,25 +79,50 @@ interface ConversationWithMessages {
   messages: Message[];
 }
 
-
-// function useFe
+// Hook personalizado para obtener conversaciones
+function useConversationsQuery(agentId: string | undefined) {
+  const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+  
+  return useQuery<ConversationWithMessages[]>({
+    queryKey: ['conversations', agentId],
+    queryFn: async () => {
+      if (!agentId) throw new Error("No hay agentId disponible");
+      
+      const response = await fetch(`${URL}/agents/conversation/get/all/${agentId}`);
+      
+      if (!response.ok) {
+        throw new Error(`Error: ${response.status}`);
+      }
+      
+      const data = await response.json();
+      console.log("Conversations data: ", data);
+      return data;
+    },
+    enabled: !!agentId,
+  });
+}
 
 function RouteComponent() {
-
   const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
-  const { data } = useAuth()
+  const { data: authData } = useAuth();
 
   // Este ID debería venir de algún contexto de autenticación o de parámetros de ruta
-  const AGENT_ID = data?.session?.activeAgentId || undefined
+  const AGENT_ID = authData?.session?.activeAgentId || undefined;
 
   const [isOpen, setIsOpen] = useState(false);
-  const [conversations, setConversations] = useState<ConversationWithMessages[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedConversation, setSelectedConversation] = useState<ConversationWithMessages | null>(null);
   const chatContainerRef = useRef<HTMLDivElement>(null);
+
+  // Usar Tanstack Query en lugar del useEffect para obtener las conversaciones
+  const { 
+    data: conversations = [], 
+    isLoading, 
+    isError, 
+    error,
+    refetch
+  } = useConversationsQuery(AGENT_ID);
 
   // Hook para detectar tecla Escape
   useEffect(() => {
@@ -95,31 +135,6 @@ function RouteComponent() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
-
-  // Hook para cargar los datos
-  useEffect(() => {
-    const fetchConversations = async () => {
-      try {
-        setLoading(true);
-        const response = await fetch(`${URL}/agents/conversation/get/all/${AGENT_ID}`);
-
-        if (!response.ok) {
-          throw new Error(`Error: ${response.status}`);
-        }
-
-        const data = await response.json();
-        setConversations(data);
-        console.log("Conversations data: ", data)
-        setLoading(false);
-      } catch (err) {
-        console.error("Error fetching conversations:", err);
-        // setError(err.message || 'Error desconocido');
-        setLoading(false);
-      }
-    };
-
-    fetchConversations();
-  }, [URL, AGENT_ID]);
 
   // Hook para scroll al final del chat cuando se carga o cambia la conversación
   useEffect(() => {
@@ -197,7 +212,6 @@ function RouteComponent() {
     }
   };
 
-
   const getStatusColorNav = (value: string) => {
     switch (value) {
       case "bot":
@@ -236,7 +250,7 @@ function RouteComponent() {
     }, 300); // Un poco más de tiempo para asegurar que todo se haya renderizado
   };
 
-  if (loading) {
+  if (isLoading) {
     return (
       <div className="p-6 flex-1 flex flex-col items-center justify-center h-full">
         <img
@@ -250,18 +264,18 @@ function RouteComponent() {
     );
   }
 
-  if (error) {
+  if (isError) {
     return (
       <div className="p-6 flex-1 flex flex-col items-center justify-center h-full">
         <div className="text-error mb-2">
           <X size={40} />
         </div>
         <p className="text-error font-medium">Error al cargar los datos</p>
-        <p className="text-sm text-gray-500 mt-1">{error}</p>
+        <p className="text-sm text-gray-500 mt-1">{error instanceof Error ? error.message : 'Error desconocido'}</p>
         <Button
           variant="outline"
           className="mt-4"
-          onClick={() => window.location.reload()}
+          onClick={() => refetch()}
         >
           Reintentar
         </Button>
@@ -305,10 +319,11 @@ function RouteComponent() {
               <div key={item.value} className="relative flex justify-center">
                 <button
                   onClick={() => setStatusFilter(item.value)}
-                  className={`flex items-center gap-1 py-2 px-2 border-b-2 font-medium text-xs transition-all duration-200 ease-in-out w-full justify-center ${statusFilter === item.value
-                    ? `shadow-sm ${getStatusColorNav(item.value)}`
-                    : 'border-transparent text-gray-500 hover:text-gray-300 hover:border-gray-300'
-                    }`}
+                  className={`flex items-center gap-1 py-2 px-2 border-b-2 font-medium text-xs transition-all duration-200 ease-in-out w-full justify-center ${
+                    statusFilter === item.value
+                      ? `shadow-sm ${getStatusColorNav(item.value)}`
+                      : 'border-transparent text-gray-500 hover:text-gray-300 hover:border-gray-300'
+                  }`}
                   aria-label={item.label}
                 >
                   <span className="flex items-center justify-center">
@@ -327,7 +342,7 @@ function RouteComponent() {
           <CardTitle>Contactos</CardTitle>
         </CardHeader>
         <CardContent>
-          {conversations.length === 0 ? (
+          {sortedConversations.length === 0 ? (
             <div className="text-center py-6">
               <p className="text-gray-500">No se encontraron conversaciones</p>
             </div>
@@ -421,7 +436,6 @@ function RouteComponent() {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-3xl h-[80vh] flex flex-col">
             {/* Cabecera del chat */}
             <div className="p-3 border-b border-gray-200 flex w-full justify-between items-center bg-white text-[#111821] rounded-t-lg">
-
               <div className="flex items-center">
                 <div className="flex-shrink-0 h-10 w-10 mr-3">
                   <div className="h-10 w-10 rounded-full bg-gray-200 flex items-center justify-center text-[#111821] font-bold">
@@ -481,10 +495,11 @@ function RouteComponent() {
 
                         <div className={`max-w-[70%] ${message.sender === 'user' ? 'order-2' : 'order-1'}`}>
                           <div
-                            className={`relative text-sm rounded-lg p-2 leading-snug ${message.sender === 'user'
+                            className={`relative text-sm rounded-lg p-2 leading-snug ${
+                              message.sender === 'user'
                                 ? 'bg-white text-[#111821] rounded-tl-none shadow-sm'
                                 : 'bg-[#d9fdd3] text-[#111821] rounded-br-none'
-                              }`}
+                            }`}
                           >
                             <div className="pr-16 whitespace-pre-wrap break-words">{message.message}</div>
                             <span className="absolute bottom-1 right-2 text-[11px] text-gray-500 whitespace-nowrap">
@@ -511,5 +526,7 @@ function RouteComponent() {
         </div>
       )}
     </div>
-  )
+  );
 }
+
+export default RouteComponent;

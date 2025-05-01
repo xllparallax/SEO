@@ -416,7 +416,6 @@ function RouteComponent() {
                             size="sm"
                             onClick={() => handleViewConversation(conversation)}
                           >
-                            <Eye size={14} className="mr-1" />
                             Ver
                           </Button>
                         </div>

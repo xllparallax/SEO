@@ -56,7 +56,7 @@ const MenuExcelUploader: React.FC<MenuExcelUploaderProps> = ({ organizationId, o
       );
 
       setResult(response.data);
-      
+
       // Si la carga fue exitosa, llamar a la función de éxito
       if (response.status === 201 && onSuccess) {
         setTimeout(() => {
@@ -82,11 +82,11 @@ const MenuExcelUploader: React.FC<MenuExcelUploaderProps> = ({ organizationId, o
     <div className="space-y-6">
       <div className="flex flex-col space-y-2">
         <p className="text-sm text-gray-600">
-          Carga un archivo Excel con la estructura correcta para importar categorías y platos a tu menú. 
+          Carga un archivo Excel con la estructura correcta para importar categorías y platos a tu menú.
           Descarga la plantilla para ver el formato requerido.
         </p>
-        
-        <Button 
+
+        <Button
           variant="outline"
           size="sm"
           onClick={downloadTemplate}
@@ -105,7 +105,7 @@ const MenuExcelUploader: React.FC<MenuExcelUploaderProps> = ({ organizationId, o
           onChange={handleFileChange}
           className="hidden"
         />
-        
+
         <div className="text-center">
           <LuUpload size={32} className="mx-auto text-gray-400 mb-2" />
           <p className="text-sm font-medium">
@@ -115,7 +115,7 @@ const MenuExcelUploader: React.FC<MenuExcelUploaderProps> = ({ organizationId, o
             Solo archivos Excel (.xlsx, .xls)
           </p>
         </div>
-        
+
         <label
           htmlFor="excel-file"
           className="mt-4 inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer"
@@ -140,13 +140,16 @@ const MenuExcelUploader: React.FC<MenuExcelUploaderProps> = ({ organizationId, o
         </div>
       )}
 
-      {result && (
+      {/* {result && (
         <div className="p-3 bg-green-50 text-green-700 rounded-md text-sm border border-green-200">
           <p className="font-medium">{result.message}</p>
           <p>Categorías cargadas: {result.result?.categoriesCount || 0}</p>
           <p>Platos cargados: {result.result?.itemsCount || 0}</p>
         </div>
-      )}
+      )} */}
+      <div className="p-3 bg-green-50 text-green-700 rounded-md text-sm border border-green-200">
+        <p className="font-medium">Menú cargado correctamente</p>
+      </div>
     </div>
   );
 };

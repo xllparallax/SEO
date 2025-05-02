@@ -122,10 +122,8 @@ function useMetricsChanges(organizationId: string | undefined, agentId: string |
     queryFn: async () => {
       if (!agentId) throw new Error("No hay agentId disponible");
 
-      console.log(`Obteniendo cambios en métricas para agente: ${agentId}`);
       const response = await axios.get(`${URL}/agents/dashboard/metrics-changes/${agentId}`);
 
-      console.log("Cambios en métricas recibidos:", response.data);
       return response.data;
     },
     enabled: !!organizationId && !!agentId,
@@ -143,10 +141,8 @@ function useDashboardStats(organizationId: string | undefined, agentId: string |
     queryFn: async () => {
       if (!agentId) throw new Error("No hay agentId disponible");
 
-      console.log(`Obteniendo estadísticas para agente: ${agentId}`);
       const response = await axios.get(`${URL}/agents/dashboard/stats/${agentId}`);
 
-      console.log("Estadísticas recibidas:", response.data);
       return response.data;
     },
     enabled: !!organizationId && !!agentId,
@@ -164,10 +160,8 @@ function useTopTopics(organizationId: string | undefined, agentId: string | unde
     queryFn: async () => {
       if (!agentId) throw new Error("No hay agentId disponible");
 
-      console.log(`Obteniendo temas principales para agente: ${agentId}`);
       const response = await axios.get(`${URL}/agents/dashboard/topics/${agentId}`);
 
-      console.log("Temas principales recibidos:", response.data);
       return response.data;
     },
     enabled: !!organizationId && !!agentId,
@@ -185,10 +179,8 @@ function useRecentConversations(organizationId: string | undefined, agentId: str
     queryFn: async () => {
       if (!agentId) throw new Error("No hay agentId disponible");
 
-      console.log(`Obteniendo conversaciones recientes para agente: ${agentId}`);
       const response = await axios.get(`${URL}/agents/dashboard/recent-conversations/${agentId}?limit=3`);
 
-      console.log("Conversaciones recientes recibidas:", response.data);
       return response.data;
     },
     enabled: !!organizationId && !!agentId,
@@ -225,9 +217,7 @@ function RouteComponent() {
     queryKey: ["agentConfig", ORGANIZATION_ID],
     queryFn: async () => {
       if (!ORGANIZATION_ID) throw new Error("No hay organizationId");
-      console.log(`Obteniendo información para organización: ${ORGANIZATION_ID}`);
       const response = await axios.get(`${URL}/agents/organization/info/${ORGANIZATION_ID}`);
-      console.log("Datos recibidos:", response.data);
       return response.data;
     },
     enabled: !!ORGANIZATION_ID,
@@ -482,7 +472,7 @@ function RouteComponent() {
                   messages: conv.messageCount,
                   topic: undefined, 
                 }))}
-                onSelect={(id) => console.log('Selected conversation:', id)}
+                onSelect={(id) => id}
               />
             </div>
           ) : (

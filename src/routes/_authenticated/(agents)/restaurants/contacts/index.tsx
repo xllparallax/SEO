@@ -95,7 +95,6 @@ function useConversationsQuery(agentId: string | undefined) {
       }
       
       const data = await response.json();
-      console.log("Conversations data: ", data);
       return data;
     },
     enabled: !!agentId,

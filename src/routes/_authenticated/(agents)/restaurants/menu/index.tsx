@@ -50,7 +50,6 @@ function RouteComponent() {
   const organizationId = data?.session?.activeOrganizationId || undefined;
 
   const fetchData = async () => {
-    // console.log("User session: ", data?.user?.organizationId )
     // const organizationId = '4c9fc8a1-cbc1-4385-b1e6-0f6ddaead4c6';
     try {
       const response = await axios.get(
@@ -152,7 +151,7 @@ function RouteComponent() {
         }
       );
 
-      console.log(`Toggling availability for item ${itemId} to ${!currentAvailability}`);
+      // console.log(`Toggling availability for item ${itemId} to ${!currentAvailability}`);
       fetchData();
     } catch (error) {
       console.error("Error updating item availability:", error);
@@ -162,7 +161,7 @@ function RouteComponent() {
   const handleDeleteItem = async (itemId: string) => {
     if (confirm("¿Estás seguro de que deseas eliminar este elemento?")) {
       try {
-        console.log(`Deleting item ${itemId}`);
+        // console.log(`Deleting item ${itemId}`);
         fetchData();
       } catch (error) {
         console.error("Error deleting item:", error);

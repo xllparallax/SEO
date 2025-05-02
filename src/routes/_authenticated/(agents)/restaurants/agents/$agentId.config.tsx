@@ -198,7 +198,6 @@ function RouteComponent() {
     queryFn: async () => {
       if (!agentId) throw new Error("No hay agentId");
       const response = await axios.get(`${URL}/agents/${agentId}`);
-      console.log(response.data)
       return response.data;
     },
     enabled: !!agentId,
@@ -219,7 +218,6 @@ function RouteComponent() {
       if (!agentId) throw new Error("No agent Id")
 
       const response = await axios.put(`${URL}/agents/${agentId}`, updatedData)
-      console.log(response.data)
       return response.data
     },
     onSuccess: () => {

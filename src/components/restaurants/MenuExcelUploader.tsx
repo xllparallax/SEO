@@ -140,16 +140,14 @@ const MenuExcelUploader: React.FC<MenuExcelUploaderProps> = ({ organizationId, o
         </div>
       )}
 
-      {/* {result && (
+      {result && (
         <div className="p-3 bg-green-50 text-green-700 rounded-md text-sm border border-green-200">
-          <p className="font-medium">{result.message}</p>
+          <p className="font-medium">Menú cargado correctamente</p>
+          {/* <p className="font-medium">{result.message}</p>
           <p>Categorías cargadas: {result.result?.categoriesCount || 0}</p>
-          <p>Platos cargados: {result.result?.itemsCount || 0}</p>
+          <p>Platos cargados: {result.result?.itemsCount || 0}</p> */}
         </div>
-      )} */}
-      <div className="p-3 bg-green-50 text-green-700 rounded-md text-sm border border-green-200">
-        <p className="font-medium">Menú cargado correctamente</p>
-      </div>
+      )}
     </div>
   );
 };

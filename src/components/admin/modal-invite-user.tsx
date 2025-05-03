@@ -33,6 +33,13 @@ const UserToInviteSchema = z
 
 type UserToInvite = z.infer<typeof UserToInviteSchema>;
 
+function formatRoleName(role: string): string {
+  return role
+    .split("_")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()) // capitaliza cada palabra
+    .join(" ");
+}
+
 export function ModalInviteUser() {
   const [open, setOpen] = useState<boolean>(false);
   const [userToInvite, setUserToInvite] = useState<UserToInvite>({
@@ -48,7 +55,10 @@ export function ModalInviteUser() {
     queryFn: async () => {
       const response = await apiClient.get<Role[]>("/roles");
 
-      return response.data;
+      return response.data.map((role) => ({
+        id: role.id,
+        name: formatRoleName(role.name),
+      }));
     },
   });
 
@@ -139,7 +149,7 @@ export function ModalInviteUser() {
         <div className="w-full mt-4">
           <h1 className="mb-2 font-bold text-2xl">Invitar Usuario</h1>
           <AnimatePresence mode="wait">
-            {isSuccess ? (
+            {isSuccess && (
               <motion.div
                 key="success"
                 variants={fadeInVariants}
@@ -158,7 +168,8 @@ export function ModalInviteUser() {
                   Se ha enviado una invitación al correo {userToInvite.email}
                 </p>
               </motion.div>
-            ) : (
+            )}
+            {!isSuccess && (
               <motion.div
                 key="form"
                 variants={fadeInVariants}
@@ -186,7 +197,9 @@ export function ModalInviteUser() {
                           }))
                         }
                         placeholder="correo@ejemplo.com"
-                        className={`text-xs bg-gray-50 border-none ${error ? "border-red-300" : "border-gray-300"} rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent`}
+                        className={`text-xs bg-gray-50 border-none ${
+                          error ? "border-red-300" : "border-gray-300"
+                        } rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent`}
                       />
                       {error && (
                         <div className="absolute flex items-center justify-center inset-y-0 right-2 rounded-full">

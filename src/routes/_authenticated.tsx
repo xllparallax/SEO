@@ -14,7 +14,6 @@ import {
   ChevronsLeftRight,
   Clock,
   Home,
-  Joystick,
   LayoutGrid,
   Megaphone,
   MessagesSquare,
@@ -36,6 +35,7 @@ import { NewUnifiedMenu } from "../components/user";
 export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ context, location }) => {
     const isAdminLocation = location.pathname.startsWith("/admin");
+    const isOrganizationLocation = location.pathname === "/admin/organizations";
 
     if (context.auth.status === "PENDING") {
       const data = await context.auth.ensureData();
@@ -49,10 +49,21 @@ export const Route = createFileRoute("/_authenticated")({
       const userRole = data?.user?.role;
       const isAdmin = userRole === "admin" || userRole === "super_admin";
 
-      if (isAdminLocation && !isAdmin) {
-        throw redirect({
-          to: "/",
-        });
+      if (
+        (isAdminLocation && !isAdmin) ||
+        (userRole === "admin" && isOrganizationLocation)
+      ) {
+        if (isAdminLocation && !isAdmin) {
+          throw redirect({
+            to: "/",
+          });
+        }
+
+        if (userRole === "admin" && isOrganizationLocation) {
+          throw redirect({
+            to: "/admin/users",
+          });
+        }
       }
     }
   },
@@ -99,6 +110,66 @@ function Navbar() {
   );
 }
 
+export function SideBarAdmin() {
+  return (
+    <div className="flex flex-col">
+      <div className="p-2 border-b border-gray-100">
+        <Button
+          as="link"
+          to="/"
+          className="w-full font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group"
+          icon={<ChevronLeft size={16} />}
+        >
+          <span className="ml-1">Volver</span>
+        </Button>
+      </div>
+      <div className="p-4 border-gray-100">
+        <div className="flex items-center mb-4">
+          <h2 className="font-semibold text-gray-600 text-sm">
+            Administración
+          </h2>
+        </div>
+
+        <nav className="flex flex-col gap-2">
+          <Can role="super_admin">
+            <Button
+              key="/"
+              as="link"
+              activeProps={{ className: "bg-blue-50 text-blue-600" }}
+              activeOptions={{ exact: true }}
+              to="/admin/organizations"
+              icon={
+                <BarChart
+                  size={18}
+                  className="group-hover:scale-110 transition-transform"
+                />
+              }
+              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group`}
+            >
+              <span>Organizaciones</span>
+            </Button>
+          </Can>
+          <Button
+            as="link"
+            to="/admin/users"
+            activeProps={{ className: "bg-blue-50 text-blue-600" }}
+            activeOptions={{ exact: true }}
+            icon={
+              <BarChart
+                size={18}
+                className="group-hover:scale-110 transition-transform"
+              />
+            }
+            className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group`}
+          >
+            <span>Usuarios</span>
+          </Button>
+        </nav>
+      </div>
+    </div>
+  );
+}
+
 export function SidebarSection({
   backTo,
   backLabel = "Volver",
@@ -130,7 +201,9 @@ export function SidebarSection({
               as="link"
               to={to as any}
               icon={icon}
-              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${active ? "bg-blue-50 text-blue-600" : ""}`}
+              className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+                active ? "bg-blue-50 text-blue-600" : ""
+              }`}
             >
               <span>{label}</span>
             </Button>
@@ -152,7 +225,9 @@ function SidebarHome() {
         </p>
         <Link
           to="/"
-          className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm ${pathname === "/" ? "bg-blue-50 text-blue-600" : ""}`}
+          className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm ${
+            pathname === "/" ? "bg-blue-50 text-blue-600" : ""
+          }`}
         >
           <Home
             size={18}
@@ -169,7 +244,9 @@ function SidebarHome() {
         <div className="space-y-2">
           <Link
             to="/seo"
-            className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 text-sm transition-all group ${pathname === "/seo" ? "bg-blue-50 text-blue-600" : ""}`}
+            className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 text-sm transition-all group ${
+              pathname === "/seo" ? "bg-blue-50 text-blue-600" : ""
+            }`}
           >
             <Search
               size={18}
@@ -179,7 +256,9 @@ function SidebarHome() {
           </Link>
           <Link
             to="/agents"
-            className={`bg-transparent  flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${pathname === "/agents" ? "bg-blue-50 text-blue-600" : ""}`}
+            className={`bg-transparent  flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+              pathname === "/agents" ? "bg-blue-50 text-blue-600" : ""
+            }`}
           >
             <Users
               size={18}
@@ -189,7 +268,9 @@ function SidebarHome() {
           </Link>
           <Link
             to="/retail"
-            className={`bg-transparent  flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${pathname === "/retail" ? "bg-blue-50 text-blue-600" : ""}`}
+            className={`bg-transparent  flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
+              pathname === "/retail" ? "bg-blue-50 text-blue-600" : ""
+            }`}
           >
             <ShoppingBag
               size={18}
@@ -200,14 +281,16 @@ function SidebarHome() {
         </div>
       </div>
 
-      <Can role="super_admin">
+      <Can role={["admin", "super_admin"]}>
         <div className="mb-6">
           <p className="text-xs font-medium text-gray-500 uppercase mb-4 tracking-wider">
             ADMINISTRACIÓN
           </p>
           <Link
             to="/admin/users"
-            className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm ${pathname === "/admin" ? "bg-blue-50 text-blue-600" : ""}`}
+            className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm ${
+              pathname === "/admin" ? "bg-blue-50 text-blue-600" : ""
+            }`}
           >
             <Shield
               size={18}
@@ -230,8 +313,6 @@ function Sidebar() {
   const isRetail = pathname === "/retail";
   const isSidebarHome =
     isHome || isSeo || isAgents || isRetail || pathname?.startsWith("/user");
-
-  console.log({ isSidebarHome });
 
   return (
     <aside className="h-screen w-60 bg-white border-r border-gray-200">
@@ -296,89 +377,7 @@ function Sidebar() {
 
       {pathname?.startsWith("/recipes") && <ContextualRecipesSidebar />}
 
-      {pathname?.startsWith("/admin") && (
-        <SidebarSection
-          backTo="/"
-          title="Administración"
-          links={[
-            // {
-            //   to: "/admin",
-            //   label: "Dashboard",
-            //   icon: (
-            //     <LayoutGrid
-            //       size={18}
-            //       className="group-hover:scale-110 transition-transform"
-            //     />
-            //   ),
-            //   active: pathname === "/admin",
-            // },
-            // {
-            //   to: "/admin/organizations",
-            //   label: "Organizaciones",
-            //   icon: (
-            //     <BarChart
-            //       size={18}
-            //       className="group-hover:scale-110 transition-transform"
-            //     />
-            //   ),
-            //   active: pathname === "/admin/organizations",
-            // },
-            {
-              to: "/admin/users",
-              label: "Usuarios",
-              icon: (
-                <BarChart
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/admin/users",
-            },
-          ]}
-        />
-      )}
-
-      {pathname?.startsWith("/super_admin") && (
-        <SidebarSection
-          backTo="/"
-          title="Suoer Administración"
-          links={[
-            {
-              to: "/super_admin/dashboard",
-              label: "Dashboard",
-              icon: (
-                <LayoutGrid
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/super_admin/dashboard",
-            },
-            {
-              to: "/super_admin/organizations",
-              label: "Organizaciones",
-              icon: (
-                <BarChart
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/super_admin/organizations",
-            },
-            {
-              to: "/super_admin/automatizations",
-              label: "Automatizaciones",
-              icon: (
-                <Joystick
-                  size={18}
-                  className="group-hover:scale-110 transition-transform"
-                />
-              ),
-              active: pathname === "/super_admin/automatizations",
-            },
-          ]}
-        />
-      )}
+      {pathname.startsWith("/admin") && <SideBarAdmin />}
 
       {pathname?.startsWith("/restaurants") && <SideBarRestaurants />}
     </aside>
@@ -535,8 +534,8 @@ function ContextualRecipesSidebar() {
               {currentPath.startsWith("/collections/events")
                 ? "Eventos"
                 : currentPath.startsWith("/collections/banners")
-                  ? "Banners"
-                  : "Dashboard"}
+                ? "Banners"
+                : "Dashboard"}
             </h3>
           </div>
 
@@ -628,7 +627,6 @@ function ContextualCollectionsSidebar() {
     return [];
   };
 
-  // Obtener las acciones para la ruta actual
   const contextualActions = getContextualActions();
 
   return (
@@ -712,8 +710,8 @@ function ContextualCollectionsSidebar() {
               {currentPath.startsWith("/collections/events")
                 ? "Eventos"
                 : currentPath.startsWith("/collections/banners")
-                  ? "Banners"
-                  : "Dashboard"}
+                ? "Banners"
+                : "Dashboard"}
             </h3>
           </div>
 
@@ -781,8 +779,7 @@ function SideBarRestaurants() {
           {data?.user?.role !== "super_admin" && (
             <Button
               as="link"
-              //@ts-ignore
-              to={`/restaurants/agents/${agentId}/config`}
+              to="/restaurants/agents/$agentId/config"
               icon={<RiRobot3Line className="w-4 h-4" />}
               className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${
                 currentPath === "/restaurants" ||
@@ -790,6 +787,7 @@ function SideBarRestaurants() {
                   ? "bg-blue-50 text-blue-600"
                   : ""
               }`}
+              params={{ agentId }}
             >
               <span>Agente</span>
             </Button>

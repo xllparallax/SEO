@@ -1,6 +1,6 @@
 import { type QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext } from "@tanstack/react-router";
-import { AuthData } from "../auth";
+import { AuthData } from "../context/auth";
 
 interface MyRouterContext {
   queryClient: QueryClient;

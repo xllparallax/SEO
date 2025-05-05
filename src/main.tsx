@@ -6,7 +6,7 @@ import { SnackbarProvider } from "notistack";
 import { Link, RouterProvider, createRouter } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./App.css";
-import { AuthProvider, useAuth } from "./auth";
+import { AuthProvider, useAuth } from "./context/auth";
 
 const queryClient = new QueryClient();
 
@@ -34,7 +34,6 @@ const rootElement = document.getElementById("root")!;
 
 function InnerApp() {
   const auth = useAuth();
-
 
   return <RouterProvider router={router} context={{ auth }} />;
 }

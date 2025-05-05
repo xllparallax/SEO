@@ -1,12 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import axios from "axios";
-import { InputText } from "../../../components/ui/input";
-import { Button } from "../../../components/ui/button";
-import Card from "../../../components/ui/card";
 import { Loader } from "lucide-react";
 import { apiClient } from "../../../http";
+import axios from "axios";
 
 export const Route = createFileRoute("/invitations/verify/")({
   component: RouteComponent,
@@ -195,7 +192,7 @@ function RouteComponent() {
                 >
                   Email
                 </label>
-                <InputText
+                <input
                   id="email"
                   value={verificationData?.email || ""}
                   disabled
@@ -210,12 +207,11 @@ function RouteComponent() {
                 >
                   Nombre completo
                 </label>
-                <InputText
+                <input
                   id="name"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  error={errors.name}
                 />
                 {errors.name && (
                   <p className="text-red-500 text-sm mt-1">{errors.name}</p>
@@ -229,13 +225,12 @@ function RouteComponent() {
                 >
                   Contraseña
                 </label>
-                <InputText
+                <input
                   id="password"
                   name="password"
                   type="password"
                   value={formData.password}
                   onChange={handleChange}
-                  error={errors.password}
                 />
                 {errors.password && (
                   <p className="text-red-500 text-sm mt-1">{errors.password}</p>
@@ -249,13 +244,12 @@ function RouteComponent() {
                 >
                   Confirmar contraseña
                 </label>
-                <InputText
+                <input
                   id="confirmPassword"
                   name="confirmPassword"
                   type="password"
                   value={formData.confirmPassword}
                   onChange={handleChange}
-                  error={errors.confirmPassword}
                 />
                 {errors.confirmPassword && (
                   <p className="text-red-500 text-sm mt-1">
@@ -264,14 +258,13 @@ function RouteComponent() {
                 )}
               </div>
 
-              <Button
-                isLoading={!isError && isSubmitting}
+              <button
                 type="submit"
                 className="w-full"
                 disabled={!isError && isSubmitting}
               >
                 Completar registro
-              </Button>
+              </button>
             </form>
           </div>
         );
@@ -332,7 +325,7 @@ function RouteComponent() {
               No se puede procesar la invitación
             </h2>
             <p className="text-gray-600 mb-6">{message}</p>
-            <Button onClick={goToLogin}>Ir a iniciar sesión</Button>
+            <button onClick={goToLogin}>Ir a iniciar sesión</button>
           </div>
         );
 
@@ -343,7 +336,7 @@ function RouteComponent() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-      <Card className="w-full max-w-md shadow-lg">{renderContent()}</Card>
+      <div className="w-full max-w-md shadow-lg">{renderContent()}</div>
     </div>
   );
 }

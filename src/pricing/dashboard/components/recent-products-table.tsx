@@ -7,9 +7,10 @@ import logoExito from "../../../../public/exito-logo.webp";
 import logoJumbo from "../../../../public/jumbo-logo.webp";
 import logoAlkosto from "../../../../public/alksoto-logo.webp";
 import logoOlimpica from "../../../../public/olimpica-logo.webp";
-import logoFalabella from "../../../../public/falabella-logo.webp";
 import { useQuery } from "@tanstack/react-query";
+import logoFalabella from "../../../../public/falabella-logo.webp";
 import { BetweenHorizontalStart, ShoppingBag } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 export function RecentProductsTablePricing() {
   const { data } = useQuery({
@@ -39,6 +40,8 @@ export function RecentProductsTablePricing() {
             <img
               src={row.imageUrl}
               alt={value}
+              loading="lazy"
+              draggable="false"
               className="w-10 h-10 object-cover rounded mr-3"
             />
           ) : (
@@ -47,9 +50,14 @@ export function RecentProductsTablePricing() {
             </div>
           )}
           <div className="flex flex-col gap-1 capitalize">
-            <div className="font-medium text-gray-700 text-xs line-clamp-1">
-              {value}
-            </div>
+            <Link
+              // @ts-expect-error ts-migrate(2769) FIXME: No overload matches this call.
+              to={`/pricing/products/${row?.mappingId}/price-history`}
+            >
+              <p className="text-xs text-gray-600 line-clamp-1 cursor-pointer hover:text-indigo-500 hover:underline">
+                {value}
+              </p>
+            </Link>
             <div className="text-gray-500 text-xs">{row.seller}</div>
           </div>
         </div>

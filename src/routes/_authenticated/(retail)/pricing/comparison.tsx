@@ -63,7 +63,7 @@ function PricinComparisionPage() {
   const availableMarketplaces = useMemo(
     () => [
       "olimpica",
-      "mercadolibre",
+      // "mercadolibre",
       "exito",
       "falabella",
       "alkosto",

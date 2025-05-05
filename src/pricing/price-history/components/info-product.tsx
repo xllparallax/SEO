@@ -25,7 +25,7 @@ export function InfoProductPriceHistory({
   isLoading: boolean;
 }) {
   return (
-    <div className="flex flex-col items-center justify-start w-[25%] h-full bg-white rounded-lg gap-5 p-4 overflow-hidden">
+    <div className="flex flex-col items-center justify-start w-[20%] h-full bg-white rounded-lg gap-5 p-4 overflow-hidden">
       <div className="flex items-center gap-2 w-full">
         <div className="flex items-center justify-center p-1.5 rounded-lg bg-blue-100">
           <Info size={14} className="text-blue-500" />
@@ -56,11 +56,11 @@ export function InfoProductPriceHistory({
             <Skeleton w="4rem" h="1rem" />
           ) : (
             <>
-              <p className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-lg">
-                {data?.productInfo?.normalizedModel}
-              </p>
               <p className="text-xs bg-purple-100 text-purple-600 px-2 py-0.5 capitalize rounded-lg">
                 {data?.productInfo?.normalizedBrand}
+              </p>
+              <p className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-lg">
+                {data?.productInfo?.normalizedModel}
               </p>
             </>
           )}

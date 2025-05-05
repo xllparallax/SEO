@@ -480,7 +480,7 @@ export function ComparisonTable({
 
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40"
+          className="fixed inset-0 z-20"
           onClick={() => setSidebarOpen(false)}
         />
       )}

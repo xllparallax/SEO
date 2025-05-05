@@ -4,9 +4,9 @@ import { TrendingUp, TrendingDown } from "lucide-react";
 
 interface StatsCardProps {
   title: string;
-  value: string;
+  value: string | number | ReactNode;
   change?: string;
-  trend?: "up" | "down" | "down_green";
+  trend?: "up" | "down" | "down_green" | "up_red";
   icon: ReactNode;
   bgColor?: string;
   description?: string;
@@ -57,6 +57,15 @@ export function StatsCard({
                     {change}
                   </span>
                 </div>
+              ) : trend === "up_red" ? (
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center justify-center w-4 h-4 rounded-full bg-red-100">
+                    <TrendingUp size={10} className="text-red-500" />
+                  </div>
+                  <span className="font-medium text-red-700 text-xs">
+                    {change}
+                  </span>
+                </div>
               ) : (
                 <div className="flex items-center gap-2">
                   <div className="flex items-center justify-center w-4 h-4 rounded-full bg-red-100">
@@ -68,7 +77,7 @@ export function StatsCard({
                 </div>
               )}
               {description && (
-                <span className="ml-1 text-neutral-500 text-xs">
+                <span className="ml-1 text-neutral-500 text-xs capitalize">
                   {description}
                 </span>
               )}

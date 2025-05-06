@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { authClient } from "../../../../../../lib/auth-client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { RiFacebookCircleFill, RiWhatsappLine } from "react-icons/ri";
 import {
   LuBot,
@@ -77,6 +77,10 @@ function RouteComponent() {
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const conversationsRef = useRef<Conversation[]>([]);
   const agentIdRef = useRef<string | null>(null);
+
+  // Websockect
+  const [wsReconnectAttempts, setWsReconnectAttempts] = useState(0);
+  const wsRef = useRef<WebSocket | null>(null);
 
   const scrollToBottom = (smooth = true) => {
     if (messagesEndRef.current) {
@@ -437,13 +441,16 @@ function RouteComponent() {
   };
 
   // Configurar WebSocket
-  useEffect(() => {
+  const connectWebSocket = useCallback(() => {
     const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-    const ws = new WebSocket(`${protocol}://nebula-server-test-843813356799.us-central1.run.app`); 
+    const ws = new WebSocket(`${protocol}://nebula-server-test-843813356799.us-central1.run.app`);
     // const ws = new WebSocket(`${URL}`); //TODO: Cambiar a servidor local
+
+    wsRef.current = ws;
 
     ws.onopen = () => {
       console.log("Conectado al WebSocket");
+      setWsReconnectAttempts(0); //TODO: Reiniciar contador de intentos de reconexión
     };
 
     ws.onmessage = async (event) => {
@@ -711,19 +718,49 @@ function RouteComponent() {
       }
     };
 
+    ws.onclose = (event) => {
+      console.log("Conexión cerrada", event);
+      if (!event.wasClean) {
+        const timeout = Math.min(30000, 1000 * Math.pow(2, wsReconnectAttempts));
+        console.log(`Intentando reconectar en ${timeout}ms...`);
+
+        setTimeout(() => {
+          setWsReconnectAttempts(prev => prev + 1);
+          connectWebSocket();
+        }, timeout);
+      }
+    };
+
     ws.onerror = (error) => {
       console.error("Error en WebSocket:", error);
     };
 
-    ws.onclose = () => {
-      console.log("Conexión cerrada");
-    };
-
     // Limpieza al desmontar
+    // return () => {
+    //   ws.close();
+    // };
+  }, [URL, selectedConversation?.id, wsReconnectAttempts]);
+
+  // Usar el efecto para conectar
+  // Dentro de useEffect
+  useEffect(() => {
+    connectWebSocket();
+
+    // Establecer un intervalo para enviar pings
+    const pingInterval = setInterval(() => {
+      if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+        // Enviar un ping para mantener la conexión viva
+        wsRef.current.send(JSON.stringify({ type: "ping" }));
+      }
+    }, 240000); // 4 minutos, por debajo del límite de 5 minutos
+
     return () => {
-      ws.close();
+      clearInterval(pingInterval);
+      if (wsRef.current) {
+        wsRef.current.close();
+      }
     };
-  }, [URL, selectedConversation?.id]);
+  }, [connectWebSocket]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -1049,33 +1086,33 @@ function RouteComponent() {
                   </div>
                 </div>
               </div>
-        </>
-        ) : (
-        <div className="flex flex-col items-center justify-center h-full text-gray-500">
-          <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-10 w-10 text-gray-400"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-              />
-            </svg>
-          </div>
-          <h3 className="text-xl font-medium mb-2">No conversation selected</h3>
-          <p className="text-center max-w-md">
-            Select a conversation from the list to view the messages and interact with the customer.
-          </p>
-        </div>
+            </>
+          ) : (
+            <div className="flex flex-col items-center justify-center h-full text-gray-500">
+              <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-10 w-10 text-gray-400"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                  />
+                </svg>
+              </div>
+              <h3 className="text-xl font-medium mb-2">No conversation selected</h3>
+              <p className="text-center max-w-md">
+                Select a conversation from the list to view the messages and interact with the customer.
+              </p>
+            </div>
           )}
+        </div>
       </div>
-    </div>
     </div >
   );
 }

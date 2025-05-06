@@ -154,7 +154,7 @@ function RouteComponent() {
   }, [data])
 
   useEffect(() => {
-    if (role === 'user') {
+    if (role === 'user' || role === 'admin') {
       if (agentId) {
         navigate({ to: `/restaurants/agents/${agentId}/config` })
       }

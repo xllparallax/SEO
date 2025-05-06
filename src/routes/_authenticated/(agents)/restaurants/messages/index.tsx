@@ -404,7 +404,7 @@ function RouteComponent() {
   };
 
   // Manejar resolución de conversación
-  const handleResolvedConversation = async () => {
+  const handleResolvedConversation: () => Promise<void> = async () => {
     if (!selectedConversation) return;
 
     try {

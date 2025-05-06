@@ -16,10 +16,13 @@ import { Route as LoginIndexImport } from './routes/login/index'
 import { Route as ErrorIndexImport } from './routes/error/index'
 import { Route as InvitationsVerifyIndexImport } from './routes/invitations/verify/index'
 import { Route as AuthenticatedrootIndexImport } from './routes/_authenticated/(root)/index'
+import { Route as AuthenticatedseoBlogsIndexImport } from './routes/_authenticated/(seo)/blogs/index'
 import { Route as AuthenticatedrootSeoIndexImport } from './routes/_authenticated/(root)/seo.index'
 import { Route as AuthenticatedrootRetailIndexImport } from './routes/_authenticated/(root)/retail.index'
 import { Route as AuthenticatedrootAgentsIndexImport } from './routes/_authenticated/(root)/agents.index'
 import { Route as AuthenticatedrootAdminIndexImport } from './routes/_authenticated/(root)/admin/index'
+import { Route as AuthenticatedseoBlogsScheduleImport } from './routes/_authenticated/(seo)/blogs/schedule'
+import { Route as AuthenticatedseoBlogsGenerateImport } from './routes/_authenticated/(seo)/blogs/generate'
 import { Route as AuthenticatedrootUserProfileIndexImport } from './routes/_authenticated/(root)/user/profile/index'
 import { Route as AuthenticatedrootAdminUsersIndexImport } from './routes/_authenticated/(root)/admin/users.index'
 import { Route as AuthenticatedrootAdminOrganizationsIndexImport } from './routes/_authenticated/(root)/admin/organizations.index'
@@ -57,6 +60,14 @@ const AuthenticatedrootIndexRoute = AuthenticatedrootIndexImport.update({
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 
+const AuthenticatedseoBlogsIndexRoute = AuthenticatedseoBlogsIndexImport.update(
+  {
+    id: '/(seo)/blogs/',
+    path: '/blogs/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any,
+)
+
 const AuthenticatedrootSeoIndexRoute = AuthenticatedrootSeoIndexImport.update({
   id: '/(root)/seo/',
   path: '/seo/',
@@ -81,6 +92,20 @@ const AuthenticatedrootAdminIndexRoute =
   AuthenticatedrootAdminIndexImport.update({
     id: '/(root)/admin/',
     path: '/admin/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedseoBlogsScheduleRoute =
+  AuthenticatedseoBlogsScheduleImport.update({
+    id: '/(seo)/blogs/schedule',
+    path: '/blogs/schedule',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedseoBlogsGenerateRoute =
+  AuthenticatedseoBlogsGenerateImport.update({
+    id: '/(seo)/blogs/generate',
+    path: '/blogs/generate',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
@@ -158,6 +183,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InvitationsVerifyIndexImport
       parentRoute: typeof rootRoute
     }
+    '/_authenticated/(seo)/blogs/generate': {
+      id: '/_authenticated/(seo)/blogs/generate'
+      path: '/blogs/generate'
+      fullPath: '/blogs/generate'
+      preLoaderRoute: typeof AuthenticatedseoBlogsGenerateImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(seo)/blogs/schedule': {
+      id: '/_authenticated/(seo)/blogs/schedule'
+      path: '/blogs/schedule'
+      fullPath: '/blogs/schedule'
+      preLoaderRoute: typeof AuthenticatedseoBlogsScheduleImport
+      parentRoute: typeof AuthenticatedImport
+    }
     '/_authenticated/(root)/admin/': {
       id: '/_authenticated/(root)/admin/'
       path: '/admin'
@@ -184,6 +223,13 @@ declare module '@tanstack/react-router' {
       path: '/seo'
       fullPath: '/seo'
       preLoaderRoute: typeof AuthenticatedrootSeoIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(seo)/blogs/': {
+      id: '/_authenticated/(seo)/blogs/'
+      path: '/blogs'
+      fullPath: '/blogs'
+      preLoaderRoute: typeof AuthenticatedseoBlogsIndexImport
       parentRoute: typeof AuthenticatedImport
     }
     '/_authenticated/(root)/admin/organizations/$organizationId': {
@@ -228,10 +274,13 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteChildren {
   AuthenticatedrootIndexRoute: typeof AuthenticatedrootIndexRoute
+  AuthenticatedseoBlogsGenerateRoute: typeof AuthenticatedseoBlogsGenerateRoute
+  AuthenticatedseoBlogsScheduleRoute: typeof AuthenticatedseoBlogsScheduleRoute
   AuthenticatedrootAdminIndexRoute: typeof AuthenticatedrootAdminIndexRoute
   AuthenticatedrootAgentsIndexRoute: typeof AuthenticatedrootAgentsIndexRoute
   AuthenticatedrootRetailIndexRoute: typeof AuthenticatedrootRetailIndexRoute
   AuthenticatedrootSeoIndexRoute: typeof AuthenticatedrootSeoIndexRoute
+  AuthenticatedseoBlogsIndexRoute: typeof AuthenticatedseoBlogsIndexRoute
   AuthenticatedrootAdminOrganizationsOrganizationIdRoute: typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
   AuthenticatedrootAdminUsersUserIdRoute: typeof AuthenticatedrootAdminUsersUserIdRoute
   AuthenticatedrootAdminOrganizationsIndexRoute: typeof AuthenticatedrootAdminOrganizationsIndexRoute
@@ -241,10 +290,13 @@ interface AuthenticatedRouteChildren {
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedrootIndexRoute: AuthenticatedrootIndexRoute,
+  AuthenticatedseoBlogsGenerateRoute: AuthenticatedseoBlogsGenerateRoute,
+  AuthenticatedseoBlogsScheduleRoute: AuthenticatedseoBlogsScheduleRoute,
   AuthenticatedrootAdminIndexRoute: AuthenticatedrootAdminIndexRoute,
   AuthenticatedrootAgentsIndexRoute: AuthenticatedrootAgentsIndexRoute,
   AuthenticatedrootRetailIndexRoute: AuthenticatedrootRetailIndexRoute,
   AuthenticatedrootSeoIndexRoute: AuthenticatedrootSeoIndexRoute,
+  AuthenticatedseoBlogsIndexRoute: AuthenticatedseoBlogsIndexRoute,
   AuthenticatedrootAdminOrganizationsOrganizationIdRoute:
     AuthenticatedrootAdminOrganizationsOrganizationIdRoute,
   AuthenticatedrootAdminUsersUserIdRoute:
@@ -266,10 +318,13 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginIndexRoute
   '/': typeof AuthenticatedrootIndexRoute
   '/invitations/verify': typeof InvitationsVerifyIndexRoute
+  '/blogs/generate': typeof AuthenticatedseoBlogsGenerateRoute
+  '/blogs/schedule': typeof AuthenticatedseoBlogsScheduleRoute
   '/admin': typeof AuthenticatedrootAdminIndexRoute
   '/agents': typeof AuthenticatedrootAgentsIndexRoute
   '/retail': typeof AuthenticatedrootRetailIndexRoute
   '/seo': typeof AuthenticatedrootSeoIndexRoute
+  '/blogs': typeof AuthenticatedseoBlogsIndexRoute
   '/admin/organizations/$organizationId': typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
   '/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
   '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsIndexRoute
@@ -282,10 +337,13 @@ export interface FileRoutesByTo {
   '/login': typeof LoginIndexRoute
   '/': typeof AuthenticatedrootIndexRoute
   '/invitations/verify': typeof InvitationsVerifyIndexRoute
+  '/blogs/generate': typeof AuthenticatedseoBlogsGenerateRoute
+  '/blogs/schedule': typeof AuthenticatedseoBlogsScheduleRoute
   '/admin': typeof AuthenticatedrootAdminIndexRoute
   '/agents': typeof AuthenticatedrootAgentsIndexRoute
   '/retail': typeof AuthenticatedrootRetailIndexRoute
   '/seo': typeof AuthenticatedrootSeoIndexRoute
+  '/blogs': typeof AuthenticatedseoBlogsIndexRoute
   '/admin/organizations/$organizationId': typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
   '/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
   '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsIndexRoute
@@ -300,10 +358,13 @@ export interface FileRoutesById {
   '/login/': typeof LoginIndexRoute
   '/_authenticated/(root)/': typeof AuthenticatedrootIndexRoute
   '/invitations/verify/': typeof InvitationsVerifyIndexRoute
+  '/_authenticated/(seo)/blogs/generate': typeof AuthenticatedseoBlogsGenerateRoute
+  '/_authenticated/(seo)/blogs/schedule': typeof AuthenticatedseoBlogsScheduleRoute
   '/_authenticated/(root)/admin/': typeof AuthenticatedrootAdminIndexRoute
   '/_authenticated/(root)/agents/': typeof AuthenticatedrootAgentsIndexRoute
   '/_authenticated/(root)/retail/': typeof AuthenticatedrootRetailIndexRoute
   '/_authenticated/(root)/seo/': typeof AuthenticatedrootSeoIndexRoute
+  '/_authenticated/(seo)/blogs/': typeof AuthenticatedseoBlogsIndexRoute
   '/_authenticated/(root)/admin/organizations/$organizationId': typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
   '/_authenticated/(root)/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
   '/_authenticated/(root)/admin/organizations/': typeof AuthenticatedrootAdminOrganizationsIndexRoute
@@ -319,10 +380,13 @@ export interface FileRouteTypes {
     | '/login'
     | '/'
     | '/invitations/verify'
+    | '/blogs/generate'
+    | '/blogs/schedule'
     | '/admin'
     | '/agents'
     | '/retail'
     | '/seo'
+    | '/blogs'
     | '/admin/organizations/$organizationId'
     | '/admin/users/$userId'
     | '/admin/organizations'
@@ -334,10 +398,13 @@ export interface FileRouteTypes {
     | '/login'
     | '/'
     | '/invitations/verify'
+    | '/blogs/generate'
+    | '/blogs/schedule'
     | '/admin'
     | '/agents'
     | '/retail'
     | '/seo'
+    | '/blogs'
     | '/admin/organizations/$organizationId'
     | '/admin/users/$userId'
     | '/admin/organizations'
@@ -350,10 +417,13 @@ export interface FileRouteTypes {
     | '/login/'
     | '/_authenticated/(root)/'
     | '/invitations/verify/'
+    | '/_authenticated/(seo)/blogs/generate'
+    | '/_authenticated/(seo)/blogs/schedule'
     | '/_authenticated/(root)/admin/'
     | '/_authenticated/(root)/agents/'
     | '/_authenticated/(root)/retail/'
     | '/_authenticated/(root)/seo/'
+    | '/_authenticated/(seo)/blogs/'
     | '/_authenticated/(root)/admin/organizations/$organizationId'
     | '/_authenticated/(root)/admin/users/$userId'
     | '/_authenticated/(root)/admin/organizations/'
@@ -396,10 +466,13 @@ export const routeTree = rootRoute
       "filePath": "_authenticated.tsx",
       "children": [
         "/_authenticated/(root)/",
+        "/_authenticated/(seo)/blogs/generate",
+        "/_authenticated/(seo)/blogs/schedule",
         "/_authenticated/(root)/admin/",
         "/_authenticated/(root)/agents/",
         "/_authenticated/(root)/retail/",
         "/_authenticated/(root)/seo/",
+        "/_authenticated/(seo)/blogs/",
         "/_authenticated/(root)/admin/organizations/$organizationId",
         "/_authenticated/(root)/admin/users/$userId",
         "/_authenticated/(root)/admin/organizations/",
@@ -420,6 +493,14 @@ export const routeTree = rootRoute
     "/invitations/verify/": {
       "filePath": "invitations/verify/index.tsx"
     },
+    "/_authenticated/(seo)/blogs/generate": {
+      "filePath": "_authenticated/(seo)/blogs/generate.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(seo)/blogs/schedule": {
+      "filePath": "_authenticated/(seo)/blogs/schedule.tsx",
+      "parent": "/_authenticated"
+    },
     "/_authenticated/(root)/admin/": {
       "filePath": "_authenticated/(root)/admin/index.tsx",
       "parent": "/_authenticated"
@@ -434,6 +515,10 @@ export const routeTree = rootRoute
     },
     "/_authenticated/(root)/seo/": {
       "filePath": "_authenticated/(root)/seo.index.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(seo)/blogs/": {
+      "filePath": "_authenticated/(seo)/blogs/index.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/(root)/admin/organizations/$organizationId": {

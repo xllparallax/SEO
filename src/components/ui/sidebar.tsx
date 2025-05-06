@@ -1,30 +1,21 @@
-import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { Logo } from "./logo";
+import { useLocation } from "@tanstack/react-router";
 import { Button } from "./button";
-import { useAuth } from "../../context/auth";
-import {
-  ChevronLeft,
-  Home,
-  Search,
-  Shield,
-  ShoppingBag,
-  User,
-} from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { ICON_SIZE } from "../../const";
 
-interface MenuSection {
+export interface MenuSection {
   title: string;
   items: MenuItem[];
 }
 
-interface MenuItem {
+export interface MenuItem {
   label: string;
   path: string;
   icon?: React.ReactNode;
   roles?: string[];
 }
 
-interface SidebarMenuProps {
+export interface SidebaProps {
   sections: MenuSection[];
   currentRole?: string;
   contextualActions?: MenuItem[];
@@ -32,13 +23,13 @@ interface SidebarMenuProps {
   onBack?: () => void;
 }
 
-export const SidebarMenu = ({
+export const Sidebar = ({
   sections,
   currentRole,
   contextualActions = [],
   onBack,
   showBack,
-}: SidebarMenuProps) => {
+}: SidebaProps) => {
   const location = useLocation();
   const currentPath = location.pathname;
 
@@ -119,120 +110,3 @@ export const SidebarMenu = ({
     </div>
   );
 };
-
-export function Sidebar() {
-  const pathname = useLocation().pathname;
-
-  function isPathInSection(automatation: string) {
-    return pathname.startsWith(`/${automatation}`);
-  }
-
-  const isHome = pathname === "/";
-  const isSeo = pathname === "/seo";
-  const isAgents = pathname === "/agents";
-  const isRetail = pathname === "/retail";
-
-  const isSidebarHome =
-    isHome || isSeo || isAgents || isRetail || isPathInSection("user");
-
-  return (
-    <aside className="h-screen w-60 bg-white border-r border-gray-200">
-      <div className="p-2 border-b border-gray-200 h-[3.5rem]">
-        <div className="flex items-center">
-          <Link
-            to="/"
-            className="flex items-center gap-2 border-none hover:bg-transparent"
-          >
-            <Logo />
-          </Link>
-        </div>
-      </div>
-      {isSidebarHome && <SidebarHome />}
-      {isPathInSection("admin") && <SidebarAdmin />}
-    </aside>
-  );
-}
-
-function SidebarAdmin() {
-  const { data } = useAuth();
-  const navigate = useNavigate();
-
-  const sidebarSections: MenuSection[] = [
-    {
-      title: "Administración",
-      items: [
-        {
-          label: "Organizaciones",
-          path: "/admin/organizations",
-          icon: <User className="mr-3" size={ICON_SIZE} />,
-        },
-        {
-          label: "Usuarios",
-          path: "/admin/users",
-          icon: <Search className="mr-3" size={ICON_SIZE} />,
-        },
-      ],
-    },
-  ];
-
-  return (
-    <SidebarMenu
-      showBack
-      onBack={() => navigate({ to: "/" })}
-      sections={sidebarSections}
-      currentRole={data?.user?.role}
-    />
-  );
-}
-
-function SidebarHome() {
-  const { data } = useAuth();
-
-  const sidebarSections: MenuSection[] = [
-    {
-      title: "Principal",
-      items: [
-        {
-          label: "Inicio",
-          path: "/",
-          icon: <Home className="mr-3" size={ICON_SIZE} />,
-        },
-      ],
-    },
-    {
-      title: "Servicios",
-      items: [
-        {
-          label: "SEO",
-          path: "/seo",
-          icon: <Search className="mr-3" size={ICON_SIZE} />,
-        },
-        {
-          label: "Agentes",
-          path: "/agents",
-          icon: <User className="mr-3" size={ICON_SIZE} />,
-        },
-        {
-          label: "Retail",
-          path: "/retail",
-          icon: <ShoppingBag className="mr-3" size={ICON_SIZE} />,
-        },
-      ],
-    },
-    {
-      title: "Administración",
-      items: [
-        {
-          label: "Panel Admin",
-          path: "/admin",
-          icon: <Shield className="mr-3" size={ICON_SIZE} />,
-          roles: ["admin", "super_admin"],
-        },
-      ],
-    },
-  ];
-
-  return (
-    <SidebarMenu sections={sidebarSections} currentRole={data?.user?.role} />
-  );
-}

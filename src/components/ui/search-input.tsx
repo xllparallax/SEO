@@ -19,7 +19,7 @@ export function InputSearch({
       <InputText
         {...props}
         value={searchQuery}
-        className={`pl-9 pr-4 py-2 w-64 text-xs border-none ${bgInput}`}
+        className={`pl-9 pr-4 py-2 w-64 text-xs border-none bg-gray-50 ${bgInput}`}
       />
       <Search size={16} className="absolute left-3 top-2 text-gray-400" />
       {searchQuery && (

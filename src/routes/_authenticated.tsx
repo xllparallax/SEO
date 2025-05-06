@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { Sidebar } from "../components/ui/sidebar";
+import { Sidebar } from "../components/sidebar";
 import { Navbar } from "../components/ui/navbar";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -9,8 +9,6 @@ export const Route = createFileRoute("/_authenticated")({
 
     if (context.auth.status === "PENDING") {
       const data = await context.auth.ensureData();
-
-      console.log({ data });
 
       if (!data) {
         throw redirect({

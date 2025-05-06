@@ -16,6 +16,15 @@ import { Route as LoginIndexImport } from './routes/login/index'
 import { Route as ErrorIndexImport } from './routes/error/index'
 import { Route as InvitationsVerifyIndexImport } from './routes/invitations/verify/index'
 import { Route as AuthenticatedrootIndexImport } from './routes/_authenticated/(root)/index'
+import { Route as AuthenticatedrootSeoIndexImport } from './routes/_authenticated/(root)/seo.index'
+import { Route as AuthenticatedrootRetailIndexImport } from './routes/_authenticated/(root)/retail.index'
+import { Route as AuthenticatedrootAgentsIndexImport } from './routes/_authenticated/(root)/agents.index'
+import { Route as AuthenticatedrootAdminIndexImport } from './routes/_authenticated/(root)/admin/index'
+import { Route as AuthenticatedrootUserProfileIndexImport } from './routes/_authenticated/(root)/user/profile/index'
+import { Route as AuthenticatedrootAdminUsersIndexImport } from './routes/_authenticated/(root)/admin/users.index'
+import { Route as AuthenticatedrootAdminOrganizationsIndexImport } from './routes/_authenticated/(root)/admin/organizations.index'
+import { Route as AuthenticatedrootAdminUsersUserIdImport } from './routes/_authenticated/(root)/admin/users.$userId'
+import { Route as AuthenticatedrootAdminOrganizationsOrganizationIdImport } from './routes/_authenticated/(root)/admin/organizations.$organizationId'
 
 // Create/Update Routes
 
@@ -47,6 +56,68 @@ const AuthenticatedrootIndexRoute = AuthenticatedrootIndexImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+
+const AuthenticatedrootSeoIndexRoute = AuthenticatedrootSeoIndexImport.update({
+  id: '/(root)/seo/',
+  path: '/seo/',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+
+const AuthenticatedrootRetailIndexRoute =
+  AuthenticatedrootRetailIndexImport.update({
+    id: '/(root)/retail/',
+    path: '/retail/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedrootAgentsIndexRoute =
+  AuthenticatedrootAgentsIndexImport.update({
+    id: '/(root)/agents/',
+    path: '/agents/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedrootAdminIndexRoute =
+  AuthenticatedrootAdminIndexImport.update({
+    id: '/(root)/admin/',
+    path: '/admin/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedrootUserProfileIndexRoute =
+  AuthenticatedrootUserProfileIndexImport.update({
+    id: '/(root)/user/profile/',
+    path: '/user/profile/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedrootAdminUsersIndexRoute =
+  AuthenticatedrootAdminUsersIndexImport.update({
+    id: '/(root)/admin/users/',
+    path: '/admin/users/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedrootAdminOrganizationsIndexRoute =
+  AuthenticatedrootAdminOrganizationsIndexImport.update({
+    id: '/(root)/admin/organizations/',
+    path: '/admin/organizations/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedrootAdminUsersUserIdRoute =
+  AuthenticatedrootAdminUsersUserIdImport.update({
+    id: '/(root)/admin/users/$userId',
+    path: '/admin/users/$userId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedrootAdminOrganizationsOrganizationIdRoute =
+  AuthenticatedrootAdminOrganizationsOrganizationIdImport.update({
+    id: '/(root)/admin/organizations/$organizationId',
+    path: '/admin/organizations/$organizationId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 // Populate the FileRoutesByPath interface
 
@@ -87,6 +158,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InvitationsVerifyIndexImport
       parentRoute: typeof rootRoute
     }
+    '/_authenticated/(root)/admin/': {
+      id: '/_authenticated/(root)/admin/'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedrootAdminIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(root)/agents/': {
+      id: '/_authenticated/(root)/agents/'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof AuthenticatedrootAgentsIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(root)/retail/': {
+      id: '/_authenticated/(root)/retail/'
+      path: '/retail'
+      fullPath: '/retail'
+      preLoaderRoute: typeof AuthenticatedrootRetailIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(root)/seo/': {
+      id: '/_authenticated/(root)/seo/'
+      path: '/seo'
+      fullPath: '/seo'
+      preLoaderRoute: typeof AuthenticatedrootSeoIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(root)/admin/organizations/$organizationId': {
+      id: '/_authenticated/(root)/admin/organizations/$organizationId'
+      path: '/admin/organizations/$organizationId'
+      fullPath: '/admin/organizations/$organizationId'
+      preLoaderRoute: typeof AuthenticatedrootAdminOrganizationsOrganizationIdImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(root)/admin/users/$userId': {
+      id: '/_authenticated/(root)/admin/users/$userId'
+      path: '/admin/users/$userId'
+      fullPath: '/admin/users/$userId'
+      preLoaderRoute: typeof AuthenticatedrootAdminUsersUserIdImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(root)/admin/organizations/': {
+      id: '/_authenticated/(root)/admin/organizations/'
+      path: '/admin/organizations'
+      fullPath: '/admin/organizations'
+      preLoaderRoute: typeof AuthenticatedrootAdminOrganizationsIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(root)/admin/users/': {
+      id: '/_authenticated/(root)/admin/users/'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AuthenticatedrootAdminUsersIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(root)/user/profile/': {
+      id: '/_authenticated/(root)/user/profile/'
+      path: '/user/profile'
+      fullPath: '/user/profile'
+      preLoaderRoute: typeof AuthenticatedrootUserProfileIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
   }
 }
 
@@ -94,10 +228,32 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteChildren {
   AuthenticatedrootIndexRoute: typeof AuthenticatedrootIndexRoute
+  AuthenticatedrootAdminIndexRoute: typeof AuthenticatedrootAdminIndexRoute
+  AuthenticatedrootAgentsIndexRoute: typeof AuthenticatedrootAgentsIndexRoute
+  AuthenticatedrootRetailIndexRoute: typeof AuthenticatedrootRetailIndexRoute
+  AuthenticatedrootSeoIndexRoute: typeof AuthenticatedrootSeoIndexRoute
+  AuthenticatedrootAdminOrganizationsOrganizationIdRoute: typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
+  AuthenticatedrootAdminUsersUserIdRoute: typeof AuthenticatedrootAdminUsersUserIdRoute
+  AuthenticatedrootAdminOrganizationsIndexRoute: typeof AuthenticatedrootAdminOrganizationsIndexRoute
+  AuthenticatedrootAdminUsersIndexRoute: typeof AuthenticatedrootAdminUsersIndexRoute
+  AuthenticatedrootUserProfileIndexRoute: typeof AuthenticatedrootUserProfileIndexRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedrootIndexRoute: AuthenticatedrootIndexRoute,
+  AuthenticatedrootAdminIndexRoute: AuthenticatedrootAdminIndexRoute,
+  AuthenticatedrootAgentsIndexRoute: AuthenticatedrootAgentsIndexRoute,
+  AuthenticatedrootRetailIndexRoute: AuthenticatedrootRetailIndexRoute,
+  AuthenticatedrootSeoIndexRoute: AuthenticatedrootSeoIndexRoute,
+  AuthenticatedrootAdminOrganizationsOrganizationIdRoute:
+    AuthenticatedrootAdminOrganizationsOrganizationIdRoute,
+  AuthenticatedrootAdminUsersUserIdRoute:
+    AuthenticatedrootAdminUsersUserIdRoute,
+  AuthenticatedrootAdminOrganizationsIndexRoute:
+    AuthenticatedrootAdminOrganizationsIndexRoute,
+  AuthenticatedrootAdminUsersIndexRoute: AuthenticatedrootAdminUsersIndexRoute,
+  AuthenticatedrootUserProfileIndexRoute:
+    AuthenticatedrootUserProfileIndexRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
@@ -110,6 +266,15 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginIndexRoute
   '/': typeof AuthenticatedrootIndexRoute
   '/invitations/verify': typeof InvitationsVerifyIndexRoute
+  '/admin': typeof AuthenticatedrootAdminIndexRoute
+  '/agents': typeof AuthenticatedrootAgentsIndexRoute
+  '/retail': typeof AuthenticatedrootRetailIndexRoute
+  '/seo': typeof AuthenticatedrootSeoIndexRoute
+  '/admin/organizations/$organizationId': typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
+  '/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
+  '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsIndexRoute
+  '/admin/users': typeof AuthenticatedrootAdminUsersIndexRoute
+  '/user/profile': typeof AuthenticatedrootUserProfileIndexRoute
 }
 
 export interface FileRoutesByTo {
@@ -117,6 +282,15 @@ export interface FileRoutesByTo {
   '/login': typeof LoginIndexRoute
   '/': typeof AuthenticatedrootIndexRoute
   '/invitations/verify': typeof InvitationsVerifyIndexRoute
+  '/admin': typeof AuthenticatedrootAdminIndexRoute
+  '/agents': typeof AuthenticatedrootAgentsIndexRoute
+  '/retail': typeof AuthenticatedrootRetailIndexRoute
+  '/seo': typeof AuthenticatedrootSeoIndexRoute
+  '/admin/organizations/$organizationId': typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
+  '/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
+  '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsIndexRoute
+  '/admin/users': typeof AuthenticatedrootAdminUsersIndexRoute
+  '/user/profile': typeof AuthenticatedrootUserProfileIndexRoute
 }
 
 export interface FileRoutesById {
@@ -126,13 +300,49 @@ export interface FileRoutesById {
   '/login/': typeof LoginIndexRoute
   '/_authenticated/(root)/': typeof AuthenticatedrootIndexRoute
   '/invitations/verify/': typeof InvitationsVerifyIndexRoute
+  '/_authenticated/(root)/admin/': typeof AuthenticatedrootAdminIndexRoute
+  '/_authenticated/(root)/agents/': typeof AuthenticatedrootAgentsIndexRoute
+  '/_authenticated/(root)/retail/': typeof AuthenticatedrootRetailIndexRoute
+  '/_authenticated/(root)/seo/': typeof AuthenticatedrootSeoIndexRoute
+  '/_authenticated/(root)/admin/organizations/$organizationId': typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
+  '/_authenticated/(root)/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
+  '/_authenticated/(root)/admin/organizations/': typeof AuthenticatedrootAdminOrganizationsIndexRoute
+  '/_authenticated/(root)/admin/users/': typeof AuthenticatedrootAdminUsersIndexRoute
+  '/_authenticated/(root)/user/profile/': typeof AuthenticatedrootUserProfileIndexRoute
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '' | '/error' | '/login' | '/' | '/invitations/verify'
+  fullPaths:
+    | ''
+    | '/error'
+    | '/login'
+    | '/'
+    | '/invitations/verify'
+    | '/admin'
+    | '/agents'
+    | '/retail'
+    | '/seo'
+    | '/admin/organizations/$organizationId'
+    | '/admin/users/$userId'
+    | '/admin/organizations'
+    | '/admin/users'
+    | '/user/profile'
   fileRoutesByTo: FileRoutesByTo
-  to: '/error' | '/login' | '/' | '/invitations/verify'
+  to:
+    | '/error'
+    | '/login'
+    | '/'
+    | '/invitations/verify'
+    | '/admin'
+    | '/agents'
+    | '/retail'
+    | '/seo'
+    | '/admin/organizations/$organizationId'
+    | '/admin/users/$userId'
+    | '/admin/organizations'
+    | '/admin/users'
+    | '/user/profile'
   id:
     | '__root__'
     | '/_authenticated'
@@ -140,6 +350,15 @@ export interface FileRouteTypes {
     | '/login/'
     | '/_authenticated/(root)/'
     | '/invitations/verify/'
+    | '/_authenticated/(root)/admin/'
+    | '/_authenticated/(root)/agents/'
+    | '/_authenticated/(root)/retail/'
+    | '/_authenticated/(root)/seo/'
+    | '/_authenticated/(root)/admin/organizations/$organizationId'
+    | '/_authenticated/(root)/admin/users/$userId'
+    | '/_authenticated/(root)/admin/organizations/'
+    | '/_authenticated/(root)/admin/users/'
+    | '/_authenticated/(root)/user/profile/'
   fileRoutesById: FileRoutesById
 }
 
@@ -176,7 +395,16 @@ export const routeTree = rootRoute
     "/_authenticated": {
       "filePath": "_authenticated.tsx",
       "children": [
-        "/_authenticated/(root)/"
+        "/_authenticated/(root)/",
+        "/_authenticated/(root)/admin/",
+        "/_authenticated/(root)/agents/",
+        "/_authenticated/(root)/retail/",
+        "/_authenticated/(root)/seo/",
+        "/_authenticated/(root)/admin/organizations/$organizationId",
+        "/_authenticated/(root)/admin/users/$userId",
+        "/_authenticated/(root)/admin/organizations/",
+        "/_authenticated/(root)/admin/users/",
+        "/_authenticated/(root)/user/profile/"
       ]
     },
     "/error/": {
@@ -191,6 +419,42 @@ export const routeTree = rootRoute
     },
     "/invitations/verify/": {
       "filePath": "invitations/verify/index.tsx"
+    },
+    "/_authenticated/(root)/admin/": {
+      "filePath": "_authenticated/(root)/admin/index.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(root)/agents/": {
+      "filePath": "_authenticated/(root)/agents.index.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(root)/retail/": {
+      "filePath": "_authenticated/(root)/retail.index.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(root)/seo/": {
+      "filePath": "_authenticated/(root)/seo.index.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(root)/admin/organizations/$organizationId": {
+      "filePath": "_authenticated/(root)/admin/organizations.$organizationId.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(root)/admin/users/$userId": {
+      "filePath": "_authenticated/(root)/admin/users.$userId.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(root)/admin/organizations/": {
+      "filePath": "_authenticated/(root)/admin/organizations.index.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(root)/admin/users/": {
+      "filePath": "_authenticated/(root)/admin/users.index.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(root)/user/profile/": {
+      "filePath": "_authenticated/(root)/user/profile/index.tsx",
+      "parent": "/_authenticated"
     }
   }
 }

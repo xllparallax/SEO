@@ -5,6 +5,9 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import { apiClient } from "../../http";
+import { AlertNotification } from "../../components/ui/alerts";
+import { Button } from "../../components/ui/button";
+import { Logo } from "../../components/ui/logo";
 
 type UserSignIn = {
   email: string;
@@ -41,7 +44,7 @@ function Login() {
     },
     onError: (error) => {
       if (axios.isAxiosError(error)) {
-        // AlertNotification({ message: error.response?.data.message });
+        AlertNotification({ message: error.response?.data.message });
       }
     },
   });
@@ -57,7 +60,7 @@ function Login() {
       <div className="max-w-md w-full bg-white rounded-xl shadow-xl overflow-hidden">
         <div className="px-6 py-12">
           <div className="flex flex-col items-center mb-8">
-            {/* <Logo /> */}
+            <Logo />
             <h2 className="mt-4 text-3xl font-bold text-gray-900">
               Bienvenido a Nebula
             </h2>
@@ -155,13 +158,14 @@ function Login() {
             </div>
 
             <div>
-              <button
+              <Button
+                isLoading={isPending}
                 type="submit"
                 className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gradient-to-r from-pink-500 to-yellow-500 hover:from-pink-600 hover:to-yellow-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500"
                 disabled={!isError && isPending}
               >
                 Iniciar sesión
-              </button>
+              </Button>
             </div>
           </form>
 
@@ -180,20 +184,11 @@ function Login() {
 
           <div className="mt-6 text-center text-sm text-gray-600">
             <p>
-              ¿No tienes una cuenta?{" "}
-              <a
-                href="#"
-                className="font-medium text-pink-600 hover:text-pink-500"
-              >
+              ¿No tienes una cuenta?
+              <p className="font-medium text-pink-600 hover:text-pink-500">
                 Solicitar acceso
-              </a>
+              </p>
             </p>
-          </div>
-
-          <div className="mt-4 text-center">
-            <Link to="/" className="text-sm text-gray-500 hover:text-gray-700">
-              Volver a la página principal
-            </Link>
           </div>
         </div>
       </div>

@@ -1,19 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { authClient } from "../../../../../../lib/auth-client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { RiFacebookCircleFill, RiWhatsappLine } from "react-icons/ri";
+import { AlertCircle, CheckCircle, Clock, RefreshCw } from 'lucide-react';
+import { Button } from "../../../../../components/ui/button";
+import { useAuth } from "../../../../../auth";
 import {
-  LuBot,
   LuClock,
   LuEarth,
-  LuFilter,
   LuInstagram,
   LuMessageCircle,
   LuSearch,
 } from "react-icons/lu";
-import { AlertCircle, CheckCircle, Clock, RefreshCw } from 'lucide-react';
-import { Button } from "../../../../../components/ui/button";
-import { useAuth } from "../../../../../auth";
 
 export const Route = createFileRoute(
   "/_authenticated/(agents)/restaurants/messages/"
@@ -77,6 +74,11 @@ function RouteComponent() {
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const conversationsRef = useRef<Conversation[]>([]);
   const agentIdRef = useRef<string | null>(null);
+
+  // Estados para WebSocket
+  const [wsReconnectAttempts, setWsReconnectAttempts] = useState(0);
+  const wsRef = useRef<WebSocket | null>(null);
+  const lastActivityRef = useRef<number>(Date.now());
 
   const scrollToBottom = (smooth = true) => {
     if (messagesEndRef.current) {
@@ -437,13 +439,16 @@ function RouteComponent() {
   };
 
   // Configurar WebSocket
-  useEffect(() => {
+  const connectWebSocket = useCallback(() => {
     const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-    const ws = new WebSocket(`${protocol}://nebula-server-test-843813356799.us-central1.run.app`); 
+    const ws = new WebSocket(`${protocol}://nebula-server-test-843813356799.us-central1.run.app`);
     // const ws = new WebSocket(`${URL}`); //TODO: Cambiar a servidor local
+
+    wsRef.current = ws;
 
     ws.onopen = () => {
       console.log("Conectado al WebSocket");
+      setWsReconnectAttempts(0);
     };
 
     ws.onmessage = async (event) => {
@@ -711,18 +716,23 @@ function RouteComponent() {
       }
     };
 
+    ws.onclose = (event) => {
+      console.log("Conexión cerrada", event);
+      if (!event.wasClean) {
+        const timeout = Math.min(30000, 1000 * Math.pow(2, wsReconnectAttempts));
+        console.log(`Intentando reconectar en ${timeout}ms...`);
+
+        setTimeout(() => {
+          setWsReconnectAttempts(prev => prev + 1);
+          connectWebSocket();
+        }, timeout);
+      }
+    };
+
     ws.onerror = (error) => {
       console.error("Error en WebSocket:", error);
     };
-
-    ws.onclose = () => {
-      console.log("Conexión cerrada");
-    };
-
-    // Limpieza al desmontar
-    return () => {
-      ws.close();
-    };
+    
   }, [URL, selectedConversation?.id]);
 
   useEffect(() => {
@@ -735,6 +745,27 @@ function RouteComponent() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  // Usar el efecto para conectar y configurar ping regular
+  useEffect(() => {
+    connectWebSocket();
+
+    // Enviar ping cada 4 minutos para mantener la conexión viva
+    // sin importar si hay actividad o no
+    const pingInterval = setInterval(() => {
+      if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+        console.log("Enviando ping para mantener conexión activa");
+        wsRef.current.send(JSON.stringify({ type: "ping" }));
+      }
+    }, 240000); // 4 minutos, por debajo del límite de 5 minutos de Cloud Run
+
+    return () => {
+      clearInterval(pingInterval);
+      if (wsRef.current) {
+        wsRef.current.close();
+      }
+    };
+  }, [connectWebSocket]);
 
   // Renderizado del componente principal
   return (
@@ -1049,33 +1080,33 @@ function RouteComponent() {
                   </div>
                 </div>
               </div>
-        </>
-        ) : (
-        <div className="flex flex-col items-center justify-center h-full text-gray-500">
-          <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-10 w-10 text-gray-400"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-              />
-            </svg>
-          </div>
-          <h3 className="text-xl font-medium mb-2">No conversation selected</h3>
-          <p className="text-center max-w-md">
-            Select a conversation from the list to view the messages and interact with the customer.
-          </p>
-        </div>
+            </>
+          ) : (
+            <div className="flex flex-col items-center justify-center h-full text-gray-500">
+              <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-10 w-10 text-gray-400"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                  />
+                </svg>
+              </div>
+              <h3 className="text-xl font-medium mb-2">No conversation selected</h3>
+              <p className="text-center max-w-md">
+                Select a conversation from the list to view the messages and interact with the customer.
+              </p>
+            </div>
           )}
+        </div>
       </div>
-    </div>
     </div >
   );
 }

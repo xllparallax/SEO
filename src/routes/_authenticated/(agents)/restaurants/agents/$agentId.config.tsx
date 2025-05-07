@@ -1,15 +1,12 @@
 import { useState, useEffect, useRef } from "react";
-import { createFileRoute, useMatch, useParams } from "@tanstack/react-router";
+import { createFileRoute, useParams } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   LuSave,
-  LuPlay,
-  LuHistory,
   LuCode,
   LuSparkles,
   LuCpu,
   LuMessageSquare,
-  LuStore,
   LuPalette,
   LuKey,
   LuEyeOff,
@@ -19,7 +16,6 @@ import {
 } from "react-icons/lu";
 import clsx from "clsx";
 import { InputText } from "../../../../../components/ui/input";
-import { authClient } from "../../../../../../lib/auth-client";
 import axios from "axios";
 import { AgentConfig } from "../../../../../types/agents";
 import Card, {
@@ -120,7 +116,6 @@ function RouteComponent() {
     from: "/_authenticated/(agents)/restaurants/agents/$agentId/config",
   });
 
-  // const { data } = authClient.useSession()
   const { data } = useAuth();
 
   const [activeTab, setActiveTab] = useState('personality')
@@ -145,9 +140,6 @@ function RouteComponent() {
 
   const userRole = (data?.user?.role || undefined) as string
   const isBasicUser = (role: string | undefined) => ['admin', 'user'].includes(role ?? '');
-
-  // const userRole = (data?.user?.role || undefined) as string;
-  // const userRole = "user" as string;
 
   const [formData, setFormData] = useState<FullAgentFormData>({
     provider: "",

@@ -74,6 +74,7 @@ function RouteComponent() {
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const conversationsRef = useRef<Conversation[]>([]);
   const agentIdRef = useRef<string | null>(null);
+  const processedMessagesRef = useRef<Set<string>>(new Set()); // Nuevo: Para controlar mensajes ya procesados
 
   // Estados para WebSocket
   const [wsReconnectAttempts, setWsReconnectAttempts] = useState(0);
@@ -191,13 +192,21 @@ function RouteComponent() {
         const dataContext = await response.json();
 
         const mappedConversations: Conversation[] = dataContext.map((conv: any) => {
-          const messages: Message[] = conv.messages.map((msg: any) => ({
-            id: msg.id,
-            content: msg.message,
-            sender: msg.sender,
-            timestamp: msg.createdAt,
-            channelConfigId: msg.channelConfigId,
-          }));
+          // Reset del conjunto de mensajes procesados al cargar inicialmente
+          processedMessagesRef.current = new Set();
+
+          const messages: Message[] = conv.messages.map((msg: any) => {
+            // Añadir todos los IDs de mensajes existentes al conjunto
+            processedMessagesRef.current.add(msg.id);
+
+            return {
+              id: msg.id,
+              content: msg.message,
+              sender: msg.sender,
+              timestamp: msg.createdAt,
+              channelConfigId: msg.channelConfigId,
+            };
+          });
 
           // Obtener el timestamp del último mensaje para ordenar
           const lastMessageTimestamp = messages.length > 0
@@ -406,7 +415,7 @@ function RouteComponent() {
   };
 
   // Manejar resolución de conversación
-  const handleResolvedConversation: () => Promise<void> = async () => {
+  const handleResolvedConversation = async () => {
     if (!selectedConversation) return;
 
     try {
@@ -494,13 +503,23 @@ function RouteComponent() {
           );
 
           const mappedConversations: Conversation[] = filteredDataContext.map((conv: any) => {
-            const messages: Message[] = conv.messages.map((msg: any) => ({
-              id: msg.id,
-              content: msg.message,
-              sender: msg.sender,
-              timestamp: msg.createdAt,
-              channelConfigId: msg.channelConfigId,
-            }));
+            const messages: Message[] = conv.messages.map((msg: any) => {
+              // Añadir todos los IDs de mensajes existentes al conjunto
+              processedMessagesRef.current.add(msg.id);
+
+              return {
+                id: msg.id,
+                content: msg.message,
+                sender: msg.sender,
+                timestamp: msg.createdAt,
+                channelConfigId: msg.channelConfigId,
+              };
+            });
+
+            // Calcular timestamp del último mensaje para ordenación
+            const lastMessageTimestamp = messages.length > 0
+              ? new Date(messages[messages.length - 1].timestamp).getTime()
+              : 0;
 
             return {
               id: conv.conversationId,
@@ -538,12 +557,18 @@ function RouteComponent() {
                 minute: '2-digit',
                 hour12: true
               }).replace('.', '').toLowerCase(),
-              messages
+              messages,
+              lastMessageTimestamp
             };
           });
 
-          setConversations(mappedConversations);
-          conversationsRef.current = mappedConversations;
+          // Ordenar las conversaciones por timestamp del último mensaje
+          const sortedConversations = mappedConversations.sort((a, b) =>
+            b.lastMessageTimestamp - a.lastMessageTimestamp
+          );
+
+          setConversations(sortedConversations);
+          conversationsRef.current = sortedConversations;
           playNotificationSound();
         } catch (error) {
           console.error("Error recargando conversaciones:", error);
@@ -567,71 +592,109 @@ function RouteComponent() {
 
         const statusMessages: Message[] = [];
 
+        // Generar ID único para el mensaje de estado
+        const statusMsgId = `status-${Date.now()}`;
+
         if (data.message?.trim()) {
-          statusMessages.push({
-            id: `${Date.now()}-user`,
-            content: data.message,
-            sender: "user",
-            timestamp: new Date().toISOString(),
-          });
+          // Verificar si este mensaje ya ha sido procesado
+          if (!processedMessagesRef.current.has(statusMsgId + "-user")) {
+            processedMessagesRef.current.add(statusMsgId + "-user");
+
+            statusMessages.push({
+              id: statusMsgId + "-user",
+              content: data.message,
+              sender: "user",
+              timestamp: new Date().toISOString(),
+            });
+          }
         }
 
         if (data.messageBot?.trim()) {
-          statusMessages.push({
-            id: `${Date.now()}-agent`,
-            content: data.messageBot,
-            sender: "agent",
-            timestamp: new Date().toISOString(),
-          });
+          // Verificar si este mensaje ya ha sido procesado
+          if (!processedMessagesRef.current.has(statusMsgId + "-agent")) {
+            processedMessagesRef.current.add(statusMsgId + "-agent");
+
+            statusMessages.push({
+              id: statusMsgId + "-agent",
+              content: data.messageBot,
+              sender: "agent",
+              timestamp: new Date().toISOString(),
+            });
+          }
         }
 
-        setConversations((prevConvs) => {
-          let updatedConvs = prevConvs.map((conv) => {
-            if (conv.numberUser === data.numberUser) {
-              const updatedMessages = [...conv.messages, ...statusMessages];
-              return {
-                ...conv,
-                messages: updatedMessages,
-                lastMessage: statusMessages.at(-1)?.content || conv.lastMessage,
-                messageCount: updatedMessages.length,
-                lastUpdated: timestamp,
-                status: newStatus as Conversation["status"],
-                statusConversation: data.value,
-                isUnread: selectedConversation?.numberUser !== conv.numberUser,
-                lastMessageTimestamp: Date.now()
-              };
-            }
-            return conv;
+        // Solo actualizar si hay mensajes nuevos para añadir
+        if (statusMessages.length > 0) {
+          setConversations((prevConvs) => {
+            const updatedConvs = prevConvs.map((conv) => {
+              if (conv.numberUser === data.numberUser) {
+                const updatedMessages = [...conv.messages, ...statusMessages];
+                return {
+                  ...conv,
+                  messages: updatedMessages,
+                  lastMessage: statusMessages.at(-1)?.content || conv.lastMessage,
+                  messageCount: updatedMessages.length,
+                  lastUpdated: timestamp,
+                  status: newStatus as Conversation["status"],
+                  statusConversation: data.value,
+                  isUnread: selectedConversation?.numberUser !== conv.numberUser,
+                  lastMessageTimestamp: Date.now()
+                };
+              }
+              return conv;
+            });
+
+            // Ordenar por timestamp del último mensaje
+            return updatedConvs.sort((a, b) => b.lastMessageTimestamp - a.lastMessageTimestamp);
           });
 
-          // Mover la conversación actualizada al principio
-          // const movedConv = updatedConvs.find(c => c.numberUser === data.numberUser);
-          // updatedConvs = updatedConvs.filter(c => c.numberUser !== data.numberUser);
-          // if (movedConv) updatedConvs.unshift(movedConv);
-
-          // Ordenar las conversaciones por timestamp del último mensaje
-          updatedConvs = updatedConvs.sort((a, b) => b.lastMessageTimestamp - a.lastMessageTimestamp);
-
-          conversationsRef.current = updatedConvs;
-          return updatedConvs;
-        });
-
-        // Actualizar conversación seleccionada si corresponde
-        if (selectedConversation?.numberUser === data.numberUser) {
-          setSelectedConversation((prev) =>
-            prev
-              ? {
-                ...prev,
-                messages: [...prev.messages, ...statusMessages],
-                lastMessage: statusMessages.at(-1)?.content || prev.lastMessage,
-                messageCount: prev.messageCount + statusMessages.length,
-                lastUpdated: timestamp,
-                status: newStatus,
-                statusConversation: data.value,
+          // Actualizar conversación seleccionada si corresponde
+          if (selectedConversation?.numberUser === data.numberUser) {
+            setSelectedConversation((prev) =>
+              prev
+                ? {
+                  ...prev,
+                  messages: [...prev.messages, ...statusMessages],
+                  lastMessage: statusMessages.at(-1)?.content || prev.lastMessage,
+                  messageCount: prev.messageCount + statusMessages.length,
+                  lastUpdated: timestamp,
+                  status: newStatus,
+                  statusConversation: data.value,
+                }
+                : prev
+            );
+            messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+          }
+        } else {
+          // Actualizar solo estado sin añadir mensajes
+          setConversations((prevConvs) => {
+            const updatedConvs = prevConvs.map((conv) => {
+              if (conv.numberUser === data.numberUser) {
+                return {
+                  ...conv,
+                  status: newStatus as Conversation["status"],
+                  statusConversation: data.value,
+                  isUnread: selectedConversation?.numberUser !== conv.numberUser,
+                };
               }
-              : prev
-          );
-          messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+              return conv;
+            });
+
+            return updatedConvs;
+          });
+
+          // Actualizar conversación seleccionada si corresponde
+          if (selectedConversation?.numberUser === data.numberUser) {
+            setSelectedConversation((prev) =>
+              prev
+                ? {
+                  ...prev,
+                  status: newStatus,
+                  statusConversation: data.value,
+                }
+                : prev
+            );
+          }
         }
         return;
       }
@@ -642,6 +705,18 @@ function RouteComponent() {
       if (!targetConversation || targetConversation.conversationValue === "resolved") {
         return; // Ignorar mensajes para conversaciones resueltas
       }
+
+      // Generar un ID único para el mensaje
+      const msgId = `${data.id || Date.now().toString()}-${data.sender}`;
+
+      // Verificar si este mensaje ya ha sido procesado
+      if (processedMessagesRef.current.has(msgId)) {
+        console.log("Mensaje duplicado ignorado:", msgId);
+        return;
+      }
+
+      // Marcar el mensaje como procesado
+      processedMessagesRef.current.add(msgId);
 
       if (data.sender === "user") {
         const isDifferentConversation = selectedConversation?.id !== data.conversationId;
@@ -655,7 +730,7 @@ function RouteComponent() {
       }
 
       const newMsg: Message = {
-        id: Date.now().toString(),
+        id: msgId,
         content: data.message,
         sender: data.sender === "agent" ? "agent" : "user",
         timestamp: new Date().toISOString(),
@@ -667,7 +742,7 @@ function RouteComponent() {
           return prevConvs;
         }
 
-        let updatedConvs = prevConvs.map((conv) => {
+        const updatedConvs = prevConvs.map((conv) => {
           if (conv.id === data.conversationId) {
             const updatedMessages = [...conv.messages, newMsg];
             return {
@@ -683,14 +758,8 @@ function RouteComponent() {
           return conv;
         });
 
-        // Mover la conversación con el nuevo mensaje al principio
-        // const movedConv = updatedConvs.find(c => c.id === data.conversationId);
-        // updatedConvs = updatedConvs.filter(c => c.id !== data.conversationId);
-        // if (movedConv) updatedConvs.unshift(movedConv);
-
-        updatedConvs = updatedConvs.sort((a, b) => b.lastMessageTimestamp - a.lastMessageTimestamp);
-        conversationsRef.current = updatedConvs;
-        return updatedConvs;
+        // Ordenar por timestamp del último mensaje
+        return updatedConvs.sort((a, b) => b.lastMessageTimestamp - a.lastMessageTimestamp);
       });
 
       // Actualizar conversación seleccionada si corresponde
@@ -711,7 +780,6 @@ function RouteComponent() {
             lastUpdated: timestamp,
           };
         });
-        // messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
         scrollToBottom(true);
       }
     };
@@ -732,7 +800,7 @@ function RouteComponent() {
     ws.onerror = (error) => {
       console.error("Error en WebSocket:", error);
     };
-    
+
   }, [URL, selectedConversation?.id]);
 
   useEffect(() => {
@@ -792,8 +860,6 @@ function RouteComponent() {
               />
             </div>
 
-            {/* <div className="space-y-2">
-              <div className="flex flex-wrap gap-2"> */}
             <div className="space-y-2">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1">
                 {[
@@ -819,21 +885,6 @@ function RouteComponent() {
                   </div>
                 ))}
               </div>
-
-              {/* <div className="flex items-center gap-2">
-                <select
-                  value={channelFilter}
-                  onChange={(e) => setChannelFilter(e.target.value)}
-                  className="appearance-none pl-3 pr-10 py-2 border border-gray-300 rounded-md leading-5 bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light sm:text-sm"
-                >
-                  <option value="all">All Channels</option>
-                  <option value="WhatsApp">WhatsApp</option>
-                  <option value="Facebook">Facebook</option>
-                  <option value="Web">Web</option>
-                  <option value="Instagram">Instagram</option>
-                </select>
-                <LuFilter size={16} className="text-gray-400" />
-              </div> */}
             </div>
 
           </div>
@@ -932,11 +983,6 @@ function RouteComponent() {
                   </div>
                 </div>
                 <div className="flex items-center space-x-2">
-                  {/* <span
-                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(selectedConversation.status)}`}
-                  >
-                    {selectedConversation.status}
-                  </span> */}
                   <Button variant="outline" size="sm" onClick={handleStatusChange}>
                     {
                       selectedConversation.statusConversation === "human"
@@ -1009,26 +1055,6 @@ function RouteComponent() {
 
               {/* Input para enviar mensajes */}
               <div className="p-4 border-t border-gray-200 mt-auto">
-                {/* <div className="flex space-x-2">
-                  <input
-                    value={newMessage}
-                    onChange={(e) => setNewMessage(e.target.value)}
-                    disabled={selectedConversation.statusConversation !== "human"}
-                    placeholder="Escribe un mensaje..."
-                    className="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light disabled:opacity-50"
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && !e.shiftKey) {
-                        e.preventDefault();
-                        handleSendMessage();
-                      }
-                    }}
-                  />
-
-                  <Button onClick={handleSendMessage} disabled={selectedConversation.statusConversation !== "human"}>
-                    Enviar
-                  </Button>
-                </div> */}
-
                 <div className="flex flex-col space-y-2">
                   {/* Mensaje de advertencia si la conversación está inactiva por más de 24 horas */}
                   {selectedConversation && selectedConversation.messages.length > 0 &&
@@ -1107,6 +1133,6 @@ function RouteComponent() {
           )}
         </div>
       </div>
-    </div >
+    </div>
   );
 }

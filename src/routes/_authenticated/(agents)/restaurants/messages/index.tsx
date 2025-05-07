@@ -74,6 +74,8 @@ function RouteComponent() {
   const conversationsRef = useRef<Conversation[]>([]);
   const agentIdRef = useRef<string | null>(null);
 
+  const processedMessagesRef = useRef<Set<string>>(new Set());
+
   const [wsStatus, setWsStatus] = useState<"connected" | "connecting" | "disconnected">("connecting");
 
   const scrollToBottom = (smooth = true) => {
@@ -481,6 +483,18 @@ function RouteComponent() {
 
       ws.onmessage = async (event) => {
         const data = JSON.parse(event.data);
+        // Generar un ID único para el mensaje si no viene con uno
+        const msgId = data.id || `${Date.now()}-${data.conversationId}-${data.sender}`;
+
+        // Verificar si este mensaje ya ha sido procesado
+        if (processedMessagesRef.current.has(msgId)) {
+          console.log("Mensaje duplicado ignorado:", msgId);
+          return;
+        }
+
+        // Marcar el mensaje como procesado
+        processedMessagesRef.current.add(msgId);
+        
         const timestamp = new Date().toLocaleTimeString([], {
           hour: "2-digit",
           minute: "2-digit",

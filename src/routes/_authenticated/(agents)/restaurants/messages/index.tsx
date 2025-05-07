@@ -1,16 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState, useCallback } from "react";
+import { authClient } from "../../../../../../lib/auth-client";
+import { useEffect, useRef, useState } from "react";
 import { RiFacebookCircleFill, RiWhatsappLine } from "react-icons/ri";
-import { AlertCircle, CheckCircle, Clock, RefreshCw } from 'lucide-react';
-import { Button } from "../../../../../components/ui/button";
-import { useAuth } from "../../../../../auth";
 import {
+  LuBot,
   LuClock,
   LuEarth,
+  LuFilter,
   LuInstagram,
   LuMessageCircle,
   LuSearch,
 } from "react-icons/lu";
+import { AlertCircle, CheckCircle, Clock, RefreshCw } from 'lucide-react';
+import { Button } from "../../../../../components/ui/button";
+import { useAuth } from "../../../../../auth";
 
 export const Route = createFileRoute(
   "/_authenticated/(agents)/restaurants/messages/"
@@ -74,12 +77,6 @@ function RouteComponent() {
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const conversationsRef = useRef<Conversation[]>([]);
   const agentIdRef = useRef<string | null>(null);
-  const processedMessagesRef = useRef<Set<string>>(new Set()); // Nuevo: Para controlar mensajes ya procesados
-
-  // Estados para WebSocket
-  const [wsReconnectAttempts, setWsReconnectAttempts] = useState(0);
-  const wsRef = useRef<WebSocket | null>(null);
-  const lastActivityRef = useRef<number>(Date.now());
 
   const scrollToBottom = (smooth = true) => {
     if (messagesEndRef.current) {
@@ -192,21 +189,13 @@ function RouteComponent() {
         const dataContext = await response.json();
 
         const mappedConversations: Conversation[] = dataContext.map((conv: any) => {
-          // Reset del conjunto de mensajes procesados al cargar inicialmente
-          processedMessagesRef.current = new Set();
-
-          const messages: Message[] = conv.messages.map((msg: any) => {
-            // Añadir todos los IDs de mensajes existentes al conjunto
-            processedMessagesRef.current.add(msg.id);
-
-            return {
-              id: msg.id,
-              content: msg.message,
-              sender: msg.sender,
-              timestamp: msg.createdAt,
-              channelConfigId: msg.channelConfigId,
-            };
-          });
+          const messages: Message[] = conv.messages.map((msg: any) => ({
+            id: msg.id,
+            content: msg.message,
+            sender: msg.sender,
+            timestamp: msg.createdAt,
+            channelConfigId: msg.channelConfigId,
+          }));
 
           // Obtener el timestamp del último mensaje para ordenar
           const lastMessageTimestamp = messages.length > 0
@@ -415,7 +404,7 @@ function RouteComponent() {
   };
 
   // Manejar resolución de conversación
-  const handleResolvedConversation = async () => {
+  const handleResolvedConversation: () => Promise<void> = async () => {
     if (!selectedConversation) return;
 
     try {
@@ -448,16 +437,13 @@ function RouteComponent() {
   };
 
   // Configurar WebSocket
-  const connectWebSocket = useCallback(() => {
+  useEffect(() => {
     const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-    const ws = new WebSocket(`${protocol}://nebula-server-test-843813356799.us-central1.run.app`);
+    const ws = new WebSocket(`${protocol}://nebula-server-test-843813356799.us-central1.run.app`); 
     // const ws = new WebSocket(`${URL}`); //TODO: Cambiar a servidor local
-
-    wsRef.current = ws;
 
     ws.onopen = () => {
       console.log("Conectado al WebSocket");
-      setWsReconnectAttempts(0);
     };
 
     ws.onmessage = async (event) => {
@@ -503,23 +489,13 @@ function RouteComponent() {
           );
 
           const mappedConversations: Conversation[] = filteredDataContext.map((conv: any) => {
-            const messages: Message[] = conv.messages.map((msg: any) => {
-              // Añadir todos los IDs de mensajes existentes al conjunto
-              processedMessagesRef.current.add(msg.id);
-
-              return {
-                id: msg.id,
-                content: msg.message,
-                sender: msg.sender,
-                timestamp: msg.createdAt,
-                channelConfigId: msg.channelConfigId,
-              };
-            });
-
-            // Calcular timestamp del último mensaje para ordenación
-            const lastMessageTimestamp = messages.length > 0
-              ? new Date(messages[messages.length - 1].timestamp).getTime()
-              : 0;
+            const messages: Message[] = conv.messages.map((msg: any) => ({
+              id: msg.id,
+              content: msg.message,
+              sender: msg.sender,
+              timestamp: msg.createdAt,
+              channelConfigId: msg.channelConfigId,
+            }));
 
             return {
               id: conv.conversationId,
@@ -557,18 +533,12 @@ function RouteComponent() {
                 minute: '2-digit',
                 hour12: true
               }).replace('.', '').toLowerCase(),
-              messages,
-              lastMessageTimestamp
+              messages
             };
           });
 
-          // Ordenar las conversaciones por timestamp del último mensaje
-          const sortedConversations = mappedConversations.sort((a, b) =>
-            b.lastMessageTimestamp - a.lastMessageTimestamp
-          );
-
-          setConversations(sortedConversations);
-          conversationsRef.current = sortedConversations;
+          setConversations(mappedConversations);
+          conversationsRef.current = mappedConversations;
           playNotificationSound();
         } catch (error) {
           console.error("Error recargando conversaciones:", error);
@@ -592,109 +562,71 @@ function RouteComponent() {
 
         const statusMessages: Message[] = [];
 
-        // Generar ID único para el mensaje de estado
-        const statusMsgId = `status-${Date.now()}`;
-
         if (data.message?.trim()) {
-          // Verificar si este mensaje ya ha sido procesado
-          if (!processedMessagesRef.current.has(statusMsgId + "-user")) {
-            processedMessagesRef.current.add(statusMsgId + "-user");
-
-            statusMessages.push({
-              id: statusMsgId + "-user",
-              content: data.message,
-              sender: "user",
-              timestamp: new Date().toISOString(),
-            });
-          }
+          statusMessages.push({
+            id: `${Date.now()}-user`,
+            content: data.message,
+            sender: "user",
+            timestamp: new Date().toISOString(),
+          });
         }
 
         if (data.messageBot?.trim()) {
-          // Verificar si este mensaje ya ha sido procesado
-          if (!processedMessagesRef.current.has(statusMsgId + "-agent")) {
-            processedMessagesRef.current.add(statusMsgId + "-agent");
-
-            statusMessages.push({
-              id: statusMsgId + "-agent",
-              content: data.messageBot,
-              sender: "agent",
-              timestamp: new Date().toISOString(),
-            });
-          }
+          statusMessages.push({
+            id: `${Date.now()}-agent`,
+            content: data.messageBot,
+            sender: "agent",
+            timestamp: new Date().toISOString(),
+          });
         }
 
-        // Solo actualizar si hay mensajes nuevos para añadir
-        if (statusMessages.length > 0) {
-          setConversations((prevConvs) => {
-            const updatedConvs = prevConvs.map((conv) => {
-              if (conv.numberUser === data.numberUser) {
-                const updatedMessages = [...conv.messages, ...statusMessages];
-                return {
-                  ...conv,
-                  messages: updatedMessages,
-                  lastMessage: statusMessages.at(-1)?.content || conv.lastMessage,
-                  messageCount: updatedMessages.length,
-                  lastUpdated: timestamp,
-                  status: newStatus as Conversation["status"],
-                  statusConversation: data.value,
-                  isUnread: selectedConversation?.numberUser !== conv.numberUser,
-                  lastMessageTimestamp: Date.now()
-                };
-              }
-              return conv;
-            });
-
-            // Ordenar por timestamp del último mensaje
-            return updatedConvs.sort((a, b) => b.lastMessageTimestamp - a.lastMessageTimestamp);
+        setConversations((prevConvs) => {
+          let updatedConvs = prevConvs.map((conv) => {
+            if (conv.numberUser === data.numberUser) {
+              const updatedMessages = [...conv.messages, ...statusMessages];
+              return {
+                ...conv,
+                messages: updatedMessages,
+                lastMessage: statusMessages.at(-1)?.content || conv.lastMessage,
+                messageCount: updatedMessages.length,
+                lastUpdated: timestamp,
+                status: newStatus as Conversation["status"],
+                statusConversation: data.value,
+                isUnread: selectedConversation?.numberUser !== conv.numberUser,
+                lastMessageTimestamp: Date.now()
+              };
+            }
+            return conv;
           });
 
-          // Actualizar conversación seleccionada si corresponde
-          if (selectedConversation?.numberUser === data.numberUser) {
-            setSelectedConversation((prev) =>
-              prev
-                ? {
-                  ...prev,
-                  messages: [...prev.messages, ...statusMessages],
-                  lastMessage: statusMessages.at(-1)?.content || prev.lastMessage,
-                  messageCount: prev.messageCount + statusMessages.length,
-                  lastUpdated: timestamp,
-                  status: newStatus,
-                  statusConversation: data.value,
-                }
-                : prev
-            );
-            messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-          }
-        } else {
-          // Actualizar solo estado sin añadir mensajes
-          setConversations((prevConvs) => {
-            const updatedConvs = prevConvs.map((conv) => {
-              if (conv.numberUser === data.numberUser) {
-                return {
-                  ...conv,
-                  status: newStatus as Conversation["status"],
-                  statusConversation: data.value,
-                  isUnread: selectedConversation?.numberUser !== conv.numberUser,
-                };
+          // Mover la conversación actualizada al principio
+          // const movedConv = updatedConvs.find(c => c.numberUser === data.numberUser);
+          // updatedConvs = updatedConvs.filter(c => c.numberUser !== data.numberUser);
+          // if (movedConv) updatedConvs.unshift(movedConv);
+
+          // Ordenar las conversaciones por timestamp del último mensaje
+          updatedConvs = updatedConvs.sort((a, b) => b.lastMessageTimestamp - a.lastMessageTimestamp);
+
+          conversationsRef.current = updatedConvs;
+          return updatedConvs;
+        });
+
+        // Actualizar conversación seleccionada si corresponde
+        if (selectedConversation?.numberUser === data.numberUser) {
+          setSelectedConversation((prev) =>
+            prev
+              ? {
+                ...prev,
+                messages: [...prev.messages, ...statusMessages],
+                lastMessage: statusMessages.at(-1)?.content || prev.lastMessage,
+                messageCount: prev.messageCount + statusMessages.length,
+                lastUpdated: timestamp,
+                status: newStatus,
+                statusConversation: data.value,
               }
-              return conv;
-            });
-
-            return updatedConvs;
-          });
-
-          // Actualizar conversación seleccionada si corresponde
-          if (selectedConversation?.numberUser === data.numberUser) {
-            setSelectedConversation((prev) =>
-              prev
-                ? {
-                  ...prev,
-                  status: newStatus,
-                  statusConversation: data.value,
-                }
-                : prev
-            );
-          }
+              : prev
+          );
+          messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
         }
         return;
       }
@@ -705,18 +637,6 @@ function RouteComponent() {
       if (!targetConversation || targetConversation.conversationValue === "resolved") {
         return; // Ignorar mensajes para conversaciones resueltas
       }
-
-      // Generar un ID único para el mensaje
-      const msgId = `${data.id || Date.now().toString()}-${data.sender}`;
-
-      // Verificar si este mensaje ya ha sido procesado
-      if (processedMessagesRef.current.has(msgId)) {
-        console.log("Mensaje duplicado ignorado:", msgId);
-        return;
-      }
-
-      // Marcar el mensaje como procesado
-      processedMessagesRef.current.add(msgId);
 
       if (data.sender === "user") {
         const isDifferentConversation = selectedConversation?.id !== data.conversationId;
@@ -730,7 +650,7 @@ function RouteComponent() {
       }
 
       const newMsg: Message = {
-        id: msgId,
+        id: Date.now().toString(),
         content: data.message,
         sender: data.sender === "agent" ? "agent" : "user",
         timestamp: new Date().toISOString(),
@@ -742,7 +662,7 @@ function RouteComponent() {
           return prevConvs;
         }
 
-        const updatedConvs = prevConvs.map((conv) => {
+        let updatedConvs = prevConvs.map((conv) => {
           if (conv.id === data.conversationId) {
             const updatedMessages = [...conv.messages, newMsg];
             return {
@@ -758,8 +678,14 @@ function RouteComponent() {
           return conv;
         });
 
-        // Ordenar por timestamp del último mensaje
-        return updatedConvs.sort((a, b) => b.lastMessageTimestamp - a.lastMessageTimestamp);
+        // Mover la conversación con el nuevo mensaje al principio
+        // const movedConv = updatedConvs.find(c => c.id === data.conversationId);
+        // updatedConvs = updatedConvs.filter(c => c.id !== data.conversationId);
+        // if (movedConv) updatedConvs.unshift(movedConv);
+
+        updatedConvs = updatedConvs.sort((a, b) => b.lastMessageTimestamp - a.lastMessageTimestamp);
+        conversationsRef.current = updatedConvs;
+        return updatedConvs;
       });
 
       // Actualizar conversación seleccionada si corresponde
@@ -780,20 +706,8 @@ function RouteComponent() {
             lastUpdated: timestamp,
           };
         });
+        // messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
         scrollToBottom(true);
-      }
-    };
-
-    ws.onclose = (event) => {
-      console.log("Conexión cerrada", event);
-      if (!event.wasClean) {
-        const timeout = Math.min(30000, 1000 * Math.pow(2, wsReconnectAttempts));
-        console.log(`Intentando reconectar en ${timeout}ms...`);
-
-        setTimeout(() => {
-          setWsReconnectAttempts(prev => prev + 1);
-          connectWebSocket();
-        }, timeout);
       }
     };
 
@@ -801,6 +715,14 @@ function RouteComponent() {
       console.error("Error en WebSocket:", error);
     };
 
+    ws.onclose = () => {
+      console.log("Conexión cerrada");
+    };
+
+    // Limpieza al desmontar
+    return () => {
+      ws.close();
+    };
   }, [URL, selectedConversation?.id]);
 
   useEffect(() => {
@@ -813,27 +735,6 @@ function RouteComponent() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
-
-  // Usar el efecto para conectar y configurar ping regular
-  useEffect(() => {
-    connectWebSocket();
-
-    // Enviar ping cada 4 minutos para mantener la conexión viva
-    // sin importar si hay actividad o no
-    const pingInterval = setInterval(() => {
-      if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
-        console.log("Enviando ping para mantener conexión activa");
-        wsRef.current.send(JSON.stringify({ type: "ping" }));
-      }
-    }, 240000); // 4 minutos, por debajo del límite de 5 minutos de Cloud Run
-
-    return () => {
-      clearInterval(pingInterval);
-      if (wsRef.current) {
-        wsRef.current.close();
-      }
-    };
-  }, [connectWebSocket]);
 
   // Renderizado del componente principal
   return (
@@ -860,6 +761,8 @@ function RouteComponent() {
               />
             </div>
 
+            {/* <div className="space-y-2">
+              <div className="flex flex-wrap gap-2"> */}
             <div className="space-y-2">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1">
                 {[
@@ -885,6 +788,21 @@ function RouteComponent() {
                   </div>
                 ))}
               </div>
+
+              {/* <div className="flex items-center gap-2">
+                <select
+                  value={channelFilter}
+                  onChange={(e) => setChannelFilter(e.target.value)}
+                  className="appearance-none pl-3 pr-10 py-2 border border-gray-300 rounded-md leading-5 bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light sm:text-sm"
+                >
+                  <option value="all">All Channels</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="Web">Web</option>
+                  <option value="Instagram">Instagram</option>
+                </select>
+                <LuFilter size={16} className="text-gray-400" />
+              </div> */}
             </div>
 
           </div>
@@ -983,6 +901,11 @@ function RouteComponent() {
                   </div>
                 </div>
                 <div className="flex items-center space-x-2">
+                  {/* <span
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(selectedConversation.status)}`}
+                  >
+                    {selectedConversation.status}
+                  </span> */}
                   <Button variant="outline" size="sm" onClick={handleStatusChange}>
                     {
                       selectedConversation.statusConversation === "human"
@@ -1055,6 +978,26 @@ function RouteComponent() {
 
               {/* Input para enviar mensajes */}
               <div className="p-4 border-t border-gray-200 mt-auto">
+                {/* <div className="flex space-x-2">
+                  <input
+                    value={newMessage}
+                    onChange={(e) => setNewMessage(e.target.value)}
+                    disabled={selectedConversation.statusConversation !== "human"}
+                    placeholder="Escribe un mensaje..."
+                    className="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light disabled:opacity-50"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey) {
+                        e.preventDefault();
+                        handleSendMessage();
+                      }
+                    }}
+                  />
+
+                  <Button onClick={handleSendMessage} disabled={selectedConversation.statusConversation !== "human"}>
+                    Enviar
+                  </Button>
+                </div> */}
+
                 <div className="flex flex-col space-y-2">
                   {/* Mensaje de advertencia si la conversación está inactiva por más de 24 horas */}
                   {selectedConversation && selectedConversation.messages.length > 0 &&
@@ -1106,33 +1049,33 @@ function RouteComponent() {
                   </div>
                 </div>
               </div>
-            </>
-          ) : (
-            <div className="flex flex-col items-center justify-center h-full text-gray-500">
-              <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-10 w-10 text-gray-400"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-xl font-medium mb-2">No conversation selected</h3>
-              <p className="text-center max-w-md">
-                Select a conversation from the list to view the messages and interact with the customer.
-              </p>
-            </div>
-          )}
+        </>
+        ) : (
+        <div className="flex flex-col items-center justify-center h-full text-gray-500">
+          <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-10 w-10 text-gray-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+              />
+            </svg>
+          </div>
+          <h3 className="text-xl font-medium mb-2">No conversation selected</h3>
+          <p className="text-center max-w-md">
+            Select a conversation from the list to view the messages and interact with the customer.
+          </p>
         </div>
+          )}
       </div>
     </div>
+    </div >
   );
 }

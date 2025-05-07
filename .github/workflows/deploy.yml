@@ -48,4 +48,5 @@ jobs:
             --image gcr.io/${{ env.PROJECT_ID }}/nebula-client-restaurants \
             --platform managed \
             --region us-central1 \
-            --allow-unauthenticated
+            --allow-unauthenticated \
+            --timeout=3600

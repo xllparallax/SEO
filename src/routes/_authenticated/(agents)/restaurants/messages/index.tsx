@@ -323,6 +323,8 @@ function RouteComponent() {
 
       // Generar un id único para este mensaje
       const messageId = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
+      sentMessageIdsRef.current.add(messageId); //Previene duplicación cuando vuelva por WebSocket
+
 
       // Añadir mensaje optimista localmente
       const optimisticMessage: Message = {
@@ -736,13 +738,13 @@ function RouteComponent() {
       }
 
       if (data.messageId && sentMessageIdsRef.current.has(data.messageId)) {
-        return; 
+        return;
       }
-      
+
       const messageUniqueKey = data.broadcastId || data.messageId || `${data.conversationId}-${data.message}-${data.sender}-${data.timestamp}`;
       if (processedMessagesRef.current.has(messageUniqueKey)) return;
       processedMessagesRef.current.add(messageUniqueKey);
-      
+
       if (processedMessagesRef.current.size > 1000) {
         processedMessagesRef.current = new Set(Array.from(processedMessagesRef.current).slice(-500));
       }

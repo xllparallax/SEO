@@ -489,359 +489,370 @@ function RouteComponent() {
   };
 
   // Configurar WebSocket
-// Configurar WebSocket
-useEffect(() => {
-  const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-  const ws = new WebSocket(`${protocol}://nebula-server-test-843813356799.us-central1.run.app`);
-  // const ws = new WebSocket(`${URL}`);
-  
-  // Añadir ping para mantener la conexión activa
-  let pingInterval: NodeJS.Timeout | null = null;
+  useEffect(() => {
+    const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+    const ws = new WebSocket(`${protocol}://nebula-server-test-843813356799.us-central1.run.app`);
+    // const ws = new WebSocket(`${URL}`);
 
-  ws.onopen = () => {
-    console.log("Conectado al WebSocket");
-    
-    // Configurar ping cada 30 segundos para mantener la conexión viva
-    pingInterval = setInterval(() => {
-      if (ws && ws.readyState === WebSocket.OPEN) {
+    // Añadir ping para mantener la conexión activa
+    let pingInterval: NodeJS.Timeout | null = null;
+
+    ws.onopen = () => {
+      console.log("Conectado al WebSocket");
+
+      // Configurar ping cada 30 segundos para mantener la conexión viva
+      pingInterval = setInterval(() => {
+        if (ws && ws.readyState === WebSocket.OPEN) {
+          try {
+            ws.send(JSON.stringify({ type: "ping", timestamp: Date.now() }));
+          } catch (error) {
+            console.error("Error enviando ping:", error);
+          }
+        }
+      }, 30000); // Ping cada 30 segundos
+
+      // Opcional: Registrarse con el agentId si está disponible
+      if (agentId) {
         try {
-          ws.send(JSON.stringify({ type: "ping", timestamp: Date.now() }));
-        } catch (error) {
-          console.error("Error enviando ping:", error);
-        }
-      }
-    }, 30000); // Ping cada 30 segundos
-    
-    // Opcional: Registrarse con el agentId si está disponible
-    if (agentId) {
-      try {
-        const senderId = conversationsRef.current.length > 0 ? conversationsRef.current[0].senderId : null;
-        
-        const registrationMessage = {
-          type: "register",
-          agentId,
-          organizationId,
-          senderId
-        };
-        
-        ws.send(JSON.stringify(registrationMessage));
-        console.log("Registro enviado al WebSocket:", registrationMessage);
-      } catch (error) {
-        console.error("Error al enviar registro:", error);
-      }
-    }
-  };
+          const senderId = conversationsRef.current.length > 0 ? conversationsRef.current[0].senderId : null;
 
-  ws.onmessage = async (event) => {
-    const data = JSON.parse(event.data);
-    
-    // Manejar respuesta a ping
-    if (data.type === "pong") {
-      // console.log("Pong recibido:", data.timestamp);
-      return;
-    }
-    
-    // Manejar mensaje de confirmación de registro
-    if (data.type === "register_confirm") {
-      console.log("Registro confirmado en salas:", data.rooms);
-      return;
-    }
-    
-    const timestamp = new Date().toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true,
-    }).replace(".", "").toLowerCase();
-
-    // Verificar primero si se trata de una conversación resuelta
-    const isResolvedConversation = conversationsRef.current.some(
-      conv => conv.id === data.conversationId && conv.conversationValue === "resolved"
-    );
-
-    // Si es una conversación resuelta y no es una actualización específica de estado, ignoramos
-    if (isResolvedConversation && data.type !== "status-update") {
-      console.log("Ignorando mensaje de conversación resuelta:", data.conversationId);
-      return;
-    }
-
-    // Verificar si es un nuevo usuario
-    const conversationExists = conversationsRef.current.some(
-      (conv) => conv.id === data.conversationId
-    );
-
-    if (!conversationExists) {
-      try {
-        const agentId = agentIdRef.current;
-
-        if (!agentId) {
-          console.warn("Agent ID aún no disponible en WebSocket");
-          return;
-        }
-
-        // Recargar conversaciones
-        const response = await fetch(`${URL}/agents/get/chat/context/${agentId}`);
-        const dataContext = await response.json();
-
-        // Filtrar conversaciones resueltas antes de procesarlas
-        const filteredDataContext = dataContext.filter(
-          (conv: any) => conv.conversationValue !== "resolved"
-        );
-
-        const mappedConversations: Conversation[] = filteredDataContext.map((conv: any) => {
-          const messages: Message[] = conv.messages.map((msg: any) => ({
-            id: msg.id,
-            content: msg.message,
-            sender: msg.sender,
-            timestamp: msg.createdAt,
-            channelConfigId: msg.channelConfigId,
-          }));
-
-          return {
-            id: conv.conversationId,
-            senderId: conv.senderId,
-            username: conv.nameUser,
-            avatar: "",
-            lastMessage: messages[messages.length - 1]?.content || "",
-            messageCount: messages.length,
-            numberUser: conv.numberUser,
-            topic: "Sin tema",
-            status: conv.statu === "human"
-              ? "Transferred"
-              : conv.statu === "pending"
-                ? "Pending"
-                : "Active",
-            statusConversation: conv.statu,
-            conversationValue: conv.conversationValue,
-            channel: "WhatsApp",
-            channelConfigId: conv.channelConfigId || messages[0]?.channelConfigId,
-            started: new Date(conv?.started || Date.now()).toLocaleString('es-CO', {
-              hour: '2-digit',
-              minute: '2-digit',
-              day: '2-digit',
-              month: '2-digit',
-              year: 'numeric',
-              hour12: true,
-            }),
-            startTime: new Date(messages[0]?.timestamp || Date.now()).toLocaleTimeString([], {
-              hour: '2-digit',
-              minute: '2-digit',
-              hour12: true
-            }).replace('.', '').toLowerCase(),
-            lastUpdated: new Date(messages[messages.length - 1]?.timestamp || Date.now()).toLocaleTimeString([], {
-              hour: '2-digit',
-              minute: '2-digit',
-              hour12: true
-            }).replace('.', '').toLowerCase(),
-            messages,
-            lastMessageTimestamp: messages.length > 0
-              ? new Date(messages[messages.length - 1].timestamp).getTime()
-              : 0
+          const registrationMessage = {
+            type: "register",
+            agentId,
+            organizationId,
+            senderId
           };
-        });
 
-        setConversations(mappedConversations);
-        conversationsRef.current = mappedConversations;
-        playNotificationSound();
-      } catch (error) {
-        console.error("Error recargando conversaciones:", error);
+          ws.send(JSON.stringify(registrationMessage));
+          console.log("Registro enviado al WebSocket:", registrationMessage);
+        } catch (error) {
+          console.error("Error al enviar registro:", error);
+        }
       }
-      return;
-    }
+    };
 
-    // Manejar actualizaciones de estado
-    if (data.type === "status-update") {
-      // Si la conversación se está marcando como resuelta, la ignoramos
-      if (data.conversationValue === "resolved") {
+    ws.onmessage = async (event) => {
+      const data = JSON.parse(event.data);
+
+      // Manejar respuesta a ping
+      if (data.type === "pong") {
+        // console.log("Pong recibido:", data.timestamp);
         return;
       }
 
-      const newStatus =
-        data.value === "human"
-          ? "Transferred"
-          : data.value === "pending"
-            ? "Pending"
-            : "Active";
-
-      const statusMessages: Message[] = [];
-
-      if (data.message?.trim()) {
-        statusMessages.push({
-          id: `${Date.now()}-user`,
-          content: data.message,
-          sender: "user",
-          timestamp: new Date().toISOString(),
-        });
+      // Manejar mensaje de confirmación de registro
+      if (data.type === "register_confirm") {
+        console.log("Registro confirmado en salas:", data.rooms);
+        return;
       }
 
-      if (data.messageBot?.trim()) {
-        statusMessages.push({
-          id: `${Date.now()}-agent`,
-          content: data.messageBot,
-          sender: "agent",
-          timestamp: new Date().toISOString(),
-        });
+      const timestamp = new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      }).replace(".", "").toLowerCase();
+
+      // Verificar primero si se trata de una conversación resuelta
+      const isResolvedConversation = conversationsRef.current.some(
+        conv => conv.id === data.conversationId && conv.conversationValue === "resolved"
+      );
+
+      // Si es una conversación resuelta y no es una actualización específica de estado, ignoramos
+      if (isResolvedConversation && data.type !== "status-update") {
+        console.log("Ignorando mensaje de conversación resuelta:", data.conversationId);
+        return;
       }
+
+      // Verificar si es un nuevo usuario
+      const conversationExists = conversationsRef.current.some(
+        (conv) => conv.id === data.conversationId
+      );
+
+      if (!conversationExists) {
+        try {
+          const agentId = agentIdRef.current;
+
+          if (!agentId) {
+            console.warn("Agent ID aún no disponible en WebSocket");
+            return;
+          }
+
+          // Recargar conversaciones
+          const response = await fetch(`${URL}/agents/get/chat/context/${agentId}`);
+          const dataContext = await response.json();
+
+          // Filtrar conversaciones resueltas antes de procesarlas
+          const filteredDataContext = dataContext.filter(
+            (conv: any) => conv.conversationValue !== "resolved"
+          );
+
+          const mappedConversations: Conversation[] = filteredDataContext.map((conv: any) => {
+            const messages: Message[] = conv.messages.map((msg: any) => ({
+              id: msg.id,
+              content: msg.message,
+              sender: msg.sender,
+              timestamp: msg.createdAt,
+              channelConfigId: msg.channelConfigId,
+            }));
+
+            return {
+              id: conv.conversationId,
+              senderId: conv.senderId,
+              username: conv.nameUser,
+              avatar: "",
+              lastMessage: messages[messages.length - 1]?.content || "",
+              messageCount: messages.length,
+              numberUser: conv.numberUser,
+              topic: "Sin tema",
+              status: conv.statu === "human"
+                ? "Transferred"
+                : conv.statu === "pending"
+                  ? "Pending"
+                  : "Active",
+              statusConversation: conv.statu,
+              conversationValue: conv.conversationValue,
+              channel: "WhatsApp",
+              channelConfigId: conv.channelConfigId || messages[0]?.channelConfigId,
+              started: new Date(conv?.started || Date.now()).toLocaleString('es-CO', {
+                hour: '2-digit',
+                minute: '2-digit',
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour12: true,
+              }),
+              startTime: new Date(messages[0]?.timestamp || Date.now()).toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+              }).replace('.', '').toLowerCase(),
+              lastUpdated: new Date(messages[messages.length - 1]?.timestamp || Date.now()).toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+              }).replace('.', '').toLowerCase(),
+              messages,
+              lastMessageTimestamp: messages.length > 0
+                ? new Date(messages[messages.length - 1].timestamp).getTime()
+                : 0
+            };
+          });
+
+          setConversations(mappedConversations);
+          conversationsRef.current = mappedConversations;
+          // playNotificationSound();
+        } catch (error) {
+          console.error("Error recargando conversaciones:", error);
+        }
+        return;
+      }
+
+      // Manejar actualizaciones de estado
+      if (data.type === "status-update") {
+        // Si la conversación se está marcando como resuelta, la ignoramos
+        if (data.conversationValue === "resolved") {
+          return;
+        }
+
+        const newStatus =
+          data.value === "human"
+            ? "Transferred"
+            : data.value === "pending"
+              ? "Pending"
+              : "Active";
+
+        const statusMessages: Message[] = [];
+
+        if (data.message?.trim()) {
+          statusMessages.push({
+            id: `${Date.now()}-user`,
+            content: data.message,
+            sender: "user",
+            timestamp: new Date().toISOString(),
+          });
+        }
+
+        if (data.messageBot?.trim()) {
+          statusMessages.push({
+            id: `${Date.now()}-agent`,
+            content: data.messageBot,
+            sender: "agent",
+            timestamp: new Date().toISOString(),
+          });
+        }
+
+        setConversations((prevConvs) => {
+          let updatedConvs = prevConvs.map((conv) => {
+            if (conv.numberUser === data.numberUser) {
+              const updatedMessages = [...conv.messages, ...statusMessages];
+              return {
+                ...conv,
+                messages: updatedMessages,
+                lastMessage: statusMessages.at(-1)?.content || conv.lastMessage,
+                messageCount: updatedMessages.length,
+                lastUpdated: timestamp,
+                status: newStatus as Conversation["status"],
+                statusConversation: data.value,
+                isUnread: selectedConversation?.numberUser !== conv.numberUser,
+                lastMessageTimestamp: Date.now()
+              };
+            }
+            return conv;
+          });
+
+          // Ordenar las conversaciones por timestamp del último mensaje
+          updatedConvs = updatedConvs.sort((a, b) => b.lastMessageTimestamp - a.lastMessageTimestamp);
+
+          conversationsRef.current = updatedConvs;
+          return updatedConvs;
+        });
+
+        // Actualizar conversación seleccionada si corresponde
+        if (selectedConversation?.numberUser === data.numberUser) {
+          setSelectedConversation((prev) =>
+            prev
+              ? {
+                ...prev,
+                messages: [...prev.messages, ...statusMessages],
+                lastMessage: statusMessages.at(-1)?.content || prev.lastMessage,
+                messageCount: prev.messageCount + statusMessages.length,
+                lastUpdated: timestamp,
+                status: newStatus,
+                statusConversation: data.value,
+              }
+              : prev
+          );
+          messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+        }
+        return;
+      }
+
+      // Manejar nuevos mensajes
+      // Verificar si la conversación existe y no está resuelta
+      const targetConversation = conversationsRef.current.find(conv => conv.id === data.conversationId);
+      if (!targetConversation || targetConversation.conversationValue === "resolved") {
+        return; // Ignorar mensajes para conversaciones resueltas
+      }
+
+      // Evitar duplicados
+      const messageUniqueKey = `${data.conversationId}-${data.message}-${data.timestamp || Date.now()}`;
+      if (processedMessagesRef.current.has(messageUniqueKey)) {
+        return; // Mensaje ya procesado
+      }
+      processedMessagesRef.current.add(messageUniqueKey);
+
+      // (Opcional) limpieza del Set si crece demasiado
+      if (processedMessagesRef.current.size > 1000) {
+        processedMessagesRef.current = new Set(Array.from(processedMessagesRef.current).slice(-500));
+      }
+
+      // if (data.sender === "user") {
+      //   const isDifferentConversation = selectedConversation?.id !== data.conversationId;
+
+      //   if (
+      //     (targetConversation.statusConversation === "pending" || targetConversation.statusConversation === "human") &&
+      //     isDifferentConversation
+      //   ) {
+      //     playNotificationSound();
+      //   }
+      // }
+
+      const newMsg: Message = {
+        id: Date.now().toString(),
+        content: data.message,
+        sender: data.sender === "agent" ? "agent" : "user",
+        timestamp: new Date().toISOString(),
+      };
 
       setConversations((prevConvs) => {
+        // Ignorar mensajes para conversaciones que ya no están en la lista
+        if (!prevConvs.some(conv => conv.id === data.conversationId)) {
+          return prevConvs;
+        }
+
         let updatedConvs = prevConvs.map((conv) => {
-          if (conv.numberUser === data.numberUser) {
-            const updatedMessages = [...conv.messages, ...statusMessages];
+          if (conv.id === data.conversationId) {
+            const updatedMessages = [...conv.messages, newMsg];
             return {
               ...conv,
               messages: updatedMessages,
-              lastMessage: statusMessages.at(-1)?.content || conv.lastMessage,
+              lastMessage: newMsg.content,
               messageCount: updatedMessages.length,
               lastUpdated: timestamp,
-              status: newStatus as Conversation["status"],
-              statusConversation: data.value,
-              isUnread: selectedConversation?.numberUser !== conv.numberUser,
-              lastMessageTimestamp: Date.now()
+              isUnread: selectedConversation?.id !== conv.id,
+              lastMessageTimestamp: new Date(newMsg.timestamp).getTime()
             };
           }
           return conv;
         });
 
-        // Ordenar las conversaciones por timestamp del último mensaje
         updatedConvs = updatedConvs.sort((a, b) => b.lastMessageTimestamp - a.lastMessageTimestamp);
-
         conversationsRef.current = updatedConvs;
         return updatedConvs;
       });
 
       // Actualizar conversación seleccionada si corresponde
-      if (selectedConversation?.numberUser === data.numberUser) {
-        setSelectedConversation((prev) =>
-          prev
-            ? {
-              ...prev,
-              messages: [...prev.messages, ...statusMessages],
-              lastMessage: statusMessages.at(-1)?.content || prev.lastMessage,
-              messageCount: prev.messageCount + statusMessages.length,
-              lastUpdated: timestamp,
-              status: newStatus,
-              statusConversation: data.value,
-            }
-            : prev
-        );
-        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-      }
-      return;
-    }
+      if (selectedConversation?.id === data.conversationId) {
+        setConversations(prev => prev.map(conv =>
+          conv.id === data.conversationId ? { ...conv, isUnread: false } : conv
+        ));
 
-    // Manejar nuevos mensajes
-    // Verificar si la conversación existe y no está resuelta
-    const targetConversation = conversationsRef.current.find(conv => conv.id === data.conversationId);
-    if (!targetConversation || targetConversation.conversationValue === "resolved") {
-      return; // Ignorar mensajes para conversaciones resueltas
-    }
+        setSelectedConversation((prev) => {
+          if (!prev) return prev;
+          const updatedMessages = [...prev.messages, newMsg];
 
-    if (data.sender === "user") {
-      const isDifferentConversation = selectedConversation?.id !== data.conversationId;
-
-      if (
-        (targetConversation.statusConversation === "pending" || targetConversation.statusConversation === "human") &&
-        isDifferentConversation
-      ) {
-        playNotificationSound();
-      }
-    }
-
-    const newMsg: Message = {
-      id: Date.now().toString(),
-      content: data.message,
-      sender: data.sender === "agent" ? "agent" : "user",
-      timestamp: new Date().toISOString(),
-    };
-
-    setConversations((prevConvs) => {
-      // Ignorar mensajes para conversaciones que ya no están en la lista
-      if (!prevConvs.some(conv => conv.id === data.conversationId)) {
-        return prevConvs;
-      }
-
-      let updatedConvs = prevConvs.map((conv) => {
-        if (conv.id === data.conversationId) {
-          const updatedMessages = [...conv.messages, newMsg];
           return {
-            ...conv,
+            ...prev,
             messages: updatedMessages,
             lastMessage: newMsg.content,
             messageCount: updatedMessages.length,
             lastUpdated: timestamp,
-            isUnread: selectedConversation?.id !== conv.id,
-            lastMessageTimestamp: new Date(newMsg.timestamp).getTime()
           };
-        }
-        return conv;
-      });
-
-      updatedConvs = updatedConvs.sort((a, b) => b.lastMessageTimestamp - a.lastMessageTimestamp);
-      conversationsRef.current = updatedConvs;
-      return updatedConvs;
-    });
-
-    // Actualizar conversación seleccionada si corresponde
-    if (selectedConversation?.id === data.conversationId) {
-      setConversations(prev => prev.map(conv =>
-        conv.id === data.conversationId ? { ...conv, isUnread: false } : conv
-      ));
-
-      setSelectedConversation((prev) => {
-        if (!prev) return prev;
-        const updatedMessages = [...prev.messages, newMsg];
-
-        return {
-          ...prev,
-          messages: updatedMessages,
-          lastMessage: newMsg.content,
-          messageCount: updatedMessages.length,
-          lastUpdated: timestamp,
-        };
-      });
-      scrollToBottom(true);
-    }
-  };
-
-  ws.onerror = (error) => {
-    console.error("Error en WebSocket:", error);
-  };
-
-  ws.onclose = () => {
-    console.log("Conexión cerrada");
-    
-    // Limpiar ping interval
-    if (pingInterval) {
-      clearInterval(pingInterval);
-      pingInterval = null;
-    }
-  };
-
-  // Limpieza al desmontar
-  return () => {
-    // Limpiar ping interval
-    if (pingInterval) {
-      clearInterval(pingInterval);
-    }
-    
-    // Enviar mensaje de desregistro antes de cerrar
-    if (ws.readyState === WebSocket.OPEN) {
-      try {
-        const senderId = conversationsRef.current.length > 0 ? conversationsRef.current[0].senderId : null;
-        
-        ws.send(JSON.stringify({
-          type: "unregister",
-          agentId,
-          senderId,
-          organizationId
-        }));
-      } catch (err) {
-        console.warn("Error al enviar mensaje de desconexión:", err);
+        });
+        scrollToBottom(true);
       }
-    }
-    
-    ws.close();
-  };
-}, [URL, selectedConversation?.id]);
+    };
+
+    ws.onerror = (error) => {
+      console.error("Error en WebSocket:", error);
+    };
+
+    ws.onclose = () => {
+      console.log("Conexión cerrada");
+
+      // Limpiar ping interval
+      if (pingInterval) {
+        clearInterval(pingInterval);
+        pingInterval = null;
+      }
+    };
+
+    // Limpieza al desmontar
+    return () => {
+      // Limpiar ping interval
+      if (pingInterval) {
+        clearInterval(pingInterval);
+      }
+
+      // Enviar mensaje de desregistro antes de cerrar
+      if (ws.readyState === WebSocket.OPEN) {
+        try {
+          const senderId = conversationsRef.current.length > 0 ? conversationsRef.current[0].senderId : null;
+
+          ws.send(JSON.stringify({
+            type: "unregister",
+            agentId,
+            senderId,
+            organizationId
+          }));
+        } catch (err) {
+          console.warn("Error al enviar mensaje de desconexión:", err);
+        }
+      }
+
+      ws.close();
+    };
+  }, [URL, selectedConversation?.id]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

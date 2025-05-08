@@ -1,9 +1,12 @@
 import { useState } from "react";
+import { Button } from "../ui/button";
+import { Calendar, CirclePlus } from "lucide-react";
 
 type ScheduleEntry = {
   dayOfWeek: string;
   openTime: string;
   closeTime: string;
+  hasSpecialDate: boolean;
   specialDate?: string;
   descriptionSpecialDate?: string;
 };
@@ -12,6 +15,7 @@ const defaultEntry: ScheduleEntry = {
   dayOfWeek: "",
   openTime: "",
   closeTime: "",
+  hasSpecialDate: false,
 };
 
 type Props = {
@@ -21,7 +25,7 @@ type Props = {
 
 export function ScheduleSelectorList({ value, onChange }: Props) {
   const [entries, setEntries] = useState<ScheduleEntry[]>(
-    value || [defaultEntry]
+    value?.length ? value : [defaultEntry]
   );
 
   const updateEntry = (index: number, updated: Partial<ScheduleEntry>) => {
@@ -41,6 +45,26 @@ export function ScheduleSelectorList({ value, onChange }: Props) {
     const newList = entries.filter((_, i) => i !== index);
     setEntries(newList);
     onChange(newList);
+  };
+
+  const toggleSpecialDate = (index: number) => {
+    const newEntries = [...entries];
+    const hasSpecialDate = !newEntries[index].hasSpecialDate;
+    
+    // Si desactivamos la fecha especial, también limpiamos sus campos
+    if (!hasSpecialDate) {
+      newEntries[index] = { 
+        ...newEntries[index], 
+        hasSpecialDate, 
+        specialDate: undefined, 
+        descriptionSpecialDate: undefined 
+      };
+    } else {
+      newEntries[index] = { ...newEntries[index], hasSpecialDate };
+    }
+    
+    setEntries(newEntries);
+    onChange(newEntries);
   };
 
   return (
@@ -86,41 +110,67 @@ export function ScheduleSelectorList({ value, onChange }: Props) {
               }
               placeholder="Hora cierre"
             />
-            <input
-              type="date"
-              className="p-2 border rounded text-sm"
-              value={entry.specialDate || ""}
-              onChange={(e) =>
-                updateEntry(index, { specialDate: e.target.value })
-              }
-              placeholder="Fecha especial"
-            />
+            <Button 
+              type="button"
+              variant={entry.hasSpecialDate ? "default" : "outline"}
+              className="flex items-center gap-2 text-sm h-10"
+              onClick={() => toggleSpecialDate(index)}
+              icon={<Calendar size={16} />}
+            >
+              {entry.hasSpecialDate ? "Ocultar fecha especial" : "Agregar fecha especial"}
+            </Button>
           </div>
-          <input
-            type="text"
-            placeholder="Descripción de fecha especial"
-            className="w-full p-2 border rounded text-sm"
-            value={entry.descriptionSpecialDate || ""}
-            onChange={(e) =>
-              updateEntry(index, { descriptionSpecialDate: e.target.value })
-            }
-          />
 
-          <button
-            onClick={() => removeEntry(index)}
-            className="absolute top-1 right-1 text-xs text-red-500 hover:underline"
-          >
-            Eliminar
-          </button>
+          {entry.hasSpecialDate && (
+            <div className="mt-2 space-y-2 p-2 border border-dashed rounded-md">
+              <div className="flex flex-col md:flex-row gap-2">
+                <div className="flex-1">
+                  <label className="text-xs text-gray-500 mb-1 block">Fecha especial</label>
+                  <input
+                    type="date"
+                    className="w-full p-2 border rounded text-sm"
+                    value={entry.specialDate || ""}
+                    onChange={(e) =>
+                      updateEntry(index, { specialDate: e.target.value })
+                    }
+                  />
+                </div>
+                <div className="flex-1">
+                  <label className="text-xs text-gray-500 mb-1 block">Descripción</label>
+                  <input
+                    type="text"
+                    placeholder="Ej: Cerrado por feriado"
+                    className="w-full p-2 border rounded text-sm"
+                    value={entry.descriptionSpecialDate || ""}
+                    onChange={(e) =>
+                      updateEntry(index, { descriptionSpecialDate: e.target.value })
+                    }
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div className="flex justify-end mt-2">
+            <Button
+              variant="default"
+              size="sm"
+              onClick={() => removeEntry(index)}
+              className="text-sm"
+            >
+              Eliminar
+            </Button>
+          </div>
         </div>
       ))}
 
-      <button
+      <Button
         onClick={addEntry}
-        className="mt-2 px-3 py-1 bg-primary text-white text-sm rounded hover:bg-primary-dark"
+        variant="outline"
+        icon={<CirclePlus size={16} />}
       >
-        + Agregar horario
-      </button>
+        Agregar horario
+      </Button>
     </div>
   );
 }

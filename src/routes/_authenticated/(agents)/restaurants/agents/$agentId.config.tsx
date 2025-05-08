@@ -27,7 +27,8 @@ import Card, {
 import { Button } from "../../../../../components/ui/button";
 import { Can } from "../../../../../components/can";
 import Badge from "../../../../../components/ui/badge";
-// import ScheduleSelectorList from "../../../../components/restaurants/ScheduleSelectorList";
+// import { ScheduleSelectorList } from "../../../../../components/restaurants/ScheduleSelectorList";
+import { RestaurantInfoTab } from "../../../../../components/restaurants/RestaurantScheduleModal";
 import restLoading from '../../../../../../public/restaurants-loading.svg'
 import { useAuth } from "../../../../../auth";
 
@@ -57,6 +58,7 @@ type ScheduleEntry = {
   openTime: string;
   closeTime: string;
   specialDate?: string;
+  hasSpecialDate: boolean;
   descriptionSpecialDate?: string;
   id?: string;
 };
@@ -631,12 +633,8 @@ function RouteComponent() {
                 Agrega los horarios de apertura, días de cierre o fechas especiales del restaurante.
               </p>
 
-              <ScheduleSelectorList
-                value={formData.restaurantSchedule || []}
-                onChange={(val) => setFormData({ ...formData, restaurantSchedule: val })}
-              />
             </div> */}
-
+            {/* <RestaurantInfoTab /> */}
 
             {/* Información culinaria */}
             <div className="pb-4 border-b border-gray-200">

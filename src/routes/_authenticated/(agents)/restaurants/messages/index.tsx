@@ -76,6 +76,7 @@ function RouteComponent() {
 
   // WebSockect
   const processedMessagesRef = useRef<Set<string>>(new Set());
+  const sentMessageIdsRef = useRef<Set<string>>(new Set());
   const selectedConversationRef = useRef<Conversation | null>(null);
   const [wsConnectionStatus, setWsConnectionStatus] = useState<"disconnected" | "connected" | "error">("disconnected");
   const channelConfigRef = useRef<{ id: string, senderId: string | null } | null>(null);
@@ -734,15 +735,17 @@ function RouteComponent() {
         return; // Ignorar mensajes para conversaciones resueltas
       }
 
-      // Evitar duplicados
-      const messageUniqueKey = data.broadcastId || `${data.conversationId}-${data.message}-${data.sender}-${data.timestamp}`;
+      if (data.messageId && sentMessageIdsRef.current.has(data.messageId)) {
+        return; 
+      }
+      
+      const messageUniqueKey = data.broadcastId || data.messageId || `${data.conversationId}-${data.message}-${data.sender}-${data.timestamp}`;
       if (processedMessagesRef.current.has(messageUniqueKey)) return;
       processedMessagesRef.current.add(messageUniqueKey);
       
       if (processedMessagesRef.current.size > 1000) {
         processedMessagesRef.current = new Set(Array.from(processedMessagesRef.current).slice(-500));
       }
-
       // if (data.sender === "user") {
       //   const isDifferentConversation = selectedConversation?.id !== data.conversationId;
 

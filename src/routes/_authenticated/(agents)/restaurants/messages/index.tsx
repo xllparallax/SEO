@@ -735,13 +735,10 @@ function RouteComponent() {
       }
 
       // Evitar duplicados
-      const messageUniqueKey = `${data.conversationId}-${data.message}-${data.timestamp || Date.now()}`;
-      if (processedMessagesRef.current.has(messageUniqueKey)) {
-        return; // Mensaje ya procesado
-      }
+      const messageUniqueKey = data.broadcastId || `${data.conversationId}-${data.message}-${data.sender}-${data.timestamp}`;
+      if (processedMessagesRef.current.has(messageUniqueKey)) return;
       processedMessagesRef.current.add(messageUniqueKey);
-
-      // (Opcional) limpieza del Set si crece demasiado
+      
       if (processedMessagesRef.current.size > 1000) {
         processedMessagesRef.current = new Set(Array.from(processedMessagesRef.current).slice(-500));
       }

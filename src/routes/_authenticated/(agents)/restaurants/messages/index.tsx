@@ -737,15 +737,15 @@ function RouteComponent() {
           };
 
           // Si llega un mensaje del usuario y estamos viendo otra conversación, reproducir sonido
-          if (data.sender === "user") {
-            const isDifferentConversation = selectedConversation?.id !== conversationId;
+          // if (data.sender === "user") {
+          //   const isDifferentConversation = selectedConversation?.id !== conversationId;
 
-            if ((targetConversation.statusConversation === "pending" ||
-              targetConversation.statusConversation === "human") &&
-              isDifferentConversation) {
-              playNotificationSound();
-            }
-          }
+          //   if ((targetConversation.statusConversation === "pending" ||
+          //     targetConversation.statusConversation === "human") &&
+          //     isDifferentConversation) {
+              // playNotificationSound();
+          //   }
+          // }
 
           // Actualizar el estado de conversaciones
           setConversations((prevConvs) => {
@@ -851,7 +851,7 @@ function RouteComponent() {
         console.log("WebSocket cerrado por desmontaje del componente");
       }
     };
-  }, [URL, selectedConversation?.id, agentId]);
+  },[URL, agentId, organizationId]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

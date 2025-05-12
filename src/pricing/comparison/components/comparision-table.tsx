@@ -1,12 +1,18 @@
 import { Link } from "@tanstack/react-router";
+import CMRCard from "../../../../public/card_cmr.jpg";
+import ExitoCard from "../../../../public/card_exito.png";
 import OlimpicaLg from "../../../../public/olimpica-logo.webp";
+import CodensaCard from "../../../../public/card_codensa.jpg";
+import AlkostoCard from "../../../../public/card_alkosto.png";
+import CencosudCard from "../../../../public/card_cencosud.avif";
+import OlimpicaCard from "../../../../public/card_olimpica.png";
 import { useState, useEffect, useRef } from "react";
 import {
+  X,
   Camera,
   ShoppingBag,
   ExternalLink,
   MoreHorizontal,
-  X,
 } from "lucide-react";
 
 type MarketplaceOffer = {
@@ -17,6 +23,15 @@ type MarketplaceOffer = {
   productUrl: string;
   sellerName: string;
   imageUrl?: string;
+  originalPrice?: number;
+  salePrice?: number;
+  discountPercentage?: number;
+  cardPrices?: Array<{
+    price: number;
+    cardType: string;
+    paymentMethodInfo: string;
+  }>;
+  priceOtrosMedios?: number;
 };
 
 export type ComparisonProduct = {
@@ -255,36 +270,125 @@ export function ComparisonTable({
                         }`}
                       >
                         {bestOffer ? (
-                          <div className="w-full flex flex-col items-start space-y-2">
-                            <div className="w-full flex flex-col items-start">
-                              <div
-                                className={`w-full flex items-center justify-between text-lg font-medium ${isLowestPrice ? "text-green-500" : ""} ${isHighestPrice ? "text-red-500" : ""}`}
-                              >
-                                <p>{formatCurrency(bestOffer.price)}</p>
-                                <div className="flex gap-1">
-                                  {isLowestPrice && (
-                                    <span className="text-[10px] bg-green-100 px-2 py-0.5 rounded-2xl font-semibold text-green-500">
-                                      Mínimo
-                                    </span>
-                                  )}
-                                  {isHighestPrice && (
-                                    <span className="text-[10px] bg-red-100 px-2 py-0.5 rounded-2xl font-semibold text-red-500">
-                                      Máximo
-                                    </span>
-                                  )}
-                                </div>
+                          <div className="w-full flex flex-col items-start gap-2">
+                            <div
+                              className={`w-full flex items-center justify-between text-lg font-medium ${isLowestPrice ? "text-green-500" : ""} ${isHighestPrice ? "text-red-500" : ""}`}
+                            >
+                              <p>{formatCurrency(bestOffer.price)}</p>
+                              <div className="flex gap-1">
+                                {isLowestPrice && (
+                                  <span className="text-[10px] bg-green-100 px-2 py-0.5 rounded-2xl font-semibold text-green-500">
+                                    Mínimo
+                                  </span>
+                                )}
+                                {isHighestPrice && (
+                                  <span className="text-[10px] bg-red-100 px-2 py-0.5 rounded-2xl font-semibold text-red-500">
+                                    Máximo
+                                  </span>
+                                )}
                               </div>
-
-                              {bestOffer.maxPrice && (
-                                <div className="w-full flex items-center mt-1">
-                                  <p className="text-xs text-gray-500">
-                                    {formatCurrency(bestOffer.maxPrice)}
+                            </div>
+                            {bestOffer.originalPrice &&
+                              bestOffer.originalPrice !== bestOffer.price && (
+                                <div className="w-full flex items-center justify-start gap-2">
+                                  {bestOffer.discountPercentage && (
+                                    <span className="text-[9px] px-1 py-0.5 bg-black/50 font-semibold text-white rounded-sm">
+                                      -{bestOffer.discountPercentage}%
+                                    </span>
+                                  )}
+                                  <p className="text-xs text-gray-500 line-through">
+                                    {formatCurrency(bestOffer.originalPrice)}
                                   </p>
                                 </div>
                               )}
-                            </div>
+                            {bestOffer.cardPrices &&
+                              bestOffer.cardPrices
+                                .filter(
+                                  (cardPrice) =>
+                                    cardPrice.cardType &&
+                                    cardPrice.cardType.trim() !== "" &&
+                                    cardPrice.paymentMethodInfo &&
+                                    cardPrice.paymentMethodInfo.trim() !== ""
+                                )
+                                .map((cardPrice, index) => (
+                                  <div
+                                    key={index}
+                                    className="text-xs text-gray-600 flex items-center justify-between gap-2"
+                                  >
+                                    {(() => {
+                                      switch (cardPrice.cardType) {
+                                        case "Tarjeta Éxito":
+                                          return (
+                                            <img
+                                              src={ExitoCard}
+                                              loading="lazy"
+                                              draggable="false"
+                                              alt="Tarjeta Éxito"
+                                              className="w-auto h-6 object-cover object-center rounded"
+                                            />
+                                          );
+                                        case "Tarjeta Cencosud":
+                                          return (
+                                            <img
+                                              src={CencosudCard}
+                                              loading="lazy"
+                                              draggable="false"
+                                              alt="Tarjeta Cencosud"
+                                              className="w-auto h-4 object-cover object-center rounded"
+                                            />
+                                          );
+                                        case "Tarjeta Olímpica":
+                                          return (
+                                            <img
+                                              src={OlimpicaCard}
+                                              loading="lazy"
+                                              draggable="false"
+                                              alt="Tarjeta Olímpica"
+                                              className="w-auto h-4 object-cover object-center rounded"
+                                            />
+                                          );
+                                        case "Tarjeta CMR":
+                                          return (
+                                            <img
+                                              src={CMRCard}
+                                              loading="lazy"
+                                              draggable="false"
+                                              alt="Tarjeta CMR"
+                                              className="w-auto h-4 object-cover object-center rounded"
+                                            />
+                                          );
+                                        case "Tarjeta Codensa":
+                                          return (
+                                            <img
+                                              src={CodensaCard}
+                                              loading="lazy"
+                                              draggable="false"
+                                              alt="Tarjeta Codensa"
+                                              className="w-auto h-4 object-cover object-center rounded"
+                                            />
+                                          );
+                                        case "Tarjeta Alkosto":
+                                          return (
+                                            <img
+                                              src={AlkostoCard}
+                                              loading="lazy"
+                                              draggable="false"
+                                              alt="Tarjeta Alkosto"
+                                              className="w-auto h-4 object-cover object-center rounded"
+                                            />
+                                          );
+                                        default:
+                                          return null;
+                                      }
+                                    })()}
+                                    <span className="font-semibold text-gray-600">
+                                      {formatCurrency(cardPrice.price)}
+                                    </span>
+                                  </div>
+                                ))}
 
-                            <div className="flex flex-col items-start text-xs mt-2">
+                            {/* Vendedor */}
+                            <div className="flex flex-col items-start text-xs">
                               <div className="font-medium mb-1 text-gray-600">
                                 Vendedor:
                               </div>
@@ -293,6 +397,7 @@ export function ComparisonTable({
                               </div>
                             </div>
 
+                            {/* Enlaces y botones */}
                             <div className="flex flex-col w-full">
                               <div className="flex justify-between items-center">
                                 {bestOffer.productUrl && (
@@ -392,21 +497,116 @@ export function ComparisonTable({
                     <h4 className="text-xs font-medium text-gray-700 mb-2">
                       Mejor oferta
                     </h4>
-                    <div className="bg-indigo-50 p-3 rounded-lg border border-indigo-100">
+                    <div className="flex flex-col gap-2 bg-indigo-50 p-3 rounded-lg border border-indigo-100">
                       <div className="flex justify-between items-center">
-                        <span className="font-bold text-indigo-700">
+                        <span className="font-bold text-lg text-indigo-700">
                           {formatCurrency(selectedOffers.mainOffer.price)}
                         </span>
                       </div>
-                      {/* Show maxPrice in sidebar if available */}
-                      {selectedOffers.mainOffer.maxPrice && (
-                        <div className="flex items-center mt-1">
-                          <span className="text-xs text-gray-500">
-                            {formatCurrency(selectedOffers.mainOffer.maxPrice)}
-                          </span>
-                        </div>
-                      )}
-                      <div className="text-xs mt-2 text-gray-600 capitalize">
+                      {selectedOffers.mainOffer.originalPrice &&
+                        selectedOffers.mainOffer.originalPrice !==
+                          selectedOffers.mainOffer.price && (
+                          <div className="w-full flex items-center justify-start gap-2">
+                            {selectedOffers.mainOffer.discountPercentage && (
+                              <span className="text-[10px] px-1 py-0.5 bg-black/50 font-semibold text-white rounded-sm">
+                                -{selectedOffers.mainOffer.discountPercentage}%
+                              </span>
+                            )}
+                            <span className="text-xs text-gray-500 line-through">
+                              {formatCurrency(
+                                selectedOffers.mainOffer.originalPrice
+                              )}
+                            </span>
+                          </div>
+                        )}
+
+                      {selectedOffers?.mainOffer.cardPrices &&
+                        selectedOffers?.mainOffer.cardPrices
+                          .filter(
+                            (cardPrice) =>
+                              cardPrice.cardType &&
+                              cardPrice.cardType.trim() !== "" &&
+                              cardPrice.paymentMethodInfo &&
+                              cardPrice.paymentMethodInfo.trim() !== ""
+                          )
+                          .map((cardPrice, index) => (
+                            <div
+                              key={index}
+                              className="flex text-xs text-gray-600 items-center justify-start gap-2 "
+                            >
+                              {(() => {
+                                switch (cardPrice.cardType) {
+                                  case "Tarjeta Éxito":
+                                    return (
+                                      <img
+                                        src={ExitoCard}
+                                        loading="lazy"
+                                        draggable="false"
+                                        alt="Tarjeta Éxito"
+                                        className="w-auto h-5 object-cover object-center rounded"
+                                      />
+                                    );
+                                  case "Tarjeta Cencosud":
+                                    return (
+                                      <img
+                                        src={CencosudCard}
+                                        loading="lazy"
+                                        draggable="false"
+                                        alt="Tarjeta Cencosud"
+                                        className="w-auto h-4 object-cover object-center rounded"
+                                      />
+                                    );
+                                  case "Tarjeta Olímpica":
+                                    return (
+                                      <img
+                                        src={OlimpicaCard}
+                                        loading="lazy"
+                                        draggable="false"
+                                        alt="Tarjeta Olímpica"
+                                        className="w-auto h-4 object-cover object-center rounded"
+                                      />
+                                    );
+                                  case "Tarjeta CMR":
+                                    return (
+                                      <img
+                                        src={CMRCard}
+                                        loading="lazy"
+                                        draggable="false"
+                                        alt="Tarjeta CMR"
+                                        className="w-auto h-4 object-cover object-center rounded"
+                                      />
+                                    );
+                                  case "Tarjeta Codensa":
+                                    return (
+                                      <img
+                                        src={CodensaCard}
+                                        loading="lazy"
+                                        draggable="false"
+                                        alt="Tarjeta Codensa"
+                                        className="w-auto h-4 object-cover object-center rounded"
+                                      />
+                                    );
+                                  case "Tarjeta Alkosto":
+                                    return (
+                                      <img
+                                        src={AlkostoCard}
+                                        loading="lazy"
+                                        draggable="false"
+                                        alt="Tarjeta Alkosto"
+                                        className="w-auto h-4 object-cover object-center rounded"
+                                      />
+                                    );
+                                  default:
+                                    return null;
+                                }
+                              })()}
+                              <span className="font-semibold text-gray-600">
+                                {formatCurrency(cardPrice.price)}
+                              </span>
+                            </div>
+                          ))}
+
+                      <div className="text-xs text-gray-600 capitalize">
                         Vendedor:{" "}
                         {selectedOffers.mainOffer.sellerName ||
                           selectedOffers.marketplace}
@@ -416,7 +616,7 @@ export function ComparisonTable({
                           href={selectedOffers.mainOffer.productUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-2 text-xs flex items-center gap-1 text-indigo-600 hover:text-indigo-800"
+                          className="text-xs flex items-center gap-1 text-indigo-600 hover:text-indigo-800"
                         >
                           Ver producto <ExternalLink size={12} />
                         </a>
@@ -430,26 +630,118 @@ export function ComparisonTable({
                     <h4 className="text-xs font-medium text-gray-700 mb-2">
                       Otras ofertas ({selectedOffers.otherOffers.length})
                     </h4>
-                    <div className="space-y-3">
+                    <div className="flex flex-col gap-3">
                       {selectedOffers?.otherOffers?.map((offer, idx) => (
                         <div
                           key={idx}
-                          className="bg-gray-50 p-3 rounded-lg border border-gray-100"
+                          className="flex flex-col gap-2 bg-gray-50 p-3 rounded-lg border border-gray-100"
                         >
                           <div className="flex justify-between items-center">
-                            <span className="font-medium text-gray-800">
+                            <span className="font-medium">
                               {formatCurrency(offer.price)}
                             </span>
                           </div>
-                          {/* Show maxPrice for other offers too */}
-                          {offer.maxPrice && (
-                            <div className="flex items-center mt-1">
-                              <span className="text-xs text-gray-500">
-                                {formatCurrency(offer.maxPrice)}
-                              </span>
-                            </div>
-                          )}
-                          <div className="text-xs mt-2 text-gray-600">
+                          {offer.originalPrice &&
+                            offer.originalPrice !== offer.price && (
+                              <div className="w-full flex items-center justify-start gap-2">
+                                {offer.discountPercentage && (
+                                  <span className="text-[10px] px-1 py-0.5 bg-black/50 font-semibold text-white rounded-sm">
+                                    -{offer.discountPercentage}%
+                                  </span>
+                                )}
+                                <span className="text-xs text-gray-500 line-through">
+                                  {formatCurrency(offer.originalPrice)}
+                                </span>
+                              </div>
+                            )}
+
+                          {offer.cardPrices &&
+                            offer.cardPrices
+                              .filter(
+                                (cardPrice) =>
+                                  cardPrice.cardType &&
+                                  cardPrice.cardType.trim() !== "" &&
+                                  cardPrice.paymentMethodInfo &&
+                                  cardPrice.paymentMethodInfo.trim() !== ""
+                              )
+                              .map((cardPrice, index) => (
+                                <div
+                                  key={index}
+                                  className="flex text-xs text-gray-600 items-center justify-start gap-2 "
+                                >
+                                  {(() => {
+                                    switch (cardPrice.cardType) {
+                                      case "Tarjeta Éxito":
+                                        return (
+                                          <img
+                                            src={ExitoCard}
+                                            loading="lazy"
+                                            draggable="false"
+                                            alt="Tarjeta Éxito"
+                                            className="w-auto h-4 object-cover object-center rounded"
+                                          />
+                                        );
+                                      case "Tarjeta Cencosud":
+                                        return (
+                                          <img
+                                            src={CencosudCard}
+                                            loading="lazy"
+                                            draggable="false"
+                                            alt="Tarjeta Cencosud"
+                                            className="w-auto h-4 object-cover object-center rounded"
+                                          />
+                                        );
+                                      case "Tarjeta Olímpica":
+                                        return (
+                                          <img
+                                            src={OlimpicaCard}
+                                            loading="lazy"
+                                            draggable="false"
+                                            alt="Tarjeta Olímpica"
+                                            className="w-auto h-4 object-cover object-center rounded"
+                                          />
+                                        );
+                                      case "Tarjeta CMR":
+                                        return (
+                                          <img
+                                            src={CMRCard}
+                                            loading="lazy"
+                                            draggable="false"
+                                            alt="Tarjeta CMR"
+                                            className="w-auto h-4 object-cover object-center rounded"
+                                          />
+                                        );
+                                      case "Tarjeta Codensa":
+                                        return (
+                                          <img
+                                            src={CodensaCard}
+                                            loading="lazy"
+                                            draggable="false"
+                                            alt="Tarjeta Codensa"
+                                            className="w-auto h-4 object-cover object-center rounded"
+                                          />
+                                        );
+                                      case "Tarjeta Alkosto":
+                                        return (
+                                          <img
+                                            src={AlkostoCard}
+                                            loading="lazy"
+                                            draggable="false"
+                                            alt="Tarjeta Alkosto"
+                                            className="w-auto h-4 object-cover object-center rounded"
+                                          />
+                                        );
+                                      default:
+                                        return null;
+                                    }
+                                  })()}
+                                  <span className="font-semibold text-gray-600">
+                                    {formatCurrency(cardPrice.price)}
+                                  </span>
+                                </div>
+                              ))}
+
+                          <div className="text-xs text-gray-600">
                             Vendedor:{" "}
                             {offer.sellerName || selectedOffers.marketplace}
                           </div>
@@ -458,7 +750,7 @@ export function ComparisonTable({
                               href={offer.productUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="mt-2 text-xs flex items-center gap-1 text-blue-600 hover:text-blue-800"
+                              className="text-xs flex items-center gap-1 text-blue-600 hover:text-blue-800"
                             >
                               Ver producto <ExternalLink size={12} />
                             </a>

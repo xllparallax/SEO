@@ -15,9 +15,15 @@ import {
   MoreHorizontal,
 } from "lucide-react";
 
-type MarketplaceOffer = {
+type CardPrice = {
   price: number;
-  maxPrice?: number;
+  cardType: string;
+  paymentMethodInfo: string;
+  description?: string;
+};
+
+type MarketplaceOffer = {
+  lowestAvailablePrice: number;
   currency: string;
   extractionDate: string;
   productUrl: string;
@@ -26,11 +32,7 @@ type MarketplaceOffer = {
   originalPrice?: number;
   salePrice?: number;
   discountPercentage?: number;
-  cardPrices?: Array<{
-    price: number;
-    cardType: string;
-    paymentMethodInfo: string;
-  }>;
+  cardPrices?: CardPrice[];
   priceOtrosMedios?: number;
 };
 
@@ -67,9 +69,17 @@ export function ComparisonTable({
 
     if (offers && offers.length > 0) {
       const sortedOffers = [...offers].sort((a, b) => {
-        if (a.price === null) return 1;
-        if (b.price === null) return -1;
-        return a.price - b.price;
+        if (
+          a.lowestAvailablePrice === null ||
+          a.lowestAvailablePrice === undefined
+        )
+          return 1;
+        if (
+          b.lowestAvailablePrice === null ||
+          b.lowestAvailablePrice === undefined
+        )
+          return -1;
+        return a.lowestAvailablePrice - b.lowestAvailablePrice;
       });
 
       setSelectedOffers({
@@ -101,8 +111,8 @@ export function ComparisonTable({
     };
   }, [sidebarOpen]);
 
-  const formatCurrency = (value: number | null) => {
-    if (value === null) return "No disponible";
+  const formatCurrency = (value: number | null | undefined) => {
+    if (value === null || value === undefined) return "No disponible";
     return new Intl.NumberFormat("es-CO", {
       style: "currency",
       currency: "COP",
@@ -116,12 +126,12 @@ export function ComparisonTable({
     Object.entries(product.marketplaceOffers).forEach(
       ([marketplace, offers]) => {
         if (offers && offers.length > 0) {
-          const bestPrice = Math.min(
-            ...(offers
-              .map((o) => o.price)
-              .filter((p) => p !== null) as number[])
-          );
-          if (bestPrice) {
+          const validPrices = offers
+            .map((o) => o.lowestAvailablePrice)
+            .filter((p) => p !== null && p !== undefined) as number[];
+
+          if (validPrices.length > 0) {
+            const bestPrice = Math.min(...validPrices);
             allPrices.push({ price: bestPrice, marketplace });
           }
         }
@@ -246,7 +256,21 @@ export function ComparisonTable({
                     const offers = product.marketplaceOffers[marketplace];
                     const hasOffers = offers && offers.length > 0;
                     const bestOffer = hasOffers
-                      ? offers.sort((a, b) => a.price - b.price)[0]
+                      ? [...offers].sort((a, b) => {
+                          if (
+                            a.lowestAvailablePrice === null ||
+                            a.lowestAvailablePrice === undefined
+                          )
+                            return 1;
+                          if (
+                            b.lowestAvailablePrice === null ||
+                            b.lowestAvailablePrice === undefined
+                          )
+                            return -1;
+                          return (
+                            a.lowestAvailablePrice - b.lowestAvailablePrice
+                          );
+                        })[0]
                       : null;
 
                     const isOlimpica = marketplace === "olimpica";
@@ -274,7 +298,9 @@ export function ComparisonTable({
                             <div
                               className={`w-full flex items-center justify-between text-lg font-medium ${isLowestPrice ? "text-green-500" : ""} ${isHighestPrice ? "text-red-500" : ""}`}
                             >
-                              <p>{formatCurrency(bestOffer.price)}</p>
+                              <p>
+                                {formatCurrency(bestOffer.lowestAvailablePrice)}
+                              </p>
                               <div className="flex gap-1">
                                 {isLowestPrice && (
                                   <span className="text-[10px] bg-green-100 px-2 py-0.5 rounded-2xl font-semibold text-green-500">
@@ -289,7 +315,8 @@ export function ComparisonTable({
                               </div>
                             </div>
                             {bestOffer.originalPrice &&
-                              bestOffer.originalPrice !== bestOffer.price && (
+                              bestOffer.originalPrice !==
+                                bestOffer.lowestAvailablePrice && (
                                 <div className="w-full flex items-center justify-start gap-2">
                                   {bestOffer.discountPercentage && (
                                     <span className="text-[9px] px-1 py-0.5 bg-black/50 font-semibold text-white rounded-sm">
@@ -500,12 +527,14 @@ export function ComparisonTable({
                     <div className="flex flex-col gap-2 bg-indigo-50 p-3 rounded-lg border border-indigo-100">
                       <div className="flex justify-between items-center">
                         <span className="font-bold text-lg text-indigo-700">
-                          {formatCurrency(selectedOffers.mainOffer.price)}
+                          {formatCurrency(
+                            selectedOffers.mainOffer.lowestAvailablePrice
+                          )}
                         </span>
                       </div>
                       {selectedOffers.mainOffer.originalPrice &&
                         selectedOffers.mainOffer.originalPrice !==
-                          selectedOffers.mainOffer.price && (
+                          selectedOffers.mainOffer.lowestAvailablePrice && (
                           <div className="w-full flex items-center justify-start gap-2">
                             {selectedOffers.mainOffer.discountPercentage && (
                               <span className="text-[10px] px-1 py-0.5 bg-black/50 font-semibold text-white rounded-sm">
@@ -638,11 +667,12 @@ export function ComparisonTable({
                         >
                           <div className="flex justify-between items-center">
                             <span className="font-medium">
-                              {formatCurrency(offer.price)}
+                              {formatCurrency(offer.lowestAvailablePrice)}
                             </span>
                           </div>
                           {offer.originalPrice &&
-                            offer.originalPrice !== offer.price && (
+                            offer.originalPrice !==
+                              offer.lowestAvailablePrice && (
                               <div className="w-full flex items-center justify-start gap-2">
                                 {offer.discountPercentage && (
                                   <span className="text-[10px] px-1 py-0.5 bg-black/50 font-semibold text-white rounded-sm">

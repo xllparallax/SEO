@@ -58,8 +58,6 @@ function PricinComparisionPage() {
     sale_direct,
   });
 
-  console.log(data);
-
   const { dowloadReport, saveReport } = useDownloadReport();
 
   const availableMarketplaces = useMemo(

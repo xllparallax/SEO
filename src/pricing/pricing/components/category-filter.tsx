@@ -15,10 +15,16 @@ export function CategoryFilterPricing({ category }: { category: string }) {
 
   const { data, isLoading } = useGetCategory();
 
+  const categoryNameMap: Record<string, string> = {
+    AIRES_ACONDICIONADOS: "Aires Acondicionados",
+    NEVERAS: "Neveras",
+    TELEVISORES: "Televisores",
+  };
+
   const options = data
     ? data.map((item: { id: string; name: string }) => ({
         value: item.id,
-        label: item.name,
+        label: categoryNameMap[item.name] || item.name,
       }))
     : [];
 

@@ -122,8 +122,8 @@ function RouteComponent() {
           {showFilters && (
             <FiltersMainPricing
               category={filters.category}
-              minPrice={filters.minPrice}
-              maxPrice={filters.maxPrice}
+              // minPrice={filters.minPrice}
+              // maxPrice={filters.maxPrice}
               marketplace={filters.marketplace}
               sale_direct={filters.sale_direct}
               all_marketplaces={filters.all_marketplaces}

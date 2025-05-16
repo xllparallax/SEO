@@ -1,16 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { http } from "../../../http";
 import { Card } from "../../../components/collections";
-import DataTable from "../../../components/pricing/datatable";
+import { Link } from "@tanstack/react-router";
 import { Column } from "../../../components/pricing/types";
 import logoExito from "../../../../public/exito-logo.webp";
+import DataTable from "../../../components/pricing/datatable";
 import logoJumbo from "../../../../public/jumbo-logo.webp";
 import logoAlkosto from "../../../../public/alksoto-logo.webp";
 import logoOlimpica from "../../../../public/olimpica-logo.webp";
 import { useQuery } from "@tanstack/react-query";
 import logoFalabella from "../../../../public/falabella-logo.webp";
 import { BetweenHorizontalStart, ShoppingBag } from "lucide-react";
-import { Link } from "@tanstack/react-router";
 
 export function RecentProductsTablePricing() {
   const { data } = useQuery({
@@ -21,14 +21,6 @@ export function RecentProductsTablePricing() {
       return data;
     },
   });
-
-  const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat("es-CO", {
-      style: "currency",
-      currency: "COP",
-      minimumFractionDigits: 0,
-    }).format(value);
-  };
 
   const productColumns: Column[] = [
     {
@@ -58,18 +50,30 @@ export function RecentProductsTablePricing() {
                 {value}
               </p>
             </Link>
-            <div className="text-gray-500 text-xs">{row.seller}</div>
           </div>
         </div>
       ),
     },
     {
-      header: "Precio",
-      accessor: "variantes",
+      header: "Marca",
+      accessor: "normalizedBrand",
       cell: (_: number, row: any) => {
+        return <div className="capitalize text-xs">{row.normalizedBrand}</div>;
+      },
+    },
+    {
+      header: "Referencia",
+      accessor: "normalizedModel",
+      cell: (_: any, row: any) => {
+        const ref = row.normalizedModel;
+
+        if (!ref || ref.length === 0) return "No disponible";
+
         return (
-          <div className="font-medium text-xs">
-            {formatCurrency(row?.price)}
+          <div>
+            <span className="text-xs text-gray-800 capitalize line-clamp-1">
+              {ref}
+            </span>
           </div>
         );
       },
@@ -78,12 +82,15 @@ export function RecentProductsTablePricing() {
       header: "Categoría",
       accessor: "categoria",
       cell: (_: string, row: any) => {
-        const normalizeText = (text: string) =>
-          text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+        const categoryNameMap: Record<string, string> = {
+          AIRES_ACONDICIONADOS: "Aires Acondicionados",
+          NEVERAS: "Neveras",
+          TELEVISORES: "Televisores",
+        };
 
         return (
           <div className="font-medium text-xs capitalize">
-            {normalizeText(row.category)}
+            {categoryNameMap[row.category] || row.category}
           </div>
         );
       },
@@ -143,23 +150,6 @@ export function RecentProductsTablePricing() {
                 <span>{mp}</span>
               </div>
             ))}
-          </div>
-        );
-      },
-    },
-    {
-      header: "Referencia",
-      accessor: "normalizedModel",
-      cell: (_: any, row: any) => {
-        const ref = row.normalizedModel;
-
-        if (!ref || ref.length === 0) return "No disponible";
-
-        return (
-          <div>
-            <span className="text-xs text-gray-800 capitalize line-clamp-1">
-              {ref}
-            </span>
           </div>
         );
       },

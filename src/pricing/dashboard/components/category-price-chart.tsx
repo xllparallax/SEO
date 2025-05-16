@@ -122,6 +122,12 @@ export function CategoryPriceLineChart(): JSX.Element {
     }).format(value);
   };
 
+  const categoryNameMap: Record<string, string> = {
+    AIRES_ACONDICIONADOS: "Aires Acondicionados",
+    NEVERAS: "Neveras",
+    TELEVISORES: "Televisores",
+  };
+
   const { chartData, sortedCategoryData } = useMemo(() => {
     if (!apiResponse?.data) {
       return { chartData: null, sortedCategoryData: [] };
@@ -134,7 +140,9 @@ export function CategoryPriceLineChart(): JSX.Element {
     return {
       sortedCategoryData: sortedData,
       chartData: {
-        labels: sortedData.map((item) => item.name),
+        labels: sortedData.map(
+          (item) => categoryNameMap[item.name] || item.name
+        ),
         datasets: [
           {
             data: sortedData.map((item) => item.avgPrice),
@@ -150,6 +158,7 @@ export function CategoryPriceLineChart(): JSX.Element {
       },
     };
   }, [apiResponse]);
+
   // Chart configuration options
   const options: ChartOptions<"bar"> = {
     indexAxis: "y",

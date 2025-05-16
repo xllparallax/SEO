@@ -177,306 +177,339 @@ export function ComparisonTable({
           </div>
         </div>
       ) : (
-        <div className="bg-white rounded-lg overflow-x-auto">
-          <table className="w-full border-collapse min-w-full table-fixed">
-            <colgroup>
-              <col width="25%" />
-              {selectedMarketplaces?.map((_, idx) => (
-                <col key={idx} width={marketplaceColumnWidth} />
-              ))}
-            </colgroup>
-            <thead>
-              <tr className="bg-gray-50">
-                <th className="py-4 px-6 text-left text-xs font-medium text-gray-600">
-                  Producto
-                </th>
-                {selectedMarketplaces?.map((marketplace, index) => (
-                  <th
-                    key={index}
-                    className={`py-4 px-6 text-center text-xs capitalize font-medium border-l border-gray-200 ${
-                      marketplace === "olimpica"
-                        ? "bg-indigo-50 text-indigo-600"
-                        : "text-gray-600"
-                    }`}
-                  >
-                    <div className="flex items-center justify-center gap-3">
-                      {marketplace === "olimpica" && (
-                        <img
-                          src={OlimpicaLg}
-                          className="w-5 h-5 rounded-full"
-                          alt="Olimpica"
-                        />
-                      )}
-                      {marketplace}{" "}
-                      {marketplace === "olimpica" && (
-                        <span className="text-xs bg-indigo-100 px-2 py-0.5 rounded-2xl ml-2 font-bold text-indigo-500">
-                          Destacado
-                        </span>
-                      )}
-                    </div>
-                  </th>
+        <div className="bg-white rounded-lg relative">
+          <div
+            className="overflow-x-auto max-h-[600px] overflow-y-auto"
+            style={{ scrollbarWidth: "none" }}
+          >
+            <table className="w-full border-collapse min-w-full table-fixed relative">
+              <colgroup>
+                <col width="25%" />
+                {selectedMarketplaces?.map((_, idx) => (
+                  <col key={idx} width={marketplaceColumnWidth} />
                 ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-200">
-              {productsWithPriceComparison?.map((product, index) => (
-                <tr
-                  key={index}
-                  className={index % 2 === 0 ? "bg-white" : "bg-gray-50"}
-                >
-                  <td className="py-4 px-6 text-xs text-gray-700 border-r border-gray-200">
-                    <div className="flex flex-col">
-                      <div className="flex items-center mb-4">
-                        {product.imageUrl ? (
+              </colgroup>
+              <thead className="sticky top-0 z-20">
+                <tr className="bg-gray-50">
+                  <th className="py-4 px-6 text-left text-xs font-medium text-gray-600 bg-gray-50 border-b border-gray-200">
+                    Producto
+                  </th>
+                  {selectedMarketplaces?.map((marketplace, index) => (
+                    <th
+                      key={index}
+                      className={`py-4 px-6 text-center text-xs capitalize font-medium border-l border-b border-gray-200 ${
+                        marketplace === "olimpica"
+                          ? "bg-indigo-50 text-indigo-600"
+                          : "text-gray-600 bg-gray-50"
+                      }`}
+                    >
+                      <div className="flex items-center justify-center gap-3">
+                        {marketplace === "olimpica" && (
                           <img
-                            src={product?.imageUrl}
-                            alt={product?.productName}
-                            className="w-16 h-16 object-cover rounded mr-3"
+                            src={OlimpicaLg}
+                            className="w-5 h-5 rounded-full"
+                            alt="Olimpica"
                           />
-                        ) : (
-                          <div className="w-16 h-16 bg-gray-200 flex items-center justify-center rounded mr-3">
-                            <Camera className="w-6 h-6 text-gray-300" />
-                          </div>
                         )}
-                        <div>
-                          <Link
-                            // @ts-expect-error ts-migrate(2769) FIXME: No overload matches this call.
-                            to={`/pricing/products/${product?.mappingId}/price-history`}
-                          >
-                            <h3 className="text-xs font-medium line-clamp-2 hover:text-indigo-500 hover:underline">
-                              {product?.productName}
-                            </h3>
-                          </Link>
+                        {marketplace}{" "}
+                        {marketplace === "olimpica" && (
+                          <span className="text-xs bg-indigo-100 px-2 py-0.5 rounded-2xl ml-2 font-bold text-indigo-500">
+                            Destacado
+                          </span>
+                        )}
+                      </div>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200">
+                {productsWithPriceComparison?.map((product, index) => (
+                  <tr
+                    key={index}
+                    className={index % 2 === 0 ? "bg-white" : "bg-gray-50"}
+                  >
+                    <td className="py-4 px-6 text-xs text-gray-700 border-r border-gray-200">
+                      <div className="flex flex-col">
+                        <div className="flex items-center mb-4">
+                          {product.imageUrl ? (
+                            <img
+                              src={product?.imageUrl}
+                              alt={product?.productName}
+                              className="w-16 h-16 object-cover rounded mr-3"
+                            />
+                          ) : (
+                            <div className="w-16 h-16 bg-gray-200 flex items-center justify-center rounded mr-3">
+                              <Camera className="w-6 h-6 text-gray-300" />
+                            </div>
+                          )}
+                          <div>
+                            <Link
+                              // @ts-expect-error ts-migrate(2769) FIXME: No overload matches this call.
+                              to={`/pricing/products/${product?.mappingId}/price-history`}
+                            >
+                              <h3 className="text-xs font-medium line-clamp-2 hover:text-indigo-500 hover:underline">
+                                {product?.productName}
+                              </h3>
+                            </Link>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </td>
+                    </td>
 
-                  {selectedMarketplaces?.map((marketplace, idx) => {
-                    const offers = product.marketplaceOffers[marketplace];
-                    const hasOffers = offers && offers.length > 0;
-                    const bestOffer = hasOffers
-                      ? [...offers].sort((a, b) => {
-                          if (
-                            a.lowestAvailablePrice === null ||
-                            a.lowestAvailablePrice === undefined
-                          )
-                            return 1;
-                          if (
-                            b.lowestAvailablePrice === null ||
-                            b.lowestAvailablePrice === undefined
-                          )
-                            return -1;
-                          return (
-                            a.lowestAvailablePrice - b.lowestAvailablePrice
-                          );
-                        })[0]
-                      : null;
+                    {selectedMarketplaces?.map((marketplace, idx) => {
+                      const offers = product.marketplaceOffers[marketplace];
 
-                    const isOlimpica = marketplace === "olimpica";
-                    const hasMultipleOffers = hasOffers && offers.length > 1;
+                      const hasOffers = offers && offers.length > 0;
+                      const bestOffer = hasOffers
+                        ? [...offers].sort((a, b) => {
+                            if (
+                              a.lowestAvailablePrice === null ||
+                              a.lowestAvailablePrice === undefined
+                            )
+                              return 1;
+                            if (
+                              b.lowestAvailablePrice === null ||
+                              b.lowestAvailablePrice === undefined
+                            )
+                              return -1;
+                            return (
+                              a.lowestAvailablePrice - b.lowestAvailablePrice
+                            );
+                          })[0]
+                        : null;
 
-                    const isLowestPrice =
-                      bestOffer &&
-                      product.priceRange.min &&
-                      product.priceRange.min.marketplace === marketplace;
+                      const isOlimpica = marketplace === "olimpica";
+                      const hasMultipleOffers = hasOffers && offers.length > 1;
 
-                    const isHighestPrice =
-                      bestOffer &&
-                      product.priceRange.max &&
-                      product.priceRange.max.marketplace === marketplace;
+                      const isLowestPrice =
+                        bestOffer &&
+                        product.priceRange.min &&
+                        bestOffer.lowestAvailablePrice ===
+                          product.priceRange.min.price;
 
-                    return (
-                      <td
-                        key={idx}
-                        className={`p-3 text-center border-l border-gray-200 ${
-                          isOlimpica ? "bg-indigo-50 shadow-inner" : ""
-                        }`}
-                      >
-                        {bestOffer ? (
-                          <div className="w-full flex flex-col items-start gap-2">
-                            <div
-                              className={`w-full flex items-center justify-between text-lg font-medium ${isLowestPrice ? "text-green-500" : ""} ${isHighestPrice ? "text-red-500" : ""}`}
-                            >
-                              <p>
-                                {formatCurrency(bestOffer.lowestAvailablePrice)}
-                              </p>
-                              <div className="flex gap-1">
-                                {isLowestPrice && (
-                                  <span className="text-[10px] bg-green-100 px-2 py-0.5 rounded-2xl font-semibold text-green-500">
-                                    Mínimo
-                                  </span>
-                                )}
-                                {isHighestPrice && (
-                                  <span className="text-[10px] bg-red-100 px-2 py-0.5 rounded-2xl font-semibold text-red-500">
-                                    Máximo
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                            {bestOffer.originalPrice &&
-                              bestOffer.originalPrice !==
-                                bestOffer.lowestAvailablePrice && (
-                                <div className="w-full flex items-center justify-start gap-2">
-                                  {bestOffer.discountPercentage && (
-                                    <span className="text-[9px] px-1 py-0.5 bg-black/50 font-semibold text-white rounded-sm">
-                                      -{bestOffer.discountPercentage}%
+                      const isHighestPrice =
+                        bestOffer &&
+                        product.priceRange.max &&
+                        bestOffer.lowestAvailablePrice ===
+                          product.priceRange.max.price;
+
+                      return (
+                        <td
+                          key={idx}
+                          className={`h-full p-3 text-center border-l border-gray-200 ${
+                            isOlimpica ? "bg-indigo-50 shadow-inner" : ""
+                          }`}
+                        >
+                          {bestOffer ? (
+                            <div className="w-full flex flex-col items-start gap-3">
+                              <div
+                                className={`w-full flex items-center justify-between text-lg font-medium ${isLowestPrice ? "text-green-500" : ""} ${isHighestPrice ? "text-red-500" : ""}`}
+                              >
+                                <p>
+                                  {formatCurrency(
+                                    bestOffer.lowestAvailablePrice
+                                  )}
+                                </p>
+                                <div className="flex gap-1">
+                                  {isLowestPrice && (
+                                    <span className="text-[10px] bg-green-100 px-2 py-0.5 rounded-2xl font-semibold text-green-500">
+                                      Mínimo
                                     </span>
                                   )}
-                                  <p className="text-xs text-gray-500 line-through">
-                                    {formatCurrency(bestOffer.originalPrice)}
-                                  </p>
-                                </div>
-                              )}
-                            {bestOffer.cardPrices &&
-                              bestOffer.cardPrices
-                                .filter(
-                                  (cardPrice) =>
-                                    cardPrice.cardType &&
-                                    cardPrice.cardType.trim() !== "" &&
-                                    cardPrice.paymentMethodInfo &&
-                                    cardPrice.paymentMethodInfo.trim() !== ""
-                                )
-                                .map((cardPrice, index) => (
-                                  <div
-                                    key={index}
-                                    className="text-xs text-gray-600 flex items-center justify-between gap-2"
-                                  >
-                                    {(() => {
-                                      switch (cardPrice.cardType) {
-                                        case "Tarjeta Éxito":
-                                          return (
-                                            <img
-                                              src={ExitoCard}
-                                              loading="lazy"
-                                              draggable="false"
-                                              alt="Tarjeta Éxito"
-                                              className="w-auto h-6 object-cover object-center rounded"
-                                            />
-                                          );
-                                        case "Tarjeta Cencosud":
-                                          return (
-                                            <img
-                                              src={CencosudCard}
-                                              loading="lazy"
-                                              draggable="false"
-                                              alt="Tarjeta Cencosud"
-                                              className="w-auto h-4 object-cover object-center rounded"
-                                            />
-                                          );
-                                        case "Tarjeta Olímpica":
-                                          return (
-                                            <img
-                                              src={OlimpicaCard}
-                                              loading="lazy"
-                                              draggable="false"
-                                              alt="Tarjeta Olímpica"
-                                              className="w-auto h-4 object-cover object-center rounded"
-                                            />
-                                          );
-                                        case "Tarjeta CMR":
-                                          return (
-                                            <img
-                                              src={CMRCard}
-                                              loading="lazy"
-                                              draggable="false"
-                                              alt="Tarjeta CMR"
-                                              className="w-auto h-4 object-cover object-center rounded"
-                                            />
-                                          );
-                                        case "Tarjeta Codensa":
-                                          return (
-                                            <img
-                                              src={CodensaCard}
-                                              loading="lazy"
-                                              draggable="false"
-                                              alt="Tarjeta Codensa"
-                                              className="w-auto h-4 object-cover object-center rounded"
-                                            />
-                                          );
-                                        case "Tarjeta Alkosto":
-                                          return (
-                                            <img
-                                              src={AlkostoCard}
-                                              loading="lazy"
-                                              draggable="false"
-                                              alt="Tarjeta Alkosto"
-                                              className="w-auto h-4 object-cover object-center rounded"
-                                            />
-                                          );
-                                        default:
-                                          return null;
-                                      }
-                                    })()}
-                                    <span className="font-semibold text-gray-600">
-                                      {formatCurrency(cardPrice.price)}
+                                  {isHighestPrice && (
+                                    <span className="text-[10px] bg-red-100 px-2 py-0.5 rounded-2xl font-semibold text-red-500">
+                                      Máximo
                                     </span>
+                                  )}
+                                </div>
+                              </div>
+                              {bestOffer.originalPrice &&
+                                bestOffer.originalPrice !==
+                                  bestOffer.lowestAvailablePrice && (
+                                  <div className="w-full flex flex-col gap-1 items-start justify-start">
+                                    {bestOffer?.priceOtrosMedios
+                                      ? bestOffer.priceOtrosMedios !==
+                                          bestOffer.originalPrice && (
+                                          <span className="text-sm">
+                                            {formatCurrency(
+                                              bestOffer.priceOtrosMedios
+                                            )}
+                                          </span>
+                                        )
+                                      : bestOffer?.salePrice !==
+                                          bestOffer.originalPrice && (
+                                          <span className="text-sm">
+                                            {formatCurrency(
+                                              bestOffer?.salePrice
+                                            )}
+                                          </span>
+                                        )}
+                                    <div className="flex items-center gap-2">
+                                      {bestOffer.discountPercentage && (
+                                        <span className="text-[10px] px-1 py-0.5 bg-black/50 font-semibold text-white rounded-sm">
+                                          {bestOffer.discountPercentage}%
+                                        </span>
+                                      )}
+                                      <span
+                                        className={`${bestOffer?.salePrice === bestOffer.originalPrice ? "text-sm" : "line-through text-gray-500 text-xs"}`}
+                                      >
+                                        {formatCurrency(
+                                          bestOffer.originalPrice
+                                        )}
+                                      </span>
+                                    </div>
                                   </div>
-                                ))}
-
-                            {/* Vendedor */}
-                            <div className="flex flex-col items-start text-xs">
-                              <div className="font-medium mb-1 text-gray-600">
-                                Vendedor:
-                              </div>
-                              <div className="line-clamp-1 text-gray-500">
-                                {bestOffer.sellerName || marketplace}
-                              </div>
-                            </div>
-
-                            {/* Enlaces y botones */}
-                            <div className="flex flex-col w-full">
-                              <div className="flex justify-between items-center">
-                                {bestOffer.productUrl && (
-                                  <a
-                                    href={bestOffer.productUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={`text-xs mt-2 flex items-center gap-1 ${
-                                      isOlimpica
-                                        ? "text-indigo-600 hover:text-indigo-800"
-                                        : "text-blue-600 hover:text-blue-800"
-                                    }`}
-                                  >
-                                    Ver producto <ExternalLink size={12} />
-                                  </a>
                                 )}
+                              {bestOffer.cardPrices &&
+                                bestOffer.cardPrices
+                                  .filter(
+                                    (cardPrice) =>
+                                      cardPrice.cardType &&
+                                      cardPrice.cardType.trim() !== "" &&
+                                      cardPrice.paymentMethodInfo &&
+                                      cardPrice.paymentMethodInfo.trim() !== ""
+                                  )
+                                  .map((cardPrice, index) => (
+                                    <div
+                                      key={index}
+                                      className="text-xs text-gray-600 flex items-center justify-between gap-2"
+                                    >
+                                      {(() => {
+                                        switch (cardPrice.cardType) {
+                                          case "Tarjeta Éxito":
+                                            return (
+                                              <img
+                                                src={ExitoCard}
+                                                loading="lazy"
+                                                draggable="false"
+                                                alt="Tarjeta Éxito"
+                                                className="w-auto h-6 object-cover object-center rounded"
+                                              />
+                                            );
+                                          case "Tarjeta Cencosud":
+                                            return (
+                                              <img
+                                                src={CencosudCard}
+                                                loading="lazy"
+                                                draggable="false"
+                                                alt="Tarjeta Cencosud"
+                                                className="w-auto h-4 object-cover object-center rounded"
+                                              />
+                                            );
+                                          case "Tarjeta Olímpica":
+                                            return (
+                                              <img
+                                                src={OlimpicaCard}
+                                                loading="lazy"
+                                                draggable="false"
+                                                alt="Tarjeta Olímpica"
+                                                className="w-auto h-4 object-cover object-center rounded"
+                                              />
+                                            );
+                                          case "Tarjeta CMR":
+                                            return (
+                                              <img
+                                                src={CMRCard}
+                                                loading="lazy"
+                                                draggable="false"
+                                                alt="Tarjeta CMR"
+                                                className="w-auto h-4 object-cover object-center rounded"
+                                              />
+                                            );
+                                          case "Tarjeta Codensa":
+                                            return (
+                                              <img
+                                                src={CodensaCard}
+                                                loading="lazy"
+                                                draggable="false"
+                                                alt="Tarjeta Codensa"
+                                                className="w-auto h-4 object-cover object-center rounded"
+                                              />
+                                            );
+                                          case "Tarjeta Alkosto":
+                                            return (
+                                              <img
+                                                src={AlkostoCard}
+                                                loading="lazy"
+                                                draggable="false"
+                                                alt="Tarjeta Alkosto"
+                                                className="w-auto h-4 object-cover object-center rounded"
+                                              />
+                                            );
+                                          default:
+                                            return null;
+                                        }
+                                      })()}
+                                      <span className="font-semibold text-gray-600">
+                                        {formatCurrency(cardPrice.price)}
+                                      </span>
+                                    </div>
+                                  ))}
 
-                                {hasMultipleOffers && (
-                                  <button
-                                    onClick={() =>
-                                      openSidebar(product, marketplace)
-                                    }
-                                    className={`text-xs mt-2 flex items-center gap-1 px-2 py-1 rounded-md ${
-                                      isOlimpica
-                                        ? "bg-indigo-50 text-indigo-500 hover:bg-indigo-100"
-                                        : "bg-gray-100 text-gray-500 hover:bg-gray-200"
-                                    }`}
-                                    title="Ver más ofertas"
-                                  >
-                                    <MoreHorizontal size={14} />
-                                    <span>{offers.length - 1}</span>
-                                  </button>
-                                )}
+                              {/* Vendedor */}
+                              <div className="flex flex-col items-start text-xs gap-0.5">
+                                <div className="font-medium text-gray-600">
+                                  Vendedor:
+                                </div>
+                                <div className="line-clamp-1 text-gray-500">
+                                  {bestOffer.sellerName || marketplace}
+                                </div>
+                              </div>
+
+                              {/* Enlaces y botones */}
+                              <div className="flex flex-col w-full">
+                                <div className="flex justify-between items-center">
+                                  {bestOffer.productUrl && (
+                                    <a
+                                      href={bestOffer.productUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className={`text-xs mt-2 flex items-center gap-1 ${
+                                        isOlimpica
+                                          ? "text-indigo-600 hover:text-indigo-800"
+                                          : "text-blue-600 hover:text-blue-800"
+                                      }`}
+                                    >
+                                      Ver producto <ExternalLink size={12} />
+                                    </a>
+                                  )}
+
+                                  {hasMultipleOffers && (
+                                    <button
+                                      onClick={() =>
+                                        openSidebar(product, marketplace)
+                                      }
+                                      className={`text-xs mt-2 flex items-center gap-1 px-2 py-1 rounded-md ${
+                                        isOlimpica
+                                          ? "bg-indigo-50 text-indigo-500 hover:bg-indigo-100"
+                                          : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                                      }`}
+                                      title="Ver más ofertas"
+                                    >
+                                      <MoreHorizontal size={14} />
+                                      <span>{offers.length - 1}</span>
+                                    </button>
+                                  )}
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        ) : (
-                          <div className="flex flex-col items-center justify-center text-gray-400 gap-4 text-xs">
-                            <ShoppingBag size={20} />
-                            <div className="flex flex-col gap-1 text-gray-500">
-                              <p>Producto no disponible</p>
-                              <span>No hay datos para este marketplace</span>
+                          ) : (
+                            <div className="flex flex-col items-center justify-center text-gray-400 gap-4 text-xs">
+                              <ShoppingBag size={20} />
+                              <div className="flex flex-col gap-1 text-gray-500">
+                                <p>Producto no disponible</p>
+                                <span>No hay datos para este marketplace</span>
+                              </div>
                             </div>
-                          </div>
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
@@ -524,7 +557,7 @@ export function ComparisonTable({
                     <h4 className="text-xs font-medium text-gray-700 mb-2">
                       Mejor oferta
                     </h4>
-                    <div className="flex flex-col gap-2 bg-indigo-50 p-3 rounded-lg border border-indigo-100">
+                    <div className="flex flex-col gap-2.5 bg-indigo-50 p-3 rounded-lg border border-indigo-100">
                       <div className="flex justify-between items-center">
                         <span className="font-bold text-lg text-indigo-700">
                           {formatCurrency(
@@ -535,17 +568,33 @@ export function ComparisonTable({
                       {selectedOffers.mainOffer.originalPrice &&
                         selectedOffers.mainOffer.originalPrice !==
                           selectedOffers.mainOffer.lowestAvailablePrice && (
-                          <div className="w-full flex items-center justify-start gap-2">
-                            {selectedOffers.mainOffer.discountPercentage && (
-                              <span className="text-[10px] px-1 py-0.5 bg-black/50 font-semibold text-white rounded-sm">
-                                -{selectedOffers.mainOffer.discountPercentage}%
+                          <div className="w-full flex flex-col items-start justify-start gap-1.5">
+                            {selectedOffers.mainOffer?.priceOtrosMedios ? (
+                              <span className="text-sm">
+                                {formatCurrency(
+                                  selectedOffers.mainOffer?.priceOtrosMedios
+                                )}
+                              </span>
+                            ) : (
+                              <span className="text-sm">
+                                {formatCurrency(
+                                  selectedOffers.mainOffer?.salePrice
+                                )}
                               </span>
                             )}
-                            <span className="text-xs text-gray-500 line-through">
-                              {formatCurrency(
-                                selectedOffers.mainOffer.originalPrice
+                            <div className="flex items-center gap-2">
+                              {selectedOffers.mainOffer.discountPercentage && (
+                                <span className="text-[10px] px-1 py-0.5 bg-black/50 font-semibold text-white rounded-sm">
+                                  -{selectedOffers.mainOffer.discountPercentage}
+                                  %
+                                </span>
                               )}
-                            </span>
+                              <span className="text-xs line-through">
+                                {formatCurrency(
+                                  selectedOffers.mainOffer.originalPrice
+                                )}
+                              </span>
+                            </div>
                           </div>
                         )}
 
@@ -635,7 +684,7 @@ export function ComparisonTable({
                             </div>
                           ))}
 
-                      <div className="text-xs text-gray-600 capitalize">
+                      <div className="text-xs text-gray-600">
                         Vendedor:{" "}
                         {selectedOffers.mainOffer.sellerName ||
                           selectedOffers.marketplace}
@@ -663,7 +712,7 @@ export function ComparisonTable({
                       {selectedOffers?.otherOffers?.map((offer, idx) => (
                         <div
                           key={idx}
-                          className="flex flex-col gap-2 bg-gray-50 p-3 rounded-lg border border-gray-100"
+                          className="flex flex-col gap-3 bg-gray-50 p-3 rounded-lg border border-gray-100"
                         >
                           <div className="flex justify-between items-center">
                             <span className="font-medium">
@@ -673,15 +722,26 @@ export function ComparisonTable({
                           {offer.originalPrice &&
                             offer.originalPrice !==
                               offer.lowestAvailablePrice && (
-                              <div className="w-full flex items-center justify-start gap-2">
-                                {offer.discountPercentage && (
-                                  <span className="text-[10px] px-1 py-0.5 bg-black/50 font-semibold text-white rounded-sm">
-                                    -{offer.discountPercentage}%
+                              <div className="w-full flex flex-col items-start justify-start gap-1.5">
+                                {offer.priceOtrosMedios ? (
+                                  <span className="text-sm">
+                                    {formatCurrency(offer.priceOtrosMedios)}
+                                  </span>
+                                ) : (
+                                  <span className="text-sm">
+                                    {formatCurrency(offer.salePrice)}
                                   </span>
                                 )}
-                                <span className="text-xs text-gray-500 line-through">
-                                  {formatCurrency(offer.originalPrice)}
-                                </span>
+                                <div className="flex items-center gap-2">
+                                  {offer.discountPercentage && (
+                                    <span className="text-[10px] px-1 py-0.5 bg-black/50 font-semibold text-white rounded-sm">
+                                      -{offer.discountPercentage}%
+                                    </span>
+                                  )}
+                                  <span className="text-xs line-through">
+                                    {formatCurrency(offer.originalPrice)}
+                                  </span>
+                                </div>
                               </div>
                             )}
 

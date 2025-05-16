@@ -49,6 +49,12 @@ interface DistributionMarketplaceChartProps {
 export function DistributionMarketplaceChart({
   data,
 }: DistributionMarketplaceChartProps) {
+  const categoryNameMap: Record<string, string> = {
+    AIRES_ACONDICIONADOS: "Aires Acondicionados",
+    NEVERAS: "Neveras",
+    TELEVISORES: "Televisores",
+  };
+
   const chartData: FormattedChartData = useMemo(() => {
     const marketplaces = Array.from(
       new Set(data.map((item) => item.marketplace))
@@ -71,7 +77,7 @@ export function DistributionMarketplaceChart({
       });
 
       return {
-        label: cat,
+        label: categoryNameMap[cat] || cat,
         data: dataPoints,
         backgroundColor: colorPalette[index % colorPalette.length],
         borderWidth: 0,

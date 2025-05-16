@@ -76,10 +76,24 @@ export function ComparisonDataTablePricing({
                   {row.productName}
                 </h3>
               </Link>
-              <span className="text-xs capitalize text-gray-500 line-clamp-1">
+              {/* <span className="text-xs capitalize text-gray-500 line-clamp-1">
                 {row.normalizedBrand}
-              </span>
+              </span> */}
             </div>
+          </div>
+        );
+      },
+    },
+    {
+      header: "Marca",
+      accessor: "normalizedBrand",
+      width: "15%",
+      cell: (value: string) => {
+        return (
+          <div className="flex items-center gap-2">
+            <span className="capitalize text-xs text-gray-500 bg-white px-2 py-1 rounded-md">
+              {value}
+            </span>
           </div>
         );
       },
@@ -98,81 +112,81 @@ export function ComparisonDataTablePricing({
         );
       },
     },
-    {
-      header: "Precio",
-      accessor: "priceData",
-      cell: (value) => {
-        if (!value)
-          return <span className="text-xs text-gray-400">No disponible</span>;
+    // {
+    //   header: "Precio",
+    //   accessor: "priceData",
+    //   cell: (value) => {
+    //     if (!value)
+    //       return <span className="text-xs text-gray-400">No disponible</span>;
 
-        let priceToShow = null;
-        let currency = "COP";
+    //     let priceToShow = null;
+    //     let currency = "COP";
 
-        try {
-          const priceData =
-            typeof value === "string" ? JSON.parse(value) : value;
+    //     try {
+    //       const priceData =
+    //         typeof value === "string" ? JSON.parse(value) : value;
 
-          if (priceData) {
-            currency = priceData.currency || "COP";
+    //       if (priceData) {
+    //         currency = priceData.currency || "COP";
 
-            if (
-              priceData.sale_price !== undefined ||
-              priceData.original_price !== undefined
-            ) {
-              const salePrice = priceData.sale_price;
-              const originalPrice = priceData.original_price;
+    //         if (
+    //           priceData.sale_price !== undefined ||
+    //           priceData.original_price !== undefined
+    //         ) {
+    //           const salePrice = priceData.sale_price;
+    //           const originalPrice = priceData.original_price;
 
-              if (!salePrice && originalPrice) {
-                priceToShow = originalPrice;
-              } else if (salePrice && originalPrice) {
-                priceToShow = Math.min(salePrice, originalPrice);
-              } else if (salePrice) {
-                priceToShow = salePrice;
-              }
-            } else if (
-              priceData.price_otros_medios !== undefined ||
-              priceData.price_antes !== undefined
-            ) {
-              const discountPrice = priceData.price_otros_medios;
-              const normalPrice = priceData.price_antes;
+    //           if (!salePrice && originalPrice) {
+    //             priceToShow = originalPrice;
+    //           } else if (salePrice && originalPrice) {
+    //             priceToShow = Math.min(salePrice, originalPrice);
+    //           } else if (salePrice) {
+    //             priceToShow = salePrice;
+    //           }
+    //         } else if (
+    //           priceData.price_otros_medios !== undefined ||
+    //           priceData.price_antes !== undefined
+    //         ) {
+    //           const discountPrice = priceData.price_otros_medios;
+    //           const normalPrice = priceData.price_antes;
 
-              if (discountPrice && normalPrice) {
-                priceToShow = Math.min(discountPrice, normalPrice);
-              } else if (discountPrice) {
-                priceToShow = discountPrice;
-              } else if (normalPrice) {
-                priceToShow = normalPrice;
-              }
-            }
+    //           if (discountPrice && normalPrice) {
+    //             priceToShow = Math.min(discountPrice, normalPrice);
+    //           } else if (discountPrice) {
+    //             priceToShow = discountPrice;
+    //           } else if (normalPrice) {
+    //             priceToShow = normalPrice;
+    //           }
+    //         }
 
-            if (currency === "$") currency = "COP";
-          }
-        } catch (error) {
-          console.error("Error al procesar datos de precio:", error);
-        }
+    //         if (currency === "$") currency = "COP";
+    //       }
+    //     } catch (error) {
+    //       console.error("Error al procesar datos de precio:", error);
+    //     }
 
-        const formatCurrency = (value: number) => {
-          return new Intl.NumberFormat("es-CO", {
-            style: "currency",
-            currency: currency,
-            minimumFractionDigits: 0,
-            maximumFractionDigits: 0,
-          }).format(value);
-        };
+    //     const formatCurrency = (value: number) => {
+    //       return new Intl.NumberFormat("es-CO", {
+    //         style: "currency",
+    //         currency: currency,
+    //         minimumFractionDigits: 0,
+    //         maximumFractionDigits: 0,
+    //       }).format(value);
+    //     };
 
-        return (
-          <div className="flex items-center gap-2">
-            {priceToShow ? (
-              <span className="text-xs font-medium text-gray-700">
-                {formatCurrency(priceToShow)}
-              </span>
-            ) : (
-              <span className="text-xs text-gray-400">No disponible</span>
-            )}
-          </div>
-        );
-      },
-    },
+    //     return (
+    //       <div className="flex items-center gap-2">
+    //         {priceToShow ? (
+    //           <span className="text-xs font-medium text-gray-700">
+    //             {formatCurrency(priceToShow)}
+    //           </span>
+    //         ) : (
+    //           <span className="text-xs text-gray-400">No disponible</span>
+    //         )}
+    //       </div>
+    //     );
+    //   },
+    // },
     {
       header: "Marketplace",
       accessor: "marketplaces",

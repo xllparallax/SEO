@@ -3,6 +3,7 @@ import { Logo } from "../ui/logo";
 import { SidebarHome } from "./home";
 import { SidebarAdmin } from "./admin";
 import { SidebarBlogs } from "./blogs";
+import { SidebarRecipes } from "./recipes";
 
 export function Sidebar() {
   const pathname = useLocation().pathname;
@@ -34,6 +35,7 @@ export function Sidebar() {
       {isSidebarHome && <SidebarHome />}
       {isPathInSection("admin") && <SidebarAdmin />}
       {isPathInSection("blogs") && <SidebarBlogs />}
+      {isPathInSection("recipes") && <SidebarRecipes />}
     </aside>
   );
 }

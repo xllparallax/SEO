@@ -42,6 +42,8 @@ export function ViewListPricing({
     officialSeller,
   });
 
+  console.log("data", data);
+
   return isLoading ? (
     <div className="flex justify-center items-center h-64">
       <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-indigo-500"></div>
@@ -67,20 +69,6 @@ export function ViewListPricing({
           </div>
         </div>
       )}
-      <div className="w-full flex items-center justify-end gap-5">
-        <SellersFilterPricing officialSeller={officialSeller} />
-        <div className="flex items-center justify-center gap-4 bg-green-100 rounded-full px-3 py-1.5">
-          <span className="text-xs font-semibold text-green-600">
-            Total de Productos
-          </span>
-          <div className="flex items-center justify-center gap-1.5">
-            <div className="w-1.5 h-1.5 rounded-full bg-green-500"></div>
-            <span className="text-xs font-semibold text-green-600">
-              {data?.meta?.total}
-            </span>
-          </div>
-        </div>
-      </div>
       <ComparisonDataTablePricing
         data={data}
         selectedProductIds={selectedProductIds}

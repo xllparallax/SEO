@@ -6,14 +6,6 @@ import {
   createFileRoute,
 } from "@tanstack/react-router";
 import { Filter } from "lucide-react";
-import { Button } from "../../../components/ui/button";
-import SavedReportsDrawer from "../../../pricing/comparison/components/saved-reports-drawers";
-import { ViewListPricing } from "../../../pricing/pricing/components/view-list";
-import { ExportCSVPricing } from "../../../pricing/pricing/components/export-csv";
-import { MyReportsPricing } from "../../../pricing/comparison/components/my-reports";
-import { ImportCSVPricing } from "../../../pricing/pricing/components/import-csv";
-import { FiltersMainPricing } from "../../../pricing/pricing/components/filters-main";
-import { QueryFilterPricing } from "../../../pricing/pricing/components/query-filter";
 import { useCallback, useState } from "react";
 import { QuantityProductsPricing } from "../../../pricing/pricing/components/quantity-products";
 
@@ -118,8 +110,8 @@ function RouteComponent() {
           {showFilters && (
             <FiltersMainPricing
               category={filters.category}
-              minPrice={filters.minPrice}
-              maxPrice={filters.maxPrice}
+              // minPrice={filters.minPrice}
+              // maxPrice={filters.maxPrice}
               marketplace={filters.marketplace}
             />
           )}

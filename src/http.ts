@@ -1,9 +1,9 @@
 import axios from "axios";
 
 export const BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+  "https://nebula-server-843813356799.us-central1.run.app";
 
-const TIMEOUT = 10000; // 10 segundos
+const TIMEOUT = 10000;
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,

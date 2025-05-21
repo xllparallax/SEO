@@ -1,15 +1,14 @@
 import { Button } from "./button";
 import { useState } from "react";
 import { InputText } from "./input";
-import { CollectionProps } from "../../collections/generate/types";
 import { LinkIcon, Plus, X } from "lucide-react";
 
 export function Hyperlink({
   collection,
   setCollection,
 }: {
-  collection: CollectionProps;
-  setCollection: React.Dispatch<React.SetStateAction<CollectionProps>>;
+  collection: any;
+  setCollection: React.Dispatch<React.SetStateAction<any>>;
 }) {
   const [link, setLink] = useState<string>("http://");
   const [hyperlink, setHyperlink] = useState<string>("");
@@ -31,8 +30,10 @@ export function Hyperlink({
   };
 
   const handleRemove = (index: number) => {
-    const newLinks = collection.links.filter((_, i) => i !== index);
-    const newHyperlinks = collection.hyperLinks.filter((_, i) => i !== index);
+    const newLinks = collection.links.filter((_: any, i: any) => i !== index);
+    const newHyperlinks = collection.hyperLinks.filter(
+      (_: any, i: any) => i !== index
+    );
 
     setCollection({
       ...collection,
@@ -68,7 +69,7 @@ export function Hyperlink({
       </div>
       {collection.links.length > 0 && collection.hyperLinks.length > 0 && (
         <div className="flex flex-col gap-1 mt-2">
-          {collection.links.map((linkItem, index) => (
+          {collection.links.map((linkItem: any, index: any) => (
             <div
               key={index}
               className="flex items-center gap-2 text-sm text-indigo-700 bg-indigo-50 rounded-full px-3 py-1"

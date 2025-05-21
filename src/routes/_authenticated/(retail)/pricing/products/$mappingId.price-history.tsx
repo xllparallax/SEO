@@ -1,8 +1,7 @@
-import { useState } from "react";
-import { useGetHistory } from "../../../../../pricing/price-history/hooks/use-get-history";
-import { ProductPriceHistory } from "../../../../../pricing/price-history/components/product-price-history";
-import { InfoProductPriceHistory } from "../../../../../pricing/price-history/components/info-product";
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { useGetHistory } from "../-hooks/use-get-history";
+import { InfoProductPriceHistory } from "./-components/info-product";
+import { ProductPriceHistory } from "./-components/product-price-history";
 
 export const Route = createFileRoute(
   "/_authenticated/(retail)/pricing/products/$mappingId/price-history"
@@ -32,13 +31,13 @@ export const Route = createFileRoute(
 function RouteComponent() {
   const { mappingId } = Route.useParams();
 
-  const [dataFiltered, setDataFiltered] = useState({
-    day: "",
-    month: "",
-    year: "",
-    startDay: "",
-    endDay: "",
-  });
+  // const [dataFiltered, setDataFiltered] = useState({
+  //   day: "",
+  //   month: "",
+  //   year: "",
+  //   startDay: "",
+  //   endDay: "",
+  // });
 
   const { data, isLoading } = useGetHistory({ mappingId });
 
@@ -55,11 +54,7 @@ function RouteComponent() {
       </div>
       <div className="flex items-center justify-center w-full h-full gap-4">
         <InfoProductPriceHistory data={data} isLoading={isLoading} />
-        <ProductPriceHistory
-          data={data}
-          isLoading={isLoading}
-          setDataFiltered={setDataFiltered}
-        />
+        <ProductPriceHistory data={data} isLoading={isLoading} />
       </div>
     </div>
   );

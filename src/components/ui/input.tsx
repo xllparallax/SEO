@@ -1,6 +1,6 @@
 import React, { ComponentProps, PropsWithChildren } from "react";
 import { cva } from "class-variance-authority";
-import { cn } from "../../lib";
+import { cn } from "../../../lib";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -49,8 +49,8 @@ export function InputText({
   const describedById = hasError
     ? `${id}-error`
     : helperText
-      ? `${id}-helper`
-      : undefined;
+    ? `${id}-helper`
+    : undefined;
 
   return (
     <>

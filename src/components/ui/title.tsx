@@ -1,5 +1,5 @@
-import { cn } from "../../lib";
 import { cva } from "class-variance-authority";
+import { cn } from "../../../lib";
 
 const headingVariants = cva("font-primary font-bold text-gray-500", {
   variants: {

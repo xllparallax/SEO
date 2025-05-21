@@ -1,5 +1,5 @@
 services:
-  web:
+  nebula-client:
     build: .
     ports:
       - "5173:5173"

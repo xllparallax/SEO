@@ -37,8 +37,9 @@ export function SchduleContentsTable({ data }: { data: ScheduleContent[] }) {
     if (!userId) return;
 
     const ws = new WebSocket(
-      `ws://nebula-server-843813356799.us-central1.run.app/ws`
+      "wss://nebula-server-843813356799.us-central1.run.app/ws"
     );
+
     wsRef.current = ws;
 
     ws.onopen = () => {

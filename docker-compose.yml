@@ -1,8 +1,13 @@
 services:
   nebula-client:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nebula-client
     ports:
       - "5173:5173"
     volumes:
       - .:/app
       - /app/node_modules
+    restart: on-failure
+    container_name: nebula-client

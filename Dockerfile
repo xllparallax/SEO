@@ -1,13 +1,13 @@
-FROM node:20-alpine
-
+FROM node:18-alpine AS builder
 WORKDIR /app
-
-COPY package.json .
-
-RUN npm install
-
 COPY . .
+RUN npm install
+RUN npm run build
 
-EXPOSE 5173
+FROM node:18-alpine
+RUN npm install -g serve
+WORKDIR /app
+COPY --from=builder /app/dist .
+EXPOSE 8080
 
-CMD [ "npm", "run", "dev" ]
+CMD ["serve", "-s", ".", "-l", "8080"]

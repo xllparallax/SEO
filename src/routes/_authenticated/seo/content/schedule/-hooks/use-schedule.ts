@@ -3,10 +3,11 @@ import { useState } from "react";
 import * as ScheduleServices from "../-services";
 import { Schedule } from "../-components/schedule-form-content";
 import { SuccessNotification } from "../../../../../../components/ui/alerts";
+import { v4 as uuid } from "uuid";
 
 export const useSchedule = () => {
   const [formData, setFormData] = useState<Schedule>({
-    contentId: "",
+    contentId: uuid(),
     keyword: "",
     category: "",
     scheduledFor: new Date().toISOString().split("T")[0] + "T00:00:00Z",
@@ -15,6 +16,7 @@ export const useSchedule = () => {
     cronExpression: "",
     isRecurring: false,
     typeContent: "Recipe",
+    status: "scheduled",
   });
 
   const handleOnChange = (

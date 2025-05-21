@@ -9,5 +9,4 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
-    restart: on-failure
     container_name: nebula-client

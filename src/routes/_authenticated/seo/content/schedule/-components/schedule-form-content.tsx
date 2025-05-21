@@ -16,6 +16,7 @@ export interface Schedule {
   scheduledFor: string;
   typeContent: string;
   publishedAt: string;
+  status: string;
 }
 
 export function ScheduleFormContent() {

@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { authClient } from "../../lib/auth-client";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, LogOut, Settings, User } from "lucide-react";
+import { useAuth } from "../context/auth";
 
 export function NewUnifiedMenu() {
-  const { data } = authClient.useSession();
+  const { data } = useAuth();
 
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -104,10 +104,7 @@ export function NewUnifiedMenu() {
               >
                 <Settings size={14} /> Configuración
               </a>
-              <button
-                onClick={() => authClient.signOut()}
-                className="w-full flex items-center gap-3 p-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors"
-              >
+              <button className="w-full flex items-center gap-3 p-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors">
                 <LogOut size={14} /> Cerrar sesión
               </button>
             </div>

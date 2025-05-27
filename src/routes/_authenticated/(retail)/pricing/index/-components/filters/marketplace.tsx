@@ -29,7 +29,8 @@ export function MarketplaceFilter({ marketplace }: { marketplace: string }) {
       //@ts-ignore
       router.navigate({
         search: ((prev: any) => {
-          const newSearch = { ...prev };
+          const { name, ...rest } = prev;
+          const newSearch = { ...rest };
           if (selectedMarketplace) {
             newSearch.marketplace = selectedMarketplace;
           } else {

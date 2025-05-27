@@ -7,7 +7,7 @@ export function useGetCategory() {
     queryFn: async () => {
       const data = await apiClient.get("/pricing/category");
 
-      return data.data;
+      return data.data.data;
     },
   });
 }

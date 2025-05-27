@@ -85,7 +85,7 @@ export function DataTable({
     const pageStr = newPage.toString().replace(/"/g, "");
     router.navigate({
       // @ts-ignore
-      search: (prev) => ({ ...prev, page: pageStr }),
+      search: (prev) => ({ ...prev, page: Number(pageStr) }),
     });
   };
 

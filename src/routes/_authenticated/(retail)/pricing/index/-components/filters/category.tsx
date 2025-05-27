@@ -20,7 +20,7 @@ export function CategoryFilter({ category }: { category: string }) {
   };
 
   const options = data
-    ? data.map((item: { id: string; name: string }) => ({
+    ? data?.map((item: { id: string; name: string }) => ({
         value: item.id,
         label: categoryNameMap[item.name] || item.name,
       }))
@@ -35,7 +35,8 @@ export function CategoryFilter({ category }: { category: string }) {
       router.navigate({
         //@ts-ignore
         search: (prev) => {
-          const newSearch = { ...prev };
+          const { name, ...rest } = prev;
+          const newSearch = { ...rest };
           if (selectedCategory) {
             newSearch.category = selectedCategory;
           } else {

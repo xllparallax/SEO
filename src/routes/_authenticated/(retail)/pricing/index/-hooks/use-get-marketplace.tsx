@@ -5,12 +5,9 @@ export function useGetMarketplace() {
   return useQuery({
     queryKey: ["get-marketplace"],
     queryFn: async () => {
-      const response = await apiClient.get("/pricing/marketplaces", {
-        method: "GET",
-        headers: { "Content-Type": "application/json" },
-      });
+      const data = await apiClient.get("/pricing/marketplaces");
 
-      return response.data;
+      return data.data.data;
     },
   });
 }

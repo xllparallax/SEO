@@ -37,17 +37,17 @@ export function SidebarHome() {
         },
       ],
     },
-    {
-      title: "Administración",
-      items: [
-        {
-          label: "Panel Admin",
-          path: "/admin",
-          icon: <Shield className="mr-3" size={ICON_SIZE} />,
-          roles: ["admin", "super_admin"],
-        },
-      ],
-    },
+    // {
+    //   title: "Administración",
+    //   items: [
+    //     {
+    //       label: "Panel Admin",
+    //       path: "/admin",
+    //       icon: <Shield className="mr-3" size={ICON_SIZE} />,
+    //       roles: ["admin", "super_admin"],
+    //     },
+    //   ],
+    // },
   ];
 
   return <Sidebar sections={sidebarSections} currentRole={data?.user?.role} />;

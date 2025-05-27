@@ -12,11 +12,10 @@ export const Route = createFileRoute("/_authenticated/(root)/retail/")({
 
 function SEOPage() {
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
-  // const navigate = useNavigate();
 
   const categoryContent = {
     retail: {
-      title: "Retail Intelligence",
+      title: "Retail",
       description:
         "Analiza e implementa estrategias de precios inteligentes basadas en datos de mercado en tiempo real.",
       icon: <ShoppingBag className="w-6 h-6" />,
@@ -30,6 +29,7 @@ function SEOPage() {
           description:
             "Analiza los precios de tus productos en diferentes marketplaces de forma automatizada.",
           icon: <BarChart2 />,
+          to: "/pricing",
         },
       ],
       recommended: "price-comparison",
@@ -119,6 +119,7 @@ function SEOPage() {
             gradient={content.gradient}
             bgColor={content.bgColor}
             id={service.id}
+            to={service.to}
           />
         ))}
       </div>

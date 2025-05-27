@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_authenticated/(root)/")({
 
 const services = [
   {
-    id: "seo",
+    id: "",
     name: "SEO Inteligente",
     description:
       "Optimiza tu contenido y mejora  el posicionamiento de tu tienda.",

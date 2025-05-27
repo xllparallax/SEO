@@ -67,7 +67,6 @@ export function SidebarLayout({
         ))}
       </nav>
 
-      {/* Acciones contextuales (si existen) */}
       {contextualActions.length > 0 && (
         <div className="mt-auto border-t border-gray-200 pt-2 pb-4">
           <div className="px-4 py-2">

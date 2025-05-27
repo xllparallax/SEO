@@ -4,8 +4,8 @@ import { SidebarLayout } from "../ui/siderbar-automatation";
 export function SidebarPricing() {
   return (
     <SidebarLayout
-      backTo="/seo"
-      sectionTitle="Recetas"
+      backTo="/"
+      sectionTitle="Pricing"
       navItems={[
         {
           label: "Inicio",

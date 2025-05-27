@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { cloneElement } from "react";
 
@@ -11,20 +12,23 @@ interface AutomatationCardProps {
   bgColor?: string;
   textColor?: string;
   id: string;
+  to: string;
 }
 
 export function AutomatationCard({
   title,
   description,
   icon,
-  // isRecommended = false,
-  viewMode = "grid",
+  // viewMode = "grid",
   gradient = "",
   bgColor = "",
+  viewMode,
+  to,
 }: AutomatationCardProps) {
   if (viewMode === "list") {
     return (
-      <div
+      <Link
+        to={to}
         className={`
         rounded-xl overflow-hidden
         transition-all duration-300 hover:shadow-md bg-white
@@ -49,14 +53,13 @@ export function AutomatationCard({
             <ArrowRight className="w-4 h-4 ml-1" />
           </button>
         </div>
-      </div>
+      </Link>
     );
   }
 
   return (
-    <div
-      // as="link"
-      // to={`/${id}`}
+    <Link
+      to={to}
       className={`hover:bg-transparent
       group relative rounded-xl overflow-hidden
       transition-all duration-300 hover:shadow-lg bg-white border border-gray-200
@@ -88,6 +91,6 @@ export function AutomatationCard({
           <ArrowRight className="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1" />
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

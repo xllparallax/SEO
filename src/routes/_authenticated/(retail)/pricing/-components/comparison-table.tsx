@@ -338,14 +338,16 @@ export function ComparisonTable({
                                             )}
                                           </span>
                                         )
-                                      : bestOffer?.salePrice !==
-                                          bestOffer.originalPrice && (
-                                          <span className="text-sm">
-                                            {formatCurrency(
-                                              bestOffer?.salePrice
-                                            )}
-                                          </span>
-                                        )}
+                                      : bestOffer?.salePrice !== 0
+                                        ? null
+                                        : bestOffer?.salePrice !==
+                                            bestOffer.originalPrice && (
+                                            <span className="text-sm">
+                                              {formatCurrency(
+                                                bestOffer?.salePrice
+                                              )}
+                                            </span>
+                                          )}
                                     <div className="flex items-center gap-2">
                                       {bestOffer.discountPercentage && (
                                         <span className="text-[10px] px-1 py-0.5 bg-black/50 font-semibold text-white rounded-sm">

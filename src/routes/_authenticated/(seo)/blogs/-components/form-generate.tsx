@@ -1,9 +1,10 @@
-import { BlogProps, Content, Section } from "../generate";
+import { BlogProps, Section } from "../../../seo/content/generate";
+import { FormContentBlog } from "../../../seo/content/generate/-components/form-content";
+import { FormDescriptionBlog } from "../../../seo/content/generate/-components/form-description";
+import { FormTitleBlog } from "../../../seo/content/generate/-components/form-title";
+import { Content } from "../../../seo/content/generate/-components/view-grid";
 import { FormConceptBlog } from "./form-concept";
-import { FormContentBlog } from "./form-content";
-import { FormDescriptionBlog } from "./form-description";
 import { FormSchemaBlog } from "./form-schema";
-import { FormTitleBlog } from "./form-title";
 
 export interface FormGenerateBlogProps {
   step: number;
@@ -35,7 +36,7 @@ export function FormGenerateBlog({
       {step === 2 && (
         <FormTitleBlog
           blog={blog}
-          handleOnChangeBlog={handleOnChangeBlog}
+          handleOnChangeBlog={() => {}}
           step={step}
           setStep={setStep}
         />
@@ -43,7 +44,7 @@ export function FormGenerateBlog({
       {step === 3 && (
         <FormDescriptionBlog
           blog={blog}
-          handleOnChangeBlog={handleOnChangeBlog}
+          handleOnChangeBlog={() => {}}
           step={step}
           setStep={setStep}
         />
@@ -59,7 +60,7 @@ export function FormGenerateBlog({
       {step === 5 && (
         <FormContentBlog
           blog={blog}
-          handleOnChangeBlog={handleOnChangeBlog}
+          handleOnChangeBlog={() => {}}
           step={step}
           setStep={setStep}
         />

@@ -16,11 +16,11 @@ import {
 import { Button } from "../../../../../components/ui/button";
 import { Label } from "../../../../../components/ui/label";
 import { Select } from "../../../../../components/ui/select";
-import { useBlogIdeaGenerator } from "../-hooks/use-idea-generator";
 import { InfoTooltip } from "../../../../../components/ui/info-tooltip";
 import { IaButtonAbsolute } from "../../../../../components/ia-button";
 import { Textarea } from "../../../../../components/ui/text-area";
 import { KeywordInput } from "../../../../../components/ui/keyword-input";
+import { useBlogIdeaGenerator } from "../../../seo/content/generate/-hooks/use-idea-generator";
 
 interface OptionsProps {
   id: string;
@@ -141,7 +141,7 @@ export function FormConceptBlog({
   };
 
   const handleDeleteKeyword = (keyword: string) => {
-    const updatedKeywords = blog.keywords.filter((k) => k !== keyword);
+    const updatedKeywords = blog.keywords.filter((k: string) => k !== keyword);
     handleOnChangeBlog({ name: "keywords", value: updatedKeywords });
   };
 

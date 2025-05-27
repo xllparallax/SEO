@@ -124,6 +124,7 @@ function SEOPage() {
             gradient={content.gradient}
             bgColor={content.bgColor}
             id={service.id}
+            to=""
           />
         ))}
       </div>

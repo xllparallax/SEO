@@ -1,4 +1,4 @@
-import { Home, Search, Shield, ShoppingBag, User } from "lucide-react";
+import { Home, Search, ShoppingBag, User } from "lucide-react";
 import { useAuth } from "../../context/auth";
 import { ICON_SIZE } from "../../const";
 import { MenuSection, Sidebar } from "../ui/sidebar";

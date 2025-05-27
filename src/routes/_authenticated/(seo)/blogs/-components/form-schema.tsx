@@ -19,9 +19,9 @@ import {
 import { Plus, Edit, Trash, GripVertical, ChevronRight } from "lucide-react";
 import { InputText } from "../../../../../components/ui/input-text";
 import { Button } from "../../../../../components/ui/button";
-import { useBlogGenerador } from "../-hooks/use-blog-generator";
 import { IaButton, IaButton2 } from "../../../../../components/ia-button";
 import { Skeleton } from "../../../../../components/ui/skeleton";
+import { useBlogGenerador } from "../../../seo/content/generate/-hooks/use-blog-generator";
 
 interface Section {
   id: number;

@@ -16,23 +16,25 @@ export function useExportCsvPricing() {
       const formData = new FormData();
       formData.append("file", file);
 
-      const response = await apiClient.post("/pricing/upload-csv", {
+      console.log({ formData });
+
+      const response = await apiClient.post("/pricing/upload-csv", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
-        body: formData,
       });
 
       return response;
     },
     onSuccess: (data) => {
+      console.log({ data });
       navigate({
         to: "/pricing/comparison",
-        search: { urls: data.data.join(",") as string[] },
+        search: { urls: data.data.data.join(",") as string[] },
       });
     },
     onError: (err) => {
-      console.log(err);
+      console.log("error", err);
       AlertNotification({ message: "Error al exportar CSV." });
     },
   });

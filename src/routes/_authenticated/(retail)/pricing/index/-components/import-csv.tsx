@@ -18,6 +18,8 @@ export function ImportCSV() {
       const validExtensions = [".xlsx", ".xls"];
       const fileExtension = selectedFile.name.split(".").pop()?.toLowerCase();
 
+      console.log({ selectedFile, fileExtension });
+
       if (validExtensions.includes(`.${fileExtension}`)) {
         await exportCsv({ file: selectedFile });
       } else {

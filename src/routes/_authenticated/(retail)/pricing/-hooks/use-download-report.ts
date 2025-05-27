@@ -31,13 +31,13 @@ export function useDownloadReport() {
           }
         );
 
-        if (!(response instanceof Blob) || response.size === 0) {
+        if (!(response.data instanceof Blob) || response.data.size === 0) {
           throw new Error(
             "La respuesta recibida no es un Blob válido o está vacío."
           );
         }
 
-        const downloadUrl = window.URL.createObjectURL(response);
+        const downloadUrl = window.URL.createObjectURL(response.data);
 
         const link = document.createElement("a");
         link.href = downloadUrl;
@@ -61,6 +61,7 @@ export function useDownloadReport() {
 
         return { success: true };
       } catch (error) {
+        console.log({ error });
         AlertNotification({
           message: "Error al descargar el reporte.",
         });
@@ -82,8 +83,9 @@ export function useDownloadReport() {
     }) => {
       try {
         const response = await apiClient.post("/pricing/save-report", {
-          method: "POST",
-          body: JSON.stringify({ name, ids, sale_direct }),
+          name,
+          ids,
+          sale_direct,
         });
         return response;
       } catch (error) {
@@ -94,7 +96,8 @@ export function useDownloadReport() {
     onSuccess: () => {
       SuccessNotification({ message: "Reporte guardado correctamente." });
     },
-    onError: () => {
+    onError: (e) => {
+      console.log({ e });
       AlertNotification({ message: "Error al guardar el reporte." });
     },
   });

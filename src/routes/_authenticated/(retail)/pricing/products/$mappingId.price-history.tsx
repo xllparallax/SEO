@@ -1,46 +1,48 @@
-import { useState } from "react";
-import { useGetHistory } from "../../../../../pricing/price-history/hooks/use-get-history";
-import { ProductPriceHistory } from "../../../../../pricing/price-history/components/product-price-history";
-import { InfoProductPriceHistory } from "../../../../../pricing/price-history/components/info-product";
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { useState } from 'react'
+import { useGetHistory } from '../../../../../pricing/price-history/hooks/use-get-history'
+import { ProductPriceHistory } from '../../../../../pricing/price-history/components/product-price-history'
+import { InfoProductPriceHistory } from '../../../../../pricing/price-history/components/info-product'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
 export const Route = createFileRoute(
-  "/_authenticated/(retail)/pricing/products/$mappingId/price-history"
+  '/_authenticated/(retail)/pricing/products/$mappingId/price-history',
 )({
   beforeLoad: async ({ params }) => {
-    const { mappingId } = params;
+    const { mappingId } = params
     if (
       !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-        mappingId
+        mappingId,
       )
     ) {
       throw redirect({
-        to: "/pricing/comparison",
+        to: '/pricing/comparison',
         replace: true,
-      });
+      })
     }
-    return {};
+    return {}
   },
   component: RouteComponent,
   validateSearch: (search: Record<string, unknown>): { mappingId: string } => {
     return {
       mappingId: search.mappingId as string,
-    };
+    }
   },
-});
+})
 
 function RouteComponent() {
-  const { mappingId } = Route.useParams();
+  const { mappingId } = Route.useParams()
 
   const [dataFiltered, setDataFiltered] = useState({
-    day: "",
-    month: "",
-    year: "",
-    startDay: "",
-    endDay: "",
-  });
+    day: '',
+    month: '',
+    year: '',
+    startDay: '',
+    endDay: '',
+  })
 
-  const { data, isLoading } = useGetHistory({ mappingId });
+  const { data, isLoading } = useGetHistory({ mappingId })
+
+  console.log(data)
 
   return (
     <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
@@ -62,5 +64,5 @@ function RouteComponent() {
         />
       </div>
     </div>
-  );
+  )
 }

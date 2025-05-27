@@ -1,22 +1,19 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import {
-  ProductIds,
-  ProductSearch,
-} from "../../../../pricing/comparison/types";
-import { Button } from "../../../../components/ui/button";
-import AlertDialog from "../../../../components/ui/alert-dialog";
-import { Download, Save } from "lucide-react";
-import { ComparisonTable } from "../../../../pricing/comparison/components/comparision-table";
-import { AnimatePresence } from "framer-motion";
-import { InputText, Label } from "../../../../components/ui/input";
-import { useDownloadReport } from "../../../../pricing/comparison/hooks/use-dowload-report";
-import { useMemo, useState } from "react";
-import { ProductFilterOptions } from "../../../../components/pricing/types";
-import { useGetComparisonProducts } from "../../../../pricing/comparison/hooks/use-get-comparison-p";
-import { createFileRoute, useSearch } from "@tanstack/react-router";
+import { ProductIds, ProductSearch } from '../../../../pricing/comparison/types'
+import { Button } from '../../../../components/ui/button'
+import AlertDialog from '../../../../components/ui/alert-dialog'
+import { Download, Save } from 'lucide-react'
+import { ComparisonTable } from '../../../../pricing/comparison/components/comparision-table'
+import { AnimatePresence } from 'framer-motion'
+import { InputText, Label } from '../../../../components/ui/input'
+import { useDownloadReport } from '../../../../pricing/comparison/hooks/use-dowload-report'
+import { useMemo, useState } from 'react'
+import { ProductFilterOptions } from '../../../../components/pricing/types'
+import { useGetComparisonProducts } from '../../../../pricing/comparison/hooks/use-get-comparison-p'
+import { createFileRoute, useSearch } from '@tanstack/react-router'
 
 export const Route = createFileRoute(
-  "/_authenticated/(retail)/pricing/comparison"
+  '/_authenticated/(retail)/pricing/comparison',
 )({
   component: PricinComparisionPage,
   validateSearch: (search: Record<string, unknown>): ProductSearch => {
@@ -24,69 +21,69 @@ export const Route = createFileRoute(
       ids: search.ids as ProductIds,
       urls: search.urls as ProductIds,
       sale_direct: search.sale_direct as boolean,
-    };
+    }
   },
-});
+})
 
 function PricinComparisionPage() {
-  const [open, setOpen] = useState<boolean>(false);
-  const [reportName, setReportName] = useState<string>("");
+  const [open, setOpen] = useState<boolean>(false)
+  const [reportName, setReportName] = useState<string>('')
 
   const handleChangeReportName = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setReportName(e.target.value);
-  };
+    setReportName(e.target.value)
+  }
 
   const search = useSearch({
-    from: "/_authenticated/(retail)/pricing/comparison",
-  });
+    from: '/_authenticated/(retail)/pricing/comparison',
+  })
 
   const ids =
-    typeof search.ids === "string"
-      ? (search.ids as string).split(",")
-      : (search.ids as string[]);
+    typeof search.ids === 'string'
+      ? (search.ids as string).split(',')
+      : (search.ids as string[])
 
   const urls =
-    typeof search.urls === "string"
-      ? (search.urls as string).split(",")
-      : (search.urls as string[]);
+    typeof search.urls === 'string'
+      ? (search.urls as string).split(',')
+      : (search.urls as string[])
 
-  const sale_direct = search.sale_direct;
+  const sale_direct = search.sale_direct
 
   const { data, isLoading } = useGetComparisonProducts({
     ids,
     urls,
     sale_direct,
-  });
+  })
 
-  const { dowloadReport, saveReport } = useDownloadReport();
+  const { dowloadReport, saveReport } = useDownloadReport()
 
   const availableMarketplaces = useMemo(
     () => [
-      "olimpica",
+      'olimpica',
       // "mercadolibre",
-      "exito",
-      "falabella",
-      "alkosto",
-      "jumbo",
+      'exito',
+      'falabella',
+      'alkosto',
+      'jumbo',
     ],
-    []
-  );
+    [],
+  )
 
   const [filters, setFilters] = useState<ProductFilterOptions>({
     marketplace: availableMarketplaces,
-  });
+  })
 
   const sortedSelectedMarketplaces = useMemo(
     () =>
       availableMarketplaces.filter((mp) =>
-        filters.marketplace ? filters.marketplace.includes(mp) : false
+        filters.marketplace ? filters.marketplace.includes(mp) : false,
       ),
-    [availableMarketplaces, filters.marketplace]
-  );
+    [availableMarketplaces, filters.marketplace],
+  )
 
-  const mappingIds = data?.map((product: any) => product.mappingId) || [];
+  const mappingIds = data?.map((product: any) => product.mappingId) || []
 
-  const hasDataToExport = data && data.length > 0 && mappingIds.length > 0;
+  const hasDataToExport = data && data.length > 0 && mappingIds.length > 0
 
   return (
     <div className="p-6 flex-1 flex flex-col gap-4">
@@ -115,26 +112,26 @@ function PricinComparisionPage() {
                     type="checkbox"
                     className="form-checkbox h-4 w-4 text-indigo-600 transition-colors duration-200"
                     checked={
-                      mp === "Olímpica" ||
+                      mp === 'Olímpica' ||
                       (filters.marketplace
                         ? filters.marketplace.includes(mp)
                         : false)
                     }
-                    disabled={mp === "olimpica"}
+                    disabled={mp === 'olimpica'}
                     onChange={(e) => {
-                      if (mp === "olimpica") return;
+                      if (mp === 'olimpica') return
                       if (e.target.checked) {
                         setFilters((prev) => ({
                           ...prev,
                           marketplace: [...(prev.marketplace || []), mp],
-                        }));
+                        }))
                       } else {
                         setFilters((prev) => ({
                           ...prev,
                           marketplace: (prev.marketplace || []).filter(
-                            (m) => m !== mp
+                            (m) => m !== mp,
                           ),
-                        }));
+                        }))
                       }
                     }}
                   />
@@ -151,7 +148,7 @@ function PricinComparisionPage() {
                 onClick={() =>
                   dowloadReport.mutate({ ids: mappingIds, sale_direct })
                 }
-                variant={"outline"}
+                variant={'outline'}
                 className="px-3 py-2 text-xs border-green-500 text-green-500 hover:bg-green-500"
               >
                 Descargar Reporte
@@ -211,5 +208,5 @@ function PricinComparisionPage() {
         />
       </div>
     </div>
-  );
+  )
 }

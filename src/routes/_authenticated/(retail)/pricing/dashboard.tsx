@@ -1,18 +1,18 @@
-import { motion } from "framer-motion";
-import { createFileRoute } from "@tanstack/react-router";
-import { CategoryPriceLineChart } from "../../../../pricing/dashboard/components/category-price-chart";
-import { TotalCategoriesPricing } from "../../../../pricing/dashboard/components/total-categories";
-import { TotalSellersCardPricing } from "../../../../pricing/dashboard/components/total-sellers-card";
-import { TotalProductsCardPricing } from "../../../../pricing/dashboard/components/total-products-card";
-import { RecentProductsTablePricing } from "../../../../pricing/dashboard/components/recent-products-table";
-import { CheapestMarketplacePricing } from "../../../../pricing/dashboard/components/cheapest-marketplace";
-import { DistributionMarketplacePricing } from "../../../../pricing/dashboard/components/distribution-marketplace-line";
+import { motion } from 'framer-motion'
+import { createFileRoute } from '@tanstack/react-router'
+import { CategoryPriceLineChart } from '../../../../pricing/dashboard/components/category-price-chart'
+import { TotalCategoriesPricing } from '../../../../pricing/dashboard/components/total-categories'
+import { TotalSellersCardPricing } from '../../../../pricing/dashboard/components/total-sellers-card'
+import { TotalProductsCardPricing } from '../../../../pricing/dashboard/components/total-products-card'
+import { RecentProductsTablePricing } from '../../../../pricing/dashboard/components/recent-products-table'
+import { CheapestMarketplacePricing } from '../../../../pricing/dashboard/components/cheapest-marketplace'
+import { DistributionMarketplacePricing } from '../../../../pricing/dashboard/components/distribution-marketplace-line'
 
 export const Route = createFileRoute(
-  "/_authenticated/(retail)/pricing/dashboard"
+  '/_authenticated/(retail)/pricing/dashboard',
 )({
   component: RouteComponent,
-});
+})
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -22,12 +22,12 @@ const containerVariants = {
       staggerChildren: 0.1,
     },
   },
-};
+}
 
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 },
-};
+}
 
 const tableVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -39,13 +39,13 @@ const tableVariants = {
       duration: 0.5,
     },
   },
-};
+}
 
 function RouteComponent() {
   return (
     <div
       className="w-full h-full flex flex-col overflow-y-auto"
-      style={{ scrollbarWidth: "none" }}
+      style={{ scrollbarWidth: 'none' }}
     >
       <div className="h-full w-full flex flex-col gap-4 items-start justify-start p-5">
         <div className="bg-linear-to-r rounded-xl from-indigo-500 to-indigo-600 w-full flex flex-col items-start justify-end gap-3 px-5 py-10">
@@ -114,5 +114,5 @@ function RouteComponent() {
         </div>
       </div>
     </div>
-  );
+  )
 }

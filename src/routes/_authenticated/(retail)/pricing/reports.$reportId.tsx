@@ -1,70 +1,70 @@
-import { Button } from "../../../../components/ui/button";
-import { Download } from "lucide-react";
-import { useGetReport } from "../../../../pricing/comparison/hooks/user-get-report";
-import { ComparisonTable } from "../../../../pricing/comparison/components/comparision-table";
-import { useMemo, useState } from "react";
-import { useDownloadReport } from "../../../../pricing/comparison/hooks/use-dowload-report";
-import { ProductFilterOptions } from "../../../../components/pricing/types";
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { Button } from '../../../../components/ui/button'
+import { Download } from 'lucide-react'
+import { useGetReport } from '../../../../pricing/comparison/hooks/user-get-report'
+import { ComparisonTable } from '../../../../pricing/comparison/components/comparision-table'
+import { useMemo, useState } from 'react'
+import { useDownloadReport } from '../../../../pricing/comparison/hooks/use-dowload-report'
+import { ProductFilterOptions } from '../../../../components/pricing/types'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
 interface Params {
-  reportId: string;
+  reportId: string
 }
 
 export const Route = createFileRoute(
-  "/_authenticated/(retail)/pricing/reports/$reportId"
+  '/_authenticated/(retail)/pricing/reports/$reportId',
 )({
   beforeLoad: async ({ params }) => {
-    const { reportId } = params;
+    const { reportId } = params
 
     if (!/^\d+$/.test(reportId)) {
       throw redirect({
-        to: "/pricing/comparison",
+        to: '/pricing/comparison',
         replace: true,
-      });
+      })
     }
 
-    return {};
+    return {}
   },
   component: RouteComponent,
   validateSearch: (search: Record<string, unknown>): Params => {
     return {
       reportId: search.reportId as string,
-    };
+    }
   },
-});
+})
 
 function RouteComponent() {
-  const { reportId } = Route.useParams();
-  const { isLoading, data } = useGetReport(reportId);
+  const { reportId } = Route.useParams()
+  const { isLoading, data } = useGetReport(reportId)
 
-  const mappingIds = data?.map((p: any) => p.mappingId);
+  const mappingIds = data?.map((p: any) => p.mappingId)
 
-  const { dowloadReport } = useDownloadReport();
+  const { dowloadReport } = useDownloadReport()
 
   const availableMarketplaces = useMemo(
     () => [
-      "olimpica",
+      'olimpica',
       // "mercadolibre",
-      "exito",
-      "falabella",
-      "alkosto",
-      "jumbo",
+      'exito',
+      'falabella',
+      'alkosto',
+      'jumbo',
     ],
-    []
-  );
+    [],
+  )
 
   const [filters, setFilters] = useState<ProductFilterOptions>({
     marketplace: availableMarketplaces,
-  });
+  })
 
   const sortedSelectedMarketplaces = useMemo(
     () =>
       availableMarketplaces.filter((mp) =>
-        filters.marketplace ? filters.marketplace.includes(mp) : false
+        filters.marketplace ? filters.marketplace.includes(mp) : false,
       ),
-    [availableMarketplaces, filters.marketplace]
-  );
+    [availableMarketplaces, filters.marketplace],
+  )
 
   return (
     <div className="p-6 flex-1 flex flex-col gap-4">
@@ -92,26 +92,26 @@ function RouteComponent() {
                     type="checkbox"
                     className="form-checkbox h-4 w-4 text-indigo-600 transition-colors duration-200"
                     checked={
-                      mp === "Olímpica" ||
+                      mp === 'Olímpica' ||
                       (filters.marketplace
                         ? filters.marketplace.includes(mp)
                         : false)
                     }
-                    disabled={mp === "olimpica"}
+                    disabled={mp === 'olimpica'}
                     onChange={(e) => {
-                      if (mp === "olimpica") return;
+                      if (mp === 'olimpica') return
                       if (e.target.checked) {
                         setFilters((prev) => ({
                           ...prev,
                           marketplace: [...(prev.marketplace || []), mp],
-                        }));
+                        }))
                       } else {
                         setFilters((prev) => ({
                           ...prev,
                           marketplace: (prev.marketplace || []).filter(
-                            (m) => m !== mp
+                            (m) => m !== mp,
                           ),
-                        }));
+                        }))
                       }
                     }}
                   />
@@ -141,5 +141,5 @@ function RouteComponent() {
         />
       </div>
     </div>
-  );
+  )
 }

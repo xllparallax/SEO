@@ -31,15 +31,17 @@ export const Route = createFileRoute(
 function RouteComponent() {
   const { mappingId } = Route.useParams();
 
-  // const [dataFiltered, setDataFiltered] = useState({
-  //   day: "",
-  //   month: "",
-  //   year: "",
-  //   startDay: "",
-  //   endDay: "",
-  // });
+  const { data, isLoading, error } = useGetHistory({ mappingId });
 
-  const { data, isLoading } = useGetHistory({ mappingId });
+  // Log para depuración
+  console.log('Price History Data:', {
+    mappingId,
+    data,
+    isLoading,
+    error,
+    hasTimeline: data?.timeline?.length > 0,
+    hasCurrentPrices: data?.currentPrices?.length > 0
+  });
 
   return (
     <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
@@ -52,10 +54,20 @@ function RouteComponent() {
           </span>
         </div>
       </div>
-      <div className="flex items-center justify-center w-full h-full gap-4">
-        <InfoProductPriceHistory data={data} isLoading={isLoading} />
-        <ProductPriceHistory data={data} isLoading={isLoading} />
-      </div>
+      
+      {error && (
+        <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg">
+          <p className="font-medium">Error al cargar los datos</p>
+          <p className="text-sm mt-1">{error.message || 'Ocurrió un error al obtener el historial de precios'}</p>
+        </div>
+      )}
+      
+      {!error && (
+        <div className="flex items-center justify-center w-full h-full gap-4">
+          <InfoProductPriceHistory data={data} isLoading={isLoading} />
+          <ProductPriceHistory data={data || {}} isLoading={isLoading} />
+        </div>
+      )}
     </div>
   );
 }

@@ -29,17 +29,16 @@ export function StatsCard({
       <div className="flex flex-col h-full gap-3 justify-between">
         <p className="text-xs text-gray-500">{title}</p>
         <div>
-          <p className="stat-value">
-            <motion.span
+          <div className="stat-value">
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5 }}
               className="text-2xl font-bold text-gray-600"
             >
-              {isLoading && <Skeleton w="3rem" h="3rem" />}
-              {!isLoading && value}
-            </motion.span>
-          </p>
+              {isLoading ? <Skeleton w="8rem" h="2rem" /> : value}
+            </motion.div>
+          </div>
 
           {change && (
             <div className="mt-2 flex items-center text-sm gap-2">

@@ -1,14 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import {
-  BookCheck,
-  CaseSensitive,
-  Filter,
-  Globe,
-  Grid,
-  List,
-  Text,
-} from "lucide-react";
+import { Filter, Grid, List, Text } from "lucide-react";
 import { Section } from "../../../components/ui/secction";
 import { Banner } from "../../../components/ui/banner";
 import { Button } from "../../../components/ui/button";

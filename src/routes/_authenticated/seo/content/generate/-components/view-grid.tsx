@@ -75,7 +75,7 @@ export type Content = {
   uploadedAssets?: ContentAsset[]; // Add uploadedAssets to Content type
 };
 
-export function ViewContent({ content }: { content: Content }) {
+export function ViewContent({ content }: { content: any }) {
   const [open, setOpen] = useState(false);
 
   const isStructuredContent =
@@ -133,7 +133,6 @@ export function ViewContent({ content }: { content: Content }) {
                 <p className="text-sm text-gray-500 mt-1">Imagen de Banner</p>
               </div>
             )}
-
             {content.content.sections.map((section: any, index: number) => {
               // Si la sección es el título principal y ya lo mostramos arriba, o es un image_placeholder "banner", la saltamos
               if (
@@ -244,6 +243,7 @@ export function ViewContent({ content }: { content: Content }) {
                 )}
               </div>
             )}
+
             {content?.content?.ingredients?.length > 0 && (
               <div>
                 <h2 className="text-xl font-semibold mb-2">Ingredientes</h2>

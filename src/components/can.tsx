@@ -1,8 +1,6 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import { authClient } from "../../lib/auth-client";
+import { useAuth } from "../context/auth";
 
 const ROLES = ["super_admin", "user", "admin", "editor", "viewer"] as const;
-
 const SCOPES = [
   "read:users",
   "create:posts",
@@ -15,18 +13,21 @@ type Scope = (typeof SCOPES)[number];
 
 type CanProps = {
   scope?: Scope;
-  role?: Role;
+  role?: Role | Role[];
   children: React.ReactNode;
 };
 
 const usePermissions = () => {
-  const { data } = authClient.useSession();
+  const { data } = useAuth();
 
   const hasScope = (scope: Scope) => {
-    return data?.user?.scopes?.includes(scope);
+    return data?.user?.scopes.includes(scope);
   };
 
-  const hasRole = (role: Role) => {
+  const hasRole = (role: Role | Role[]) => {
+    if (Array.isArray(role)) {
+      return role.includes(data?.user?.role as Role);
+    }
     return data?.user?.role === role;
   };
 

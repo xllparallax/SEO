@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* 🎨 Color Base */
   --color-main: oklch(0.511 0.262 276.966);
@@ -60,9 +62,9 @@
   --text-5xl: 3rem; */
 
   /* 📏 Line Heights */
-  --leading-tight: 1.25;
+  /* --leading-tight: 1.25;
   --leading-normal: 1.5;
-  --leading-loose: 1.75;
+  --leading-loose: 1.75; */
 
   /* 🏋️‍♂️ Pesos de Fuente */
   /* --font-thin: 100;

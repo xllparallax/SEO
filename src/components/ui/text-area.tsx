@@ -37,8 +37,8 @@ export function Textarea({
   const describedById = hasError
     ? `${id}-error`
     : helperText
-      ? `${id}-helper`
-      : undefined;
+    ? `${id}-helper`
+    : undefined;
 
   return (
     <>

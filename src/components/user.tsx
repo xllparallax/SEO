@@ -1,11 +1,12 @@
-import { authClient } from "../../lib/auth-client";
+import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { Box, ChevronDown, LogOut, Settings, User } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { ChevronDown, LogOut, Settings, User } from "lucide-react";
+import { useAuth } from "../context/auth";
 
 export function NewUnifiedMenu() {
-  const { data } = authClient.useSession();
+  const { data } = useAuth();
+
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
@@ -26,7 +27,7 @@ export function NewUnifiedMenu() {
     <div className="relative" ref={menuRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="group flex items-center gap-3 p-4 rounded-2xl border-gray-200 hover:border-gray-300 transition-all duration-200 cursor-pointer"
+        className="group flex items-center gap-3 p-4 bg-white rounded-2xl border-gray-200 hover:border-gray-300 transition-all duration-200 cursor-pointer"
       >
         <div className="flex items-center gap-2">
           <div className="flex items-center justify-center w-6 h-6 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 group-hover:from-blue-100 group-hover:to-indigo-100 transition-colors">
@@ -78,7 +79,7 @@ export function NewUnifiedMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute right-0 w-64 mt-2 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden z-10"
+            className="absolute right-0 w-52 z-10 mt-2 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden"
           >
             <div className="p-3 border-b border-gray-100">
               <input
@@ -90,80 +91,20 @@ export function NewUnifiedMenu() {
               />
             </div>
 
-            <div className="max-h-64 overflow-y-auto">
-              {/* {data?.user?.organizations?.map((organization: any) => (
-                <button
-                  key={organization.id}
-                  onClick={() => {}}
-                  className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-colors ${
-                    currentOrganization?.id === organization.id
-                      ? "bg-indigo-50 text-indigo-700"
-                      : "hover:bg-gray-50 text-gray-700"
-                  }`}
-                >
-                  <div
-                    className={`flex items-center justify-center w-6 h-6 rounded-lg ${
-                      currentOrganization?.id === organization.id
-                        ? "bg-indigo-100"
-                        : "bg-gray-100"
-                    }`}
-                  >
-                    <span className="text-xs font-medium">
-                      {organization.name.charAt(0).toUpperCase()}
-                    </span>
-                  </div>
-                  <span className="text-xs font-medium">
-                    {organization.name}
-                  </span>
-                </button>
-              ))} */}
-            </div>
-
             <div className="border-t border-gray-100 p-2 text-xs">
               <Link
-                to="/user/profile"
+                to={"/user/profile"}
                 className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
               >
                 <User size={14} /> Perfil
               </Link>
-              {data?.user?.role === "super_admin" && (
-                <Link
-                  to="/super_admin/dashboard"
-                  className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
-                >
-                  <Box size={14} />
-                  Administración Global
-                </Link>
-              )}
-              {/* <a
+              <a
                 href="#"
                 className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
               >
-              </a> */}
-
-              {/* <a
-                href="#"
-                className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
-              >
-                <Settings size={14} /> Administrador
-              </a> */}
-              {data?.user?.role === "admin" && (
-                <Link
-                  to="/admin/dashboard"
-                  className="flex items-center gap-3 p-2.5 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
-                >
-                  <Box size={14} />
-                  Administración
-                </Link>
-              )}
-              <button
-                onClick={() => {
-                  authClient.signOut().then(() => {
-                    window.location.reload();
-                  });
-                }}
-                className="w-full flex items-center gap-3 p-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
-              >
+                <Settings size={14} /> Configuración
+              </a>
+              <button className="w-full flex items-center gap-3 p-2.5 rounded-lg text-left text-red-600 hover:bg-red-50 transition-colors">
                 <LogOut size={14} /> Cerrar sesión
               </button>
             </div>

@@ -1,31 +1,21 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, BarChart2, Grid, List, ShoppingBag } from "lucide-react";
-import { http } from "../../../http";
-import { cloneElement, useState } from "react";
-import { GoBackButton } from "../../../components/ui/button-go-back";
-import { Title } from "../../../components/ui/title";
+import { createFileRoute } from "@tanstack/react-router";
+import { BarChart2, ChevronLeft, Grid, List, ShoppingBag } from "lucide-react";
 import { Button } from "../../../components/ui/button";
+import { AutomatationCard } from "../../../components/ui/automatation-card";
+import { useState } from "react";
 
 type ViewMode = "grid" | "list";
 
 export const Route = createFileRoute("/_authenticated/(root)/retail/")({
   component: SEOPage,
-  loader: async () => {
-    const response = await http("/automations/seo");
-
-    return response[0];
-  },
 });
 
 function SEOPage() {
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
-  const navigate = useNavigate();
 
   const categoryContent = {
     retail: {
-      title: "Retail Intelligence",
+      title: "Retail",
       description:
         "Analiza e implementa estrategias de precios inteligentes basadas en datos de mercado en tiempo real.",
       icon: <ShoppingBag className="w-6 h-6" />,
@@ -39,6 +29,7 @@ function SEOPage() {
           description:
             "Analiza los precios de tus productos en diferentes marketplaces de forma automatizada.",
           icon: <BarChart2 />,
+          to: "/pricing",
         },
       ],
       recommended: "price-comparison",
@@ -55,12 +46,15 @@ function SEOPage() {
   return (
     <div className="p-6 md:p-10">
       <div className="flex items-center gap-2 mb-6">
-        <GoBackButton
-          onClick={() => {
-            navigate({ to: "/" });
-          }}
-        />
-        <Title level="h1">Volver al inicio</Title>
+        <Button
+          as="link"
+          to="/"
+          variant="ghost"
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group mb-4`}
+          icon={<ChevronLeft size={16} />}
+        >
+          <span>Volver</span>
+        </Button>
       </div>
       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
         <div className="flex items-center mb-4 md:mb-0">
@@ -87,14 +81,18 @@ function SEOPage() {
         <div className="flex space-x-2 p-1 bg-gray-200 rounded-lg">
           <button
             onClick={() => setViewMode("grid")}
-            className={`p-2 rounded-lg transition-all ${viewMode === "grid" ? "bg-white shadow-sm" : "hover:bg-gray-200"}`}
+            className={`p-2 rounded-lg transition-all ${
+              viewMode === "grid" ? "bg-white shadow-sm" : "hover:bg-gray-200"
+            }`}
             aria-label="Grid view"
           >
             <Grid size={18} className="text-gray-600 dark:text-gray-300" />
           </button>
           <button
             onClick={() => setViewMode("list")}
-            className={`p-2 rounded-lg transition-all ${viewMode === "list" ? "bg-white shadow-sm" : "hover:bg-gray-200"}`}
+            className={`p-2 rounded-lg transition-all ${
+              viewMode === "list" ? "bg-white shadow-sm" : "hover:bg-gray-200"
+            }`}
             aria-label="List view"
           >
             <List size={18} className="text-gray-600 dark:text-gray-300" />
@@ -112,123 +110,19 @@ function SEOPage() {
       `}
       >
         {content.services.map((service) => (
-          <ServiceCard
+          <AutomatationCard
             key={service.id}
             title={service.title}
             description={service.description}
             icon={service.icon}
-            // isRecommended={service.id === content.recommended}
             viewMode={viewMode}
             gradient={content.gradient}
             bgColor={content.bgColor}
-            // textColor={content.textColor}
             id={service.id}
+            to={service.to}
           />
         ))}
       </div>
     </div>
   );
 }
-
-interface ServiceCardProps {
-  title: string;
-  description: string;
-  icon: React.ReactNode;
-  // isRecommended?: boolean;
-  viewMode?: "grid" | "list";
-  gradient?: string;
-  bgColor?: string;
-  // textColor?: string;
-  id: string;
-}
-
-const ServiceCard: React.FC<ServiceCardProps> = ({
-  title,
-  description,
-  icon,
-  // isRecommended = false,
-  viewMode = "grid",
-  gradient = "",
-  bgColor = "",
-  // textColor = "",
-  id,
-}) => {
-  if (viewMode === "list") {
-    return (
-      <Button
-        as="link"
-        //@ts-ignore
-        to={`/${id}`}
-        className={`
-              rounded-xl overflow-hidden 
-              transition-all duration-300 hover:shadow-md bg-white
-            `}
-      >
-        <div className="p-6 flex items-center">
-          <div className={`shrink-0 ${bgColor} rounded-lg mr-4`}>
-            {cloneElement(icon as React.ReactElement, {
-              className: `w-6 h-6`,
-            })}
-          </div>
-
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center mb-1">
-              <h3 className="text-lg font-bold truncate dark:text-white">
-                {title}
-              </h3>
-            </div>
-            <p className="text-gray-600 dark:text-gray-300 text-sm line-clamp-1">
-              {description}
-            </p>
-          </div>
-
-          <button className="shrink-0 ml-4 px-4 py-2 rounded-lg bg-white border border-indigo-200 dark:border-gray-600  text-indigo-600 dark:text-indigo-400 transition-all duration-300 flex items-center">
-            <span>Usar</span>
-            <ArrowRight className="w-4 h-4 ml-1" />
-          </button>
-        </div>
-      </Button>
-    );
-  }
-
-  return (
-    <Button
-      as="link"
-      //@ts-ignore
-      to={`/${id}`}
-      className={`hover:bg-transparent
-      group relative rounded-xl overflow-hidden 
-      transition-all duration-300 hover:shadow-lg bg-white border border-gray-200
-    `}
-    >
-      <div className="absolute inset-0 "></div>
-
-      <div className="relative z-10 p-6">
-        <div className="flex justify-between items-start mb-5">
-          <div
-            className={`p-3 bg-indigo-100 rounded-lg transform transition-transform duration-300 group-hover:scale-110`}
-          >
-            {cloneElement(icon as React.ReactElement, {
-              className: `w-6 h-6 text-indigo-600`,
-            })}
-          </div>
-        </div>
-
-        <h3
-          className="text-lg font-bold mb-2 text-black"
-          style={{ backgroundImage: `linear-gradient(to right, ${gradient})` }}
-        >
-          {title}
-        </h3>
-        <p className="text-gray-600 dark:text-gray-300 text-sm mb-6">
-          {description}
-        </p>
-
-        <div className="w-full border text text-black border-gray-200 flex items-center justify-center space-x-2 px-5 py-2.5 ">
-          <span>Usar ahora</span>
-          <ArrowRight className="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1" />
-        </div>
-      </div>
-    </Button>
-  );
-};

@@ -28,7 +28,10 @@ type LabelProps = PropsWithChildren<ComponentProps<"label">>;
 
 export function Label({ children, ...props }: LabelProps) {
   return (
-    <label {...props} className="block text-sm md:text-xs text-gray-800 mb-3">
+    <label
+      {...props}
+      className="block text-sm md:text-xs font-semibold text-gray-500 mb-3"
+    >
       {children}
     </label>
   );
@@ -46,8 +49,8 @@ export function InputText({
   const describedById = hasError
     ? `${id}-error`
     : helperText
-      ? `${id}-helper`
-      : undefined;
+    ? `${id}-helper`
+    : undefined;
 
   return (
     <>

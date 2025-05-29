@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Link, LinkProps } from "@tanstack/react-router";
 import { cn } from "../../../lib";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -19,6 +18,7 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-white hover:bg-secondary-hover",
         outline:
           "border-2 border-main text-main hover:bg-main-light hover:text-white",
+        ghost: "bg-transparent text-main hover:bg-main-light hover:text-white",
         disabled: "bg-disabled text-gray-200 cursor-not-allowed opacity-50",
         loading: "bg-main opacity-70",
       },
@@ -77,7 +77,9 @@ export function Button<T extends ElementType = "button">({
         </span>
       )}
       {!isLoading && icon && <span className="flex items-center">{icon}</span>}
-      <span className={isLoading ? "invisible" : ""}>{children}</span>
+      {children && (
+        <span className={isLoading ? "invisible" : ""}>{children}</span>
+      )}
     </Component>
   );
 }

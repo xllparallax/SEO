@@ -1,56 +1,50 @@
-import React from 'react';
+import { HTMLAttributes } from "react";
 
-interface CardProps {
-  children: React.ReactNode;
-  className?: string;
+interface CardProps extends HTMLAttributes<HTMLDivElement> {
+  padding?: "none" | "sm" | "md" | "lg";
+  gradient?: "none" | "primary" | "secondary" | "accent";
+  hover?: boolean;
+  bordered?: boolean;
 }
 
-const Card: React.FC<CardProps> = ({ children, className = '' }) => {
+export const Card: React.FC<CardProps> = ({
+  children,
+  padding = "md",
+  gradient = "none",
+  hover = false,
+  bordered = false,
+  className = "",
+  ...props
+}) => {
+  const paddingClasses = {
+    none: "",
+    sm: "p-3",
+    md: "p-4",
+    lg: "p-6",
+  };
+
+  const gradientClasses = {
+    none: "bg-white dark:bg-dark-200",
+    primary: "bg-gradient-primary",
+    secondary: "bg-gradient-secondary",
+    accent: "bg-gradient-accent",
+  };
+
+  const hoverClass = hover
+    ? "transition-transform duration-300 hover:scale-105 hover:shadow-lg"
+    : "";
+
+  const borderClass =
+    bordered && gradient === "none"
+      ? "border border-light-400 dark:border-dark-300"
+      : "";
+
   return (
-    <div className={`bg-white rounded-card shadow-card p-6 shadow-sm rounded-xl ${className}`}>
+    <div
+      className={`rounded-2xl card rounded-card ${paddingClasses[padding]} ${gradientClasses[gradient]} ${hoverClass} ${borderClass} ${className}`}
+      {...props}
+    >
       {children}
     </div>
   );
 };
-
-export const CardHeader: React.FC<CardProps> = ({ children, className = '' }) => {
-  return (
-    <div className={`mb-4 ${className}`}>
-      {children}
-    </div>
-  );
-};
-
-export const CardTitle: React.FC<CardProps> = ({ children, className = '' }) => {
-  return (
-    <h3 className={`text-xl font-semibold text-text-dark ${className}`}>
-      {children}
-    </h3>
-  );
-};
-
-export const CardDescription: React.FC<CardProps> = ({ children, className = '' }) => {
-  return (
-    <p className={`text-sm text-text-light mt-1 ${className}`}>
-      {children}
-    </p>
-  );
-};
-
-export const CardContent: React.FC<CardProps> = ({ children, className = '' }) => {
-  return (
-    <div className={className}>
-      {children}
-    </div>
-  );
-};
-
-export const CardFooter: React.FC<CardProps> = ({ children, className = '' }) => {
-  return (
-    <div className={`mt-4 pt-4 border-t border-gray-200 ${className}`}>
-      {children}
-    </div>
-  );
-};
-
-export default Card;

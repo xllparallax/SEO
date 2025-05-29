@@ -1,7 +1,7 @@
-import { cn } from "../../../lib";
 import ReactDOM from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import React, { ReactNode, useEffect, useState } from "react";
+import { cn } from "../../../lib";
 
 interface ExpandableDescriptionProps {
   primary: ReactNode;
@@ -82,7 +82,7 @@ interface AlertDialogProps {
   className?: string;
 }
 
-const AlertDialog: React.FC<AlertDialogProps> = ({
+export function AlertDialog({
   open,
   onClose,
   title,
@@ -90,7 +90,7 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
   footer,
   children,
   className,
-}) => {
+}: AlertDialogProps) {
   const [isVisible, setIsVisible] = useState(open);
   const [animateIn, setAnimateIn] = useState(false);
 
@@ -139,6 +139,4 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
     </div>,
     document.body
   );
-};
-
-export default AlertDialog;
+}

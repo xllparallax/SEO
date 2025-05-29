@@ -1,28 +1,33 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useSearch, useNavigate, createFileRoute } from '@tanstack/react-router'
-import { Button } from '../../../../components/ui/button'
-import { Filter } from 'lucide-react'
-import { ViewListPricing } from '../../../../pricing/pricing/components/view-list'
-import SavedReportsDrawer from '../../../../pricing/comparison/components/saved-reports-drawers'
-import { MyReportsPricing } from '../../../../pricing/comparison/components/my-reports'
-import { ImportCSVPricing } from '../../../../pricing/pricing/components/import-csv'
-import { QueryFilterPricing } from '../../../../pricing/pricing/components/query-filter'
-import { FiltersMainPricing } from '../../../../pricing/pricing/components/filters-main'
-import { useCallback, useState } from 'react'
-import { QuantityProductsPricing } from '../../../../pricing/pricing/components/quantity-products'
+import {
+  useSearch,
+  useNavigate,
+  createFileRoute,
+} from "@tanstack/react-router";
+import { Filter } from "lucide-react";
+import { useCallback, useState } from "react";
+import { QueryFilterPricing } from "./index/-components/query-filter";
+import { MyReportsPricing } from "./-components/my-reports";
+import { ImportCSV } from "./index/-components/import-csv";
+import { Button } from "../../../../components/ui/button";
+import { FiltersMainPricing } from "./index/-components/filters/filters-main";
+import { ViewListPricing } from "./index/-components/view-list";
+import { SavedReportsDrawer } from "./-components/saved-reports-drawer";
+import { QuantityProductsPricing } from "./-components/quantity-products";
+import { Section } from "../../../../components/ui/section";
 
 type PricingFilterProps = {
-  name: string
-  category: string
-  marketplace: string
-  page: string
-  minPrice: string
-  maxPrice: string
-  sale_direct: boolean
-  all_marketplaces: boolean
-}
+  name: string;
+  category: string;
+  marketplace: string;
+  page: string;
+  minPrice: string;
+  maxPrice: string;
+  sale_direct: boolean;
+  all_marketplaces: boolean;
+};
 
-export const Route = createFileRoute('/_authenticated/(retail)/pricing/')({
+export const Route = createFileRoute("/_authenticated/(retail)/pricing/")({
   component: RouteComponent,
   validateSearch: (search: Record<string, unknown>): PricingFilterProps => {
     return {
@@ -34,46 +39,48 @@ export const Route = createFileRoute('/_authenticated/(retail)/pricing/')({
       maxPrice: search.maxPrice as string,
       sale_direct: search.sale_direct as boolean,
       all_marketplaces: search.all_marketplaces as boolean,
-    }
+    };
   },
-})
+});
 
 function RouteComponent() {
-  const navigate = useNavigate()
-  const filters = useSearch({ from: '/_authenticated/(retail)/pricing/' })
+  const navigate = useNavigate();
+  const filters = useSearch({
+    from: "/_authenticated/(retail)/pricing/",
+  });
 
-  const [selectedProductIds, setSelectedProductIds] = useState<number[]>([])
-  const [quantityProducts, setQuantityProducts] = useState<string>('10')
-  const [showFilters, setShowFilters] = useState<boolean>(false)
+  const [selectedProductIds, setSelectedProductIds] = useState<number[]>([]);
+  const [quantityProducts, setQuantityProducts] = useState<string>("10");
+  const [showFilters, setShowFilters] = useState<boolean>(false);
 
-  const [isReportsDrawerOpen, setIsReportsDrawerOpen] = useState(false)
+  const [isReportsDrawerOpen, setIsReportsDrawerOpen] = useState(false);
 
-  const handleShowFilters = () => setShowFilters((prev) => !prev)
+  const handleShowFilters = () => setShowFilters((prev) => !prev);
 
   const handleStartComparison = useCallback(() => {
-    if (selectedProductIds.length === 0) return
+    if (selectedProductIds.length === 0) return;
 
     interface ComparisonSearchParams {
-      ids: string
-      sale_direct?: boolean
+      ids: string;
+      sale_direct?: boolean;
     }
 
     const searchParams: ComparisonSearchParams = {
-      ids: selectedProductIds.join(','),
-    }
+      ids: selectedProductIds.join(","),
+    };
 
     if (filters && filters.sale_direct === true) {
-      searchParams.sale_direct = true
+      searchParams.sale_direct = true;
     }
 
     navigate({
-      to: '/pricing/comparison',
+      to: "/pricing/comparison",
       search: searchParams as any,
-    })
-  }, [selectedProductIds, navigate, filters])
+    });
+  }, [selectedProductIds, navigate, filters]);
 
   return (
-    <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
+    <Section>
       <div className="bg-linear-to-r rounded-xl from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
         <div className="w-full flex flex-col gap-3">
           <p className="text-2xl font-bold text-white">
@@ -86,12 +93,12 @@ function RouteComponent() {
       </div>
       <div className="w-full flex flex-col">
         <div className="w-full flex flex-col gap-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-5 md:gap-0 md:flex-row w-full items-start md:items-center justify-between">
             <QueryFilterPricing name={filters.name} />
 
-            <div className="flex gap-4 items-center">
+            <div className="flex w-full gap-4 items-center justify-between md:justify-end">
               <MyReportsPricing onClick={() => setIsReportsDrawerOpen(true)} />
-              <ImportCSVPricing />
+              <ImportCSV />
               <QuantityProductsPricing
                 quantity={quantityProducts}
                 setQuantity={setQuantityProducts}
@@ -100,16 +107,16 @@ function RouteComponent() {
                 onClick={handleShowFilters}
                 className={`group p-2.5 ${
                   showFilters
-                    ? 'bg-indigo-500'
-                    : 'bg-white border border-indigo-500'
+                    ? "bg-indigo-500"
+                    : "bg-white border border-indigo-500"
                 }`}
               >
                 <Filter
                   size={14}
                   className={`${
                     showFilters
-                      ? 'text-white'
-                      : 'text-indigo-500 group-hover:text-white'
+                      ? "text-white"
+                      : "text-indigo-500 group-hover:text-white"
                   }`}
                 />
               </Button>
@@ -118,8 +125,6 @@ function RouteComponent() {
           {showFilters && (
             <FiltersMainPricing
               category={filters.category}
-              // minPrice={filters.minPrice}
-              // maxPrice={filters.maxPrice}
               marketplace={filters.marketplace}
               sale_direct={filters.sale_direct}
               all_marketplaces={filters.all_marketplaces}
@@ -145,6 +150,6 @@ function RouteComponent() {
           />
         </div>
       </div>
-    </div>
-  )
+    </Section>
+  );
 }

@@ -11,122 +11,63 @@
 // Import Routes
 
 import { Route as rootRoute } from './routes/__root'
-import { Route as LoginImport } from './routes/login'
 import { Route as AuthenticatedImport } from './routes/_authenticated'
-import { Route as InvitationsAcceptIndexImport } from './routes/invitations/accept/index'
+import { Route as LoginIndexImport } from './routes/login/index'
+import { Route as ErrorIndexImport } from './routes/error/index'
+import { Route as InvitationsVerifyIndexImport } from './routes/invitations/verify/index'
+import { Route as AuthenticatedSeoIndexImport } from './routes/_authenticated/seo/index'
 import { Route as AuthenticatedrootIndexImport } from './routes/_authenticated/(root)/index'
-import { Route as AuthenticatedagentsConfigImport } from './routes/_authenticated/(agents)/config'
-import { Route as AuthenticatedseoRecipesIndexImport } from './routes/_authenticated/(seo)/recipes/index'
-import { Route as AuthenticatedseoOnPageIndexImport } from './routes/_authenticated/(seo)/on-page/index'
-import { Route as AuthenticatedseoEnrichedContentIndexImport } from './routes/_authenticated/(seo)/enriched-content/index'
-import { Route as AuthenticatedseoCollectionsIndexImport } from './routes/_authenticated/(seo)/collections/index'
-import { Route as AuthenticatedseoBlogsIndexImport } from './routes/_authenticated/(seo)/blogs/index'
-import { Route as AuthenticatedrootSeoIndexImport } from './routes/_authenticated/(root)/seo.index'
 import { Route as AuthenticatedrootRetailIndexImport } from './routes/_authenticated/(root)/retail.index'
 import { Route as AuthenticatedrootAgentsIndexImport } from './routes/_authenticated/(root)/agents.index'
 import { Route as AuthenticatedrootAdminIndexImport } from './routes/_authenticated/(root)/admin/index'
 import { Route as AuthenticatedretailPricingIndexImport } from './routes/_authenticated/(retail)/pricing/index'
-import { Route as AuthenticatedagentsRestaurantsIndexImport } from './routes/_authenticated/(agents)/restaurants/index'
-import { Route as AuthenticatedseoRecipesGenerateImport } from './routes/_authenticated/(seo)/recipes/generate'
-import { Route as AuthenticatedseoCollectionsProgramImport } from './routes/_authenticated/(seo)/collections/program'
-import { Route as AuthenticatedseoCollectionsGenerateImport } from './routes/_authenticated/(seo)/collections/generate'
-import { Route as AuthenticatedrootUserProfileImport } from './routes/_authenticated/(root)/user/profile'
-import { Route as AuthenticatedrootUserDashboardImport } from './routes/_authenticated/(root)/user/dashboard'
-import { Route as AuthenticatedrootSuperadminOrganizationsImport } from './routes/_authenticated/(root)/super_admin/organizations'
-import { Route as AuthenticatedrootSuperadminDashboardImport } from './routes/_authenticated/(root)/super_admin/dashboard'
-import { Route as AuthenticatedrootSuperadminAutomatizationsImport } from './routes/_authenticated/(root)/super_admin/automatizations'
-import { Route as AuthenticatedrootAdminUsersImport } from './routes/_authenticated/(root)/admin/users'
-import { Route as AuthenticatedrootAdminOrganizationsImport } from './routes/_authenticated/(root)/admin/organizations'
 import { Route as AuthenticatedretailPricingSellersImport } from './routes/_authenticated/(retail)/pricing/sellers'
-import { Route as AuthenticatedretailPricingDashboardImport } from './routes/_authenticated/(retail)/pricing/dashboard'
-import { Route as AuthenticatedretailPricingComparisonImport } from './routes/_authenticated/(retail)/pricing/comparison'
-import { Route as AuthenticatedseoCollectionsEventsIndexImport } from './routes/_authenticated/(seo)/collections/events/index'
-import { Route as AuthenticatedseoCollectionsBannersIndexImport } from './routes/_authenticated/(seo)/collections/banners/index'
-import { Route as AuthenticatedagentsRestaurantsSettingsIndexImport } from './routes/_authenticated/(agents)/restaurants/settings/index'
-import { Route as AuthenticatedagentsRestaurantsRestaurantsIndexImport } from './routes/_authenticated/(agents)/restaurants/restaurants/index'
-import { Route as AuthenticatedagentsRestaurantsMessagesIndexImport } from './routes/_authenticated/(agents)/restaurants/messages/index'
-import { Route as AuthenticatedagentsRestaurantsMenuIndexImport } from './routes/_authenticated/(agents)/restaurants/menu/index'
-import { Route as AuthenticatedagentsRestaurantsDashboardIndexImport } from './routes/_authenticated/(agents)/restaurants/dashboard/index'
-import { Route as AuthenticatedagentsRestaurantsAnalyticsIndexImport } from './routes/_authenticated/(agents)/restaurants/analytics/index'
-import { Route as AuthenticatedseoCollectionsEventsCreateImport } from './routes/_authenticated/(seo)/collections/events/create'
-import { Route as AuthenticatedseoCollectionsEventEventIdImport } from './routes/_authenticated/(seo)/collections/event.$eventId'
-import { Route as AuthenticatedseoCollectionsBannersProgramImport } from './routes/_authenticated/(seo)/collections/banners/program'
-import { Route as AuthenticatedseoCollectionsCollectionIdEditImport } from './routes/_authenticated/(seo)/collections/$collectionId.edit'
-import { Route as AuthenticatedrootSuperadminOrganizationsIdImport } from './routes/_authenticated/(root)/super_admin/organizations.$id'
-import { Route as AuthenticatedretailPricingReportsReportIdImport } from './routes/_authenticated/(retail)/pricing/reports.$reportId'
+import { Route as AuthenticatedSeoContentScheduleIndexImport } from './routes/_authenticated/seo/content/schedule/index'
+import { Route as AuthenticatedSeoContentGenerateIndexImport } from './routes/_authenticated/seo/content/generate/index'
+import { Route as AuthenticatedrootUserProfileIndexImport } from './routes/_authenticated/(root)/user/profile/index'
+import { Route as AuthenticatedrootAdminUsersIndexImport } from './routes/_authenticated/(root)/admin/users.index'
+import { Route as AuthenticatedrootAdminOrganizationsIndexImport } from './routes/_authenticated/(root)/admin/organizations.index'
+import { Route as AuthenticatedretailPricingDashboardIndexImport } from './routes/_authenticated/(retail)/pricing/dashboard/index'
+import { Route as AuthenticatedretailPricingComparisonIndexImport } from './routes/_authenticated/(retail)/pricing/comparison/index'
+import { Route as AuthenticatedrootAdminUsersUserIdImport } from './routes/_authenticated/(root)/admin/users.$userId'
+import { Route as AuthenticatedrootAdminOrganizationsOrganizationIdImport } from './routes/_authenticated/(root)/admin/organizations.$organizationId'
+import { Route as AuthenticatedretailPricingReportsReportIdImport } from './routes/_authenticated/(retail)/pricing/reports/$reportId'
 import { Route as AuthenticatedretailPricingProductsMappingIdPriceHistoryImport } from './routes/_authenticated/(retail)/pricing/products/$mappingId.price-history'
-import { Route as AuthenticatedagentsRestaurantsAgentsAgentIdConfigImport } from './routes/_authenticated/(agents)/restaurants/agents/$agentId.config'
 
 // Create/Update Routes
-
-const LoginRoute = LoginImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRoute,
-} as any)
 
 const AuthenticatedRoute = AuthenticatedImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRoute,
 } as any)
 
-const InvitationsAcceptIndexRoute = InvitationsAcceptIndexImport.update({
-  id: '/invitations/accept/',
-  path: '/invitations/accept/',
+const LoginIndexRoute = LoginIndexImport.update({
+  id: '/login/',
+  path: '/login/',
   getParentRoute: () => rootRoute,
+} as any)
+
+const ErrorIndexRoute = ErrorIndexImport.update({
+  id: '/error/',
+  path: '/error/',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const InvitationsVerifyIndexRoute = InvitationsVerifyIndexImport.update({
+  id: '/invitations/verify/',
+  path: '/invitations/verify/',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const AuthenticatedSeoIndexRoute = AuthenticatedSeoIndexImport.update({
+  id: '/seo/',
+  path: '/seo/',
+  getParentRoute: () => AuthenticatedRoute,
 } as any)
 
 const AuthenticatedrootIndexRoute = AuthenticatedrootIndexImport.update({
   id: '/(root)/',
   path: '/',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
-
-const AuthenticatedagentsConfigRoute = AuthenticatedagentsConfigImport.update({
-  id: '/(agents)/config',
-  path: '/config',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
-
-const AuthenticatedseoRecipesIndexRoute =
-  AuthenticatedseoRecipesIndexImport.update({
-    id: '/(seo)/recipes/',
-    path: '/recipes/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedseoOnPageIndexRoute =
-  AuthenticatedseoOnPageIndexImport.update({
-    id: '/(seo)/on-page/',
-    path: '/on-page/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedseoEnrichedContentIndexRoute =
-  AuthenticatedseoEnrichedContentIndexImport.update({
-    id: '/(seo)/enriched-content/',
-    path: '/enriched-content/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedseoCollectionsIndexRoute =
-  AuthenticatedseoCollectionsIndexImport.update({
-    id: '/(seo)/collections/',
-    path: '/collections/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedseoBlogsIndexRoute = AuthenticatedseoBlogsIndexImport.update(
-  {
-    id: '/(seo)/blogs/',
-    path: '/blogs/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any,
-)
-
-const AuthenticatedrootSeoIndexRoute = AuthenticatedrootSeoIndexImport.update({
-  id: '/(root)/seo/',
-  path: '/seo/',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 
@@ -158,83 +99,6 @@ const AuthenticatedretailPricingIndexRoute =
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
-const AuthenticatedagentsRestaurantsIndexRoute =
-  AuthenticatedagentsRestaurantsIndexImport.update({
-    id: '/(agents)/restaurants/',
-    path: '/restaurants/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedseoRecipesGenerateRoute =
-  AuthenticatedseoRecipesGenerateImport.update({
-    id: '/(seo)/recipes/generate',
-    path: '/recipes/generate',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedseoCollectionsProgramRoute =
-  AuthenticatedseoCollectionsProgramImport.update({
-    id: '/(seo)/collections/program',
-    path: '/collections/program',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedseoCollectionsGenerateRoute =
-  AuthenticatedseoCollectionsGenerateImport.update({
-    id: '/(seo)/collections/generate',
-    path: '/collections/generate',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedrootUserProfileRoute =
-  AuthenticatedrootUserProfileImport.update({
-    id: '/(root)/user/profile',
-    path: '/user/profile',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedrootUserDashboardRoute =
-  AuthenticatedrootUserDashboardImport.update({
-    id: '/(root)/user/dashboard',
-    path: '/user/dashboard',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedrootSuperadminOrganizationsRoute =
-  AuthenticatedrootSuperadminOrganizationsImport.update({
-    id: '/(root)/super_admin/organizations',
-    path: '/super_admin/organizations',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedrootSuperadminDashboardRoute =
-  AuthenticatedrootSuperadminDashboardImport.update({
-    id: '/(root)/super_admin/dashboard',
-    path: '/super_admin/dashboard',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedrootSuperadminAutomatizationsRoute =
-  AuthenticatedrootSuperadminAutomatizationsImport.update({
-    id: '/(root)/super_admin/automatizations',
-    path: '/super_admin/automatizations',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedrootAdminUsersRoute =
-  AuthenticatedrootAdminUsersImport.update({
-    id: '/(root)/admin/users',
-    path: '/admin/users',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedrootAdminOrganizationsRoute =
-  AuthenticatedrootAdminOrganizationsImport.update({
-    id: '/(root)/admin/organizations',
-    path: '/admin/organizations',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
 const AuthenticatedretailPricingSellersRoute =
   AuthenticatedretailPricingSellersImport.update({
     id: '/(retail)/pricing/sellers',
@@ -242,109 +106,67 @@ const AuthenticatedretailPricingSellersRoute =
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
-const AuthenticatedretailPricingDashboardRoute =
-  AuthenticatedretailPricingDashboardImport.update({
-    id: '/(retail)/pricing/dashboard',
-    path: '/pricing/dashboard',
+const AuthenticatedSeoContentScheduleIndexRoute =
+  AuthenticatedSeoContentScheduleIndexImport.update({
+    id: '/seo/content/schedule/',
+    path: '/seo/content/schedule/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
-const AuthenticatedretailPricingComparisonRoute =
-  AuthenticatedretailPricingComparisonImport.update({
-    id: '/(retail)/pricing/comparison',
-    path: '/pricing/comparison',
+const AuthenticatedSeoContentGenerateIndexRoute =
+  AuthenticatedSeoContentGenerateIndexImport.update({
+    id: '/seo/content/generate/',
+    path: '/seo/content/generate/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
-const AuthenticatedseoCollectionsEventsIndexRoute =
-  AuthenticatedseoCollectionsEventsIndexImport.update({
-    id: '/(seo)/collections/events/',
-    path: '/collections/events/',
+const AuthenticatedrootUserProfileIndexRoute =
+  AuthenticatedrootUserProfileIndexImport.update({
+    id: '/(root)/user/profile/',
+    path: '/user/profile/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
-const AuthenticatedseoCollectionsBannersIndexRoute =
-  AuthenticatedseoCollectionsBannersIndexImport.update({
-    id: '/(seo)/collections/banners/',
-    path: '/collections/banners/',
+const AuthenticatedrootAdminUsersIndexRoute =
+  AuthenticatedrootAdminUsersIndexImport.update({
+    id: '/(root)/admin/users/',
+    path: '/admin/users/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
-const AuthenticatedagentsRestaurantsSettingsIndexRoute =
-  AuthenticatedagentsRestaurantsSettingsIndexImport.update({
-    id: '/(agents)/restaurants/settings/',
-    path: '/restaurants/settings/',
+const AuthenticatedrootAdminOrganizationsIndexRoute =
+  AuthenticatedrootAdminOrganizationsIndexImport.update({
+    id: '/(root)/admin/organizations/',
+    path: '/admin/organizations/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
-const AuthenticatedagentsRestaurantsRestaurantsIndexRoute =
-  AuthenticatedagentsRestaurantsRestaurantsIndexImport.update({
-    id: '/(agents)/restaurants/restaurants/',
-    path: '/restaurants/restaurants/',
+const AuthenticatedretailPricingDashboardIndexRoute =
+  AuthenticatedretailPricingDashboardIndexImport.update({
+    id: '/(retail)/pricing/dashboard/',
+    path: '/pricing/dashboard/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
-const AuthenticatedagentsRestaurantsMessagesIndexRoute =
-  AuthenticatedagentsRestaurantsMessagesIndexImport.update({
-    id: '/(agents)/restaurants/messages/',
-    path: '/restaurants/messages/',
+const AuthenticatedretailPricingComparisonIndexRoute =
+  AuthenticatedretailPricingComparisonIndexImport.update({
+    id: '/(retail)/pricing/comparison/',
+    path: '/pricing/comparison/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
-const AuthenticatedagentsRestaurantsMenuIndexRoute =
-  AuthenticatedagentsRestaurantsMenuIndexImport.update({
-    id: '/(agents)/restaurants/menu/',
-    path: '/restaurants/menu/',
+const AuthenticatedrootAdminUsersUserIdRoute =
+  AuthenticatedrootAdminUsersUserIdImport.update({
+    id: '/(root)/admin/users/$userId',
+    path: '/admin/users/$userId',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
-const AuthenticatedagentsRestaurantsDashboardIndexRoute =
-  AuthenticatedagentsRestaurantsDashboardIndexImport.update({
-    id: '/(agents)/restaurants/dashboard/',
-    path: '/restaurants/dashboard/',
+const AuthenticatedrootAdminOrganizationsOrganizationIdRoute =
+  AuthenticatedrootAdminOrganizationsOrganizationIdImport.update({
+    id: '/(root)/admin/organizations/$organizationId',
+    path: '/admin/organizations/$organizationId',
     getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedagentsRestaurantsAnalyticsIndexRoute =
-  AuthenticatedagentsRestaurantsAnalyticsIndexImport.update({
-    id: '/(agents)/restaurants/analytics/',
-    path: '/restaurants/analytics/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedseoCollectionsEventsCreateRoute =
-  AuthenticatedseoCollectionsEventsCreateImport.update({
-    id: '/(seo)/collections/events/create',
-    path: '/collections/events/create',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedseoCollectionsEventEventIdRoute =
-  AuthenticatedseoCollectionsEventEventIdImport.update({
-    id: '/(seo)/collections/event/$eventId',
-    path: '/collections/event/$eventId',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedseoCollectionsBannersProgramRoute =
-  AuthenticatedseoCollectionsBannersProgramImport.update({
-    id: '/(seo)/collections/banners/program',
-    path: '/collections/banners/program',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedseoCollectionsCollectionIdEditRoute =
-  AuthenticatedseoCollectionsCollectionIdEditImport.update({
-    id: '/(seo)/collections/$collectionId/edit',
-    path: '/collections/$collectionId/edit',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedrootSuperadminOrganizationsIdRoute =
-  AuthenticatedrootSuperadminOrganizationsIdImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => AuthenticatedrootSuperadminOrganizationsRoute,
   } as any)
 
 const AuthenticatedretailPricingReportsReportIdRoute =
@@ -361,13 +183,6 @@ const AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute =
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
-const AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute =
-  AuthenticatedagentsRestaurantsAgentsAgentIdConfigImport.update({
-    id: '/(agents)/restaurants/agents/$agentId/config',
-    path: '/restaurants/agents/$agentId/config',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
 // Populate the FileRoutesByPath interface
 
 declare module '@tanstack/react-router' {
@@ -379,19 +194,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedImport
       parentRoute: typeof rootRoute
     }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginImport
+    '/error/': {
+      id: '/error/'
+      path: '/error'
+      fullPath: '/error'
+      preLoaderRoute: typeof ErrorIndexImport
       parentRoute: typeof rootRoute
     }
-    '/_authenticated/(agents)/config': {
-      id: '/_authenticated/(agents)/config'
-      path: '/config'
-      fullPath: '/config'
-      preLoaderRoute: typeof AuthenticatedagentsConfigImport
-      parentRoute: typeof AuthenticatedImport
+    '/login/': {
+      id: '/login/'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginIndexImport
+      parentRoute: typeof rootRoute
     }
     '/_authenticated/(root)/': {
       id: '/_authenticated/(root)/'
@@ -400,109 +215,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedrootIndexImport
       parentRoute: typeof AuthenticatedImport
     }
-    '/invitations/accept/': {
-      id: '/invitations/accept/'
-      path: '/invitations/accept'
-      fullPath: '/invitations/accept'
-      preLoaderRoute: typeof InvitationsAcceptIndexImport
+    '/_authenticated/seo/': {
+      id: '/_authenticated/seo/'
+      path: '/seo'
+      fullPath: '/seo'
+      preLoaderRoute: typeof AuthenticatedSeoIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/invitations/verify/': {
+      id: '/invitations/verify/'
+      path: '/invitations/verify'
+      fullPath: '/invitations/verify'
+      preLoaderRoute: typeof InvitationsVerifyIndexImport
       parentRoute: typeof rootRoute
-    }
-    '/_authenticated/(retail)/pricing/comparison': {
-      id: '/_authenticated/(retail)/pricing/comparison'
-      path: '/pricing/comparison'
-      fullPath: '/pricing/comparison'
-      preLoaderRoute: typeof AuthenticatedretailPricingComparisonImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(retail)/pricing/dashboard': {
-      id: '/_authenticated/(retail)/pricing/dashboard'
-      path: '/pricing/dashboard'
-      fullPath: '/pricing/dashboard'
-      preLoaderRoute: typeof AuthenticatedretailPricingDashboardImport
-      parentRoute: typeof AuthenticatedImport
     }
     '/_authenticated/(retail)/pricing/sellers': {
       id: '/_authenticated/(retail)/pricing/sellers'
       path: '/pricing/sellers'
       fullPath: '/pricing/sellers'
       preLoaderRoute: typeof AuthenticatedretailPricingSellersImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(root)/admin/organizations': {
-      id: '/_authenticated/(root)/admin/organizations'
-      path: '/admin/organizations'
-      fullPath: '/admin/organizations'
-      preLoaderRoute: typeof AuthenticatedrootAdminOrganizationsImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(root)/admin/users': {
-      id: '/_authenticated/(root)/admin/users'
-      path: '/admin/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof AuthenticatedrootAdminUsersImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(root)/super_admin/automatizations': {
-      id: '/_authenticated/(root)/super_admin/automatizations'
-      path: '/super_admin/automatizations'
-      fullPath: '/super_admin/automatizations'
-      preLoaderRoute: typeof AuthenticatedrootSuperadminAutomatizationsImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(root)/super_admin/dashboard': {
-      id: '/_authenticated/(root)/super_admin/dashboard'
-      path: '/super_admin/dashboard'
-      fullPath: '/super_admin/dashboard'
-      preLoaderRoute: typeof AuthenticatedrootSuperadminDashboardImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(root)/super_admin/organizations': {
-      id: '/_authenticated/(root)/super_admin/organizations'
-      path: '/super_admin/organizations'
-      fullPath: '/super_admin/organizations'
-      preLoaderRoute: typeof AuthenticatedrootSuperadminOrganizationsImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(root)/user/dashboard': {
-      id: '/_authenticated/(root)/user/dashboard'
-      path: '/user/dashboard'
-      fullPath: '/user/dashboard'
-      preLoaderRoute: typeof AuthenticatedrootUserDashboardImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(root)/user/profile': {
-      id: '/_authenticated/(root)/user/profile'
-      path: '/user/profile'
-      fullPath: '/user/profile'
-      preLoaderRoute: typeof AuthenticatedrootUserProfileImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(seo)/collections/generate': {
-      id: '/_authenticated/(seo)/collections/generate'
-      path: '/collections/generate'
-      fullPath: '/collections/generate'
-      preLoaderRoute: typeof AuthenticatedseoCollectionsGenerateImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(seo)/collections/program': {
-      id: '/_authenticated/(seo)/collections/program'
-      path: '/collections/program'
-      fullPath: '/collections/program'
-      preLoaderRoute: typeof AuthenticatedseoCollectionsProgramImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(seo)/recipes/generate': {
-      id: '/_authenticated/(seo)/recipes/generate'
-      path: '/recipes/generate'
-      fullPath: '/recipes/generate'
-      preLoaderRoute: typeof AuthenticatedseoRecipesGenerateImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(agents)/restaurants/': {
-      id: '/_authenticated/(agents)/restaurants/'
-      path: '/restaurants'
-      fullPath: '/restaurants'
-      preLoaderRoute: typeof AuthenticatedagentsRestaurantsIndexImport
       parentRoute: typeof AuthenticatedImport
     }
     '/_authenticated/(retail)/pricing/': {
@@ -533,48 +264,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedrootRetailIndexImport
       parentRoute: typeof AuthenticatedImport
     }
-    '/_authenticated/(root)/seo/': {
-      id: '/_authenticated/(root)/seo/'
-      path: '/seo'
-      fullPath: '/seo'
-      preLoaderRoute: typeof AuthenticatedrootSeoIndexImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(seo)/blogs/': {
-      id: '/_authenticated/(seo)/blogs/'
-      path: '/blogs'
-      fullPath: '/blogs'
-      preLoaderRoute: typeof AuthenticatedseoBlogsIndexImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(seo)/collections/': {
-      id: '/_authenticated/(seo)/collections/'
-      path: '/collections'
-      fullPath: '/collections'
-      preLoaderRoute: typeof AuthenticatedseoCollectionsIndexImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(seo)/enriched-content/': {
-      id: '/_authenticated/(seo)/enriched-content/'
-      path: '/enriched-content'
-      fullPath: '/enriched-content'
-      preLoaderRoute: typeof AuthenticatedseoEnrichedContentIndexImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(seo)/on-page/': {
-      id: '/_authenticated/(seo)/on-page/'
-      path: '/on-page'
-      fullPath: '/on-page'
-      preLoaderRoute: typeof AuthenticatedseoOnPageIndexImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(seo)/recipes/': {
-      id: '/_authenticated/(seo)/recipes/'
-      path: '/recipes'
-      fullPath: '/recipes'
-      preLoaderRoute: typeof AuthenticatedseoRecipesIndexImport
-      parentRoute: typeof AuthenticatedImport
-    }
     '/_authenticated/(retail)/pricing/reports/$reportId': {
       id: '/_authenticated/(retail)/pricing/reports/$reportId'
       path: '/pricing/reports/$reportId'
@@ -582,102 +271,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedretailPricingReportsReportIdImport
       parentRoute: typeof AuthenticatedImport
     }
-    '/_authenticated/(root)/super_admin/organizations/$id': {
-      id: '/_authenticated/(root)/super_admin/organizations/$id'
-      path: '/$id'
-      fullPath: '/super_admin/organizations/$id'
-      preLoaderRoute: typeof AuthenticatedrootSuperadminOrganizationsIdImport
-      parentRoute: typeof AuthenticatedrootSuperadminOrganizationsImport
-    }
-    '/_authenticated/(seo)/collections/$collectionId/edit': {
-      id: '/_authenticated/(seo)/collections/$collectionId/edit'
-      path: '/collections/$collectionId/edit'
-      fullPath: '/collections/$collectionId/edit'
-      preLoaderRoute: typeof AuthenticatedseoCollectionsCollectionIdEditImport
+    '/_authenticated/(root)/admin/organizations/$organizationId': {
+      id: '/_authenticated/(root)/admin/organizations/$organizationId'
+      path: '/admin/organizations/$organizationId'
+      fullPath: '/admin/organizations/$organizationId'
+      preLoaderRoute: typeof AuthenticatedrootAdminOrganizationsOrganizationIdImport
       parentRoute: typeof AuthenticatedImport
     }
-    '/_authenticated/(seo)/collections/banners/program': {
-      id: '/_authenticated/(seo)/collections/banners/program'
-      path: '/collections/banners/program'
-      fullPath: '/collections/banners/program'
-      preLoaderRoute: typeof AuthenticatedseoCollectionsBannersProgramImport
+    '/_authenticated/(root)/admin/users/$userId': {
+      id: '/_authenticated/(root)/admin/users/$userId'
+      path: '/admin/users/$userId'
+      fullPath: '/admin/users/$userId'
+      preLoaderRoute: typeof AuthenticatedrootAdminUsersUserIdImport
       parentRoute: typeof AuthenticatedImport
     }
-    '/_authenticated/(seo)/collections/event/$eventId': {
-      id: '/_authenticated/(seo)/collections/event/$eventId'
-      path: '/collections/event/$eventId'
-      fullPath: '/collections/event/$eventId'
-      preLoaderRoute: typeof AuthenticatedseoCollectionsEventEventIdImport
+    '/_authenticated/(retail)/pricing/comparison/': {
+      id: '/_authenticated/(retail)/pricing/comparison/'
+      path: '/pricing/comparison'
+      fullPath: '/pricing/comparison'
+      preLoaderRoute: typeof AuthenticatedretailPricingComparisonIndexImport
       parentRoute: typeof AuthenticatedImport
     }
-    '/_authenticated/(seo)/collections/events/create': {
-      id: '/_authenticated/(seo)/collections/events/create'
-      path: '/collections/events/create'
-      fullPath: '/collections/events/create'
-      preLoaderRoute: typeof AuthenticatedseoCollectionsEventsCreateImport
+    '/_authenticated/(retail)/pricing/dashboard/': {
+      id: '/_authenticated/(retail)/pricing/dashboard/'
+      path: '/pricing/dashboard'
+      fullPath: '/pricing/dashboard'
+      preLoaderRoute: typeof AuthenticatedretailPricingDashboardIndexImport
       parentRoute: typeof AuthenticatedImport
     }
-    '/_authenticated/(agents)/restaurants/analytics/': {
-      id: '/_authenticated/(agents)/restaurants/analytics/'
-      path: '/restaurants/analytics'
-      fullPath: '/restaurants/analytics'
-      preLoaderRoute: typeof AuthenticatedagentsRestaurantsAnalyticsIndexImport
+    '/_authenticated/(root)/admin/organizations/': {
+      id: '/_authenticated/(root)/admin/organizations/'
+      path: '/admin/organizations'
+      fullPath: '/admin/organizations'
+      preLoaderRoute: typeof AuthenticatedrootAdminOrganizationsIndexImport
       parentRoute: typeof AuthenticatedImport
     }
-    '/_authenticated/(agents)/restaurants/dashboard/': {
-      id: '/_authenticated/(agents)/restaurants/dashboard/'
-      path: '/restaurants/dashboard'
-      fullPath: '/restaurants/dashboard'
-      preLoaderRoute: typeof AuthenticatedagentsRestaurantsDashboardIndexImport
+    '/_authenticated/(root)/admin/users/': {
+      id: '/_authenticated/(root)/admin/users/'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AuthenticatedrootAdminUsersIndexImport
       parentRoute: typeof AuthenticatedImport
     }
-    '/_authenticated/(agents)/restaurants/menu/': {
-      id: '/_authenticated/(agents)/restaurants/menu/'
-      path: '/restaurants/menu'
-      fullPath: '/restaurants/menu'
-      preLoaderRoute: typeof AuthenticatedagentsRestaurantsMenuIndexImport
+    '/_authenticated/(root)/user/profile/': {
+      id: '/_authenticated/(root)/user/profile/'
+      path: '/user/profile'
+      fullPath: '/user/profile'
+      preLoaderRoute: typeof AuthenticatedrootUserProfileIndexImport
       parentRoute: typeof AuthenticatedImport
     }
-    '/_authenticated/(agents)/restaurants/messages/': {
-      id: '/_authenticated/(agents)/restaurants/messages/'
-      path: '/restaurants/messages'
-      fullPath: '/restaurants/messages'
-      preLoaderRoute: typeof AuthenticatedagentsRestaurantsMessagesIndexImport
+    '/_authenticated/seo/content/generate/': {
+      id: '/_authenticated/seo/content/generate/'
+      path: '/seo/content/generate'
+      fullPath: '/seo/content/generate'
+      preLoaderRoute: typeof AuthenticatedSeoContentGenerateIndexImport
       parentRoute: typeof AuthenticatedImport
     }
-    '/_authenticated/(agents)/restaurants/restaurants/': {
-      id: '/_authenticated/(agents)/restaurants/restaurants/'
-      path: '/restaurants/restaurants'
-      fullPath: '/restaurants/restaurants'
-      preLoaderRoute: typeof AuthenticatedagentsRestaurantsRestaurantsIndexImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(agents)/restaurants/settings/': {
-      id: '/_authenticated/(agents)/restaurants/settings/'
-      path: '/restaurants/settings'
-      fullPath: '/restaurants/settings'
-      preLoaderRoute: typeof AuthenticatedagentsRestaurantsSettingsIndexImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(seo)/collections/banners/': {
-      id: '/_authenticated/(seo)/collections/banners/'
-      path: '/collections/banners'
-      fullPath: '/collections/banners'
-      preLoaderRoute: typeof AuthenticatedseoCollectionsBannersIndexImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(seo)/collections/events/': {
-      id: '/_authenticated/(seo)/collections/events/'
-      path: '/collections/events'
-      fullPath: '/collections/events'
-      preLoaderRoute: typeof AuthenticatedseoCollectionsEventsIndexImport
-      parentRoute: typeof AuthenticatedImport
-    }
-    '/_authenticated/(agents)/restaurants/agents/$agentId/config': {
-      id: '/_authenticated/(agents)/restaurants/agents/$agentId/config'
-      path: '/restaurants/agents/$agentId/config'
-      fullPath: '/restaurants/agents/$agentId/config'
-      preLoaderRoute: typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigImport
+    '/_authenticated/seo/content/schedule/': {
+      id: '/_authenticated/seo/content/schedule/'
+      path: '/seo/content/schedule'
+      fullPath: '/seo/content/schedule'
+      preLoaderRoute: typeof AuthenticatedSeoContentScheduleIndexImport
       parentRoute: typeof AuthenticatedImport
     }
     '/_authenticated/(retail)/pricing/products/$mappingId/price-history': {
@@ -692,131 +346,55 @@ declare module '@tanstack/react-router' {
 
 // Create and export the route tree
 
-interface AuthenticatedrootSuperadminOrganizationsRouteChildren {
-  AuthenticatedrootSuperadminOrganizationsIdRoute: typeof AuthenticatedrootSuperadminOrganizationsIdRoute
-}
-
-const AuthenticatedrootSuperadminOrganizationsRouteChildren: AuthenticatedrootSuperadminOrganizationsRouteChildren =
-  {
-    AuthenticatedrootSuperadminOrganizationsIdRoute:
-      AuthenticatedrootSuperadminOrganizationsIdRoute,
-  }
-
-const AuthenticatedrootSuperadminOrganizationsRouteWithChildren =
-  AuthenticatedrootSuperadminOrganizationsRoute._addFileChildren(
-    AuthenticatedrootSuperadminOrganizationsRouteChildren,
-  )
-
 interface AuthenticatedRouteChildren {
-  AuthenticatedagentsConfigRoute: typeof AuthenticatedagentsConfigRoute
   AuthenticatedrootIndexRoute: typeof AuthenticatedrootIndexRoute
-  AuthenticatedretailPricingComparisonRoute: typeof AuthenticatedretailPricingComparisonRoute
-  AuthenticatedretailPricingDashboardRoute: typeof AuthenticatedretailPricingDashboardRoute
+  AuthenticatedSeoIndexRoute: typeof AuthenticatedSeoIndexRoute
   AuthenticatedretailPricingSellersRoute: typeof AuthenticatedretailPricingSellersRoute
-  AuthenticatedrootAdminOrganizationsRoute: typeof AuthenticatedrootAdminOrganizationsRoute
-  AuthenticatedrootAdminUsersRoute: typeof AuthenticatedrootAdminUsersRoute
-  AuthenticatedrootSuperadminAutomatizationsRoute: typeof AuthenticatedrootSuperadminAutomatizationsRoute
-  AuthenticatedrootSuperadminDashboardRoute: typeof AuthenticatedrootSuperadminDashboardRoute
-  AuthenticatedrootSuperadminOrganizationsRoute: typeof AuthenticatedrootSuperadminOrganizationsRouteWithChildren
-  AuthenticatedrootUserDashboardRoute: typeof AuthenticatedrootUserDashboardRoute
-  AuthenticatedrootUserProfileRoute: typeof AuthenticatedrootUserProfileRoute
-  AuthenticatedseoCollectionsGenerateRoute: typeof AuthenticatedseoCollectionsGenerateRoute
-  AuthenticatedseoCollectionsProgramRoute: typeof AuthenticatedseoCollectionsProgramRoute
-  AuthenticatedseoRecipesGenerateRoute: typeof AuthenticatedseoRecipesGenerateRoute
-  AuthenticatedagentsRestaurantsIndexRoute: typeof AuthenticatedagentsRestaurantsIndexRoute
   AuthenticatedretailPricingIndexRoute: typeof AuthenticatedretailPricingIndexRoute
   AuthenticatedrootAdminIndexRoute: typeof AuthenticatedrootAdminIndexRoute
   AuthenticatedrootAgentsIndexRoute: typeof AuthenticatedrootAgentsIndexRoute
   AuthenticatedrootRetailIndexRoute: typeof AuthenticatedrootRetailIndexRoute
-  AuthenticatedrootSeoIndexRoute: typeof AuthenticatedrootSeoIndexRoute
-  AuthenticatedseoBlogsIndexRoute: typeof AuthenticatedseoBlogsIndexRoute
-  AuthenticatedseoCollectionsIndexRoute: typeof AuthenticatedseoCollectionsIndexRoute
-  AuthenticatedseoEnrichedContentIndexRoute: typeof AuthenticatedseoEnrichedContentIndexRoute
-  AuthenticatedseoOnPageIndexRoute: typeof AuthenticatedseoOnPageIndexRoute
-  AuthenticatedseoRecipesIndexRoute: typeof AuthenticatedseoRecipesIndexRoute
   AuthenticatedretailPricingReportsReportIdRoute: typeof AuthenticatedretailPricingReportsReportIdRoute
-  AuthenticatedseoCollectionsCollectionIdEditRoute: typeof AuthenticatedseoCollectionsCollectionIdEditRoute
-  AuthenticatedseoCollectionsBannersProgramRoute: typeof AuthenticatedseoCollectionsBannersProgramRoute
-  AuthenticatedseoCollectionsEventEventIdRoute: typeof AuthenticatedseoCollectionsEventEventIdRoute
-  AuthenticatedseoCollectionsEventsCreateRoute: typeof AuthenticatedseoCollectionsEventsCreateRoute
-  AuthenticatedagentsRestaurantsAnalyticsIndexRoute: typeof AuthenticatedagentsRestaurantsAnalyticsIndexRoute
-  AuthenticatedagentsRestaurantsDashboardIndexRoute: typeof AuthenticatedagentsRestaurantsDashboardIndexRoute
-  AuthenticatedagentsRestaurantsMenuIndexRoute: typeof AuthenticatedagentsRestaurantsMenuIndexRoute
-  AuthenticatedagentsRestaurantsMessagesIndexRoute: typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
-  AuthenticatedagentsRestaurantsRestaurantsIndexRoute: typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
-  AuthenticatedagentsRestaurantsSettingsIndexRoute: typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
-  AuthenticatedseoCollectionsBannersIndexRoute: typeof AuthenticatedseoCollectionsBannersIndexRoute
-  AuthenticatedseoCollectionsEventsIndexRoute: typeof AuthenticatedseoCollectionsEventsIndexRoute
-  AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute: typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
+  AuthenticatedrootAdminOrganizationsOrganizationIdRoute: typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
+  AuthenticatedrootAdminUsersUserIdRoute: typeof AuthenticatedrootAdminUsersUserIdRoute
+  AuthenticatedretailPricingComparisonIndexRoute: typeof AuthenticatedretailPricingComparisonIndexRoute
+  AuthenticatedretailPricingDashboardIndexRoute: typeof AuthenticatedretailPricingDashboardIndexRoute
+  AuthenticatedrootAdminOrganizationsIndexRoute: typeof AuthenticatedrootAdminOrganizationsIndexRoute
+  AuthenticatedrootAdminUsersIndexRoute: typeof AuthenticatedrootAdminUsersIndexRoute
+  AuthenticatedrootUserProfileIndexRoute: typeof AuthenticatedrootUserProfileIndexRoute
+  AuthenticatedSeoContentGenerateIndexRoute: typeof AuthenticatedSeoContentGenerateIndexRoute
+  AuthenticatedSeoContentScheduleIndexRoute: typeof AuthenticatedSeoContentScheduleIndexRoute
   AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute: typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
-  AuthenticatedagentsConfigRoute: AuthenticatedagentsConfigRoute,
   AuthenticatedrootIndexRoute: AuthenticatedrootIndexRoute,
-  AuthenticatedretailPricingComparisonRoute:
-    AuthenticatedretailPricingComparisonRoute,
-  AuthenticatedretailPricingDashboardRoute:
-    AuthenticatedretailPricingDashboardRoute,
+  AuthenticatedSeoIndexRoute: AuthenticatedSeoIndexRoute,
   AuthenticatedretailPricingSellersRoute:
     AuthenticatedretailPricingSellersRoute,
-  AuthenticatedrootAdminOrganizationsRoute:
-    AuthenticatedrootAdminOrganizationsRoute,
-  AuthenticatedrootAdminUsersRoute: AuthenticatedrootAdminUsersRoute,
-  AuthenticatedrootSuperadminAutomatizationsRoute:
-    AuthenticatedrootSuperadminAutomatizationsRoute,
-  AuthenticatedrootSuperadminDashboardRoute:
-    AuthenticatedrootSuperadminDashboardRoute,
-  AuthenticatedrootSuperadminOrganizationsRoute:
-    AuthenticatedrootSuperadminOrganizationsRouteWithChildren,
-  AuthenticatedrootUserDashboardRoute: AuthenticatedrootUserDashboardRoute,
-  AuthenticatedrootUserProfileRoute: AuthenticatedrootUserProfileRoute,
-  AuthenticatedseoCollectionsGenerateRoute:
-    AuthenticatedseoCollectionsGenerateRoute,
-  AuthenticatedseoCollectionsProgramRoute:
-    AuthenticatedseoCollectionsProgramRoute,
-  AuthenticatedseoRecipesGenerateRoute: AuthenticatedseoRecipesGenerateRoute,
-  AuthenticatedagentsRestaurantsIndexRoute:
-    AuthenticatedagentsRestaurantsIndexRoute,
   AuthenticatedretailPricingIndexRoute: AuthenticatedretailPricingIndexRoute,
   AuthenticatedrootAdminIndexRoute: AuthenticatedrootAdminIndexRoute,
   AuthenticatedrootAgentsIndexRoute: AuthenticatedrootAgentsIndexRoute,
   AuthenticatedrootRetailIndexRoute: AuthenticatedrootRetailIndexRoute,
-  AuthenticatedrootSeoIndexRoute: AuthenticatedrootSeoIndexRoute,
-  AuthenticatedseoBlogsIndexRoute: AuthenticatedseoBlogsIndexRoute,
-  AuthenticatedseoCollectionsIndexRoute: AuthenticatedseoCollectionsIndexRoute,
-  AuthenticatedseoEnrichedContentIndexRoute:
-    AuthenticatedseoEnrichedContentIndexRoute,
-  AuthenticatedseoOnPageIndexRoute: AuthenticatedseoOnPageIndexRoute,
-  AuthenticatedseoRecipesIndexRoute: AuthenticatedseoRecipesIndexRoute,
   AuthenticatedretailPricingReportsReportIdRoute:
     AuthenticatedretailPricingReportsReportIdRoute,
-  AuthenticatedseoCollectionsCollectionIdEditRoute:
-    AuthenticatedseoCollectionsCollectionIdEditRoute,
-  AuthenticatedseoCollectionsBannersProgramRoute:
-    AuthenticatedseoCollectionsBannersProgramRoute,
-  AuthenticatedseoCollectionsEventEventIdRoute:
-    AuthenticatedseoCollectionsEventEventIdRoute,
-  AuthenticatedseoCollectionsEventsCreateRoute:
-    AuthenticatedseoCollectionsEventsCreateRoute,
-  AuthenticatedagentsRestaurantsAnalyticsIndexRoute:
-    AuthenticatedagentsRestaurantsAnalyticsIndexRoute,
-  AuthenticatedagentsRestaurantsDashboardIndexRoute:
-    AuthenticatedagentsRestaurantsDashboardIndexRoute,
-  AuthenticatedagentsRestaurantsMenuIndexRoute:
-    AuthenticatedagentsRestaurantsMenuIndexRoute,
-  AuthenticatedagentsRestaurantsMessagesIndexRoute:
-    AuthenticatedagentsRestaurantsMessagesIndexRoute,
-  AuthenticatedagentsRestaurantsRestaurantsIndexRoute:
-    AuthenticatedagentsRestaurantsRestaurantsIndexRoute,
-  AuthenticatedagentsRestaurantsSettingsIndexRoute:
-    AuthenticatedagentsRestaurantsSettingsIndexRoute,
-  AuthenticatedseoCollectionsBannersIndexRoute:
-    AuthenticatedseoCollectionsBannersIndexRoute,
-  AuthenticatedseoCollectionsEventsIndexRoute:
-    AuthenticatedseoCollectionsEventsIndexRoute,
-  AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute:
-    AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute,
+  AuthenticatedrootAdminOrganizationsOrganizationIdRoute:
+    AuthenticatedrootAdminOrganizationsOrganizationIdRoute,
+  AuthenticatedrootAdminUsersUserIdRoute:
+    AuthenticatedrootAdminUsersUserIdRoute,
+  AuthenticatedretailPricingComparisonIndexRoute:
+    AuthenticatedretailPricingComparisonIndexRoute,
+  AuthenticatedretailPricingDashboardIndexRoute:
+    AuthenticatedretailPricingDashboardIndexRoute,
+  AuthenticatedrootAdminOrganizationsIndexRoute:
+    AuthenticatedrootAdminOrganizationsIndexRoute,
+  AuthenticatedrootAdminUsersIndexRoute: AuthenticatedrootAdminUsersIndexRoute,
+  AuthenticatedrootUserProfileIndexRoute:
+    AuthenticatedrootUserProfileIndexRoute,
+  AuthenticatedSeoContentGenerateIndexRoute:
+    AuthenticatedSeoContentGenerateIndexRoute,
+  AuthenticatedSeoContentScheduleIndexRoute:
+    AuthenticatedSeoContentScheduleIndexRoute,
   AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute:
     AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute,
 }
@@ -827,145 +405,76 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
 
 export interface FileRoutesByFullPath {
   '': typeof AuthenticatedRouteWithChildren
-  '/login': typeof LoginRoute
-  '/config': typeof AuthenticatedagentsConfigRoute
+  '/error': typeof ErrorIndexRoute
+  '/login': typeof LoginIndexRoute
   '/': typeof AuthenticatedrootIndexRoute
-  '/invitations/accept': typeof InvitationsAcceptIndexRoute
-  '/pricing/comparison': typeof AuthenticatedretailPricingComparisonRoute
-  '/pricing/dashboard': typeof AuthenticatedretailPricingDashboardRoute
+  '/seo': typeof AuthenticatedSeoIndexRoute
+  '/invitations/verify': typeof InvitationsVerifyIndexRoute
   '/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
-  '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsRoute
-  '/admin/users': typeof AuthenticatedrootAdminUsersRoute
-  '/super_admin/automatizations': typeof AuthenticatedrootSuperadminAutomatizationsRoute
-  '/super_admin/dashboard': typeof AuthenticatedrootSuperadminDashboardRoute
-  '/super_admin/organizations': typeof AuthenticatedrootSuperadminOrganizationsRouteWithChildren
-  '/user/dashboard': typeof AuthenticatedrootUserDashboardRoute
-  '/user/profile': typeof AuthenticatedrootUserProfileRoute
-  '/collections/generate': typeof AuthenticatedseoCollectionsGenerateRoute
-  '/collections/program': typeof AuthenticatedseoCollectionsProgramRoute
-  '/recipes/generate': typeof AuthenticatedseoRecipesGenerateRoute
-  '/restaurants': typeof AuthenticatedagentsRestaurantsIndexRoute
   '/pricing': typeof AuthenticatedretailPricingIndexRoute
   '/admin': typeof AuthenticatedrootAdminIndexRoute
   '/agents': typeof AuthenticatedrootAgentsIndexRoute
   '/retail': typeof AuthenticatedrootRetailIndexRoute
-  '/seo': typeof AuthenticatedrootSeoIndexRoute
-  '/blogs': typeof AuthenticatedseoBlogsIndexRoute
-  '/collections': typeof AuthenticatedseoCollectionsIndexRoute
-  '/enriched-content': typeof AuthenticatedseoEnrichedContentIndexRoute
-  '/on-page': typeof AuthenticatedseoOnPageIndexRoute
-  '/recipes': typeof AuthenticatedseoRecipesIndexRoute
   '/pricing/reports/$reportId': typeof AuthenticatedretailPricingReportsReportIdRoute
-  '/super_admin/organizations/$id': typeof AuthenticatedrootSuperadminOrganizationsIdRoute
-  '/collections/$collectionId/edit': typeof AuthenticatedseoCollectionsCollectionIdEditRoute
-  '/collections/banners/program': typeof AuthenticatedseoCollectionsBannersProgramRoute
-  '/collections/event/$eventId': typeof AuthenticatedseoCollectionsEventEventIdRoute
-  '/collections/events/create': typeof AuthenticatedseoCollectionsEventsCreateRoute
-  '/restaurants/analytics': typeof AuthenticatedagentsRestaurantsAnalyticsIndexRoute
-  '/restaurants/dashboard': typeof AuthenticatedagentsRestaurantsDashboardIndexRoute
-  '/restaurants/menu': typeof AuthenticatedagentsRestaurantsMenuIndexRoute
-  '/restaurants/messages': typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
-  '/restaurants/restaurants': typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
-  '/restaurants/settings': typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
-  '/collections/banners': typeof AuthenticatedseoCollectionsBannersIndexRoute
-  '/collections/events': typeof AuthenticatedseoCollectionsEventsIndexRoute
-  '/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
+  '/admin/organizations/$organizationId': typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
+  '/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
+  '/pricing/comparison': typeof AuthenticatedretailPricingComparisonIndexRoute
+  '/pricing/dashboard': typeof AuthenticatedretailPricingDashboardIndexRoute
+  '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsIndexRoute
+  '/admin/users': typeof AuthenticatedrootAdminUsersIndexRoute
+  '/user/profile': typeof AuthenticatedrootUserProfileIndexRoute
+  '/seo/content/generate': typeof AuthenticatedSeoContentGenerateIndexRoute
+  '/seo/content/schedule': typeof AuthenticatedSeoContentScheduleIndexRoute
   '/pricing/products/$mappingId/price-history': typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
 }
 
 export interface FileRoutesByTo {
-  '/login': typeof LoginRoute
-  '/config': typeof AuthenticatedagentsConfigRoute
+  '/error': typeof ErrorIndexRoute
+  '/login': typeof LoginIndexRoute
   '/': typeof AuthenticatedrootIndexRoute
-  '/invitations/accept': typeof InvitationsAcceptIndexRoute
-  '/pricing/comparison': typeof AuthenticatedretailPricingComparisonRoute
-  '/pricing/dashboard': typeof AuthenticatedretailPricingDashboardRoute
+  '/seo': typeof AuthenticatedSeoIndexRoute
+  '/invitations/verify': typeof InvitationsVerifyIndexRoute
   '/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
-  '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsRoute
-  '/admin/users': typeof AuthenticatedrootAdminUsersRoute
-  '/super_admin/automatizations': typeof AuthenticatedrootSuperadminAutomatizationsRoute
-  '/super_admin/dashboard': typeof AuthenticatedrootSuperadminDashboardRoute
-  '/super_admin/organizations': typeof AuthenticatedrootSuperadminOrganizationsRouteWithChildren
-  '/user/dashboard': typeof AuthenticatedrootUserDashboardRoute
-  '/user/profile': typeof AuthenticatedrootUserProfileRoute
-  '/collections/generate': typeof AuthenticatedseoCollectionsGenerateRoute
-  '/collections/program': typeof AuthenticatedseoCollectionsProgramRoute
-  '/recipes/generate': typeof AuthenticatedseoRecipesGenerateRoute
-  '/restaurants': typeof AuthenticatedagentsRestaurantsIndexRoute
   '/pricing': typeof AuthenticatedretailPricingIndexRoute
   '/admin': typeof AuthenticatedrootAdminIndexRoute
   '/agents': typeof AuthenticatedrootAgentsIndexRoute
   '/retail': typeof AuthenticatedrootRetailIndexRoute
-  '/seo': typeof AuthenticatedrootSeoIndexRoute
-  '/blogs': typeof AuthenticatedseoBlogsIndexRoute
-  '/collections': typeof AuthenticatedseoCollectionsIndexRoute
-  '/enriched-content': typeof AuthenticatedseoEnrichedContentIndexRoute
-  '/on-page': typeof AuthenticatedseoOnPageIndexRoute
-  '/recipes': typeof AuthenticatedseoRecipesIndexRoute
   '/pricing/reports/$reportId': typeof AuthenticatedretailPricingReportsReportIdRoute
-  '/super_admin/organizations/$id': typeof AuthenticatedrootSuperadminOrganizationsIdRoute
-  '/collections/$collectionId/edit': typeof AuthenticatedseoCollectionsCollectionIdEditRoute
-  '/collections/banners/program': typeof AuthenticatedseoCollectionsBannersProgramRoute
-  '/collections/event/$eventId': typeof AuthenticatedseoCollectionsEventEventIdRoute
-  '/collections/events/create': typeof AuthenticatedseoCollectionsEventsCreateRoute
-  '/restaurants/analytics': typeof AuthenticatedagentsRestaurantsAnalyticsIndexRoute
-  '/restaurants/dashboard': typeof AuthenticatedagentsRestaurantsDashboardIndexRoute
-  '/restaurants/menu': typeof AuthenticatedagentsRestaurantsMenuIndexRoute
-  '/restaurants/messages': typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
-  '/restaurants/restaurants': typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
-  '/restaurants/settings': typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
-  '/collections/banners': typeof AuthenticatedseoCollectionsBannersIndexRoute
-  '/collections/events': typeof AuthenticatedseoCollectionsEventsIndexRoute
-  '/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
+  '/admin/organizations/$organizationId': typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
+  '/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
+  '/pricing/comparison': typeof AuthenticatedretailPricingComparisonIndexRoute
+  '/pricing/dashboard': typeof AuthenticatedretailPricingDashboardIndexRoute
+  '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsIndexRoute
+  '/admin/users': typeof AuthenticatedrootAdminUsersIndexRoute
+  '/user/profile': typeof AuthenticatedrootUserProfileIndexRoute
+  '/seo/content/generate': typeof AuthenticatedSeoContentGenerateIndexRoute
+  '/seo/content/schedule': typeof AuthenticatedSeoContentScheduleIndexRoute
   '/pricing/products/$mappingId/price-history': typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
-  '/login': typeof LoginRoute
-  '/_authenticated/(agents)/config': typeof AuthenticatedagentsConfigRoute
+  '/error/': typeof ErrorIndexRoute
+  '/login/': typeof LoginIndexRoute
   '/_authenticated/(root)/': typeof AuthenticatedrootIndexRoute
-  '/invitations/accept/': typeof InvitationsAcceptIndexRoute
-  '/_authenticated/(retail)/pricing/comparison': typeof AuthenticatedretailPricingComparisonRoute
-  '/_authenticated/(retail)/pricing/dashboard': typeof AuthenticatedretailPricingDashboardRoute
+  '/_authenticated/seo/': typeof AuthenticatedSeoIndexRoute
+  '/invitations/verify/': typeof InvitationsVerifyIndexRoute
   '/_authenticated/(retail)/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
-  '/_authenticated/(root)/admin/organizations': typeof AuthenticatedrootAdminOrganizationsRoute
-  '/_authenticated/(root)/admin/users': typeof AuthenticatedrootAdminUsersRoute
-  '/_authenticated/(root)/super_admin/automatizations': typeof AuthenticatedrootSuperadminAutomatizationsRoute
-  '/_authenticated/(root)/super_admin/dashboard': typeof AuthenticatedrootSuperadminDashboardRoute
-  '/_authenticated/(root)/super_admin/organizations': typeof AuthenticatedrootSuperadminOrganizationsRouteWithChildren
-  '/_authenticated/(root)/user/dashboard': typeof AuthenticatedrootUserDashboardRoute
-  '/_authenticated/(root)/user/profile': typeof AuthenticatedrootUserProfileRoute
-  '/_authenticated/(seo)/collections/generate': typeof AuthenticatedseoCollectionsGenerateRoute
-  '/_authenticated/(seo)/collections/program': typeof AuthenticatedseoCollectionsProgramRoute
-  '/_authenticated/(seo)/recipes/generate': typeof AuthenticatedseoRecipesGenerateRoute
-  '/_authenticated/(agents)/restaurants/': typeof AuthenticatedagentsRestaurantsIndexRoute
   '/_authenticated/(retail)/pricing/': typeof AuthenticatedretailPricingIndexRoute
   '/_authenticated/(root)/admin/': typeof AuthenticatedrootAdminIndexRoute
   '/_authenticated/(root)/agents/': typeof AuthenticatedrootAgentsIndexRoute
   '/_authenticated/(root)/retail/': typeof AuthenticatedrootRetailIndexRoute
-  '/_authenticated/(root)/seo/': typeof AuthenticatedrootSeoIndexRoute
-  '/_authenticated/(seo)/blogs/': typeof AuthenticatedseoBlogsIndexRoute
-  '/_authenticated/(seo)/collections/': typeof AuthenticatedseoCollectionsIndexRoute
-  '/_authenticated/(seo)/enriched-content/': typeof AuthenticatedseoEnrichedContentIndexRoute
-  '/_authenticated/(seo)/on-page/': typeof AuthenticatedseoOnPageIndexRoute
-  '/_authenticated/(seo)/recipes/': typeof AuthenticatedseoRecipesIndexRoute
   '/_authenticated/(retail)/pricing/reports/$reportId': typeof AuthenticatedretailPricingReportsReportIdRoute
-  '/_authenticated/(root)/super_admin/organizations/$id': typeof AuthenticatedrootSuperadminOrganizationsIdRoute
-  '/_authenticated/(seo)/collections/$collectionId/edit': typeof AuthenticatedseoCollectionsCollectionIdEditRoute
-  '/_authenticated/(seo)/collections/banners/program': typeof AuthenticatedseoCollectionsBannersProgramRoute
-  '/_authenticated/(seo)/collections/event/$eventId': typeof AuthenticatedseoCollectionsEventEventIdRoute
-  '/_authenticated/(seo)/collections/events/create': typeof AuthenticatedseoCollectionsEventsCreateRoute
-  '/_authenticated/(agents)/restaurants/analytics/': typeof AuthenticatedagentsRestaurantsAnalyticsIndexRoute
-  '/_authenticated/(agents)/restaurants/dashboard/': typeof AuthenticatedagentsRestaurantsDashboardIndexRoute
-  '/_authenticated/(agents)/restaurants/menu/': typeof AuthenticatedagentsRestaurantsMenuIndexRoute
-  '/_authenticated/(agents)/restaurants/messages/': typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
-  '/_authenticated/(agents)/restaurants/restaurants/': typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
-  '/_authenticated/(agents)/restaurants/settings/': typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
-  '/_authenticated/(seo)/collections/banners/': typeof AuthenticatedseoCollectionsBannersIndexRoute
-  '/_authenticated/(seo)/collections/events/': typeof AuthenticatedseoCollectionsEventsIndexRoute
-  '/_authenticated/(agents)/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
+  '/_authenticated/(root)/admin/organizations/$organizationId': typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
+  '/_authenticated/(root)/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
+  '/_authenticated/(retail)/pricing/comparison/': typeof AuthenticatedretailPricingComparisonIndexRoute
+  '/_authenticated/(retail)/pricing/dashboard/': typeof AuthenticatedretailPricingDashboardIndexRoute
+  '/_authenticated/(root)/admin/organizations/': typeof AuthenticatedrootAdminOrganizationsIndexRoute
+  '/_authenticated/(root)/admin/users/': typeof AuthenticatedrootAdminUsersIndexRoute
+  '/_authenticated/(root)/user/profile/': typeof AuthenticatedrootUserProfileIndexRoute
+  '/_authenticated/seo/content/generate/': typeof AuthenticatedSeoContentGenerateIndexRoute
+  '/_authenticated/seo/content/schedule/': typeof AuthenticatedSeoContentScheduleIndexRoute
   '/_authenticated/(retail)/pricing/products/$mappingId/price-history': typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
 }
 
@@ -973,156 +482,89 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | ''
+    | '/error'
     | '/login'
-    | '/config'
     | '/'
-    | '/invitations/accept'
-    | '/pricing/comparison'
-    | '/pricing/dashboard'
+    | '/seo'
+    | '/invitations/verify'
     | '/pricing/sellers'
-    | '/admin/organizations'
-    | '/admin/users'
-    | '/super_admin/automatizations'
-    | '/super_admin/dashboard'
-    | '/super_admin/organizations'
-    | '/user/dashboard'
-    | '/user/profile'
-    | '/collections/generate'
-    | '/collections/program'
-    | '/recipes/generate'
-    | '/restaurants'
     | '/pricing'
     | '/admin'
     | '/agents'
     | '/retail'
-    | '/seo'
-    | '/blogs'
-    | '/collections'
-    | '/enriched-content'
-    | '/on-page'
-    | '/recipes'
     | '/pricing/reports/$reportId'
-    | '/super_admin/organizations/$id'
-    | '/collections/$collectionId/edit'
-    | '/collections/banners/program'
-    | '/collections/event/$eventId'
-    | '/collections/events/create'
-    | '/restaurants/analytics'
-    | '/restaurants/dashboard'
-    | '/restaurants/menu'
-    | '/restaurants/messages'
-    | '/restaurants/restaurants'
-    | '/restaurants/settings'
-    | '/collections/banners'
-    | '/collections/events'
-    | '/restaurants/agents/$agentId/config'
+    | '/admin/organizations/$organizationId'
+    | '/admin/users/$userId'
+    | '/pricing/comparison'
+    | '/pricing/dashboard'
+    | '/admin/organizations'
+    | '/admin/users'
+    | '/user/profile'
+    | '/seo/content/generate'
+    | '/seo/content/schedule'
     | '/pricing/products/$mappingId/price-history'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/error'
     | '/login'
-    | '/config'
     | '/'
-    | '/invitations/accept'
-    | '/pricing/comparison'
-    | '/pricing/dashboard'
+    | '/seo'
+    | '/invitations/verify'
     | '/pricing/sellers'
-    | '/admin/organizations'
-    | '/admin/users'
-    | '/super_admin/automatizations'
-    | '/super_admin/dashboard'
-    | '/super_admin/organizations'
-    | '/user/dashboard'
-    | '/user/profile'
-    | '/collections/generate'
-    | '/collections/program'
-    | '/recipes/generate'
-    | '/restaurants'
     | '/pricing'
     | '/admin'
     | '/agents'
     | '/retail'
-    | '/seo'
-    | '/blogs'
-    | '/collections'
-    | '/enriched-content'
-    | '/on-page'
-    | '/recipes'
     | '/pricing/reports/$reportId'
-    | '/super_admin/organizations/$id'
-    | '/collections/$collectionId/edit'
-    | '/collections/banners/program'
-    | '/collections/event/$eventId'
-    | '/collections/events/create'
-    | '/restaurants/analytics'
-    | '/restaurants/dashboard'
-    | '/restaurants/menu'
-    | '/restaurants/messages'
-    | '/restaurants/restaurants'
-    | '/restaurants/settings'
-    | '/collections/banners'
-    | '/collections/events'
-    | '/restaurants/agents/$agentId/config'
+    | '/admin/organizations/$organizationId'
+    | '/admin/users/$userId'
+    | '/pricing/comparison'
+    | '/pricing/dashboard'
+    | '/admin/organizations'
+    | '/admin/users'
+    | '/user/profile'
+    | '/seo/content/generate'
+    | '/seo/content/schedule'
     | '/pricing/products/$mappingId/price-history'
   id:
     | '__root__'
     | '/_authenticated'
-    | '/login'
-    | '/_authenticated/(agents)/config'
+    | '/error/'
+    | '/login/'
     | '/_authenticated/(root)/'
-    | '/invitations/accept/'
-    | '/_authenticated/(retail)/pricing/comparison'
-    | '/_authenticated/(retail)/pricing/dashboard'
+    | '/_authenticated/seo/'
+    | '/invitations/verify/'
     | '/_authenticated/(retail)/pricing/sellers'
-    | '/_authenticated/(root)/admin/organizations'
-    | '/_authenticated/(root)/admin/users'
-    | '/_authenticated/(root)/super_admin/automatizations'
-    | '/_authenticated/(root)/super_admin/dashboard'
-    | '/_authenticated/(root)/super_admin/organizations'
-    | '/_authenticated/(root)/user/dashboard'
-    | '/_authenticated/(root)/user/profile'
-    | '/_authenticated/(seo)/collections/generate'
-    | '/_authenticated/(seo)/collections/program'
-    | '/_authenticated/(seo)/recipes/generate'
-    | '/_authenticated/(agents)/restaurants/'
     | '/_authenticated/(retail)/pricing/'
     | '/_authenticated/(root)/admin/'
     | '/_authenticated/(root)/agents/'
     | '/_authenticated/(root)/retail/'
-    | '/_authenticated/(root)/seo/'
-    | '/_authenticated/(seo)/blogs/'
-    | '/_authenticated/(seo)/collections/'
-    | '/_authenticated/(seo)/enriched-content/'
-    | '/_authenticated/(seo)/on-page/'
-    | '/_authenticated/(seo)/recipes/'
     | '/_authenticated/(retail)/pricing/reports/$reportId'
-    | '/_authenticated/(root)/super_admin/organizations/$id'
-    | '/_authenticated/(seo)/collections/$collectionId/edit'
-    | '/_authenticated/(seo)/collections/banners/program'
-    | '/_authenticated/(seo)/collections/event/$eventId'
-    | '/_authenticated/(seo)/collections/events/create'
-    | '/_authenticated/(agents)/restaurants/analytics/'
-    | '/_authenticated/(agents)/restaurants/dashboard/'
-    | '/_authenticated/(agents)/restaurants/menu/'
-    | '/_authenticated/(agents)/restaurants/messages/'
-    | '/_authenticated/(agents)/restaurants/restaurants/'
-    | '/_authenticated/(agents)/restaurants/settings/'
-    | '/_authenticated/(seo)/collections/banners/'
-    | '/_authenticated/(seo)/collections/events/'
-    | '/_authenticated/(agents)/restaurants/agents/$agentId/config'
+    | '/_authenticated/(root)/admin/organizations/$organizationId'
+    | '/_authenticated/(root)/admin/users/$userId'
+    | '/_authenticated/(retail)/pricing/comparison/'
+    | '/_authenticated/(retail)/pricing/dashboard/'
+    | '/_authenticated/(root)/admin/organizations/'
+    | '/_authenticated/(root)/admin/users/'
+    | '/_authenticated/(root)/user/profile/'
+    | '/_authenticated/seo/content/generate/'
+    | '/_authenticated/seo/content/schedule/'
     | '/_authenticated/(retail)/pricing/products/$mappingId/price-history'
   fileRoutesById: FileRoutesById
 }
 
 export interface RootRouteChildren {
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
-  LoginRoute: typeof LoginRoute
-  InvitationsAcceptIndexRoute: typeof InvitationsAcceptIndexRoute
+  ErrorIndexRoute: typeof ErrorIndexRoute
+  LoginIndexRoute: typeof LoginIndexRoute
+  InvitationsVerifyIndexRoute: typeof InvitationsVerifyIndexRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
-  LoginRoute: LoginRoute,
-  InvitationsAcceptIndexRoute: InvitationsAcceptIndexRoute,
+  ErrorIndexRoute: ErrorIndexRoute,
+  LoginIndexRoute: LoginIndexRoute,
+  InvitationsVerifyIndexRoute: InvitationsVerifyIndexRoute,
 }
 
 export const routeTree = rootRoute
@@ -1136,127 +578,53 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/_authenticated",
-        "/login",
-        "/invitations/accept/"
+        "/error/",
+        "/login/",
+        "/invitations/verify/"
       ]
     },
     "/_authenticated": {
       "filePath": "_authenticated.tsx",
       "children": [
-        "/_authenticated/(agents)/config",
         "/_authenticated/(root)/",
-        "/_authenticated/(retail)/pricing/comparison",
-        "/_authenticated/(retail)/pricing/dashboard",
+        "/_authenticated/seo/",
         "/_authenticated/(retail)/pricing/sellers",
-        "/_authenticated/(root)/admin/organizations",
-        "/_authenticated/(root)/admin/users",
-        "/_authenticated/(root)/super_admin/automatizations",
-        "/_authenticated/(root)/super_admin/dashboard",
-        "/_authenticated/(root)/super_admin/organizations",
-        "/_authenticated/(root)/user/dashboard",
-        "/_authenticated/(root)/user/profile",
-        "/_authenticated/(seo)/collections/generate",
-        "/_authenticated/(seo)/collections/program",
-        "/_authenticated/(seo)/recipes/generate",
-        "/_authenticated/(agents)/restaurants/",
         "/_authenticated/(retail)/pricing/",
         "/_authenticated/(root)/admin/",
         "/_authenticated/(root)/agents/",
         "/_authenticated/(root)/retail/",
-        "/_authenticated/(root)/seo/",
-        "/_authenticated/(seo)/blogs/",
-        "/_authenticated/(seo)/collections/",
-        "/_authenticated/(seo)/enriched-content/",
-        "/_authenticated/(seo)/on-page/",
-        "/_authenticated/(seo)/recipes/",
         "/_authenticated/(retail)/pricing/reports/$reportId",
-        "/_authenticated/(seo)/collections/$collectionId/edit",
-        "/_authenticated/(seo)/collections/banners/program",
-        "/_authenticated/(seo)/collections/event/$eventId",
-        "/_authenticated/(seo)/collections/events/create",
-        "/_authenticated/(agents)/restaurants/analytics/",
-        "/_authenticated/(agents)/restaurants/dashboard/",
-        "/_authenticated/(agents)/restaurants/menu/",
-        "/_authenticated/(agents)/restaurants/messages/",
-        "/_authenticated/(agents)/restaurants/restaurants/",
-        "/_authenticated/(agents)/restaurants/settings/",
-        "/_authenticated/(seo)/collections/banners/",
-        "/_authenticated/(seo)/collections/events/",
-        "/_authenticated/(agents)/restaurants/agents/$agentId/config",
+        "/_authenticated/(root)/admin/organizations/$organizationId",
+        "/_authenticated/(root)/admin/users/$userId",
+        "/_authenticated/(retail)/pricing/comparison/",
+        "/_authenticated/(retail)/pricing/dashboard/",
+        "/_authenticated/(root)/admin/organizations/",
+        "/_authenticated/(root)/admin/users/",
+        "/_authenticated/(root)/user/profile/",
+        "/_authenticated/seo/content/generate/",
+        "/_authenticated/seo/content/schedule/",
         "/_authenticated/(retail)/pricing/products/$mappingId/price-history"
       ]
     },
-    "/login": {
-      "filePath": "login.tsx"
+    "/error/": {
+      "filePath": "error/index.tsx"
     },
-    "/_authenticated/(agents)/config": {
-      "filePath": "_authenticated/(agents)/config.tsx",
-      "parent": "/_authenticated"
+    "/login/": {
+      "filePath": "login/index.tsx"
     },
     "/_authenticated/(root)/": {
       "filePath": "_authenticated/(root)/index.tsx",
       "parent": "/_authenticated"
     },
-    "/invitations/accept/": {
-      "filePath": "invitations/accept/index.tsx"
-    },
-    "/_authenticated/(retail)/pricing/comparison": {
-      "filePath": "_authenticated/(retail)/pricing/comparison.tsx",
+    "/_authenticated/seo/": {
+      "filePath": "_authenticated/seo/index.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/(retail)/pricing/dashboard": {
-      "filePath": "_authenticated/(retail)/pricing/dashboard.tsx",
-      "parent": "/_authenticated"
+    "/invitations/verify/": {
+      "filePath": "invitations/verify/index.tsx"
     },
     "/_authenticated/(retail)/pricing/sellers": {
       "filePath": "_authenticated/(retail)/pricing/sellers.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(root)/admin/organizations": {
-      "filePath": "_authenticated/(root)/admin/organizations.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(root)/admin/users": {
-      "filePath": "_authenticated/(root)/admin/users.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(root)/super_admin/automatizations": {
-      "filePath": "_authenticated/(root)/super_admin/automatizations.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(root)/super_admin/dashboard": {
-      "filePath": "_authenticated/(root)/super_admin/dashboard.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(root)/super_admin/organizations": {
-      "filePath": "_authenticated/(root)/super_admin/organizations.tsx",
-      "parent": "/_authenticated",
-      "children": [
-        "/_authenticated/(root)/super_admin/organizations/$id"
-      ]
-    },
-    "/_authenticated/(root)/user/dashboard": {
-      "filePath": "_authenticated/(root)/user/dashboard.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(root)/user/profile": {
-      "filePath": "_authenticated/(root)/user/profile.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(seo)/collections/generate": {
-      "filePath": "_authenticated/(seo)/collections/generate.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(seo)/collections/program": {
-      "filePath": "_authenticated/(seo)/collections/program.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(seo)/recipes/generate": {
-      "filePath": "_authenticated/(seo)/recipes/generate.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(agents)/restaurants/": {
-      "filePath": "_authenticated/(agents)/restaurants/index.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/(retail)/pricing/": {
@@ -1275,88 +643,44 @@ export const routeTree = rootRoute
       "filePath": "_authenticated/(root)/retail.index.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/(root)/seo/": {
-      "filePath": "_authenticated/(root)/seo.index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(seo)/blogs/": {
-      "filePath": "_authenticated/(seo)/blogs/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(seo)/collections/": {
-      "filePath": "_authenticated/(seo)/collections/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(seo)/enriched-content/": {
-      "filePath": "_authenticated/(seo)/enriched-content/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(seo)/on-page/": {
-      "filePath": "_authenticated/(seo)/on-page/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(seo)/recipes/": {
-      "filePath": "_authenticated/(seo)/recipes/index.tsx",
-      "parent": "/_authenticated"
-    },
     "/_authenticated/(retail)/pricing/reports/$reportId": {
-      "filePath": "_authenticated/(retail)/pricing/reports.$reportId.tsx",
+      "filePath": "_authenticated/(retail)/pricing/reports/$reportId.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/(root)/super_admin/organizations/$id": {
-      "filePath": "_authenticated/(root)/super_admin/organizations.$id.tsx",
-      "parent": "/_authenticated/(root)/super_admin/organizations"
-    },
-    "/_authenticated/(seo)/collections/$collectionId/edit": {
-      "filePath": "_authenticated/(seo)/collections/$collectionId.edit.tsx",
+    "/_authenticated/(root)/admin/organizations/$organizationId": {
+      "filePath": "_authenticated/(root)/admin/organizations.$organizationId.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/(seo)/collections/banners/program": {
-      "filePath": "_authenticated/(seo)/collections/banners/program.tsx",
+    "/_authenticated/(root)/admin/users/$userId": {
+      "filePath": "_authenticated/(root)/admin/users.$userId.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/(seo)/collections/event/$eventId": {
-      "filePath": "_authenticated/(seo)/collections/event.$eventId.tsx",
+    "/_authenticated/(retail)/pricing/comparison/": {
+      "filePath": "_authenticated/(retail)/pricing/comparison/index.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/(seo)/collections/events/create": {
-      "filePath": "_authenticated/(seo)/collections/events/create.tsx",
+    "/_authenticated/(retail)/pricing/dashboard/": {
+      "filePath": "_authenticated/(retail)/pricing/dashboard/index.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/(agents)/restaurants/analytics/": {
-      "filePath": "_authenticated/(agents)/restaurants/analytics/index.tsx",
+    "/_authenticated/(root)/admin/organizations/": {
+      "filePath": "_authenticated/(root)/admin/organizations.index.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/(agents)/restaurants/dashboard/": {
-      "filePath": "_authenticated/(agents)/restaurants/dashboard/index.tsx",
+    "/_authenticated/(root)/admin/users/": {
+      "filePath": "_authenticated/(root)/admin/users.index.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/(agents)/restaurants/menu/": {
-      "filePath": "_authenticated/(agents)/restaurants/menu/index.tsx",
+    "/_authenticated/(root)/user/profile/": {
+      "filePath": "_authenticated/(root)/user/profile/index.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/(agents)/restaurants/messages/": {
-      "filePath": "_authenticated/(agents)/restaurants/messages/index.tsx",
+    "/_authenticated/seo/content/generate/": {
+      "filePath": "_authenticated/seo/content/generate/index.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/(agents)/restaurants/restaurants/": {
-      "filePath": "_authenticated/(agents)/restaurants/restaurants/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(agents)/restaurants/settings/": {
-      "filePath": "_authenticated/(agents)/restaurants/settings/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(seo)/collections/banners/": {
-      "filePath": "_authenticated/(seo)/collections/banners/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(seo)/collections/events/": {
-      "filePath": "_authenticated/(seo)/collections/events/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(agents)/restaurants/agents/$agentId/config": {
-      "filePath": "_authenticated/(agents)/restaurants/agents/$agentId.config.tsx",
+    "/_authenticated/seo/content/schedule/": {
+      "filePath": "_authenticated/seo/content/schedule/index.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/(retail)/pricing/products/$mappingId/price-history": {

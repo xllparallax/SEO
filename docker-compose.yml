@@ -1,8 +1,12 @@
 services:
-  web:
-    build: .
+  nebula-client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nebula-client
     ports:
       - "5173:5173"
     volumes:
       - .:/app
       - /app/node_modules
+    container_name: nebula-client

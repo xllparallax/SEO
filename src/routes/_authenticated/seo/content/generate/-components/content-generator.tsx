@@ -80,7 +80,7 @@ const definition = {
   ],
 };
 
-const LOCAL_STORAGE_KEY = "contentGeneratorData";
+export const LOCAL_STORAGE_KEY = "contentGeneratorData";
 
 export const ContentGeneratorPage = () => {
   const [activeStep, setActiveStep] = useState(0);
@@ -504,7 +504,7 @@ export const ContentGeneratorPage = () => {
                   ).toLocaleString()}.`}
             </p>
             <div className="flex justify-center space-x-4">
-              <button
+              {/* <button
                 type="button"
                 onClick={() =>
                   window.open(
@@ -518,7 +518,7 @@ export const ContentGeneratorPage = () => {
                 className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
               >
                 Ver Contenido
-              </button>
+              </button> */}
               <button
                 type="button"
                 onClick={() => {

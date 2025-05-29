@@ -11,9 +11,7 @@ import {
 } from "lucide-react";
 import { Section } from "../../../components/ui/secction";
 import { Banner } from "../../../components/ui/banner";
-import { InputSearch } from "../../../components/ui/search-input";
 import { Button } from "../../../components/ui/button";
-import { Cards } from "./content/generate/-components/cards";
 import { ContentGrid } from "./content/generate/-components/view-grid";
 import { ContentList } from "./content/generate/-components/view-list";
 import { useQuery } from "@tanstack/react-query";
@@ -35,9 +33,11 @@ function RouteComponent() {
     queryFn: async () => {
       const response = await apiClient.get("/content");
 
-      return response.data.data;
+      return response.data;
     },
   });
+
+  console.log({ contents });
 
   return (
     <Section>
@@ -47,7 +47,7 @@ function RouteComponent() {
         icon={<Text size={100} />}
         aria-label="Blogs"
       />
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 h-auto w-full">
+      {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 h-auto w-full">
         <Cards
           title="Total de Contenidos"
           icon={<Text size={18} className="text-fuchsia-500" />}
@@ -72,13 +72,13 @@ function RouteComponent() {
           iconBg="bg-indigo-100"
           value={10}
         />
-      </div>
-      <div className="sticky -top-5 flex items-center justify-between h-auto w-full p-5 bg-white rounded-xl z-10">
-        <InputSearch
+      </div> */}
+      <div className="sticky -top-5 flex items-center justify-end h-auto w-full p-5 bg-white rounded-xl z-10">
+        {/* <InputSearch
           searchQuery=""
           placeholder="Buscar blogs..."
           aria-label="Buscar blogs"
-        />
+        /> */}
         <div className="flex gap-4">
           <Button
             variant="outline"

@@ -5,6 +5,7 @@ import { publishContent } from "../-api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ContentAsset } from "../-types";
 import { AlertNotification } from "../../../../../../components/ui/alerts"; // Asegúrate de que esta ruta sea correcta
+import { LOCAL_STORAGE_KEY } from "./content-generator";
 
 interface ContentSchedulerAndPublisherProps {
   contentId: string;
@@ -85,6 +86,7 @@ export const ContentSchedulerAndPublisher: React.FC<
       );
       queryClient.invalidateQueries({ queryKey: ["contents"] });
       queryClient.invalidateQueries({ queryKey: ["contentDraft", contentId] });
+      localStorage.removeItem(LOCAL_STORAGE_KEY);
     },
     onError: (err: any) => {
       AlertNotification({

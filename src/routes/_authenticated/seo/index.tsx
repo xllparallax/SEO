@@ -49,7 +49,7 @@ function RouteComponent() {
       />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 h-auto w-full">
         <Cards
-          title="Total de Blogs"
+          title="Total de Contenidos"
           icon={<Text size={18} className="text-fuchsia-500" />}
           iconBg="bg-fuchsia-100"
           value={10}

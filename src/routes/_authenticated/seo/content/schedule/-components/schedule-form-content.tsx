@@ -85,22 +85,20 @@ export function ScheduleFormContent() {
           </select>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div className="space-y-2">
-            <label className="text-xs text-neutral-700 flex items-center gap-2">
-              <div className="p-2 bg-purple-50 rounded-lg">
-                <Calendar size={14} className="text-purple-500" />
-              </div>
-              Fecha de Generación
-            </label>
-            <input
-              name="scheduledFor"
-              type="datetime-local"
-              value={formData.scheduledFor}
-              onChange={handleOnChange}
-              className="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-            />
-          </div>
+        <div className="space-y-2">
+          <label className="text-xs text-neutral-700 flex items-center gap-2">
+            <div className="p-2 bg-purple-50 rounded-lg">
+              <Calendar size={14} className="text-purple-500" />
+            </div>
+            Fecha de Generación
+          </label>
+          <input
+            name="scheduledFor"
+            type="datetime-local"
+            value={formData.scheduledFor}
+            onChange={handleOnChange}
+            className="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+          />
         </div>
 
         <Button

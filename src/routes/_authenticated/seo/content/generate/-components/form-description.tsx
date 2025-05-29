@@ -1,4 +1,4 @@
-import { FormGenerateBlogProps } from "./form-generate";
+// import { FormGenerateBlogProps } from "./form-generate";
 import { BookOpen, ChevronRight } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useBlogGenerador } from "../-hooks/use-blog-generator";
@@ -11,7 +11,7 @@ export function FormDescriptionBlog({
   handleOnChangeBlog,
   step,
   setStep,
-}: FormGenerateBlogProps) {
+}: any) {
   const { descriptionGenerator } = useBlogGenerador();
 
   const [wordCount, setWordCount] = useState(0);

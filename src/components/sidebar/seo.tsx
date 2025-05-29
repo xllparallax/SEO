@@ -1,5 +1,5 @@
 import { useLocation } from "@tanstack/react-router";
-import { Clock, LayoutGrid } from "lucide-react";
+import { Clock, LayoutGrid, Plus } from "lucide-react";
 import { SidebarLayout } from "../ui/siderbar-automatation";
 
 export function SidebarSEO() {
@@ -8,16 +8,16 @@ export function SidebarSEO() {
   const getContextualActions = () => {
     if (currentPath.startsWith("/seo")) {
       return [
-        // {
-        //   label: "Generar contenidos",
-        //   icon: (
-        //     <Plus
-        //       size={18}
-        //       className="mr-3 group-hover:scale-110 transition-transform"
-        //     />
-        //   ),
-        //   path: "/seo/content/generate",
-        // },
+        {
+          label: "Generar contenido",
+          icon: (
+            <Plus
+              size={18}
+              className="mr-3 group-hover:scale-110 transition-transform"
+            />
+          ),
+          path: "/seo/content/generate",
+        },
         {
           label: "Programar contenidos",
           icon: (

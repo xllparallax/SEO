@@ -17,6 +17,7 @@ import { Route as ErrorIndexImport } from './routes/error/index'
 import { Route as InvitationsVerifyIndexImport } from './routes/invitations/verify/index'
 import { Route as AuthenticatedSeoIndexImport } from './routes/_authenticated/seo/index'
 import { Route as AuthenticatedrootIndexImport } from './routes/_authenticated/(root)/index'
+import { Route as AuthenticatedseoContentIndexImport } from './routes/_authenticated/(seo)/content.index'
 import { Route as AuthenticatedrootRetailIndexImport } from './routes/_authenticated/(root)/retail.index'
 import { Route as AuthenticatedrootAgentsIndexImport } from './routes/_authenticated/(root)/agents.index'
 import { Route as AuthenticatedrootAdminIndexImport } from './routes/_authenticated/(root)/admin/index'
@@ -69,6 +70,13 @@ const AuthenticatedrootIndexRoute = AuthenticatedrootIndexImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+
+const AuthenticatedseoContentIndexRoute =
+  AuthenticatedseoContentIndexImport.update({
+    id: '/(seo)/content/',
+    path: '/content/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 const AuthenticatedrootRetailIndexRoute =
   AuthenticatedrootRetailIndexImport.update({
@@ -249,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedrootRetailIndexImport
       parentRoute: typeof AuthenticatedImport
     }
+    '/_authenticated/(seo)/content/': {
+      id: '/_authenticated/(seo)/content/'
+      path: '/content'
+      fullPath: '/content'
+      preLoaderRoute: typeof AuthenticatedseoContentIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
     '/_authenticated/(retail)/pricing/reports/$reportId': {
       id: '/_authenticated/(retail)/pricing/reports/$reportId'
       path: '/pricing/reports/$reportId'
@@ -338,6 +353,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedrootAdminIndexRoute: typeof AuthenticatedrootAdminIndexRoute
   AuthenticatedrootAgentsIndexRoute: typeof AuthenticatedrootAgentsIndexRoute
   AuthenticatedrootRetailIndexRoute: typeof AuthenticatedrootRetailIndexRoute
+  AuthenticatedseoContentIndexRoute: typeof AuthenticatedseoContentIndexRoute
   AuthenticatedretailPricingReportsReportIdRoute: typeof AuthenticatedretailPricingReportsReportIdRoute
   AuthenticatedrootAdminOrganizationsOrganizationIdRoute: typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
   AuthenticatedrootAdminUsersUserIdRoute: typeof AuthenticatedrootAdminUsersUserIdRoute
@@ -358,6 +374,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedrootAdminIndexRoute: AuthenticatedrootAdminIndexRoute,
   AuthenticatedrootAgentsIndexRoute: AuthenticatedrootAgentsIndexRoute,
   AuthenticatedrootRetailIndexRoute: AuthenticatedrootRetailIndexRoute,
+  AuthenticatedseoContentIndexRoute: AuthenticatedseoContentIndexRoute,
   AuthenticatedretailPricingReportsReportIdRoute:
     AuthenticatedretailPricingReportsReportIdRoute,
   AuthenticatedrootAdminOrganizationsOrganizationIdRoute:
@@ -396,6 +413,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedrootAdminIndexRoute
   '/agents': typeof AuthenticatedrootAgentsIndexRoute
   '/retail': typeof AuthenticatedrootRetailIndexRoute
+  '/content': typeof AuthenticatedseoContentIndexRoute
   '/pricing/reports/$reportId': typeof AuthenticatedretailPricingReportsReportIdRoute
   '/admin/organizations/$organizationId': typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
   '/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
@@ -419,6 +437,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedrootAdminIndexRoute
   '/agents': typeof AuthenticatedrootAgentsIndexRoute
   '/retail': typeof AuthenticatedrootRetailIndexRoute
+  '/content': typeof AuthenticatedseoContentIndexRoute
   '/pricing/reports/$reportId': typeof AuthenticatedretailPricingReportsReportIdRoute
   '/admin/organizations/$organizationId': typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
   '/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
@@ -444,6 +463,7 @@ export interface FileRoutesById {
   '/_authenticated/(root)/admin/': typeof AuthenticatedrootAdminIndexRoute
   '/_authenticated/(root)/agents/': typeof AuthenticatedrootAgentsIndexRoute
   '/_authenticated/(root)/retail/': typeof AuthenticatedrootRetailIndexRoute
+  '/_authenticated/(seo)/content/': typeof AuthenticatedseoContentIndexRoute
   '/_authenticated/(retail)/pricing/reports/$reportId': typeof AuthenticatedretailPricingReportsReportIdRoute
   '/_authenticated/(root)/admin/organizations/$organizationId': typeof AuthenticatedrootAdminOrganizationsOrganizationIdRoute
   '/_authenticated/(root)/admin/users/$userId': typeof AuthenticatedrootAdminUsersUserIdRoute
@@ -470,6 +490,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/agents'
     | '/retail'
+    | '/content'
     | '/pricing/reports/$reportId'
     | '/admin/organizations/$organizationId'
     | '/admin/users/$userId'
@@ -492,6 +513,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/agents'
     | '/retail'
+    | '/content'
     | '/pricing/reports/$reportId'
     | '/admin/organizations/$organizationId'
     | '/admin/users/$userId'
@@ -515,6 +537,7 @@ export interface FileRouteTypes {
     | '/_authenticated/(root)/admin/'
     | '/_authenticated/(root)/agents/'
     | '/_authenticated/(root)/retail/'
+    | '/_authenticated/(seo)/content/'
     | '/_authenticated/(retail)/pricing/reports/$reportId'
     | '/_authenticated/(root)/admin/organizations/$organizationId'
     | '/_authenticated/(root)/admin/users/$userId'
@@ -568,6 +591,7 @@ export const routeTree = rootRoute
         "/_authenticated/(root)/admin/",
         "/_authenticated/(root)/agents/",
         "/_authenticated/(root)/retail/",
+        "/_authenticated/(seo)/content/",
         "/_authenticated/(retail)/pricing/reports/$reportId",
         "/_authenticated/(root)/admin/organizations/$organizationId",
         "/_authenticated/(root)/admin/users/$userId",
@@ -612,6 +636,10 @@ export const routeTree = rootRoute
     },
     "/_authenticated/(root)/retail/": {
       "filePath": "_authenticated/(root)/retail.index.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(seo)/content/": {
+      "filePath": "_authenticated/(seo)/content.index.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/(retail)/pricing/reports/$reportId": {

@@ -32,7 +32,7 @@ export function WizardBlog({ step, setStep }: Props): JSX.Element {
   const steps: WizardStep[] = [
     {
       id: 1,
-      name: "Concepto",
+      name: "Deifinir keyword e intención",
       icon: <Lightbulb size={15} className="text-yellow-500" />,
       color: "bg-yellow-100",
       bgColor: "bg-yellow-500/5",
@@ -40,7 +40,7 @@ export function WizardBlog({ step, setStep }: Props): JSX.Element {
     },
     {
       id: 2,
-      name: "Título",
+      name: "Elegir estructura",
       icon: <CaseSensitive size={15} className="text-indigo-500" />,
       color: "bg-indigo-100",
       bgColor: "bg-indigo-500/5",

@@ -1,13 +1,13 @@
 import { useMutation } from "@tanstack/react-query";
 import { apiClient } from "../../../../../../http";
 import { AlertNotification } from "../../../../../../components/ui/alerts";
-import { Section } from "..";
+// import { Section } from "..";
 
 interface BlogRequest {
   concept?: string;
   title?: string;
   description?: string;
-  sections?: Section[];
+  sections?: any[];
 }
 
 interface BlogTitleResponse {

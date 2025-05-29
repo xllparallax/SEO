@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FormGenerateBlogProps } from "./form-generate";
+// import { FormGenerateBlogProps } from "./form-generate";
 import {
   X,
   Check,
@@ -35,7 +35,7 @@ export function FormConceptBlog({
   setStep,
   blog,
   handleOnChangeBlog,
-}: FormGenerateBlogProps) {
+}: any) {
   const { generateConceptBlog } = useBlogIdeaGenerator();
 
   const selectedStyle = blog.tone;

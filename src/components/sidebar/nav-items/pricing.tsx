@@ -1,41 +1,47 @@
 import { NavItem } from "..";
+import { useTranslation } from "react-i18next";
 import {
-  ChevronLeft,
-  ChevronsLeftRight,
   LayoutGrid,
   ShoppingBag,
+  ChevronLeft,
+  ChevronsLeftRight,
 } from "lucide-react";
 
-export const pricingNavItems = (pathname: string): NavItem[] => [
-  {
-    path: "/",
-    label: "Volver",
-    icon: <ChevronLeft size={17} />,
-    isActive: pathname === "/",
-  },
-  //   {
-  //     path: "/admin",
-  //     label: "Panel Admin",
-  //     icon: <Shield size={17} />,
-  //     isActive: pathname === "/admin",
-  //   },
-  {
-    path: "/pricing",
-    label: "Inicio",
-    icon: <ShoppingBag size={17} />,
-    isActive: pathname === "/pricing",
-    separator: true,
-  },
-  {
-    path: "/pricing/dashboard",
-    label: "Dashboard",
-    icon: <LayoutGrid size={17} />,
-    isActive: pathname === "/pricing/dashboard",
-  },
-  {
-    path: "/pricing/comparison",
-    label: "Comparación",
-    icon: <ChevronsLeftRight size={17} />,
-    isActive: pathname === "/pricing/comparison",
-  },
-];
+export const pricingNavItems = (pathname: string): NavItem[] => {
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = useTranslation();
+
+  return [
+    {
+      path: "/",
+      label: t("common:navigation.back"),
+      icon: <ChevronLeft size={17} />,
+      isActive: pathname === "/",
+    },
+    //   {
+    //     path: "/admin",
+    //     label: "Panel Admin",
+    //     icon: <Shield size={17} />,
+    //     isActive: pathname === "/admin",
+    //   },
+    {
+      path: "/pricing",
+      label: t("common:sidebar.home"),
+      icon: <ShoppingBag size={17} />,
+      isActive: pathname === "/pricing",
+      separator: true,
+    },
+    {
+      path: "/pricing/dashboard",
+      label: t("common:navigation.dashboard"),
+      icon: <LayoutGrid size={17} />,
+      isActive: pathname === "/pricing/dashboard",
+    },
+    {
+      path: "/pricing/comparison",
+      label: t("common:sidebar.comparison"),
+      icon: <ChevronsLeftRight size={17} />,
+      isActive: pathname === "/pricing/comparison",
+    },
+  ];
+};

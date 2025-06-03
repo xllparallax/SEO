@@ -1,0 +1,12 @@
+{
+  "banner": {
+    "title": "Contenidos",
+    "description": "Administra tus contenidos y potencia tu posicionamiento digital"
+  },
+  "stats": {
+    "totalBlogs": "Total de Blogs",
+    "published": "Publicados",
+    "averageWords": "Palabras Promedio",
+    "seoScore": "Puntuación SEO"
+  }
+}

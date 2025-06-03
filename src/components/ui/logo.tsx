@@ -1,4 +1,4 @@
-import logo from "../../../public/logo-ligth.webp";
+import logo from "../../../public/imgs/logo-ligth.webp";
 
 export function Logo() {
   return (

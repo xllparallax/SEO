@@ -2,11 +2,11 @@
 import { Link } from "@tanstack/react-router";
 import { Card } from "../../../../../../components/ui/card";
 import { Column } from "../../-types";
-import logoJumbo from "../../../../../../../public/jumbo-logo.webp";
-import logoExito from "../../../../../../../public/exito-logo.webp";
-import logoAlkosto from "../../../../../../../public/alksoto-logo.webp";
-import logoOlimpica from "../../../../../../../public/olimpica-logo.webp";
-import logoFalabella from "../../../../../../../public/falabella-logo.webp";
+import logoJumbo from "../../../../../../../public/imgs/jumbo-logo.webp";
+import logoExito from "../../../../../../../public/imgs/exito-logo.webp";
+import logoAlkosto from "../../../../../../../public/imgs/alksoto-logo.webp";
+import logoOlimpica from "../../../../../../../public/imgs/olimpica-logo.webp";
+import logoFalabella from "../../../../../../../public/imgs/falabella-logo.webp";
 import { useQuery } from "@tanstack/react-query";
 import { DataTable } from "../../-components/data-table";
 import { apiClient } from "../../../../../../http";

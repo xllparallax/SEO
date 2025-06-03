@@ -1,0 +1,73 @@
+{
+  "buttons": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "close": "Close",
+    "confirm": "Confirm"
+  },
+  "navigation": {
+    "home": "Home",
+    "back": "Back",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "administration": "Administration"
+  },
+  "sidebar": {
+    "home": "Home",
+    "agent": "Agent",
+    "seo": "SEO",
+    "retail": "Retail",
+    "contents": "Contents",
+    "scheduleContents": "Schedule Contents",
+    "comparison": "Comparison"
+  },
+  "theme": {
+    "light": "Light Mode",
+    "dark": "Dark Mode",
+    "system": "System Mode",
+    "lightAlt": "Light mode",
+    "darkAlt": "Dark mode"
+  },
+  "dashboard": {
+    "greeting": "Hello, {{name}}",
+    "subtitle": "How can we help you today?",
+    "weekdays": {
+      "short": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    },
+    "months": {
+      "long": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ]
+    },
+    "services": {
+      "seo": {
+        "name": "Smart SEO",
+        "description": "Optimize your content and improve your store's ranking."
+      },
+      "agents": {
+        "name": "Virtual Agents",
+        "description": "Virtual assistants for customer service and booking management."
+      },
+      "retail": {
+        "name": "Smart Retail",
+        "description": "Analyze your product prices across different marketplaces."
+      }
+    }
+  }
+}

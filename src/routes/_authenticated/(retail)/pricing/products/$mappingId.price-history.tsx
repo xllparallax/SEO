@@ -1,8 +1,8 @@
+import { Section } from "../../../../../components/ui/section";
 import { useGetHistory } from "../-hooks/use-get-history";
 import { ProductPriceHistory } from "./-components/product-price-history";
 import { InfoProductPriceHistory } from "./-components/info-product";
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { Section } from "../../../../../components/ui/section";
 
 export const Route = createFileRoute(
   "/_authenticated/(retail)/pricing/products/$mappingId/price-history"

@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Link } from "@tanstack/react-router";
-import CMRCard from "../../../../../../public/card_cmr.jpg";
-import ExitoCard from "../../../../../../public/card_exito.png";
-import OlimpicaLg from "../../../../../../public/olimpica-logo.webp";
-import CodensaCard from "../../../../../../public/card_codensa.jpg";
-import AlkostoCard from "../../../../../../public/card_alkosto.png";
-import CencosudCard from "../../../../../../public/card_cencosud.avif";
-import OlimpicaCard from "../../../../../../public/card_olimpica.png";
+import CMRCard from "../../../../../../public/imgs/card_cmr.jpg";
+import ExitoCard from "../../../../../../public/imgs/card_exito.png";
+import OlimpicaLg from "../../../../../../public/imgs/olimpica-logo.webp";
+import CodensaCard from "../../../../../../public/imgs/card_codensa.jpg";
+import AlkostoCard from "../../../../../../public/imgs/card_alkosto.png";
+import CencosudCard from "../../../../../../public/imgs/card_cencosud.avif";
+import OlimpicaCard from "../../../../../../public/imgs/card_olimpica.png";
 import { useState, useEffect, useRef } from "react";
 import {
   X,

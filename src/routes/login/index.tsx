@@ -1,11 +1,12 @@
 import axios from "axios";
 import { Logo } from "../../components/ui/logo";
 import { Info } from "lucide-react";
-import ImgRoot from "../../../public/root.webp";
+// import ImgRoot from "../../../public/imgs/root.webp";
 import { Button } from "../../components/ui/button";
 import { useState } from "react";
 import { apiClient } from "../../http";
 import { useMutation } from "@tanstack/react-query";
+import { DecorativeArea } from "./-components/decorative-area";
 import { createFileRoute } from "@tanstack/react-router";
 import { AlertNotification } from "../../components/ui/alerts";
 import { FloatingLabelInput } from "../../components/ui/floating-label-input";
@@ -56,9 +57,9 @@ function Login() {
   };
 
   return (
-    <div className="h-screen w-full flex items-center justify-center">
+    <div className="h-screen w-full flex items-center justify-center bg-[#fbfbff] dark:bg-gray-900">
       {/* Área decorativa */}
-      <aside
+      {/* <aside
         className="hidden md:block flex-1 h-full w-full"
         aria-hidden="true"
       >
@@ -68,8 +69,8 @@ function Login() {
           draggable="false"
           className="w-full h-full object-cover object-left"
         />
-      </aside>
-      <div className="flex items-center justify-center flex-1 h-full w-full bg-[#fbfbff] dark:bg-gray-900 p-7 md:p-5">
+      </aside> */}
+      <div className="flex items-center justify-center flex-1 h-full w-full p-7 md:p-5">
         <section
           className="flex flex-col gap-7 w-96 h-auto"
           aria-labelledby="login-title"
@@ -103,6 +104,7 @@ function Login() {
                 label="Email"
                 value={user.email}
                 type="email"
+                placeholder="rXbYI@example.com"
                 onChange={(e) => setUser({ ...user, email: e })}
                 aria-describedby="email-help"
               />
@@ -111,6 +113,7 @@ function Login() {
                 label="Contraseña"
                 value={user.password}
                 type="password"
+                placeholder="••••••••"
                 onChange={(e) => setUser({ ...user, password: e })}
                 aria-describedby="password-help"
               />
@@ -158,6 +161,7 @@ function Login() {
           </form>
         </section>
       </div>
+      <DecorativeArea />
     </div>
   );
 }

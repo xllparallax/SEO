@@ -1,14 +1,15 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Link } from "@tanstack/react-router";
-import logoExito from "../../../../../../../public/exito-logo.webp";
-import logoJumbo from "../../../../../../../public/jumbo-logo.webp";
+import logoExito from "../../../../../../../public/imgs/exito-logo.webp";
+import logoJumbo from "../../../../../../../public/imgs/jumbo-logo.webp";
 import { Column } from "../../-types";
-import logoAlkosto from "../../../../../../../public/alksoto-logo.webp";
-import logoOlimpica from "../../../../../../../public/olimpica-logo.webp";
-import logoFalabella from "../../../../../../../public/falabella-logo.webp";
-import { DataTable } from "../../-components/data-table";
-import { ShoppingBag, Eye } from "lucide-react";
 import { useState } from "react";
 import { useEffect } from "react";
+import { DataTable } from "../../-components/data-table";
+import logoAlkosto from "../../../../../../../public/imgs/alksoto-logo.webp";
+import logoOlimpica from "../../../../../../../public/imgs/olimpica-logo.webp";
+import logoFalabella from "../../../../../../../public/imgs/falabella-logo.webp";
+import { ShoppingBag, Eye } from "lucide-react";
 
 interface Props {
   data: any;
@@ -105,6 +106,7 @@ export function ComparisonDataTablePricing({
 
           <div className="flex-1 min-w-0">
             <Link
+              // @ts-expect-error All
               to={`/pricing/products/${row?.mappingId}/price-history`}
               className="block"
             >
@@ -156,6 +158,8 @@ export function ComparisonDataTablePricing({
 
         <div className="flex gap-2 pt-3 border-t border-gray-100">
           <Link
+            // @ts-expect-error All
+
             to={`/pricing/products/${row?.mappingId}/price-history`}
             className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-gray-50 text-gray-600 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
           >
@@ -209,7 +213,10 @@ export function ComparisonDataTablePricing({
               </div>
             )}
             <div className="flex flex-col gap-1 min-w-0">
-              <Link to={`/pricing/products/${row?.mappingId}/price-history`}>
+              <Link
+                // @ts-expect-error All
+                to={`/pricing/products/${row?.mappingId}/price-history`}
+              >
                 <h3 className="text-xs text-gray-600 line-clamp-1 cursor-pointer hover:text-indigo-500 hover:underline">
                   {row.productName}
                 </h3>

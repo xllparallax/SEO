@@ -1,0 +1,16 @@
+{
+  "banner": {
+    "title": "Content",
+    "description": "Manage your content and boost your digital positioning"
+  },
+  "stats": {
+    "totalBlogs": "Total Blogs",
+    "published": "Published",
+    "averageWords": "Average Words",
+    "seoScore": "SEO Score"
+  },
+  "contents": {
+    "deleteAlt": "Delete",
+    "viewStatisticsAlt": "View Statistics"
+  }
+}

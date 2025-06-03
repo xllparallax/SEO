@@ -1,4 +1,5 @@
 import { useAuth } from "../context/auth";
+import { memo, useCallback, useMemo } from "react";
 
 const ROLES = ["super_admin", "user", "admin", "editor", "viewer"] as const;
 const SCOPES = [
@@ -20,26 +21,41 @@ type CanProps = {
 const usePermissions = () => {
   const { data } = useAuth();
 
-  const hasScope = (scope: Scope) => {
-    return data?.user?.scopes.includes(scope);
-  };
+  // Memoizar los valores del usuario para evitar re-renders innecesarios
+  const userRole = useMemo(() => data?.user?.role, [data?.user?.role]);
+  const userScopes = useMemo(
+    () => data?.user?.scopes || [],
+    [data?.user?.scopes]
+  );
 
-  const hasRole = (role: Role | Role[]) => {
-    if (Array.isArray(role)) {
-      return role.includes(data?.user?.role as Role);
-    }
-    return data?.user?.role === role;
-  };
+  const hasScope = useCallback(
+    (scope: Scope) => {
+      return userScopes.includes(scope);
+    },
+    [userScopes]
+  );
+
+  const hasRole = useCallback(
+    (role: Role | Role[]) => {
+      if (Array.isArray(role)) {
+        return role.includes(userRole as Role);
+      }
+      return userRole === role;
+    },
+    [userRole]
+  );
 
   return { hasScope, hasRole };
 };
 
-export const Can = ({ scope, role, children }: CanProps) => {
+export const Can = memo(({ scope, role, children }: CanProps) => {
   const { hasScope, hasRole } = usePermissions();
 
-  const allowed = (scope && hasScope(scope)) || (role && hasRole(role));
+  const allowed = useMemo(() => {
+    return (scope && hasScope(scope)) || (role && hasRole(role));
+  }, [scope, role, hasScope, hasRole]);
 
   if (!allowed) return null;
 
   return <>{children}</>;
-};
+});

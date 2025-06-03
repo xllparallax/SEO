@@ -1,8 +1,5 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { Sidebar } from "../components/sidebar";
-// import { Sidebar } from "../components/sidebar2";
-// import { Sidebar } from "../components/sidebar";
-// import { Navbar } from "../components/ui/navbar";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ context, location }) => {

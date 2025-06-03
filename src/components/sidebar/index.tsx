@@ -1,13 +1,15 @@
-import themeDark from "../../../public/dark.webp";
-import themeLigth from "../../../public/ligth.webp";
-import LogoNebula from "../../../public/logo-ligth.webp";
+import themeDark from "../../../public/imgs/dark.webp";
+import themeLigth from "../../../public/imgs/ligth.webp";
+import LogoNebula from "../../../public/imgs/logo-ligth.webp";
 import { seoNavItems } from "./nav-items/seo";
 import { homeNavItems } from "./nav-items/home";
+import { useTranslation } from "react-i18next";
 import { pricingNavItems } from "./nav-items/pricing";
+import { LanguageSelector } from "./language-selector";
 import { useLocation, Link } from "@tanstack/react-router";
 import { UserProfileDropdown } from "./user-profile-dropdown";
-import React, { useState, useEffect } from "react";
 import { Bell, Menu, Monitor, Moon, Settings, Sun } from "lucide-react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 
 export interface NavItem {
   path: string;
@@ -25,62 +27,74 @@ interface SidebarContentProps {
   setIsOpen: (value: boolean) => void;
 }
 
+const useTheme = () => {
+  const getInitialTheme = (): "light" | "dark" | "system" => {
+    if (typeof window === "undefined") return "system";
+
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      return savedTheme as "light" | "dark";
+    }
+    return "system";
+  };
+
+  const [currentTheme, setCurrentTheme] = useState<"light" | "dark" | "system">(
+    getInitialTheme
+  );
+
+  const applyTheme = useCallback((theme: "light" | "dark" | "system") => {
+    const root = document.documentElement;
+
+    if (theme === "light") {
+      localStorage.setItem("theme", "light");
+      root.classList.remove("dark");
+    } else if (theme === "dark") {
+      localStorage.setItem("theme", "dark");
+      root.classList.add("dark");
+    } else {
+      localStorage.removeItem("theme");
+      const systemPrefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+      ).matches;
+      root.classList.toggle("dark", systemPrefersDark);
+    }
+  }, []);
+
+  const setTheme = useCallback(
+    (theme: "light" | "dark" | "system") => {
+      setCurrentTheme(theme);
+      applyTheme(theme);
+    },
+    [applyTheme]
+  );
+
+  useEffect(() => {
+    applyTheme(currentTheme);
+
+    if (currentTheme === "system") {
+      const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+      const handleChange = (e: MediaQueryListEvent) => {
+        if (!localStorage.getItem("theme")) {
+          document.documentElement.classList.toggle("dark", e.matches);
+        }
+      };
+
+      mediaQuery.addEventListener("change", handleChange);
+      return () => mediaQuery.removeEventListener("change", handleChange);
+    }
+  }, [currentTheme, applyTheme]);
+
+  return { currentTheme, setTheme };
+};
+
 const SidebarContent: React.FC<SidebarContentProps> = ({
   navItems,
   collapsed,
 }) => {
+  const { t } = useTranslation();
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
-
-  const [currentTheme, setCurrentTheme] = useState<"light" | "dark" | "system">(
-    () => {
-      if (localStorage.theme === "dark" || localStorage.theme === "light") {
-        return localStorage.theme;
-      }
-      return "system";
-    }
-  );
-
-  const setTheme = (theme: "light" | "dark" | "system") => {
-    setCurrentTheme(theme);
-
-    if (theme === "light") {
-      localStorage.theme = "light";
-      document.documentElement.classList.remove("dark");
-    } else if (theme === "dark") {
-      localStorage.theme = "dark";
-      document.documentElement.classList.add("dark");
-    } else {
-      localStorage.removeItem("theme");
-
-      const systemPrefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)"
-      ).matches;
-      document.documentElement.classList.toggle("dark", systemPrefersDark);
-    }
-  };
-
-  useEffect(() => {
-    document.documentElement.classList.toggle(
-      "dark",
-      localStorage.theme === "dark" ||
-        (!("theme" in localStorage) &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches)
-    );
-
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const handleChange = () => {
-      if (!("theme" in localStorage)) {
-        document.documentElement.classList.toggle("dark", mediaQuery.matches);
-      }
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleChange);
-    };
-  }, []);
+  const { currentTheme, setTheme } = useTheme();
 
   useEffect(() => {
     if (collapsed) {
@@ -88,31 +102,35 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
     }
   }, [collapsed]);
 
-  const getThemeIcon = () => {
-    switch (currentTheme) {
-      case "light":
-        return <Sun size={17} />;
-      case "dark":
-        return <Moon size={17} />;
-      case "system":
-        return <Monitor size={17} />;
-      default:
-        return <Monitor size={17} />;
-    }
-  };
+  const themeConfig = useMemo(() => {
+    const configs = {
+      light: {
+        icon: <Sun size={17} />,
+        text: t("common:theme.light"),
+      },
+      dark: {
+        icon: <Moon size={17} />,
+        text: t("common:theme.dark"),
+      },
+      system: {
+        icon: <Monitor size={17} />,
+        text: t("common:theme.system"),
+      },
+    };
+    return configs[currentTheme] || configs.system;
+  }, [currentTheme, t]);
 
-  const getThemeText = () => {
-    switch (currentTheme) {
-      case "light":
-        return "Modo Claro";
-      case "dark":
-        return "Modo Oscuro";
-      case "system":
-        return "Modo Sistema";
-      default:
-        return "Modo Sistema";
-    }
-  };
+  const handleThemeMenuToggle = useCallback(() => {
+    setThemeMenuOpen((prev) => !prev);
+  }, []);
+
+  const handleThemeChange = useCallback(
+    (theme: "light" | "dark" | "system") => {
+      setTheme(theme);
+      setThemeMenuOpen(false);
+    },
+    [setTheme]
+  );
 
   return (
     <div className="flex flex-col h-full p-5 dark:bg-gray-800">
@@ -121,6 +139,7 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
           src={LogoNebula}
           alt="Nebula Logo"
           className="transition-all duration-300 w-6 mb-4"
+          loading="eager" // Cargar logo inmediatamente
         />
         <UserProfileDropdown collapsed={collapsed} />
         <div className="flex flex-col gap-2 flex-1 overflow-y-auto">
@@ -160,7 +179,10 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
           ))}
         </div>
       </div>
+
       <div className="flex flex-col gap-2">
+        <LanguageSelector collapsed={collapsed} />
+
         <button
           className={`w-full flex items-center ${collapsed ? "py-2 ml-1" : "p-2"} cursor-pointer rounded-lg transition-all duration-200 text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800`}
         >
@@ -172,65 +194,48 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
               collapsed ? "opacity-0 w-0" : "opacity-100"
             }`}
           >
-            Notificaciones
+            {t("common:navigation.notifications")}
           </span>
         </button>
+
         <div className="relative">
           <button
-            onClick={() => setThemeMenuOpen(!themeMenuOpen)}
+            onClick={handleThemeMenuToggle}
             className={`w-full flex items-center ${collapsed ? "py-2 ml-1" : "p-2"} cursor-pointer rounded-lg transition-all duration-200 text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800`}
           >
             <div className="text-neutral-700 dark:text-gray-300">
-              {getThemeIcon()}
+              {themeConfig.icon}
             </div>
             <span
               className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${
                 collapsed ? "opacity-0 w-0" : "opacity-100"
               }`}
             >
-              {!collapsed && getThemeText()}
+              {!collapsed && themeConfig.text}
             </span>
           </button>
 
           {themeMenuOpen && (
             <div className="absolute flex flex-col md:flex-row bottom-12 left-0 w-auto bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-md z-40">
-              <div
-                className={`flex flex-col gap-3 w-54 p-3 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer ${currentTheme === "light" ? "bg-gray-100 dark:bg-gray-700" : ""}`}
-                onClick={() => setTheme("light")}
-              >
-                <img
-                  src={themeLigth}
-                  alt="Modo claro"
-                  loading="lazy"
-                  draggable="false"
-                  className="w-full h-32 rounded-lg object-cover"
-                />
-              </div>
-
-              <div
-                className={`flex flex-col gap-3 w-54 p-3 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer ${currentTheme === "dark" ? "bg-gray-100 dark:bg-gray-700" : ""}`}
-                onClick={() => setTheme("dark")}
-              >
-                <img
-                  src={themeDark}
-                  alt="Modo oscuro"
-                  loading="lazy"
-                  draggable="false"
-                  className="w-full h-32 rounded-lg object-cover"
-                />
-              </div>
-
-              <div
-                className={`flex flex-col gap-3 w-54 p-3 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer ${currentTheme === "system" ? "bg-gray-100 dark:bg-gray-700" : ""}`}
-                onClick={() => setTheme("system")}
-              >
-                <div className="w-full h-32 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700">
-                  <Monitor
-                    size={28}
-                    className="text-gray-500 dark:text-gray-400"
-                  />
-                </div>
-              </div>
+              <ThemeOption
+                theme="light"
+                currentTheme={currentTheme}
+                onClick={handleThemeChange}
+                image={themeLigth}
+                alt={t("common:theme.lightAlt")}
+              />
+              <ThemeOption
+                theme="dark"
+                currentTheme={currentTheme}
+                onClick={handleThemeChange}
+                image={themeDark}
+                alt={t("common:theme.darkAlt")}
+              />
+              <ThemeOption
+                theme="system"
+                currentTheme={currentTheme}
+                onClick={handleThemeChange}
+              />
             </div>
           )}
         </div>
@@ -248,7 +253,7 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
               collapsed ? "opacity-0 w-0" : "opacity-100"
             }`}
           >
-            Configuración
+            {t("common:navigation.settings")}
           </span>
         </Link>
       </div>
@@ -256,25 +261,77 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
   );
 };
 
+const ThemeOption: React.FC<{
+  theme: "light" | "dark" | "system";
+  currentTheme: string;
+  onClick: (theme: "light" | "dark" | "system") => void;
+  image?: string;
+  alt?: string;
+}> = React.memo(({ theme, currentTheme, onClick, image, alt }) => {
+  const handleClick = useCallback(() => {
+    onClick(theme);
+  }, [onClick, theme]);
+
+  const isActive = currentTheme === theme;
+
+  return (
+    <div
+      className={`flex flex-col gap-3 w-54 p-3 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer ${
+        isActive ? "bg-gray-100 dark:bg-gray-700" : ""
+      }`}
+      onClick={handleClick}
+    >
+      {image ? (
+        <img
+          src={image}
+          alt={alt}
+          loading="lazy"
+          draggable="false"
+          className="w-full h-32 rounded-lg object-cover"
+        />
+      ) : (
+        <div className="w-full h-32 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700">
+          <Monitor size={28} className="text-gray-500 dark:text-gray-400" />
+        </div>
+      )}
+    </div>
+  );
+});
+
+ThemeOption.displayName = "ThemeOption";
+
 export function Sidebar() {
   const pathname = useLocation().pathname;
   const [isOpen, setIsOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(true);
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+  const toggleMenu = useCallback(() => {
+    setIsOpen((prev) => !prev);
+  }, []);
 
-  function isPathInSection(automatation: string) {
-    return pathname.startsWith(`/${automatation}`);
-  }
+  const isPathInSection = useCallback(
+    (section: string) => {
+      return pathname.startsWith(`/${section}`);
+    },
+    [pathname]
+  );
 
-  const isHome = pathname === "/";
-  const isAgents = pathname === "/agents";
-  const isRetail = pathname === "/retail";
+  const navigationState = useMemo(() => {
+    const isHome = pathname === "/";
+    const isAgents = pathname === "/agents";
+    const isRetail = pathname === "/retail";
+    const isSidebarHome =
+      isHome || isAgents || isRetail || isPathInSection("user");
 
-  const isSidebarHome =
-    isHome || isAgents || isRetail || isPathInSection("user");
+    return {
+      isHome,
+      isAgents,
+      isRetail,
+      isSidebarHome,
+      isPricing: isPathInSection("pricing"),
+      isSeo: isPathInSection("seo"),
+    };
+  }, [pathname, isPathInSection]);
 
   return (
     <>
@@ -304,7 +361,7 @@ export function Sidebar() {
         onMouseEnter={() => setCollapsed(false)}
         onMouseLeave={() => setCollapsed(true)}
       >
-        {isSidebarHome && (
+        {navigationState.isSidebarHome && (
           <SidebarContent
             navItems={homeNavItems(pathname)}
             collapsed={collapsed}
@@ -313,7 +370,7 @@ export function Sidebar() {
             setIsOpen={setIsOpen}
           />
         )}
-        {isPathInSection("pricing") && (
+        {navigationState.isPricing && (
           <SidebarContent
             navItems={pricingNavItems(pathname)}
             collapsed={collapsed}
@@ -322,7 +379,7 @@ export function Sidebar() {
             setIsOpen={setIsOpen}
           />
         )}
-        {isPathInSection("seo") && (
+        {navigationState.isSeo && (
           <SidebarContent
             navItems={seoNavItems(pathname)}
             collapsed={collapsed}
@@ -339,7 +396,7 @@ export function Sidebar() {
           transform transition-transform duration-300 ease-in-out
           ${isOpen ? "translate-x-0" : "-translate-x-full"} md:hidden`}
       >
-        {isSidebarHome && (
+        {navigationState.isSidebarHome && (
           <SidebarContent
             navItems={homeNavItems(pathname)}
             setCollapsed={() => {}}
@@ -347,7 +404,7 @@ export function Sidebar() {
             setIsOpen={setIsOpen}
           />
         )}
-        {isPathInSection("pricing") && (
+        {navigationState.isPricing && (
           <SidebarContent
             navItems={pricingNavItems(pathname)}
             setCollapsed={() => {}}
@@ -355,7 +412,7 @@ export function Sidebar() {
             setIsOpen={setIsOpen}
           />
         )}
-        {isPathInSection("seo") && (
+        {navigationState.isSeo && (
           <SidebarContent
             navItems={seoNavItems(pathname)}
             setCollapsed={() => {}}

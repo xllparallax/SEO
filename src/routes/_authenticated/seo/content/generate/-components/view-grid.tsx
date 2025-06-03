@@ -1,8 +1,14 @@
-import { ChartNoAxesColumnIncreasing, Eye, Trash } from "lucide-react";
-import { Button } from "../../../../../../components/ui/button";
-import { formatDate } from "../../schedule/-components/schedule-contents-table";
-import { useState } from "react";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Modal } from "../../../../../../components/ui/modal";
+import { Button } from "../../../../../../components/ui/button";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  Trash,
+  Eye,
+  ImageOff,
+  ChartNoAxesColumnIncreasing,
+} from "lucide-react";
 
 export function ViewContent({ content }: { content: any }) {
   const [open, setOpen] = useState(false);
@@ -10,9 +16,8 @@ export function ViewContent({ content }: { content: any }) {
   return (
     <div>
       <Button
-        className="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all border-none"
+        className="p-2.5 text-purple-500 dark:text-purple-300 bg-white hover:bg-gray-50 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-full transition-all border-none"
         onClick={() => setOpen(true)}
-        variant="outline"
         icon={<Eye size={16} />}
       />
       <Modal
@@ -73,10 +78,85 @@ export function ViewContent({ content }: { content: any }) {
 }
 
 function ContentCard({ ...content }: Content) {
+  const { t } = useTranslation(["seo"]);
+  console.log(content);
+
+  function formatDate(dateString: string) {
+    const date = new Date(dateString);
+    const formatted = date.toLocaleDateString("es-ES", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+
+    return formatted.replace(
+      /^(\d{2})\s([a-z]+)/,
+      (_, day, month) =>
+        `${day} ${month.charAt(0).toUpperCase() + month.slice(1)}`
+    );
+  }
+
+  const bannerImage =
+    content?.assets?.find(
+      (asset) => asset.sectionId === "banner" && asset.type === "image"
+    ) || content?.assets?.[0];
+
   return (
-    <div className="h-auto w-full p-2 bg-white">
-      <div className="flex flex-col h-full w-full bg-white rounded-lg p-4">
-        <div className="w-full h-full flex flex-col gap-7">
+    <div className="h-auto w-full p-2">
+      <div className="flex flex-col h-full w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 overflow-hidden rounded-lg">
+        <div className="relative flex items-center justify-center w-full h-36">
+          {bannerImage?.url ? (
+            <>
+              <div className="absolute flex items-center justify-center top-3 right-3">
+                <ViewContent content={content?.content} />
+              </div>
+              <img
+                src={bannerImage?.url}
+                alt={bannerImage.alt || content.title || "Content image"}
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </>
+          ) : (
+            <div className="flex items-center justify-center w-full h-full bg-gray-100 dark:bg-gray-600">
+              <ImageOff
+                size={20}
+                className="text-gray-500 dark:text-gray-400"
+              />
+            </div>
+          )}
+        </div>
+        <div className="flex flex-col items-start justify-start gap-5 h-auto w-full p-6">
+          <p className="text-sm font-semibold text-neutral-600 dark:text-white line-clamp-2">
+            {content?.title}
+          </p>
+          <div className="flex w-full items-center justify-between">
+            <span className="text-xs text-neutral-600 dark:text-white/90">
+              {formatDate(content?.createdAt)}
+            </span>
+            <div className="flex items-center justify-center gap-2">
+              <Button
+                title={t("seo:contents.deleteAlt")}
+                className="flex items-center justify-center h-7 w-7 group bg-transparent hover:bg-gray-50 dark:hover:bg-gray-700"
+              >
+                <Trash
+                  size={14}
+                  className="text-red-400 group-hover:text-red-500"
+                />
+              </Button>
+              <Button
+                title={t("seo:contents.viewStatisticsAlt")}
+                className="flex items-center justify-center h-7 w-7 group bg-transparent hover:bg-gray-50 dark:hover:bg-gray-700"
+              >
+                <ChartNoAxesColumnIncreasing
+                  size={14}
+                  className="text-blue-400 group-hover:text-blue-500"
+                />
+              </Button>
+            </div>
+          </div>
+        </div>
+        {/* <div className="w-full h-full flex flex-col gap-7">
           <div className="flex items-center justify-between">
             <div className="flex gap-2">
               <span className="block text-xs text-indigo-600 font-medium px-2 py-0.5 rounded-2xl bg-indigo-50">
@@ -116,26 +196,41 @@ function ContentCard({ ...content }: Content) {
               </Button>
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );
 }
 
-export type Content = {
+interface Content {
   id: string;
-  siteId: string;
+  title: string;
+  category: string | null;
   type: string;
   status: string;
-  title: string;
+  createdAt: string;
+  updatedAt: string;
   language: string;
   structureKey: string;
-  createdAt: string;
-  content: any;
-  category: string;
-  updatedAt: string;
   authorId: string;
-};
+  siteId: string;
+  assets: Asset[];
+  content: ContentData;
+}
+
+interface ContentData {
+  sections: any[];
+}
+
+interface Asset {
+  id: string;
+  contentId: string;
+  sectionId: string;
+  type: string;
+  url: string;
+  alt?: string;
+  position: number;
+}
 
 export function ContentGrid({ contents }: { contents: Content[] }) {
   return (

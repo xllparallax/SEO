@@ -1,17 +1,22 @@
+// import { Can } from "../can";
 import { Link } from "@tanstack/react-router";
 import { useAuth } from "../../context/auth";
 import { apiClient } from "../../http";
 import { ICON_SIZE } from "../../const";
 import { useMutation } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { ChevronDown, LogOut, User } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 
 export function UserProfileDropdown({
   collapsed,
 }: {
   collapsed: boolean | undefined;
 }) {
+  const { t } = useTranslation(["common", "auth"]);
   const { data } = useAuth();
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const { mutate } = useMutation({
     mutationKey: ["logout"],
@@ -23,12 +28,17 @@ export function UserProfileDropdown({
     },
   });
 
-  const handleLogout = () => {
+  const handleLogout = useCallback(() => {
     mutate();
-  };
+  }, [mutate]);
 
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const toggleDropdown = useCallback(() => {
+    setIsOpen((prev) => !prev);
+  }, []);
+
+  const closeDropdown = useCallback(() => {
+    setIsOpen(false);
+  }, []);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -36,22 +46,26 @@ export function UserProfileDropdown({
         dropdownRef.current &&
         !dropdownRef.current.contains(event.target as Node)
       ) {
-        setIsOpen(false);
+        setTimeout(() => setIsOpen(false), 0);
       }
     }
 
-    document.addEventListener("mousedown", handleClickOutside);
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
+  }, [isOpen]);
+
+  const handleDropdownClick = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
   }, []);
 
   return (
     <div className="relative" ref={dropdownRef}>
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full cursor-pointer"
-      >
+      <button onClick={toggleDropdown} className="w-full cursor-pointer">
         {collapsed ? (
           data?.user?.image ? (
             <img
@@ -106,7 +120,10 @@ export function UserProfileDropdown({
       </button>
 
       {isOpen && !collapsed && (
-        <div className="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-lg py-1 z-10 border border-gray-200">
+        <div
+          className="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-lg py-1 z-10 border border-gray-200"
+          onClick={handleDropdownClick}
+        >
           <div className="flex flex-col gap-0.5 px-4 py-3 border-b border-gray-100">
             <div className="text-neutral-800 text-xs font-bold truncate">
               {data?.user?.name}
@@ -116,43 +133,22 @@ export function UserProfileDropdown({
             </div>
           </div>
 
-          {/* <div className="py-1">
-            {organizations.map((org) => (
-              <button
-                key={org.id}
-                onClick={() => handleSwitchOrg(org.id)}
-                className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 w-full text-left"
-              >
-                <div className="w-5 h-5 rounded-full bg-gray-100"></div>
-                <span className="text-neutral-800 text-xs truncate">
-                  {org.name}
-                </span>
-                {org.name === user.organization && (
-                  <span className="ml-auto w-2 h-2 bg-green-500 rounded-full"></span>
-                )}
-              </button>
-            ))}
-          </div> */}
-
           <div className="px-1 rounded border-t text-xs border-gray-100">
-            {/* <button className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 w-full text-left">
-              <Settings size={15} className="text-gray-500" />
-              <span className="text-xs">Configuración</span>
-            </button> */}
-
             <Link
               to="/user/profile"
               className="flex items-center gap-2 px-4 py-2 text-sm text-neutral-600 hover:bg-neutral-50 w-full text-left cursor-pointer"
+              onClick={closeDropdown}
             >
               <User size={ICON_SIZE} />
-              <span className="text-xs">Perfil</span>
+              <span className="text-xs">{t("common:navigation.profile")}</span>
             </Link>
+
             <button
               onClick={handleLogout}
               className="flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 w-full text-left cursor-pointer"
             >
               <LogOut size={ICON_SIZE} />
-              <span className="text-xs">Cerrar sesión</span>
+              <span className="text-xs">{t("auth:logout.button")}</span>
             </button>
           </div>
         </div>

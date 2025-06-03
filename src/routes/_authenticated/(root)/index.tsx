@@ -1,5 +1,6 @@
 import { useAuth } from "../../../context/auth";
 import { Section } from "../../../components/ui/section";
+import { useTranslation } from "react-i18next";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Search, ShoppingBag, ChevronRight, MessageCircle } from "lucide-react";
 
@@ -7,24 +8,18 @@ export const Route = createFileRoute("/_authenticated/(root)/")({
   component: App,
 });
 
-function TimeDisplay() {
+export function TimeDisplay() {
+  const { t } = useTranslation();
+
   const formatDate = () => {
     const date = new Date();
-    const days = ["Dom", "Lun", "Mar", "Mie", "Jue", "Vie", "Sab"];
-    const months = [
-      "Enero",
-      "Febrero",
-      "Marzo",
-      "Abril",
-      "Mayo",
-      "Junio",
-      "Julio",
-      "Agosto",
-      "Septiembre",
-      "Octubre",
-      "Noviembre",
-      "Diciembre",
-    ];
+
+    const days = t("common:dashboard.weekdays.short", {
+      returnObjects: true,
+    }) as string[];
+    const months = t("common:dashboard.months.long", {
+      returnObjects: true,
+    }) as string[];
 
     const dayName = days[date.getDay()];
     const monthName = months[date.getMonth()];
@@ -42,13 +37,13 @@ function TimeDisplay() {
 
 export function ServicesCards() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const services = [
     {
       id: "seo",
-      name: "SEO Inteligente",
-      description:
-        "Optimiza tu contenido y mejora el posicionamiento de tu tienda.",
+      name: t("common:dashboard.services.seo.name"),
+      description: t("common:dashboard.services.seo.description"),
       icon: <Search className="w-6 h-6" />,
       gradient: "from-purple-200 to-purple-400",
       iconColor: "text-white dark:text-gray-900",
@@ -57,9 +52,8 @@ export function ServicesCards() {
     },
     {
       id: "agents",
-      name: "Agentes Virtuales",
-      description:
-        "Asistentes virtuales para atención al cliente y gestión de reservas.",
+      name: t("common:dashboard.services.agents.name"),
+      description: t("common:dashboard.services.agents.description"),
       icon: <MessageCircle className="w-6 h-6" />,
       gradient: "from-blue-200 to-blue-400",
       iconColor: "text-white dark:text-gray-900",
@@ -68,9 +62,8 @@ export function ServicesCards() {
     },
     {
       id: "retail",
-      name: "Retail Inteligente",
-      description:
-        "Analiza los precios de tus productos en diferentes marketplaces.",
+      name: t("common:dashboard.services.retail.name"),
+      description: t("common:dashboard.services.retail.description"),
       icon: <ShoppingBag className="w-6 h-6" />,
       gradient: "from-green-200 to-green-400",
       iconColor: "text-white dark:text-gray-900",
@@ -111,6 +104,7 @@ export function ServicesCards() {
 
 function App() {
   const { data } = useAuth();
+  const { t } = useTranslation();
 
   return (
     <Section>
@@ -118,11 +112,11 @@ function App() {
         <TimeDisplay />
         <div className="flex flex-col">
           <p className="font-semibold text-2xl md:text-3xl dark:text-white">
-            Hola, {data?.user?.name}
+            {t("common:dashboard.greeting", { name: data?.user?.name })}
           </p>
           <p className="flex items-end gap-7 font-semibold text-2xl md:text-3xl">
             <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
-              Cómo podemos ayudarte hoy?
+              {t("common:dashboard.subtitle")}
             </span>
           </p>
         </div>

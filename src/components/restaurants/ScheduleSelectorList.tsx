@@ -6,9 +6,15 @@ type ScheduleEntry = {
   dayOfWeek: string;
   openTime: string;
   closeTime: string;
-  hasSpecialDate: boolean;
+  hasSpecialDate?: boolean;
   specialDate?: string;
   descriptionSpecialDate?: string;
+  id?: string;
+};
+
+type Props = {
+  value: ScheduleEntry[];
+  onChange: (value: ScheduleEntry[]) => void;
 };
 
 const defaultEntry: ScheduleEntry = {
@@ -16,11 +22,6 @@ const defaultEntry: ScheduleEntry = {
   openTime: "",
   closeTime: "",
   hasSpecialDate: false,
-};
-
-type Props = {
-  value: ScheduleEntry[];
-  onChange: (value: ScheduleEntry[]) => void;
 };
 
 export function ScheduleSelectorList({ value, onChange }: Props) {

@@ -108,6 +108,9 @@ interface RestaurantInfoFormData {
   socialNetworks: string | null;
   promotionsAllowed: string | null;
   specialEvents: string | null;
+  reservationLink: string | null;
+  menuLink: string | null;
+  numberPeopleToBook: string | null;
 }
 
 function RouteComponent() {
@@ -140,6 +143,8 @@ function RouteComponent() {
   const chatContainerRef = useRef<HTMLDivElement | null>(null)
   const queryClient = useQueryClient()
 
+  const ORGANIZATION_ID = data?.session?.activeOrganizationId
+  const AGENT_ID = data?.session?.activeAgentId
   const userRole = (data?.user?.role || undefined) as string
   const isBasicUser = (role: string | undefined) => ['admin', 'user'].includes(role ?? '');
 
@@ -183,15 +188,19 @@ function RouteComponent() {
     specialEvents: "",
     dressCodeProhibited: "",
     questionsToUnderstandPreferences: "",
+    reservationLink: "",
+    menuLink: "",
+    numberPeopleToBook: "",
     updatedAt: "",
     restaurantSchedule: [],
   });
 
   const { data: getConfigAgent, error: agentError, isLoading: agentLoading } = useQuery({
-    queryKey: ["agentConfig", agentId], // Caché basada en el agentId
+    queryKey: ["agentConfig", agentId],
     queryFn: async () => {
       if (!agentId) throw new Error("No hay agentId");
       const response = await axios.get(`${URL}/agents/${agentId}`);
+      console.log("data agents config: ", response.data)
       return response.data;
     },
     enabled: !!agentId,
@@ -269,6 +278,9 @@ function RouteComponent() {
         specialEvents: formData.specialEvents,
         dressCodeProhibited: formData.dressCodeProhibited,
         questionsToUnderstandPreferences: formData.questionsToUnderstandPreferences,
+        reservationLink: formData.reservationLink,
+        menuLink: formData.menuLink,
+        numberPeopleToBook: formData.numberPeopleToBook,
       },
       restaurantSchedule: formData.restaurantSchedule || [],
     };
@@ -290,6 +302,24 @@ function RouteComponent() {
 
   useEffect(() => {
     if (getConfigAgent && Object.keys(getConfigAgent).length > 0) {
+
+      const formattedSchedules: ScheduleEntry[] = getConfigAgent.restaurantSchedules?.map((schedule: {
+        id: string;
+        dayOfWeek: string;
+        openTime: string;
+        closeTime: string;
+        specialDate?: string;
+        descriptionSpecialDate?: string;
+      }) => ({
+        id: schedule.id,
+        dayOfWeek: schedule.dayOfWeek,
+        openTime: schedule.openTime,
+        closeTime: schedule.closeTime,
+        hasSpecialDate: !!schedule.specialDate,
+        specialDate: schedule.specialDate,
+        descriptionSpecialDate: schedule.descriptionSpecialDate
+      })) || [];
+
       setFormData({
         provider: getConfigAgent.provider || "",
         models: getConfigAgent.models || "",
@@ -331,9 +361,12 @@ function RouteComponent() {
         promotionsAllowed: getConfigAgent?.promotionsAllowed || "",
         specialEvents: getConfigAgent?.specialEvents || "",
         dressCodeProhibited: getConfigAgent?.dressCodeProhibited || "",
+        reservationLink: getConfigAgent?.reservationLink || "",
+        menuLink: getConfigAgent?.menuLink || "",
+        numberPeopleToBook: getConfigAgent?.numberPeopleToBook || "",
         questionsToUnderstandPreferences: getConfigAgent?.questionsToUnderstandPreferences || "",
         // add restaurantSchedule
-        restaurantSchedule: getConfigAgent?.restaurantSchedule || [],
+        restaurantSchedule: formattedSchedules,
       });
     }
   }, [getConfigAgent]);
@@ -627,14 +660,16 @@ function RouteComponent() {
             </div>
 
             {/* Horarios */}
-            {/* <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-black mb-3">Horarios</h3>
-              <p className="text-sm text-text-light mb-4">
-                Agrega los horarios de apertura, días de cierre o fechas especiales del restaurante.
-              </p>
-
-            </div> */}
-            {/* <RestaurantInfoTab /> */}
+            <RestaurantInfoTab
+              restaurantSchedule={formData.restaurantSchedule || []}
+              onScheduleChange={(schedules) => setFormData({
+                ...formData,
+                restaurantSchedule: schedules.map(schedule => ({
+                  ...schedule,
+                  hasSpecialDate: schedule.hasSpecialDate ?? false
+                }))
+              })}
+            />
 
             {/* Información culinaria */}
             <div className="pb-4 border-b border-gray-200">
@@ -769,6 +804,43 @@ function RouteComponent() {
               <h3 className="text-md font-medium text-black mb-3">Servicios</h3>
 
               <div className="space-y-4">
+
+                <div className="flex flex-row items-end gap-4 w-full">
+                  <div className="flex-1">
+                    <label className="block text-sm font-medium text-black mb-1">Link de reserva</label>
+                    <InputText
+                      type="text"
+                      value={formData.reservationLink || ""}
+                      onChange={(e) => setFormData({ ...formData, reservationLink: e.target.value })}
+                      placeholder="Detalles sobre servicio a domicilio"
+                      className="w-full"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-1 whitespace-nowrap">
+                      Máximo de personas a reservar
+                    </label>
+                    <InputText
+                      type="number"
+                      value={formData.numberPeopleToBook || ""}
+                      onChange={(e) => setFormData({ ...formData, numberPeopleToBook: e.target.value })}
+                      className="w-24"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-black mb-1">Link de menú</label>
+                  <InputText
+                    type="text"
+                    value={formData.menuLink || ""}
+                    onChange={(e) => setFormData({ ...formData, menuLink: e.target.value })}
+                    placeholder="Detalles sobre servicio a domicilio"
+                    className="w-full"
+                  />
+                </div>
+
                 <div>
                   <label className="block text-sm font-medium text-black mb-1">Entrega a domicilio</label>
                   <InputText
@@ -908,16 +980,6 @@ function RouteComponent() {
               </div>
             </div>
 
-            {/* <div className="pt-4">
-              <Button
-                className="w-full"
-                leftIcon={<Save size={16} />}
-                onClick={handleSaveRestaurantInfo}
-                isLoading={saving}
-              >
-                Guardar información del restaurante
-              </Button>
-            </div> */}
           </div>
           {/* </div> */}
         </>

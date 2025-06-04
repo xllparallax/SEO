@@ -25,13 +25,14 @@ import {
   ShoppingBag,
   Shield,
   Plus,
+  FileCheck2,
 } from "lucide-react";
 import { Can } from "../components/can";
 import { Link } from "../components/ui/link";
 import { Logo } from "../components/logo";
 import { Button } from "../components/ui/button";
 import { ReactNode } from "react";
-import { RiRobot3Line } from "react-icons/ri";
+import { RiRobot3Line, RiWhatsappLine } from "react-icons/ri";
 import { useAuth } from "../auth";
 import { NewUnifiedMenu } from "../components/user";
 
@@ -950,11 +951,34 @@ function SideBarRestaurants() {
                 <span>Contactos</span>
               </Button>
 
+              {/*  
+              <Button
+                as="link"
+                to="/restaurants/training"
+                icon={<FileCheck2 className="w-4 h-4" />}
+                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === "/restaurants/training"
+                  ? "bg-blue-50 text-blue-600"
+                  : ""
+                  }`}
+              >
+                <span>Capacitación</span>
+              </Button>
+
+              <Button
+                as="link"
+                to="/restaurants/whatsapp"
+                icon={<RiWhatsappLine className="w-4 h-4" />}
+                className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${currentPath === "/restaurants/whatsapp"
+                  ? "bg-blue-50 text-blue-600"
+                  : ""
+                  }`}
+              >
+                <span>WhatNebula</span>
+              </Button>
+              */}
+
             </>
           )}
-
-
-
         </nav>
       </div>
     </div>

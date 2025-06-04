@@ -1,0 +1,286 @@
+import { createFileRoute } from '@tanstack/react-router'
+// import restLoading from '../../../../../../public/restaurants-loading.svg'
+import { useState } from 'react';
+import { useAuth } from '../../../../../auth';
+import { Button } from '../../../../../components/ui/button';
+import { Modal } from '../../../../../components/ui/modal';
+import { ParticipantForm } from '../../../../../components/restaurants/FormsParticipant';
+import { TrainingForm } from '../../../../../components/restaurants/FormsTraining';
+import { Training } from '../../../../../types';
+import { getAllTraining } from '../../../../../restaurants/hooks/use-get-training';
+import DetailsTrainingDrawer from '../../../../../restaurants/components/trainings/details-training-drawers';
+// import { Label } from '../../../../../components/ui/input';
+import { FilterByDate } from '../../../../../restaurants/components/trainings/filter-by-date';
+import { FilterByDatetime } from '../../../../../restaurants/components/trainings/filter-by-datetime';
+import { FilterByTitle } from '../../../../../restaurants/components/trainings/filter-by-tiltle';
+import { FilePlus2, UserPlus2, Loader2 } from 'lucide-react';
+import { RenderPersonalTraining } from '../../../../../restaurants/trainings/renderPersonalTraining';
+import { RenderModuleTraining } from '../../../../../restaurants/trainings/renderModuleTraining';
+
+export const Route = createFileRoute(
+  '/_authenticated/(agents)/restaurants/training/',
+)({
+  component: RouteComponent,
+})
+
+const filterTypes = [
+  { value: 'date', label: 'Fecha' },
+  { value: 'datetime', label: 'Fecha y hora' },
+  { value: 'title_training', label: 'Nombre de la capacitación' },
+];
+
+function RouteComponent() {
+  const { data: authData } = useAuth()
+  const ORGANIZATION_ID = authData?.session?.activeOrganizationId || undefined;
+  const USER_ID = authData?.session?.userId || undefined;
+
+  const [modalType, setModalType] = useState<'participant' | 'training' | null>(null);
+  const { data: trainingsData, isLoading, error } = getAllTraining(ORGANIZATION_ID || '')
+  const [isDetailTrainingOpen, setIsDetailTrainingOpen] = useState<boolean>(false)
+  const [selectedTraining, setSelectedTraining] = useState<Training | null>(null)
+  const [activeTab, setActiveTab] = useState<'trainings' | 'personal' | 'questionnaires' | 'results'>('trainings')
+  const [filterType, setFilterType] = useState('') // <typeof filterTypes[0] | null>(null)
+
+  const getStatusName = (value: string) => {
+    switch (value) {
+      case 'draft':
+        return 'Sin publicar'
+      case 'active':
+        return 'Publicado'
+      case 'completed':
+        return 'Finalizado'
+      default:
+        return 'Vacio'
+    }
+  }
+
+  const openModal = (type: 'participant' | 'training') => {
+    setModalType(type);
+  }
+
+  const closeModal = () => {
+    setModalType(null);
+  }
+
+  const handleDetailTraining = (training: Training) => {
+    // const hasNoDataModule = !training.modules?.[0] || Object.keys(training.modules[0]).length === 0;
+    setSelectedTraining(training)
+    setIsDetailTrainingOpen(true)
+  }
+
+  const isTrainingModuleInvalid = (training: Training) => {
+    return (
+      training.modules?.length === 1 &&
+      typeof training.modules[0] === 'object' &&
+      'notFound' in training.modules[0]
+    );
+  };
+  
+  const renderTrainings = () => {
+    if (isLoading) {
+      return <div className="text-center py-8">Cargando capacitaciones...</div>
+    }
+
+    if (error) {
+      return <div className="text-center py-8 text-red-500">Error al cargar capacitaciones</div>
+    }
+
+    if (!trainingsData || trainingsData.length === 0) {
+      return (
+        <div className="text-center py-8 text-gray-500">
+          No hay capacitaciones disponibles
+        </div>
+      )
+    }
+
+    return (
+      <div>
+        <div className='flex flex-row justify-between items-center gap-5 mb-4 px-4 py-2'>
+          <h4 className='text-lg font-semibold'>Lista de capacitaciones</h4>
+
+          <div className='flex flex-row gap-2'>
+            {/* <Label>Filtrar por</Label> */}
+            <select
+              value={filterType}
+              onChange={(c) => setFilterType(c.target.value)}
+              className='w-full sm:w-[200px] border border-indigo-600  bg-white text-[14px] text-gray-800 rounded-2xl px-3 py-2 pr-10 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-300 transition-all'
+            // required
+            >
+              <option value="">Selecciona un filtro</option>
+              {filterTypes.map(type => (
+                <option key={type.value} value={type.value} >
+                  {type.label}
+                </option>
+              ))}
+            </select>
+
+            <div>
+              {filterType === 'date' && <FilterByDate />}
+              {filterType === 'datetime' && <FilterByDatetime />}
+              {filterType === 'title_training' && <FilterByTitle />}
+            </div>
+
+            <Button
+              variant='outline'
+              className='px-2 py-1.5 text-xs'
+              disabled={!filterType}
+            >
+              Aplicar filtros
+            </Button>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {trainingsData.data.map((training: Training) => {
+            const isInvalid = isTrainingModuleInvalid(training);
+
+            return (
+              <div key={training.id} className="bg-white rounded-lg p-4 hover:shadow-md transition-shadow">
+                <h3 className="font-semibold mb-2">{training.titleTraining}</h3>
+                <p className="text-[12px] text-gray-600 mb-2">{training.typeTraining}</p>
+                <p className="text-[13px]">{training.descriptionTraining}</p>
+                <div className="mt-4 flex justify-between items-end">
+                  <div className='flex flex-row justify-between items-center gap-8'>
+                    <div className='flex flex-col gap-2'>
+                      <h6 className='text-xs font-semibold'>Publicado en</h6>
+                      <span className='flex text-xs py-1'>{new Date(training.createdAt).toLocaleDateString([], { day: '2-digit', month: '2-digit', year: 'numeric' })}</span>
+                    </div>
+                    {/* <div className='flex flex-col gap-2'>
+                  <h6 className='text-xs font-semibold'>Creado por</h6>
+                  <span className='flex text-xs py-1'>{training.createdBy}</span>
+                </div> */}
+                    <div className='flex flex-col gap-2'>
+                      <h6 className='text-xs font-semibold'>Estado</h6>
+                      <span className={`text-xs px-2 py-1 rounded ${training.status === 'active' ? 'bg-green-100 text-green-800' :
+                        training.status === 'draft' ? 'bg-gray-100 text-gray-800' :
+                          'bg-blue-100 text-blue-800'
+                        }`}>
+                        {getStatusName(training.status)}
+                      </span>
+                    </div>
+                  </div>
+                  <Button
+                    variant="outline"
+                    className="px-2 py-1.5 text-xs flex items-center gap-2"
+                    onClick={() => handleDetailTraining(training)}
+                    disabled={isInvalid}
+                  >
+                    {isInvalid ? (
+                      <>
+                        <div className='flex flex-row gap-2'>
+                          <Loader2 className="animate-spin w-4 h-4" />
+                          Generando...
+                        </div>
+                      </>
+                    ) : (
+                      'Detalles'
+                    )}
+                  </Button>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className='p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4'>
+      <div className='flex justify-between items-center mb-6'>
+        <div>
+          <h1 className='text-2xl font-semibold text-black'>Capacitaciones</h1>
+          <p className="text-text-light">Gestiona y crea tus propias capacitaciones</p>
+        </div>
+
+        <div className="flex gap-2">
+          <Button
+            variant="outline"
+            icon={<UserPlus2 size={14} />}
+            onClick={() => openModal('participant')}
+            className='px-2 py-1.5'
+          >
+            Agregar personal
+          </Button>
+          <Button
+            variant="default"
+            icon={<FilePlus2 size={14} />}
+            onClick={() => openModal('training')}
+            className='px-2 py-1.5'
+          >
+            Crear capacitación
+          </Button>
+        </div>
+      </div>
+
+      {/* Tabs */}
+      <div className="w-full flex mb-6 bg-gray-100 rounded-lg p-1">
+        {[
+          { key: 'trainings', label: 'Capacitaciones' },
+          { key: 'personal', label: 'Personal' },
+          { key: 'questionnaires', label: 'Cuestionarios' },
+          { key: 'results', label: 'Resultados' }
+        ].map((tab) => (
+          <button
+            key={tab.key}
+            onClick={() => setActiveTab(tab.key as typeof activeTab)}
+            className={`py-2 px-6 text-sm font-medium flex-1 rounded-lg transition-all 
+        ${activeTab === tab.key
+                ? 'bg-indigo-100 shadow-sm text-indigo-600'
+                : 'text-gray-500 hover:text-gray-700'
+              }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Lista de capacitaciones */}
+      {activeTab === 'trainings' && renderTrainings()}
+      {activeTab === 'personal' && <RenderPersonalTraining />}
+      {activeTab === 'questionnaires' && <RenderModuleTraining trainingData={trainingsData?.data} />}
+      {activeTab === 'results' && 'Contenido de cuestionarios'}
+
+      {/* Modal - Agregar personal */}
+      {modalType === 'participant' && ORGANIZATION_ID && (
+        <Modal
+          open={true}
+          onClose={closeModal}
+          className='max-w-3xl p-6'
+        >
+          <div className='pt-6'>
+            <h3 className='text-lg font-medium text-black mb-4'>Agregar personal</h3>
+          </div>
+          <ParticipantForm
+            organizationId={ORGANIZATION_ID}
+            onSuccess={closeModal}
+          />
+        </Modal>
+      )}
+
+      {/* Modal - Crear capacitación */}
+      {modalType === 'training' && ORGANIZATION_ID && (
+        <Modal
+          open={true}
+          onClose={closeModal}
+          className='max-w-3xl p-6'
+        >
+          <div className='pt-6'>
+            <h3 className='text-lg font-medium text-black mb-4'>Crea una nueva capacitación</h3>
+          </div>
+
+          <TrainingForm
+            organizationId={ORGANIZATION_ID}
+            userId={USER_ID || ''}
+            onSuccess={closeModal}
+          />
+        </Modal>
+      )}
+
+      <DetailsTrainingDrawer
+        isOpen={isDetailTrainingOpen}
+        onClose={() => setIsDetailTrainingOpen(false)}
+        training={selectedTraining}
+      />
+    </div>
+  )
+}

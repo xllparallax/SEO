@@ -230,14 +230,16 @@ function RouteComponent() {
             <div className="flex gap-2">
               <Button
                 variant="outline"
-                icon={<LuUpload size={18} />}
+                icon={<LuUpload size={14} />}
                 onClick={toggleExcelUploader}
+                className='px-2 py-1.5'
               >
-                Cargar desde Excel
+                Cargar desde excel
               </Button>
               <Button
-                icon={<LuPlus size={18} />}
+                icon={<LuPlus size={14} />}
                 onClick={() => openModal('create', 'item')}
+                className='px-2 py-1.5'
               >
                 Agregar elemento al menú
               </Button>

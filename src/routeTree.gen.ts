@@ -42,6 +42,8 @@ import { Route as AuthenticatedretailPricingDashboardImport } from './routes/_au
 import { Route as AuthenticatedretailPricingComparisonImport } from './routes/_authenticated/(retail)/pricing/comparison'
 import { Route as AuthenticatedseoCollectionsSponsorshipIndexImport } from './routes/_authenticated/(seo)/collections/sponsorship/index'
 import { Route as AuthenticatedseoCollectionsEventsIndexImport } from './routes/_authenticated/(seo)/collections/events/index'
+import { Route as AuthenticatedagentsRestaurantsWhatsappIndexImport } from './routes/_authenticated/(agents)/restaurants/whatsapp/index'
+import { Route as AuthenticatedagentsRestaurantsTrainingIndexImport } from './routes/_authenticated/(agents)/restaurants/training/index'
 import { Route as AuthenticatedagentsRestaurantsSettingsIndexImport } from './routes/_authenticated/(agents)/restaurants/settings/index'
 import { Route as AuthenticatedagentsRestaurantsRestaurantsIndexImport } from './routes/_authenticated/(agents)/restaurants/restaurants/index'
 import { Route as AuthenticatedagentsRestaurantsMessagesIndexImport } from './routes/_authenticated/(agents)/restaurants/messages/index'
@@ -267,6 +269,20 @@ const AuthenticatedseoCollectionsEventsIndexRoute =
   AuthenticatedseoCollectionsEventsIndexImport.update({
     id: '/(seo)/collections/events/',
     path: '/collections/events/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedagentsRestaurantsWhatsappIndexRoute =
+  AuthenticatedagentsRestaurantsWhatsappIndexImport.update({
+    id: '/(agents)/restaurants/whatsapp/',
+    path: '/restaurants/whatsapp/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedagentsRestaurantsTrainingIndexRoute =
+  AuthenticatedagentsRestaurantsTrainingIndexImport.update({
+    id: '/(agents)/restaurants/training/',
+    path: '/restaurants/training/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
@@ -666,6 +682,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedagentsRestaurantsSettingsIndexImport
       parentRoute: typeof AuthenticatedImport
     }
+    '/_authenticated/(agents)/restaurants/training/': {
+      id: '/_authenticated/(agents)/restaurants/training/'
+      path: '/restaurants/training'
+      fullPath: '/restaurants/training'
+      preLoaderRoute: typeof AuthenticatedagentsRestaurantsTrainingIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
+    '/_authenticated/(agents)/restaurants/whatsapp/': {
+      id: '/_authenticated/(agents)/restaurants/whatsapp/'
+      path: '/restaurants/whatsapp'
+      fullPath: '/restaurants/whatsapp'
+      preLoaderRoute: typeof AuthenticatedagentsRestaurantsWhatsappIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
     '/_authenticated/(seo)/collections/events/': {
       id: '/_authenticated/(seo)/collections/events/'
       path: '/collections/events'
@@ -758,6 +788,8 @@ interface AuthenticatedRouteChildren {
   AuthenticatedagentsRestaurantsMessagesIndexRoute: typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
   AuthenticatedagentsRestaurantsRestaurantsIndexRoute: typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
   AuthenticatedagentsRestaurantsSettingsIndexRoute: typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
+  AuthenticatedagentsRestaurantsTrainingIndexRoute: typeof AuthenticatedagentsRestaurantsTrainingIndexRoute
+  AuthenticatedagentsRestaurantsWhatsappIndexRoute: typeof AuthenticatedagentsRestaurantsWhatsappIndexRoute
   AuthenticatedseoCollectionsEventsIndexRoute: typeof AuthenticatedseoCollectionsEventsIndexRoute
   AuthenticatedseoCollectionsSponsorshipIndexRoute: typeof AuthenticatedseoCollectionsSponsorshipIndexRoute
   AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute: typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
@@ -824,6 +856,10 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
     AuthenticatedagentsRestaurantsRestaurantsIndexRoute,
   AuthenticatedagentsRestaurantsSettingsIndexRoute:
     AuthenticatedagentsRestaurantsSettingsIndexRoute,
+  AuthenticatedagentsRestaurantsTrainingIndexRoute:
+    AuthenticatedagentsRestaurantsTrainingIndexRoute,
+  AuthenticatedagentsRestaurantsWhatsappIndexRoute:
+    AuthenticatedagentsRestaurantsWhatsappIndexRoute,
   AuthenticatedseoCollectionsEventsIndexRoute:
     AuthenticatedseoCollectionsEventsIndexRoute,
   AuthenticatedseoCollectionsSponsorshipIndexRoute:
@@ -882,6 +918,8 @@ export interface FileRoutesByFullPath {
   '/restaurants/messages': typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
   '/restaurants/restaurants': typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
   '/restaurants/settings': typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
+  '/restaurants/training': typeof AuthenticatedagentsRestaurantsTrainingIndexRoute
+  '/restaurants/whatsapp': typeof AuthenticatedagentsRestaurantsWhatsappIndexRoute
   '/collections/events': typeof AuthenticatedseoCollectionsEventsIndexRoute
   '/collections/sponsorship': typeof AuthenticatedseoCollectionsSponsorshipIndexRoute
   '/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
@@ -930,6 +968,8 @@ export interface FileRoutesByTo {
   '/restaurants/messages': typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
   '/restaurants/restaurants': typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
   '/restaurants/settings': typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
+  '/restaurants/training': typeof AuthenticatedagentsRestaurantsTrainingIndexRoute
+  '/restaurants/whatsapp': typeof AuthenticatedagentsRestaurantsWhatsappIndexRoute
   '/collections/events': typeof AuthenticatedseoCollectionsEventsIndexRoute
   '/collections/sponsorship': typeof AuthenticatedseoCollectionsSponsorshipIndexRoute
   '/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
@@ -980,6 +1020,8 @@ export interface FileRoutesById {
   '/_authenticated/(agents)/restaurants/messages/': typeof AuthenticatedagentsRestaurantsMessagesIndexRoute
   '/_authenticated/(agents)/restaurants/restaurants/': typeof AuthenticatedagentsRestaurantsRestaurantsIndexRoute
   '/_authenticated/(agents)/restaurants/settings/': typeof AuthenticatedagentsRestaurantsSettingsIndexRoute
+  '/_authenticated/(agents)/restaurants/training/': typeof AuthenticatedagentsRestaurantsTrainingIndexRoute
+  '/_authenticated/(agents)/restaurants/whatsapp/': typeof AuthenticatedagentsRestaurantsWhatsappIndexRoute
   '/_authenticated/(seo)/collections/events/': typeof AuthenticatedseoCollectionsEventsIndexRoute
   '/_authenticated/(seo)/collections/sponsorship/': typeof AuthenticatedseoCollectionsSponsorshipIndexRoute
   '/_authenticated/(agents)/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
@@ -1031,6 +1073,8 @@ export interface FileRouteTypes {
     | '/restaurants/messages'
     | '/restaurants/restaurants'
     | '/restaurants/settings'
+    | '/restaurants/training'
+    | '/restaurants/whatsapp'
     | '/collections/events'
     | '/collections/sponsorship'
     | '/restaurants/agents/$agentId/config'
@@ -1078,6 +1122,8 @@ export interface FileRouteTypes {
     | '/restaurants/messages'
     | '/restaurants/restaurants'
     | '/restaurants/settings'
+    | '/restaurants/training'
+    | '/restaurants/whatsapp'
     | '/collections/events'
     | '/collections/sponsorship'
     | '/restaurants/agents/$agentId/config'
@@ -1126,6 +1172,8 @@ export interface FileRouteTypes {
     | '/_authenticated/(agents)/restaurants/messages/'
     | '/_authenticated/(agents)/restaurants/restaurants/'
     | '/_authenticated/(agents)/restaurants/settings/'
+    | '/_authenticated/(agents)/restaurants/training/'
+    | '/_authenticated/(agents)/restaurants/whatsapp/'
     | '/_authenticated/(seo)/collections/events/'
     | '/_authenticated/(seo)/collections/sponsorship/'
     | '/_authenticated/(agents)/restaurants/agents/$agentId/config'
@@ -1203,6 +1251,8 @@ export const routeTree = rootRoute
         "/_authenticated/(agents)/restaurants/messages/",
         "/_authenticated/(agents)/restaurants/restaurants/",
         "/_authenticated/(agents)/restaurants/settings/",
+        "/_authenticated/(agents)/restaurants/training/",
+        "/_authenticated/(agents)/restaurants/whatsapp/",
         "/_authenticated/(seo)/collections/events/",
         "/_authenticated/(seo)/collections/sponsorship/",
         "/_authenticated/(agents)/restaurants/agents/$agentId/config",
@@ -1368,6 +1418,14 @@ export const routeTree = rootRoute
     },
     "/_authenticated/(agents)/restaurants/settings/": {
       "filePath": "_authenticated/(agents)/restaurants/settings/index.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(agents)/restaurants/training/": {
+      "filePath": "_authenticated/(agents)/restaurants/training/index.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(agents)/restaurants/whatsapp/": {
+      "filePath": "_authenticated/(agents)/restaurants/whatsapp/index.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/(seo)/collections/events/": {

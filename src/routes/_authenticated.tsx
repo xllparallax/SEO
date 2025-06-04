@@ -951,7 +951,7 @@ function SideBarRestaurants() {
                 <span>Contactos</span>
               </Button>
 
-              {/*  
+              {/* CAPACITACION  */}
               <Button
                 as="link"
                 to="/restaurants/training"
@@ -975,7 +975,6 @@ function SideBarRestaurants() {
               >
                 <span>WhatNebula</span>
               </Button>
-              */}
 
             </>
           )}

@@ -26,6 +26,8 @@ import {
   Shield,
   Plus,
   FileCheck2,
+  Lock,
+  UserRoundXIcon,
 } from "lucide-react";
 import { Can } from "../components/can";
 import { Link } from "../components/ui/link";
@@ -147,6 +149,31 @@ export function SidebarSection({
 function SidebarHome() {
   const pathname = useLocation().pathname;
 
+  const services = [
+    {
+      id: "seo",
+      path: "/seo",
+      icon: Search,
+      label: "SEO",
+      disabled: true,
+    },
+    {
+      id: "agents",
+      path: "/agents",
+      icon: Users,
+      label: "Agentes",
+      disabled: false,
+    },
+    {
+      id: "retail",
+      path: "/retail",
+      icon: ShoppingBag,
+      label: "Retail",
+      disabled: true,
+    },
+  ];
+
+
   return (
     <nav className="p-4">
       <div className="mb-6">
@@ -170,36 +197,45 @@ function SidebarHome() {
           SERVICIOS
         </p>
         <div className="space-y-2">
-          <Link
-            to="/seo"
-            className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 text-sm transition-all group ${pathname === "/seo" ? "bg-blue-50 text-blue-600" : ""}`}
-          >
-            <Search
-              size={18}
-              className="mr-3 group-hover:scale-110 transition-transform"
-            />
-            <span className="font-medium">SEO</span>
-          </Link>
-          <Link
-            to="/agents"
-            className={`bg-transparent  flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${pathname === "/agents" ? "bg-blue-50 text-blue-600" : ""}`}
-          >
-            <Users
-              size={18}
-              className="mr-3 group-hover:scale-110 transition-transform"
-            />
-            <span className="font-medium">Agentes</span>
-          </Link>
-          <Link
-            to="/retail"
-            className={`bg-transparent  flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${pathname === "/retail" ? "bg-blue-50 text-blue-600" : ""}`}
-          >
-            <ShoppingBag
-              size={18}
-              className="mr-3 group-hover:scale-110 transition-transform"
-            />
-            <span className="font-medium">Retail</span>
-          </Link>
+          {services.map((service) => {
+            const IconComponent = service.icon;
+
+            if (service.disabled) {
+              return (
+                <div
+                  key={service.id}
+                  className="flex items-center text-gray-400 py-2.5 px-2 rounded-lg cursor-not-allowed opacity-60 text-sm relative group"
+                  title="Servicio no disponible"
+                >
+                  <IconComponent
+                    size={18}
+                    className="mr-3"
+                  />
+                  <span className="font-medium">{service.label}</span>
+                  <Lock size={12} className="ml-auto opacity-50" />
+
+                  {/* Tooltip */}
+                  <div className="absolute left-full ml-2 px-2 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                    <UserRoundXIcon size={12} className="mr-1" />
+                  </div>
+                </div>
+              );
+            }
+
+            return (
+              <Link
+                key={service.id}
+                to={service.path}
+                className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group ${pathname === service.path ? "bg-blue-50 text-blue-600" : ""}`}
+              >
+                <IconComponent
+                  size={18}
+                  className="mr-3 group-hover:scale-110 transition-transform"
+                />
+                <span className="font-medium">{service.label}</span>
+              </Link>
+            );
+          })}
         </div>
       </div>
 
@@ -210,7 +246,7 @@ function SidebarHome() {
           </p>
           <Link
             to="/admin/users"
-            className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm ${pathname === "/admin" ? "bg-blue-50 text-blue-600" : ""}`}
+            className={`bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all group text-sm ${pathname === "/admin" || pathname.startsWith("/admin") ? "bg-blue-50 text-blue-600" : ""}`}
           >
             <Shield
               size={18}
@@ -952,6 +988,7 @@ function SideBarRestaurants() {
               </Button>
 
               {/* CAPACITACION  */}
+              {/* 
               <Button
                 as="link"
                 to="/restaurants/training"
@@ -975,7 +1012,7 @@ function SideBarRestaurants() {
               >
                 <span>WhatNebula</span>
               </Button>
-
+                */}
             </>
           )}
         </nav>

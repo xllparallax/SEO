@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 import { createFileRoute } from "@tanstack/react-router";
-import { Search, MessageCircle, ShoppingBag, ChevronRight } from "lucide-react";
+import { Search, MessageCircle, ShoppingBag, ChevronRight, Lock } from "lucide-react";
 import { Button } from "../../../components/ui/button";
 import { useAuth } from "../../../auth";
 
@@ -20,6 +20,8 @@ const services = [
     darkColor: "dark:from-indigo-900/50",
     iconBg: "bg-indigo-100",
     iconColor: "text-indigo-600 dark:text-indigo-400",
+    disabled: true,
+    comingSoon: true,
   },
   {
     id: "agents",
@@ -44,6 +46,8 @@ const services = [
     darkColor: "dark:from-purple-900/50 dark:to-fuchsia-900/50",
     iconBg: "bg-purple-100 ",
     iconColor: "text-purple-600 dark:text-purple-400",
+    disabled: true,
+    comingSoon: true,
   },
 ];
 
@@ -99,40 +103,72 @@ function App() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {services.map((service) => (
-          <Button
-            as="link"
-            //@ts-ignore
-            to={service.id}
-            key={service.id}
-            className="bg-white group relative rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-lg cursor-pointer hover:bg-transparent"
-          >
-            <div
-              className={`absolute inset-0 opacity-0 group-hover:opacity-100  ${service.lightColor} ${service.darkColor} transition-opacity duration-500`}
-            ></div>
+          <div key={service.id} className="relative">
+            {/* Badge "Próximamente" para servicios deshabilitados */}
+            {service.comingSoon && (
+              <div className="absolute top-4 right-4 z-20 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                Actualiza tu plan para acceder a {service.name}.
+              </div>
+            )}
 
-            <div className="relative p-6 md:p-8 z-10">
-              <div
-                className={`text-black ${service.iconColor} ${service.iconBg} mb-6 p-4 rounded-2xl inline-flex transform transition-transform duration-500 group-hover:scale-110`}
-              >
-                {service.icon}
+            {service.disabled ? (
+              // Versión deshabilitada
+              <div className="bg-white group relative rounded-2xl overflow-hidden transition-all duration-500 cursor-not-allowed opacity-60">
+                <div className="relative p-6 md:p-8 z-10">
+                  <div
+                    className={`text-gray-400 bg-gray-100 mb-6 p-4 rounded-2xl inline-flex`}
+                  >
+                    {service.icon}
+                  </div>
+                  <h3 className="text-xl md:text-2xl font-bold mb-3 text-gray-500">
+                    {service.name}
+                  </h3>
+                  <p className="text-gray-400 font-light mb-6">
+                    {service.description}
+                  </p>
+                  <div className="flex items-center text-gray-400 transition-all">
+                    <Lock className="w-4 h-4 mr-2" />
+                    <span>No disponible</span>
+                  </div>
+                </div>
               </div>
-              <h3
-                className="text-xl md:text-2xl font-bold mb-3 text-black"
-                style={{
-                  backgroundImage: `linear-gradient(to right, ${service.color})`,
-                }}
+            ) : (
+              // Versión habilitada (solo para Agentes)
+              <Button
+                as="link"
+                //@ts-ignore
+                to={service.id}
+                className="bg-white group relative rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-lg cursor-pointer hover:bg-transparent w-full"
               >
-                {service.name}
-              </h3>
-              <p className="text-gray-600 font-light mb-6">
-                {service.description}
-              </p>
-              <div className="flex items-center text-indigo-600 dark:text-indigo-400 transition-all">
-                <span>Explorar</span>
-                <ChevronRight className="ml-1 w-5 h-5 transform transition-transform group-hover:translate-x-1" />
-              </div>
-            </div>
-          </Button>
+                <div
+                  className={`absolute inset-0 opacity-0 group-hover:opacity-100 ${service.lightColor} ${service.darkColor} transition-opacity duration-500`}
+                ></div>
+
+                <div className="relative p-6 md:p-8 z-10">
+                  <div
+                    className={`text-black ${service.iconColor} ${service.iconBg} mb-6 p-4 rounded-2xl inline-flex transform transition-transform duration-500 group-hover:scale-110`}
+                  >
+                    {service.icon}
+                  </div>
+                  <h3
+                    className="text-xl md:text-2xl font-bold mb-3 text-black"
+                    style={{
+                      backgroundImage: `linear-gradient(to right, ${service.color})`,
+                    }}
+                  >
+                    {service.name}
+                  </h3>
+                  <p className="text-gray-600 font-light mb-6">
+                    {service.description}
+                  </p>
+                  <div className="flex items-center text-indigo-600 dark:text-indigo-400 transition-all">
+                    <span>Explorar</span>
+                    <ChevronRight className="ml-1 w-5 h-5 transform transition-transform group-hover:translate-x-1" />
+                  </div>
+                </div>
+              </Button>
+            )}
+          </div>
         ))}
       </div>
     </div>

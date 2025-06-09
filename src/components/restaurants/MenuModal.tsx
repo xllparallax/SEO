@@ -1,10 +1,11 @@
-// MenuModal.tsx - Updated with edit functionality
+
 import { useEffect, useState } from 'react';
 import { Button } from '../ui/button';
-import { LuX } from 'react-icons/lu';
 import axios from 'axios';
 import ImageUploader from './ImageUploader';
 import Swal from 'sweetalert2';
+import { Modal } from '../ui/modal';
+import { AlertNotification, SuccessNotification } from '../alerts';
 
 // Define types if needed
 type CategoryFormData = {
@@ -45,7 +46,8 @@ export default function MenuModal({
   const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
 
   // Form mode - either "category" or "item"
-  const [formMode, setFormMode] = useState<'category' | 'item'>(editMode ? editType : 'category');
+  const [isOpenModal, setIsOpenModal] = useState<boolean>(true);
+  const [formMode, setFormMode] = useState<'category' | 'item'>(editMode ? editType : 'item');
   const [imageFile, setImageFile] = useState<File | null>(null);
 
   // Category form state
@@ -95,17 +97,19 @@ export default function MenuModal({
     }
   }, [editMode, editItemData, editType, itemMenu.menuId]);
 
+  const handleCloseModal = () => {
+    setIsOpenModal(false);
+    setTimeout(() => {
+      closeModal();
+    }, 100);
+  };
+
   // Handle category form submission
   const handleCreateCategory = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!categoryForm.nameCategory.trim()) {
-      Swal.fire({
-        icon: 'warning',
-        title: 'Campo obligatorio',
-        text: 'El nombre de la categoría no puede estar vacío.',
-        confirmButtonText: 'Entendido',
-      });
+      AlertNotification({ message: 'El nombre de la categoría no puede estar vacío.' })
       return;
     }
 
@@ -123,31 +127,17 @@ export default function MenuModal({
           categoryForm
         );
       }
-
-      Swal.fire({
-        icon: 'success',
-        title: editMode ? 'Categoría actualizada' : 'Categoría creada',
-        text: `La categoría ha sido ${editMode ? 'actualizada' : 'creada'} correctamente.`,
-        confirmButtonText: 'Aceptar',
-      }).then(() => {
-        onSuccess(); // Refresh data
-        closeModal();
-        setIsLoading(false);
-      });
+      SuccessNotification({ message: `La categoría ha sido ${editMode ? 'actualizada' : 'creada'} correctamente.` })
+      onSuccess(); 
+      handleCloseModal();
+      setIsLoading(false);
 
     } catch (error) {
       console.error(`Error ${editMode ? 'updating' : 'creating'} category:`, error);
       setIsLoading(false);
-
-      Swal.fire({
-        icon: 'error',
-        title: 'Error',
-        text: `Ocurrió un error al ${editMode ? 'actualizar' : 'crear'} la categoría. Intenta nuevamente.`,
-        confirmButtonText: 'Cerrar',
-      });
+      AlertNotification({ message: `Ocurrió un error al ${editMode? 'actualizar' : 'crear'} la categoría. Intenta nuevamente.` })
     }
   };
-
 
   // Handle item form submission
   const handleCreateItem = async (e: React.FormEvent) => {
@@ -155,13 +145,8 @@ export default function MenuModal({
 
     const { organizationRestaurantMenuCategoryId, nameItem, descriptionItem, priceItem } = itemForm;
 
-    if (!organizationRestaurantMenuCategoryId || !nameItem.trim() || !descriptionItem.trim() || priceItem <= 0) {
-      Swal.fire({
-        icon: 'warning',
-        title: 'Campos incompletos',
-        text: 'Por favor completa la categoría, el nombre del plato, la descripción y asegúrate de que el precio sea mayor a 0.',
-        confirmButtonText: 'Entendido',
-      });
+    if (!organizationRestaurantMenuCategoryId || !nameItem.trim() || !descriptionItem.trim()) {
+      AlertNotification({ message: 'Por favor completa la categoría, el nombre del plato y la descripción.' })
       return;
     }
 
@@ -191,25 +176,15 @@ export default function MenuModal({
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 
-      Swal.fire({
-        icon: 'success',
-        title: editMode ? 'Plato actualizado' : 'Plato creado',
-        text: `El plato ha sido ${editMode ? 'actualizado' : 'creado'} correctamente.`,
-        confirmButtonText: 'Aceptar',
-      }).then(() => {
-        onSuccess(); // Refresh data
-        closeModal();
-        setIsLoading(false);
-      });
+      SuccessNotification({ message: `El plato ha sido ${editMode ? 'actualizado' : 'creado'} correctamente.` })
+      onSuccess();
+      handleCloseModal();
+      setIsLoading(false);
 
     } catch (error) {
       console.error(`Error ${editMode ? 'updating' : 'creating'} item:`, error);
       setIsLoading(false);
-      Swal.fire({
-        icon: 'error',
-        title: 'Error',
-        text: `Ocurrió un error al ${editMode ? 'actualizar' : 'crear'} el plato. Intenta nuevamente.`,
-      });
+      AlertNotification({ message: `Ocurrió un error al ${editMode ? 'actualizar' : 'crear'} el plato. Intenta nuevamente.` })
     }
   };
 
@@ -252,16 +227,13 @@ export default function MenuModal({
   };
 
   return (
-    <div className="p-6 max-h-screen overflow-y-auto">
-      <button
-        className="absolute top-4 right-4 text-gray-600 hover:text-gray-900"
-        onClick={closeModal}
-      >
-        <LuX size={20} />
-      </button>
+    <Modal
+      open={isOpenModal}
+      onClose={handleCloseModal}
+      className="p-6 max-h-screen overflow-y-auto">
 
       <div className="mb-6">
-        <h2 className="text-xl font-semibold mb-2 text-center">
+        <h2 className="text-md font-medium mb-2 text-left">
           {editMode ?
             (formMode === 'category' ? 'Editar categoría' : 'Editar plato') :
             (formMode === 'category' ? 'Crear nueva categoría' : 'Crear nuevo plato')
@@ -269,17 +241,19 @@ export default function MenuModal({
         </h2>
 
         {!editMode && (
-          <div className="flex justify-center mb-6">
-            <div className="flex space-x-4">
+          <div className="flex justify-end mb-6">
+            <div className="flex space-x-2">
               <Button
                 variant={formMode === 'category' ? 'default' : 'outline'}
                 onClick={() => setFormMode('category')}
+                className='px-2 py-1.5 text-xs'
               >
                 Categoría
               </Button>
               <Button
                 variant={formMode === 'item' ? 'default' : 'outline'}
                 onClick={() => setFormMode('item')}
+                className='px-2 py-1.5 text-xs'
               >
                 Plato
               </Button>
@@ -300,58 +274,24 @@ export default function MenuModal({
               name="nameCategory"
               value={categoryForm.nameCategory}
               onChange={handleCategoryChange}
-              className="w-full p-2 border border-gray-300 rounded-md"
+              className="w-full p-2 border px-2 py-1.5 text-sm border-gray-300 rounded-md"
               required
             />
           </div>
-
-          {/* Comentado por simplicidad, pero podemos descomentar si se quiere usar
-          {itemMenu?.categories?.length > 0 && (
-            <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Categoría padre (opcional)
-              </label>
-              <select
-                name="parentCategoryId"
-                value={categoryForm.parentCategoryId || ''}
-                onChange={handleCategoryChange}
-                className="w-full p-2 border border-gray-300 rounded-md"
-              >
-                <option value="">-- Ninguna --</option>
-                {itemMenu.categories.map((category: { id: string; nameCategory: string }) => (
-                  <option key={category.id} value={category.id}>
-                  {category.nameCategory}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-          
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Orden
-            </label>
-            <input
-              type="number"
-              name="order"
-              value={categoryForm.order}
-              onChange={handleCategoryChange}
-              className="w-full p-2 border border-gray-300 rounded-md"
-            />
-          </div> */}
 
           <div className="flex justify-end">
             <Button
               type="button"
               variant="outline"
-              onClick={closeModal}
-              className="mr-2"
+              onClick={handleCloseModal}
+              className="px-2 py-1.5 text-xs mr-2"
             >
               Cancelar
             </Button>
             <Button
               type="submit"
               disabled={isLoading}
+              className="px-2 py-1.5 text-xs mr-2"
             >
               {isLoading ? (editMode ? 'Actualizando...' : 'Creando...') : (editMode ? 'Actualizar categoría' : 'Crear categoría')}
             </Button>
@@ -361,17 +301,17 @@ export default function MenuModal({
         // Item form
         <form onSubmit={handleCreateItem}>
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Categoría *
-            </label>
+            {/* <label className="block text-sm font-medium text-gray-700 mb-1">
+              Categoría
+            </label> */}
             <select
               name="organizationRestaurantMenuCategoryId"
               value={itemForm.organizationRestaurantMenuCategoryId}
               onChange={handleItemChange}
-              className="w-full p-2 border border-gray-300 rounded-md"
+              className="w-full p-2 px-2 py-1.5 text-sm border border-gray-300 rounded-md"
               required
             >
-              <option value="">-- Seleccionar categoría --</option>
+              <option value="" className='text-xs text-gray-400'>- Seleccionar categoría -</option>
               {itemMenu?.categories?.map((category: { id: string; nameCategory: string }) => (
                 <option key={category.id} value={category.id}>
                   {category.nameCategory}
@@ -381,54 +321,41 @@ export default function MenuModal({
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            {/* <label className="block text-sm font-medium text-gray-700 mb-1">
               Nombre del plato *
-            </label>
+            </label> */}
             <input
               type="text"
               name="nameItem"
               value={itemForm.nameItem}
               onChange={handleItemChange}
-              className="w-full p-2 border border-gray-300 rounded-md"
+              className="w-full p-2 px-2 py-1.5 text-sm border border-gray-300 rounded-md"
+              placeholder='Nombre del plato'
               required
             />
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            {/* <label className="block text-sm font-medium text-gray-700 mb-1">
               Descripción *
-            </label>
+            </label> */}
             <textarea
               name="descriptionItem"
               value={itemForm.descriptionItem}
               onChange={handleItemChange}
-              className="w-full p-2 border border-gray-300 rounded-md"
+              className="w-full p-2 text-sm border border-gray-300 rounded-md"
+              placeholder='Descripción del plato, cartacteristicas, etc.'
               rows={3}
-            />
-          </div>
-
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Precio *
-            </label>
-            <input
-              type="text"
-              name="priceItem"
-              value={formatPriceDisplay(itemForm.priceItem)}
-              onChange={handleFormattedPriceChange}
-              className="w-full p-2 border border-gray-300 rounded-md"
-              required
             />
           </div>
 
           <ImageUploader
             label={`${editMode && itemForm.image ? 'Cambiar imagen' : 'Subir imagen'} (JPG, PNG)`}
-            // required={!editMode && !itemForm.image}
             required={false}
             onFileChange={setImageFile}
           />
 
-          {editMode && itemForm.image && (
+          {/* {editMode && itemForm.image && (
             <div className="mb-4">
               <p className="text-sm text-gray-600 mb-2">Imagen actual:</p>
               <img
@@ -437,9 +364,68 @@ export default function MenuModal({
                 className="w-32 h-32 object-cover rounded-md border border-gray-200"
               />
             </div>
-          )}
+          )} */}
+
+          {/* PRECING */}
+          <div className="bg-gray-50 p-4 rounded-lg mb-6">
+            <h3 className="text-sm font-medium text-gray-700 mb-4">Configuración de Precios</h3>
+
+            <div className="text-sm text-gray-600 mb-4">
+              <p className="mb-1">Notas</p>
+              <ul className="list-disc list-inside space-y-1 text-xs">
+                <li>El precio es opcional. Si no se asigna, el plato se guardará sin precio.</li>
+                <li>El precio debe ser un número positivo.</li>
+                <li>No utilice separador de miles.</li>
+                <li>No se permiten valores con símbolos de moneda ($, €, etc.).</li>
+              </ul>
+            </div>
+
+            <div className='flex flex-row gap-4 items-end justify-end'>
+              <div className="gap-4 text-center">
+                <div className="bg-indigo-100 p-2 px-2 py-1 rounded text-sm font-medium text-indigo-800">Precio</div>
+                {/* <div className="bg-indigo-100 p-2 rounded text-sm font-medium text-indigo-800">Precio Oferta</div> */}
+              </div>
+
+              <div className="flex flex-col gap-4 items-end">
+                <div className="relative">
+                  <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">$</span>
+                  <input
+                    type="text"
+                    name="priceItem"
+                    value={formatPriceDisplay(itemForm.priceItem)}
+                    onChange={handleFormattedPriceChange}
+                    className="w-36 pl-6 pr-3 px-2 py-1 border border-gray-300 rounded-md text-sm"
+                    placeholder="25.000"
+                  />
+                </div>
+                {/* <div className="relative">
+                <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">$</span>
+                <input
+                  type="text"
+                  className="w-full pl-6 pr-3 py-2 border border-gray-300 rounded-md text-sm"
+                  placeholder="Ej: 25000"
+                />
+              </div> */}
+              </div>
+            </div>
+          </div>
 
           <div className="flex mb-4 space-x-6">
+
+            {/* <div className="mb-4 items-center">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Precio
+              </label>
+              <input
+                type="text"
+                name="priceItem"
+                value={formatPriceDisplay(itemForm.priceItem)}
+                onChange={handleFormattedPriceChange}
+                className="w-full p-2 px-2 py-1.5 text-sm border border-gray-300 rounded-md"
+                placeholder='0'
+              />
+            </div> */}
+
             <div className="flex items-center">
               <input
                 type="checkbox"
@@ -481,26 +467,28 @@ export default function MenuModal({
                 Recomendado
               </label>
             </div>
+
           </div>
 
           <div className="flex justify-end">
             <Button
               type="button"
               variant="outline"
-              onClick={closeModal}
-              className="mr-2"
+              onClick={handleCloseModal}
+              className="px-2 py-1.5 text-xs mr-2"
             >
               Cancelar
             </Button>
             <Button
               type="submit"
               disabled={isLoading}
+              className="px-2 py-1.5 text-xs mr-2"
             >
               {isLoading ? (editMode ? 'Actualizando...' : 'Creando...') : (editMode ? 'Actualizar plato' : 'Crear plato')}
             </Button>
           </div>
         </form>
       )}
-    </div>
+    </Modal>
   );
 }

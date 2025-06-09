@@ -9,23 +9,25 @@ import { useState, useEffect, useRef } from 'react';
 import Badge from '../../../../../components/ui/badge';
 import { Button } from '../../../../../components/ui/button';
 import {
-  Eye, 
-  Search, 
-  Calendar, 
-  Phone, 
-  MessageSquare, 
-  Filter, 
-  Loader, 
-  X, 
-  AlertCircle, 
-  CheckCircle, 
-  Clock, 
-  RefreshCw, 
-  ChevronLeft
+  Eye,
+  Search,
+  Calendar,
+  Phone,
+  MessageSquare,
+  Filter,
+  Loader,
+  X,
+  AlertCircle,
+  CheckCircle,
+  Clock,
+  RefreshCw,
+  ChevronLeft,
+  ChevronRight,
+  Download
 } from 'lucide-react';
 import { useAuth } from '../../../../../auth';
 import restLoading from '../../../../../../public/restaurants-loading.svg'
-import { 
+import {
   useQuery,
 } from '@tanstack/react-query';
 
@@ -82,18 +84,18 @@ interface ConversationWithMessages {
 // Hook personalizado para obtener conversaciones
 function useConversationsQuery(agentId: string | undefined) {
   const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
-  
+
   return useQuery<ConversationWithMessages[]>({
     queryKey: ['conversations', agentId],
     queryFn: async () => {
       if (!agentId) throw new Error("No hay agentId disponible");
-      
-      const response = await fetch(`${URL}/agents/conversation/get/all/${agentId}`);
-      
+
+      const response = await fetch(`${URL}/agents/conversation/get/all/${agentId}/v2`);
+
       if (!response.ok) {
         throw new Error(`Error: ${response.status}`);
       }
-      
+
       const data = await response.json();
       return data;
     },
@@ -114,11 +116,15 @@ function RouteComponent() {
   const [selectedConversation, setSelectedConversation] = useState<ConversationWithMessages | null>(null);
   const chatContainerRef = useRef<HTMLDivElement>(null);
 
+  // Estados para paginación
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+
   // Usar Tanstack Query en lugar del useEffect para obtener las conversaciones
-  const { 
-    data: conversations = [], 
-    isLoading, 
-    isError, 
+  const {
+    data: conversations = [],
+    isLoading,
+    isError,
     error,
     refetch
   } = useConversationsQuery(AGENT_ID);
@@ -147,6 +153,16 @@ function RouteComponent() {
     }
   }, [isOpen, selectedConversation]);
 
+  // Resetear a la primera página cuando cambian los filtros
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm, statusFilter]);
+
+  // Resetear a la primera página cuando cambian los filtros
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm, statusFilter]);
+
   const openModal = (conversation: ConversationWithMessages) => {
     setSelectedConversation(conversation);
     setIsOpen(true);
@@ -171,6 +187,71 @@ function RouteComponent() {
   const sortedConversations = [...filteredConversations].sort((a, b) => {
     return new Date(b.started).getTime() - new Date(a.started).getTime();
   });
+
+  // Calcular paginación
+  const totalItems = sortedConversations.length;
+  const totalPages = Math.ceil(totalItems / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const currentConversations = sortedConversations.slice(startIndex, endIndex);
+
+  // Funciones de paginación
+  const goToPage = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  const goToPreviousPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+
+  const goToNextPage = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage(currentPage + 1);
+    }
+  };
+
+  // Generar números de página para mostrar
+  const getPageNumbers = () => {
+    const pages = [];
+    const maxPagesToShow = 5;
+
+    if (totalPages <= maxPagesToShow) {
+      // Mostrar todas las páginas si son pocas
+      for (let i = 1; i <= totalPages; i++) {
+        pages.push(i);
+      }
+    } else {
+      // Lógica para mostrar páginas con puntos suspensivos
+      if (currentPage <= 3) {
+        // Mostrar las primeras páginas
+        for (let i = 1; i <= 4; i++) {
+          pages.push(i);
+        }
+        pages.push('...');
+        pages.push(totalPages);
+      } else if (currentPage >= totalPages - 2) {
+        // Mostrar las últimas páginas
+        pages.push(1);
+        pages.push('...');
+        for (let i = totalPages - 3; i <= totalPages; i++) {
+          pages.push(i);
+        }
+      } else {
+        // Mostrar páginas alrededor de la actual
+        pages.push(1);
+        pages.push('...');
+        for (let i = currentPage - 1; i <= currentPage + 1; i++) {
+          pages.push(i);
+        }
+        pages.push('...');
+        pages.push(totalPages);
+      }
+    }
+
+    return pages;
+  };
 
   // Formatear fecha
   const formatDate = (dateString: string | undefined): string => {
@@ -289,6 +370,17 @@ function RouteComponent() {
         <p className="text-gray-500 text-center">
           Visor de conversaciones y gestión de contactos para restaurante
         </p>
+
+        {/* <div className='flex mt-4'>
+          <Button
+            className='px-2 py-1.5 text-xs'
+            icon={<Download size={12} />}
+            disabled={sortedConversations.length === 0}
+            title={sortedConversations.length === 0 ? "No hay datos para descargar" : "Descargar datos"}          
+          >
+            Descargar datos
+          </Button>
+        </div> */}
       </div>
 
       {/* Filtros */}
@@ -318,11 +410,10 @@ function RouteComponent() {
               <div key={item.value} className="relative flex justify-center">
                 <button
                   onClick={() => setStatusFilter(item.value)}
-                  className={`flex items-center gap-1 py-2 px-2 border-b-2 font-medium text-xs transition-all duration-200 ease-in-out w-full justify-center ${
-                    statusFilter === item.value
-                      ? `shadow-sm ${getStatusColorNav(item.value)}`
-                      : 'border-transparent text-gray-500 hover:text-gray-300 hover:border-gray-300'
-                  }`}
+                  className={`flex items-center gap-1 py-2 px-2 border-b-2 font-medium text-xs transition-all duration-200 ease-in-out w-full justify-center ${statusFilter === item.value
+                    ? `shadow-sm ${getStatusColorNav(item.value)}`
+                    : 'border-transparent text-gray-500 hover:text-gray-300 hover:border-gray-300'
+                    }`}
                   aria-label={item.label}
                 >
                   <span className="flex items-center justify-center">
@@ -337,93 +428,171 @@ function RouteComponent() {
       </div>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>Contactos</CardTitle>
+          <div className="text-sm text-gray-500">
+            Mostrando {startIndex + 1}-{Math.min(endIndex, totalItems)} de {totalItems} contactos
+          </div>
         </CardHeader>
         <CardContent>
-          {sortedConversations.length === 0 ? (
+          {currentConversations.length === 0 ? (
             <div className="text-center py-6">
               <p className="text-gray-500">No se encontraron conversaciones</p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
-                      Nombre
-                    </th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
-                      Número
-                    </th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
-                      Estado
-                    </th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
-                      Mensajes
-                    </th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
-                      Conversación Iniciada
-                    </th>
-                    <th scope="col" className="px-6 py-3 text-right text-xs font-medium text-text-light uppercase tracking-wider">
-                      Acción
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                  {sortedConversations.map((conversation) => (
-                    <tr key={conversation.conversationId} className="hover:bg-gray-50">
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="flex items-center">
-                          <div className="flex-shrink-0 h-10 w-10">
-                            <div className="h-10 w-10 rounded-full bg-gray-200 flex items-center justify-center text-primary font-bold">
-                              {conversation.nameUser ? conversation.nameUser.charAt(0).toUpperCase() : '?'}
-                            </div>
-                          </div>
-                          <div className="ml-4">
-                            <div className="text-sm font-medium text-text-dark">
-                              {conversation.nameUser || 'Sin nombre'}
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="flex items-center text-sm text-text-dark">
-                          <Phone size={14} className="mr-1 text-gray-400" />
-                          <span>{conversation.numberUser || 'Sin número'}</span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        {getStatusBadge(conversation.statu)}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-text-light">
-                        <div className="flex items-center">
-                          <MessageSquare size={14} className="mr-1 text-gray-400" />
-                          <span>{conversation.messages?.length || 0}</span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-text-light">
-                        <div className="flex items-center">
-                          <Calendar size={14} className="mr-1 text-gray-400" />
-                          <span>{formatDate(conversation.started)}</span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        <div className="flex justify-end space-x-2">
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleViewConversation(conversation)}
-                          >
-                            Ver
-                          </Button>
-                        </div>
-                      </td>
+            <>
+              <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
+                        Nombre
+                      </th>
+                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
+                        Número
+                      </th>
+                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
+                        Estado
+                      </th>
+                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
+                        Mensajes
+                      </th>
+                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
+                        Conversación Iniciada
+                      </th>
+                      <th scope="col" className="px-6 py-3 text-right text-xs font-medium text-text-light uppercase tracking-wider">
+                        Acción
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {currentConversations.map((conversation) => (
+                      <tr key={conversation.conversationId} className="hover:bg-gray-50">
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="flex items-center">
+                            <div className="flex-shrink-0 h-10 w-10">
+                              <div className="h-10 w-10 rounded-full bg-gray-200 flex items-center justify-center text-primary font-bold">
+                                {conversation.nameUser ? conversation.nameUser.charAt(0).toUpperCase() : '?'}
+                              </div>
+                            </div>
+                            <div className="ml-4">
+                              <div className="grid grid-col text-sm font-medium text-text-dark">
+                                {conversation.nameUser || 'Sin nombre'}
+                                {/* <span className='text-xs text-gray-500'>
+                                  example@tucanmarketingdigital.com
+                                </span> */}
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="flex items-center text-sm text-text-dark">
+                            <Phone size={14} className="mr-1 text-gray-400" />
+                            <span>{conversation.numberUser || 'Sin número'}</span>
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          {getStatusBadge(conversation.statu)}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-text-light">
+                          <div className="flex items-center">
+                            <MessageSquare size={14} className="mr-1 text-gray-400" />
+                            <span>{conversation.messages?.length || 0}</span>
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-text-light">
+                          <div className="flex items-center">
+                            <Calendar size={14} className="mr-1 text-gray-400" />
+                            <span>{formatDate(conversation.started)}</span>
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                          <div className="flex justify-end space-x-2">
+                            <Button
+                              variant="outline"
+                              className='px-2 py-1.5 text-xs'
+                              onClick={() => handleViewConversation(conversation)}
+                            >
+                              Ver
+                            </Button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Componente de Paginación */}
+              {totalPages > 1 && (
+                <div className="flex items-center justify-between mt-6 pt-4 border-t border-gray-200">
+                  <div className="text-sm text-gray-500">
+                    Página {currentPage} de {totalPages}
+                  </div>
+
+                  <div className="flex items-center space-x-2">
+                    {/* Botón Anterior */}
+                    <button
+                      onClick={goToPreviousPage}
+                      disabled={currentPage === 1}
+                      className="px-2 py-1 text-gray-600 hover:text-black disabled:text-gray-300"
+                    // icon={<ChevronLeft size={16} /> }
+                    >
+                      {/* Anterior */}
+                      <ChevronLeft size={16} />
+                    </button>
+
+                    {/* Números de página */}
+                    <div className="hidden sm:flex space-x-1">
+                      {getPageNumbers().map((page, index) => (
+                        <div key={index}>
+                          {page === '...' ? (
+                            <span className="px-3 py-2 text-gray-400">...</span>
+                          ) : (
+                            <button
+                              onClick={() => goToPage(page as number)}
+                              // variant={currentPage === page ? "default" : "outline"}
+                              className={`w-8 h-8 rounded-full text-sm font-medium ${currentPage === page
+                                  ? 'bg-blue-600 text-white hover:bg-blue-700'
+                                  : 'hover:bg-gray-50'
+                                }`}
+                            >
+                              {page}
+                            </button>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Selector de página en móvil */}
+                    <div className="sm:hidden">
+                      <select
+                        value={currentPage}
+                        onChange={(e) => goToPage(parseInt(e.target.value))}
+                        className="border border-gray-300 rounded px-2 py-1 text-sm"
+                      >
+                        {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                          <option key={page} value={page}>
+                            {page}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {/* Botón Siguiente */}
+                    <button
+                      onClick={goToNextPage}
+                      disabled={currentPage === totalPages}
+                      className="px-2 py-1 text-gray-600 hover:text-black disabled:text-gray-300"
+                    // icon={<ChevronRight size={16} /> }
+                    >
+                      <ChevronRight size={16} />
+                      {/* Siguiente */}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </CardContent>
       </Card>
@@ -493,11 +662,10 @@ function RouteComponent() {
 
                         <div className={`max-w-[70%] ${message.sender === 'user' ? 'order-2' : 'order-1'}`}>
                           <div
-                            className={`relative text-sm rounded-lg p-2 leading-snug ${
-                              message.sender === 'user'
-                                ? 'bg-white text-[#111821] rounded-tl-none shadow-sm'
-                                : 'bg-[#d9fdd3] text-[#111821] rounded-br-none'
-                            }`}
+                            className={`relative text-sm rounded-lg p-2 leading-snug ${message.sender === 'user'
+                              ? 'bg-white text-[#111821] rounded-tl-none shadow-sm'
+                              : 'bg-[#d9fdd3] text-[#111821] rounded-br-none'
+                              }`}
                           >
                             <div className="pr-16 whitespace-pre-wrap break-words">{message.message}</div>
                             <span className="absolute bottom-1 right-2 text-[11px] text-gray-500 whitespace-nowrap">

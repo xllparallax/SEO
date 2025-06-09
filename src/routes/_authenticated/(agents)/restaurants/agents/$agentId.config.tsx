@@ -31,6 +31,7 @@ import Badge from "../../../../../components/ui/badge";
 import { RestaurantInfoTab } from "../../../../../components/restaurants/RestaurantScheduleModal";
 import restLoading from '../../../../../../public/restaurants-loading.svg'
 import { useAuth } from "../../../../../auth";
+import { AlertNotification, SuccessNotification } from "../../../../../components/alerts";
 
 export const Route = createFileRoute(
   "/_authenticated/(agents)/restaurants/agents/$agentId/config"
@@ -200,7 +201,7 @@ function RouteComponent() {
     queryFn: async () => {
       if (!agentId) throw new Error("No hay agentId");
       const response = await axios.get(`${URL}/agents/${agentId}`);
-      console.log("data agents config: ", response.data)
+      // console.log("data agents config: ", response.data)
       return response.data;
     },
     enabled: !!agentId,
@@ -225,11 +226,11 @@ function RouteComponent() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["agentConfig", agentId] })
-      alert("Configuración actualizada correctamente 🎉");
+      SuccessNotification({ message: "Configuración actualizada correctamente." });
     },
     onError: (error) => {
       console.error("Error actualizando el agente:", error);
-      alert("Hubo un error al actualizar la configuración ❌");
+      AlertNotification({ message: error.message });
     }
   })
 
@@ -469,7 +470,7 @@ function RouteComponent() {
 
             <div>
               <label className="block text-sm font-medium text-black mb-1">
-                Personalidad del restaurante
+                Personalidad del agente
               </label>
               <p className="text-xs text-text-light mb-2">
                 Describe la atmósfera y el estilo de servicio de tu restaurante para ayudar al asistente de IA a adaptarse a la voz de tu marca.
@@ -669,6 +670,7 @@ function RouteComponent() {
                   hasSpecialDate: schedule.hasSpecialDate ?? false
                 }))
               })}
+              organizationId={ORGANIZATION_ID || undefined}
             />
 
             {/* Información culinaria */}
@@ -1056,11 +1058,13 @@ function RouteComponent() {
                             variant="outline"
                             onClick={handleSaveConfig}
                             disabled={updateAgentMutation.isPending}
-                            className="flex items-center cursor-pointer justify-center gap-2 border-2 px-4 py-2 rounded-full hover:text-white focus:ring-0 focus:outline-none"
+                            icon={<LuSave size={14} className="inline-block" />}
+                            // className="flex items-center cursor-pointer justify-center gap-2 border-2 px-4 py-2 rounded-full hover:text-white focus:ring-0 focus:outline-none"
+                            className="px-2 py-1.5 text-xs"
                           >
-                            <LuSave size={16} className="inline-block" />
-                            <span className="leading-none ml-1">
-                              {updateAgentMutation.isPending ? "Guardando..." : "Guardar"}
+                            {/* <LuSave size={16} className="inline-block" /> */}
+                            <span className="leading-none">
+                              {updateAgentMutation.isPending ? "Actualizando..." : "Actualizar"}
                             </span>
                           </Button>
                         </div>

@@ -8,7 +8,7 @@ import {
   LuMessageCircle,
   LuSearch,
 } from "react-icons/lu";
-import { AlertCircle, CheckCircle, Clock, RefreshCw } from 'lucide-react';
+import { AlertCircle, CheckCircle, Clock, Loader2, RefreshCw } from 'lucide-react';
 import { Button } from "../../../../../components/ui/button";
 import { useAuth } from "../../../../../auth";
 
@@ -81,6 +81,8 @@ function RouteComponent() {
   const [wsConnectionStatus, setWsConnectionStatus] = useState<"disconnected" | "connected" | "error">("disconnected");
   const channelConfigRef = useRef<{ id: string, senderId: string | null } | null>(null);
   const processedBroadcastIds = useRef<Set<string>>(new Set());
+
+  const [isLoading, setIsLoading] = useState(true);
 
   const scrollToBottom = (smooth = true) => {
     if (messagesEndRef.current) {
@@ -189,10 +191,12 @@ function RouteComponent() {
 
   // Cargar conversaciones iniciales
   const fetchConversations = async () => {
+    setIsLoading(true);
+
     try {
       if (!agentId) return;
 
-      const response = await fetch(`${URL}/agents/get/chat/context/${agentId}`);
+      const response = await fetch(`${URL}/agents/get/chat/context/${agentId}/v2`);
       const dataContext = await response.json();
 
       const mappedConversations: Conversation[] = dataContext.map((conv: any) => {
@@ -260,6 +264,12 @@ function RouteComponent() {
       conversationsRef.current = sortedConversations;
     } catch (error) {
       console.error("Error al obtener las conversaciones:", error);
+    } finally {
+      // Opcional: agregar un pequeño delay para que se vea la animación
+      setTimeout(() => {
+        setIsLoading(false);
+      }, 500);
+
     }
   };
 
@@ -581,7 +591,7 @@ function RouteComponent() {
           }
 
           // Recargar conversaciones
-          const response = await fetch(`${URL}/agents/get/chat/context/${agentId}`);
+          const response = await fetch(`${URL}/agents/get/chat/context/${agentId}/v2`);
           const dataContext = await response.json();
 
           // Filtrar conversaciones resueltas antes de procesarlas
@@ -867,6 +877,28 @@ function RouteComponent() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Componente de skeleton para una conversación
+  const ConversationSkeleton = () => (
+    <div className="p-4 border-b border-gray-200 animate-pulse">
+      <div className="flex justify-between items-start mb-1">
+        <div className="flex items-center">
+          <div className="relative mr-3">
+            <div className="w-8 h-8 bg-gray-200 rounded-full"></div>
+          </div>
+          <div>
+            <div className="h-4 bg-gray-200 rounded w-24 mb-1"></div>
+            <div className="h-3 bg-gray-200 rounded w-32"></div>
+          </div>
+        </div>
+        <div className="h-3 bg-gray-200 rounded w-16"></div>
+      </div>
+      <div className="flex justify-between items-center mt-2">
+        <div className="h-3 bg-gray-200 rounded w-20"></div>
+        <div className="h-5 bg-gray-200 rounded-full w-16"></div>
+      </div>
+    </div>
+  );
+
   // Renderizado del componente principal
   return (
     <div className="flex flex-col p-6 gap-4 h-full">
@@ -892,8 +924,6 @@ function RouteComponent() {
               />
             </div>
 
-            {/* <div className="space-y-2">
-              <div className="flex flex-wrap gap-2"> */}
             <div className="space-y-2">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1">
                 {[
@@ -919,31 +949,36 @@ function RouteComponent() {
                   </div>
                 ))}
               </div>
-
-              {/* <div className="flex items-center gap-2">
-                <select
-                  value={channelFilter}
-                  onChange={(e) => setChannelFilter(e.target.value)}
-                  className="appearance-none pl-3 pr-10 py-2 border border-gray-300 rounded-md leading-5 bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light sm:text-sm"
-                >
-                  <option value="all">All Channels</option>
-                  <option value="WhatsApp">WhatsApp</option>
-                  <option value="Facebook">Facebook</option>
-                  <option value="Web">Web</option>
-                  <option value="Instagram">Instagram</option>
-                </select>
-                <LuFilter size={16} className="text-gray-400" />
-              </div> */}
             </div>
 
           </div>
 
           <div className="flex-1 overflow-y-auto bg-white rounded-b-lg shadow-sm max-h-[calc(100vh-16rem)]">
-            <h3 className="flex p-2 font-medium text-xs justify-center items-center text-gray-700 border-b shadow-xs border-gray-200">Conversaciones recientes</h3>
+            <h3 className="flex p-2 font-medium text-xs justify-center items-center text-gray-700 border-b shadow-xs border-gray-200">
+              Conversaciones recientes
+            </h3>
 
-            {filteredConversations.length === 0 ? (
-              <div className="p-4 text-center text-gray-500">No se encontraron conversaciones</div>
+            {isLoading ? (
+              // Loader con skeletons
+              <div>
+                {/* Loader principal */}
+                <div className="flex items-center justify-center p-4 border-b border-gray-200">
+                  <Loader2 className="w-5 h-5 text-blue-600 animate-spin mr-2" />
+                  <span className="text-sm text-gray-500">Cargando...</span>
+                </div>
+
+                {/* Skeletons de conversaciones */}
+                {Array.from({ length: 3 }).map((_, index) => (
+                  <ConversationSkeleton key={index} />
+                ))}
+              </div>
+            ) : filteredConversations.length === 0 ? (
+              // Sin conversaciones
+              <div className="p-4 text-center text-gray-500">
+                No se encontraron conversaciones
+              </div>
             ) : (
+              // Lista de conversaciones
               <div>
                 {filteredConversations.map((conversation) => (
                   <div
@@ -957,9 +992,9 @@ function RouteComponent() {
                       );
                     }}
                     className={`p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer transition-colors
-                      ${selectedConversation?.id === conversation.id ? "bg-gray-100" : ""}
-                      ${conversation.isUnread ? "bg-blue-50" : ""}
-                    `}
+            ${selectedConversation?.id === conversation.id ? "bg-gray-100" : ""}
+            ${conversation.isUnread ? "bg-blue-50" : ""}
+          `}
                   >
                     <div className="flex justify-between items-start mb-1">
                       <div className="flex items-center">
@@ -988,7 +1023,7 @@ function RouteComponent() {
 
                     <div className="flex justify-between items-center mt-2">
                       <div className="flex items-center text-xs text-gray-500">
-                        <LuClock size={12} className="mr-1" />
+                        <Clock size={12} className="mr-1" />
                         <span>Started {conversation.started}</span>
                       </div>
                       <div>
@@ -1007,6 +1042,7 @@ function RouteComponent() {
               </div>
             )}
           </div>
+
         </div>
 
         {/* Panel de chat */}
@@ -1207,6 +1243,7 @@ function RouteComponent() {
           )}
         </div>
       </div>
-    </div >
+
+    </div>
   );
 }

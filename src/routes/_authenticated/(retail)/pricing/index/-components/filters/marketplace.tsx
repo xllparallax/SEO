@@ -33,6 +33,7 @@ export function MarketplaceFilter({ marketplace }: { marketplace: string }) {
           const newSearch = { ...rest };
           if (selectedMarketplace) {
             return {
+              category: newSearch.category,
               marketplace: selectedMarketplace,
             };
           } else {

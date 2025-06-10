@@ -40,6 +40,7 @@ export function CategoryFilter({ category }: { category: string }) {
 
           if (selectedCategory) {
             return {
+              marketplace: newSearch.marketplace,
               category: selectedCategory,
             };
           } else {

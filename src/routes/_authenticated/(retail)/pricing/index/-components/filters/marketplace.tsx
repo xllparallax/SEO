@@ -32,7 +32,9 @@ export function MarketplaceFilter({ marketplace }: { marketplace: string }) {
           const { name, ...rest } = prev;
           const newSearch = { ...rest };
           if (selectedMarketplace) {
-            newSearch.marketplace = selectedMarketplace;
+            return {
+              marketplace: selectedMarketplace,
+            };
           } else {
             delete newSearch.marketplace;
           }

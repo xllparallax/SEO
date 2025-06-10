@@ -37,11 +37,15 @@ export function CategoryFilter({ category }: { category: string }) {
         search: (prev) => {
           const { name, ...rest } = prev;
           const newSearch = { ...rest };
+
           if (selectedCategory) {
-            newSearch.category = selectedCategory;
+            return {
+              category: selectedCategory,
+            };
           } else {
             delete newSearch.category;
           }
+
           return newSearch;
         },
       });

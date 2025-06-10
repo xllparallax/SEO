@@ -699,7 +699,7 @@ export function ComparisonTable({
                                             getCardImage(cardPrice.cardType)!
                                           }
                                           alt={cardPrice.cardType}
-                                          className="w-auto h-5 object-contain rounded"
+                                          className="w-auto h-4 object-contain rounded"
                                           loading="lazy"
                                           draggable={false}
                                         />
@@ -951,7 +951,7 @@ export function ComparisonTable({
                                         loading="lazy"
                                         draggable="false"
                                         alt={cardPrice.cardType}
-                                        className="w-auto h-6 object-cover object-center rounded"
+                                        className="w-auto h-4 object-cover object-center rounded"
                                       />
                                     )}
                                     <span className="font-semibold text-gray-600">

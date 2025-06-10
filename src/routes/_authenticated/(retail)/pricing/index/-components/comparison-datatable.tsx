@@ -33,6 +33,34 @@ export function ComparisonDataTablePricing({
     );
   };
 
+  // Nueva función para seleccionar/deseleccionar todos
+  const toggleSelectAll = () => {
+    const allProductIds = data.data?.map((row: any) => row.mappingId) || [];
+    const areAllSelected = allProductIds.every((id: number) =>
+      selectedProductIds.includes(id)
+    );
+
+    if (areAllSelected) {
+      // Si todos están seleccionados, deseleccionar todos
+      setSelectedProductIds((prev) =>
+        prev.filter((id) => !allProductIds.includes(id))
+      );
+    } else {
+      // Si no todos están seleccionados, seleccionar todos
+      const newSelectedIds = [
+        ...new Set([...selectedProductIds, ...allProductIds]),
+      ];
+      setSelectedProductIds(newSelectedIds);
+    }
+  };
+
+  // Verificar si todos los productos están seleccionados
+  const areAllSelected = () => {
+    if (!data.data || data.data.length === 0) return false;
+    const allProductIds = data.data.map((row: any) => row.mappingId);
+    return allProductIds.every((id: number) => selectedProductIds.includes(id));
+  };
+
   const hasOlimpica = (marketplaces: string[] | undefined) => {
     if (!marketplaces || !Array.isArray(marketplaces)) return false;
     return marketplaces.some(
@@ -310,6 +338,20 @@ export function ComparisonDataTablePricing({
   if (isMobile) {
     return (
       <div className="space-y-4">
+        {/* Botón seleccionar todos en vista móvil */}
+        <div className="flex justify-end mb-4">
+          <button
+            onClick={toggleSelectAll}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+              areAllSelected()
+                ? "bg-blue-600 text-white hover:bg-blue-700"
+                : "bg-blue-50 text-blue-600 hover:bg-blue-100"
+            }`}
+          >
+            {areAllSelected() ? "Deseleccionar todos" : "Seleccionar todos"}
+          </button>
+        </div>
+
         {data.data?.map((row: any, index: number) => (
           <MobileProductCard key={row.mappingId || index} row={row} />
         ))}
@@ -328,11 +370,26 @@ export function ComparisonDataTablePricing({
   }
 
   return (
-    <DataTable
-      columns={productColumns}
-      data={data.data}
-      searchable={false}
-      meta={data.meta}
-    />
+    <div className="flex flex-col gap-4 w-full items-center justify-center">
+      <div className="flex justify-end w-full">
+        <button
+          onClick={toggleSelectAll}
+          className={`px-4 py-2 rounded-lg text-xs font-medium cursor-pointer transition-all ${
+            areAllSelected()
+              ? "bg-blue-100 text-blue-600 hover:bg-blue-200"
+              : "bg-blue-50 text-blue-600 hover:bg-blue-100"
+          }`}
+        >
+          {areAllSelected() ? "Deseleccionar todos" : "Seleccionar todos"}
+        </button>
+      </div>
+
+      <DataTable
+        columns={productColumns}
+        data={data.data}
+        searchable={false}
+        meta={data.meta}
+      />
+    </div>
   );
 }

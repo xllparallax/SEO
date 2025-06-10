@@ -4,6 +4,7 @@ import {
   useNavigate,
   createFileRoute,
 } from "@tanstack/react-router";
+import { Banner } from "../../../../components/ui/banner";
 import { Button } from "../../../../components/ui/button";
 import { Filter } from "lucide-react";
 import { Section } from "../../../../components/ui/section";
@@ -15,7 +16,6 @@ import { FiltersMainPricing } from "./index/-components/filters/filters-main";
 import { SavedReportsDrawer } from "./-components/saved-reports-drawer";
 import { useCallback, useState } from "react";
 import { QuantityProductsPricing } from "./-components/quantity-products";
-import { Banner } from "../../../../components/ui/banner";
 
 type PricingFilterProps = {
   name: string;

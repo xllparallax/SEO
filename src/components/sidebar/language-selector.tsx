@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Languages } from "lucide-react";
+import { Globe } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 export function LanguageSelector({ collapsed }: { collapsed?: boolean }) {
@@ -29,7 +29,7 @@ export function LanguageSelector({ collapsed }: { collapsed?: boolean }) {
         className={`w-full flex items-center ${collapsed ? "py-2 ml-1" : "p-2"} cursor-pointer rounded-lg transition-all duration-200 text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800`}
       >
         <div className="text-neutral-700 dark:text-gray-300">
-          <Languages size={17} />
+          <Globe size={17} />
         </div>
         <span
           className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${

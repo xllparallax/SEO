@@ -3,10 +3,12 @@ import themeLigth from "../../../public/imgs/ligth.webp";
 import LogoNebula from "../../../public/imgs/logo-ligth.webp";
 import { seoNavItems } from "./nav-items/seo";
 import { homeNavItems } from "./nav-items/home";
+import { usePermissions } from "../can";
 import { useTranslation } from "react-i18next";
 import { pricingNavItems } from "./nav-items/pricing";
 import { LanguageSelector } from "./language-selector";
 import { useLocation, Link } from "@tanstack/react-router";
+import { restaurantNavItems } from "./nav-items/restaurant";
 import { UserProfileDropdown } from "./user-profile-dropdown";
 import { Bell, Menu, Monitor, Moon, Settings, Sun } from "lucide-react";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
@@ -17,6 +19,7 @@ export interface NavItem {
   icon: React.ReactNode;
   isActive: boolean;
   separator?: boolean;
+  can?: string | string[];
 }
 
 interface SidebarContentProps {
@@ -95,12 +98,17 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
   const { t } = useTranslation();
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const { currentTheme, setTheme } = useTheme();
+  const { canAccess } = usePermissions();
 
   useEffect(() => {
     if (collapsed) {
       setThemeMenuOpen(false);
     }
   }, [collapsed]);
+
+  const filteredNavItems = useMemo(() => {
+    return navItems.filter((item) => canAccess(item.can));
+  }, [navItems, canAccess]);
 
   const themeConfig = useMemo(() => {
     const configs = {
@@ -139,11 +147,11 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
           src={LogoNebula}
           alt="Nebula Logo"
           className="transition-all duration-300 w-6 mb-4"
-          loading="eager" // Cargar logo inmediatamente
+          loading="eager"
         />
         <UserProfileDropdown collapsed={collapsed} />
         <div className="flex flex-col gap-2 flex-1 overflow-y-auto">
-          {navItems.map((item) => (
+          {filteredNavItems.map((item) => (
             <React.Fragment key={item.path}>
               {item.separator && (
                 <div>
@@ -241,7 +249,7 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
         </div>
 
         <Link
-          // @ts-expect-error All
+          // @ts-expect-error Allow
           to="/settings"
           className={`flex items-center ${collapsed ? "py-2 ml-1" : "p-2"} rounded-lg transition-all duration-200 text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800`}
         >
@@ -260,7 +268,6 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
     </div>
   );
 };
-
 const ThemeOption: React.FC<{
   theme: "light" | "dark" | "system";
   currentTheme: string;
@@ -320,6 +327,7 @@ export function Sidebar() {
     const isHome = pathname === "/";
     const isAgents = pathname === "/agents";
     const isRetail = pathname === "/retail";
+    const isAgent = pathname === "/agents";
     const isSidebarHome =
       isHome || isAgents || isRetail || isPathInSection("user");
 
@@ -328,8 +336,10 @@ export function Sidebar() {
       isAgents,
       isRetail,
       isSidebarHome,
+      isAgent,
       isPricing: isPathInSection("pricing"),
       isSeo: isPathInSection("seo"),
+      isRestaurant: isPathInSection("restaurant"),
     };
   }, [pathname, isPathInSection]);
 
@@ -382,6 +392,15 @@ export function Sidebar() {
         {navigationState.isSeo && (
           <SidebarContent
             navItems={seoNavItems(pathname)}
+            collapsed={collapsed}
+            setCollapsed={setCollapsed}
+            isOpen={isOpen}
+            setIsOpen={setIsOpen}
+          />
+        )}
+        {navigationState.isRestaurant && (
+          <SidebarContent
+            navItems={restaurantNavItems(pathname)}
             collapsed={collapsed}
             setCollapsed={setCollapsed}
             isOpen={isOpen}

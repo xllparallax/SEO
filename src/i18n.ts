@@ -32,7 +32,7 @@ i18n
     nonExplicitSupportedLngs: true,
 
     defaultNS: "common",
-    ns: ["common", "auth", "seo"],
+    ns: ["common", "auth", "seo", "restaurant"],
   });
 
 export default i18n;

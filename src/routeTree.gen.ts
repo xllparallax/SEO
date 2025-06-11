@@ -21,6 +21,7 @@ import { Route as AuthenticatedrootRetailIndexImport } from './routes/_authentic
 import { Route as AuthenticatedrootAgentsIndexImport } from './routes/_authenticated/(root)/agents.index'
 import { Route as AuthenticatedrootAdminIndexImport } from './routes/_authenticated/(root)/admin/index'
 import { Route as AuthenticatedretailPricingIndexImport } from './routes/_authenticated/(retail)/pricing/index'
+import { Route as AuthenticatedagentsRestaurantIndexImport } from './routes/_authenticated/(agents)/restaurant/index'
 import { Route as AuthenticatedretailPricingSellersImport } from './routes/_authenticated/(retail)/pricing/sellers'
 import { Route as AuthenticatedSeoContentScheduleIndexImport } from './routes/_authenticated/seo/content/schedule/index'
 import { Route as AuthenticatedSeoContentGenerateIndexImport } from './routes/_authenticated/seo/content/generate/index'
@@ -96,6 +97,13 @@ const AuthenticatedretailPricingIndexRoute =
   AuthenticatedretailPricingIndexImport.update({
     id: '/(retail)/pricing/',
     path: '/pricing/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedagentsRestaurantIndexRoute =
+  AuthenticatedagentsRestaurantIndexImport.update({
+    id: '/(agents)/restaurant/',
+    path: '/restaurant/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
@@ -236,6 +244,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedretailPricingSellersImport
       parentRoute: typeof AuthenticatedImport
     }
+    '/_authenticated/(agents)/restaurant/': {
+      id: '/_authenticated/(agents)/restaurant/'
+      path: '/restaurant'
+      fullPath: '/restaurant'
+      preLoaderRoute: typeof AuthenticatedagentsRestaurantIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
     '/_authenticated/(retail)/pricing/': {
       id: '/_authenticated/(retail)/pricing/'
       path: '/pricing'
@@ -350,6 +365,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedrootIndexRoute: typeof AuthenticatedrootIndexRoute
   AuthenticatedSeoIndexRoute: typeof AuthenticatedSeoIndexRoute
   AuthenticatedretailPricingSellersRoute: typeof AuthenticatedretailPricingSellersRoute
+  AuthenticatedagentsRestaurantIndexRoute: typeof AuthenticatedagentsRestaurantIndexRoute
   AuthenticatedretailPricingIndexRoute: typeof AuthenticatedretailPricingIndexRoute
   AuthenticatedrootAdminIndexRoute: typeof AuthenticatedrootAdminIndexRoute
   AuthenticatedrootAgentsIndexRoute: typeof AuthenticatedrootAgentsIndexRoute
@@ -372,6 +388,8 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedSeoIndexRoute: AuthenticatedSeoIndexRoute,
   AuthenticatedretailPricingSellersRoute:
     AuthenticatedretailPricingSellersRoute,
+  AuthenticatedagentsRestaurantIndexRoute:
+    AuthenticatedagentsRestaurantIndexRoute,
   AuthenticatedretailPricingIndexRoute: AuthenticatedretailPricingIndexRoute,
   AuthenticatedrootAdminIndexRoute: AuthenticatedrootAdminIndexRoute,
   AuthenticatedrootAgentsIndexRoute: AuthenticatedrootAgentsIndexRoute,
@@ -411,6 +429,7 @@ export interface FileRoutesByFullPath {
   '/seo': typeof AuthenticatedSeoIndexRoute
   '/invitations/verify': typeof InvitationsVerifyIndexRoute
   '/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
+  '/restaurant': typeof AuthenticatedagentsRestaurantIndexRoute
   '/pricing': typeof AuthenticatedretailPricingIndexRoute
   '/admin': typeof AuthenticatedrootAdminIndexRoute
   '/agents': typeof AuthenticatedrootAgentsIndexRoute
@@ -435,6 +454,7 @@ export interface FileRoutesByTo {
   '/seo': typeof AuthenticatedSeoIndexRoute
   '/invitations/verify': typeof InvitationsVerifyIndexRoute
   '/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
+  '/restaurant': typeof AuthenticatedagentsRestaurantIndexRoute
   '/pricing': typeof AuthenticatedretailPricingIndexRoute
   '/admin': typeof AuthenticatedrootAdminIndexRoute
   '/agents': typeof AuthenticatedrootAgentsIndexRoute
@@ -461,6 +481,7 @@ export interface FileRoutesById {
   '/_authenticated/seo/': typeof AuthenticatedSeoIndexRoute
   '/invitations/verify/': typeof InvitationsVerifyIndexRoute
   '/_authenticated/(retail)/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
+  '/_authenticated/(agents)/restaurant/': typeof AuthenticatedagentsRestaurantIndexRoute
   '/_authenticated/(retail)/pricing/': typeof AuthenticatedretailPricingIndexRoute
   '/_authenticated/(root)/admin/': typeof AuthenticatedrootAdminIndexRoute
   '/_authenticated/(root)/agents/': typeof AuthenticatedrootAgentsIndexRoute
@@ -488,6 +509,7 @@ export interface FileRouteTypes {
     | '/seo'
     | '/invitations/verify'
     | '/pricing/sellers'
+    | '/restaurant'
     | '/pricing'
     | '/admin'
     | '/agents'
@@ -511,6 +533,7 @@ export interface FileRouteTypes {
     | '/seo'
     | '/invitations/verify'
     | '/pricing/sellers'
+    | '/restaurant'
     | '/pricing'
     | '/admin'
     | '/agents'
@@ -535,6 +558,7 @@ export interface FileRouteTypes {
     | '/_authenticated/seo/'
     | '/invitations/verify/'
     | '/_authenticated/(retail)/pricing/sellers'
+    | '/_authenticated/(agents)/restaurant/'
     | '/_authenticated/(retail)/pricing/'
     | '/_authenticated/(root)/admin/'
     | '/_authenticated/(root)/agents/'
@@ -589,6 +613,7 @@ export const routeTree = rootRoute
         "/_authenticated/(root)/",
         "/_authenticated/seo/",
         "/_authenticated/(retail)/pricing/sellers",
+        "/_authenticated/(agents)/restaurant/",
         "/_authenticated/(retail)/pricing/",
         "/_authenticated/(root)/admin/",
         "/_authenticated/(root)/agents/",
@@ -625,6 +650,10 @@ export const routeTree = rootRoute
     },
     "/_authenticated/(retail)/pricing/sellers": {
       "filePath": "_authenticated/(retail)/pricing/sellers.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/(agents)/restaurant/": {
+      "filePath": "_authenticated/(agents)/restaurant/index.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/(retail)/pricing/": {

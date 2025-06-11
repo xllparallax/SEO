@@ -2,6 +2,7 @@ import { useAuth } from "../context/auth";
 import { memo, useCallback, useMemo } from "react";
 
 const ROLES = ["super_admin", "user", "admin", "editor", "viewer"] as const;
+
 const SCOPES = [
   "read:users",
   "create:posts",
@@ -18,10 +19,9 @@ type CanProps = {
   children: React.ReactNode;
 };
 
-const usePermissions = () => {
+export const usePermissions = () => {
   const { data } = useAuth();
 
-  // Memoizar los valores del usuario para evitar re-renders innecesarios
   const userRole = useMemo(() => data?.user?.role, [data?.user?.role]);
   const userScopes = useMemo(
     () => data?.user?.scopes || [],
@@ -45,13 +45,32 @@ const usePermissions = () => {
     [userRole]
   );
 
-  return { hasScope, hasRole };
+  const canAccess = useCallback(
+    (allowedRoles?: string | string[]) => {
+      if (!allowedRoles) return true;
+
+      const rolesArray = Array.isArray(allowedRoles)
+        ? allowedRoles
+        : [allowedRoles];
+
+      return rolesArray.includes(userRole as string);
+    },
+    [userRole]
+  );
+
+  return { hasScope, hasRole, canAccess };
 };
 
 export const Can = memo(({ scope, role, children }: CanProps) => {
   const { hasScope, hasRole } = usePermissions();
 
   const allowed = useMemo(() => {
+    if (!scope && !role) return true;
+
+    if (scope && role) {
+      return hasScope(scope) && hasRole(role);
+    }
+
     return (scope && hasScope(scope)) || (role && hasRole(role));
   }, [scope, role, hasScope, hasRole]);
 

@@ -11,7 +11,7 @@ interface ExpandableDescriptionProps {
 export const AlertDialogTitle: React.FC<{ children: ReactNode }> = ({
   children,
 }) => (
-  <h3 className="text-sm font-semibold text-gray-700 text-left">{children}</h3>
+  <h3 className="text-sm font-semibold text-gray-900 text-left">{children}</h3>
 );
 
 export const AlertDialogDescription: React.FC<{ children: ReactNode }> = ({
@@ -82,7 +82,7 @@ interface AlertDialogProps {
   className?: string;
 }
 
-const AlertDialog: React.FC<AlertDialogProps> = ({
+export function AlertDialog({
   open,
   onClose,
   title,
@@ -90,7 +90,7 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
   footer,
   children,
   className,
-}) => {
+}: AlertDialogProps) {
   const [isVisible, setIsVisible] = useState(open);
   const [animateIn, setAnimateIn] = useState(false);
 
@@ -139,6 +139,4 @@ const AlertDialog: React.FC<AlertDialogProps> = ({
     </div>,
     document.body
   );
-};
-
-export default AlertDialog;
+}

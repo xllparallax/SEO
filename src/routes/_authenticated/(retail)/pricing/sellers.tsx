@@ -2,7 +2,7 @@ import { Store } from "lucide-react";
 // import { SellerData } from "../../../pricing/sellers/types";
 import { useEffect, useState } from "react";
 import { createFileRoute, useLocation } from "@tanstack/react-router";
-import { Tab } from "../../../../components/ui/tab";
+// import { Tab } from "../../../../components/ui/tab";
 
 export const Route = createFileRoute(
   "/_authenticated/(retail)/pricing/sellers"
@@ -87,13 +87,13 @@ function RouteComponent() {
       <div className="w-full">
         <div className="border-b border-gray-200">
           <nav className="flex h-14 bg-white">
-            <Tab
+            {/* <Tab
               as="link"
               to="/pricing/sellers"
               active={activeTab.pathname === "/pricing/sellers"}
             >
               Dashboard
-            </Tab>
+            </Tab> */}
           </nav>
         </div>
       </div>

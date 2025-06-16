@@ -6,11 +6,10 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   helperText?: string;
-  icon?: React.ReactNode;
 }
 
 const inputVariants = cva(
-  "w-full text-sm px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
+  "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
   {
     variants: {
       state: {
@@ -29,7 +28,10 @@ type LabelProps = PropsWithChildren<ComponentProps<"label">>;
 
 export function Label({ children, ...props }: LabelProps) {
   return (
-    <label {...props} className="block text-sm md:text-xs text-gray-800 mb-1">
+    <label
+      {...props}
+      className="block text-sm md:text-xs font-semibold text-gray-500 mb-3"
+    >
       {children}
     </label>
   );
@@ -41,69 +43,38 @@ export function InputText({
   helperText,
   className = "",
   id,
-  icon,
   ...props
 }: InputProps) {
   const hasError = Boolean(error);
   const describedById = hasError
     ? `${id}-error`
     : helperText
-      ? `${id}-helper`
-      : undefined;
+    ? `${id}-helper`
+    : undefined;
 
   return (
     <>
       {label && (
         <Label
           htmlFor={id}
-          className="text-sm font-medium text-gray-700 mb-1 flex items-center"
+          className="block text-sm md:text-xs font-medium text-dark mb-1"
         >
           {label}
         </Label>
       )}
-      {icon && (
-        <div className="relative rounded-md">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            {icon}
-          </div>
-          <input
-            type="text"
-            id={id}
-            aria-invalid={hasError}
-            aria-describedby={describedById}
-            className={cn(
-              inputVariants({
-                state: hasError
-                  ? "error"
-                  : props.disabled
-                    ? "disabled"
-                    : "default",
-              }),
-              className
-            )}
-            {...props}
-          />
-        </div>
-      )}
-      {!icon && (
-        <input
-          type="text"
-          id={id}
-          aria-invalid={hasError}
-          aria-describedby={describedById}
-          className={cn(
-            inputVariants({
-              state: hasError
-                ? "error"
-                : props.disabled
-                  ? "disabled"
-                  : "default",
-            }),
-            className
-          )}
-          {...props}
-        />
-      )}
+      <input
+        type="text"
+        id={id}
+        aria-invalid={hasError}
+        aria-describedby={describedById}
+        className={cn(
+          inputVariants({
+            state: hasError ? "error" : props.disabled ? "disabled" : "default",
+          }),
+          className
+        )}
+        {...props}
+      />
       {hasError && (
         <p
           id={`${id}-error`}

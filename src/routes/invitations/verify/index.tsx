@@ -1,12 +1,12 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import axios from "axios";
-import { InputText } from "../../../components/ui/input";
-import { Button } from "../../../components/ui/button";
-import Card from "../../../components/ui/card";
 import { Loader } from "lucide-react";
 import { apiClient } from "../../../http";
+import axios from "axios";
+import { Label } from "../../../components/ui/label";
+import { InputText } from "../../../components/ui/input-text";
+import { Button } from "../../../components/ui/button";
 
 export const Route = createFileRoute("/invitations/verify/")({
   component: RouteComponent,
@@ -23,15 +23,14 @@ type InvitationStatus =
   | "invalid"
   | "expired"
   | "already_accepted"
-  | "completed";
+  | "completed"
+  | "not_found"
+  | "user_alredy_created";
 
 interface VerificationData {
   email: string;
   token: string;
-  organizationId: string;
-  organizationName: string;
-  roleId: string;
-  roleName: string;
+  userIsAlreadyCreated: boolean;
 }
 
 function RouteComponent() {
@@ -47,7 +46,7 @@ function RouteComponent() {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const { data: verificationData, isLoading: isVerifying } = useQuery({
+  const { data: invitation, isLoading: isVerifying } = useQuery({
     queryKey: ["invitation", search.token],
     queryFn: async () => {
       try {
@@ -55,6 +54,8 @@ function RouteComponent() {
           `/invitations/verify?token=${search.token}`
         );
 
+        if (response.data.data.userIsAlreadyCreated) {
+        }
         setStatus("valid");
 
         return response.data.data;
@@ -62,8 +63,16 @@ function RouteComponent() {
         if (axios.isAxiosError(error)) {
           const errorMessage = error?.response?.data.message;
 
-          if (errorMessage.includes("Esta invitación ya ha sido aceptada")) {
+          if (errorMessage === "This invitation has already been accepted") {
             setStatus("already_accepted");
+          }
+
+          if (errorMessage === "This invitation has expired") {
+            setStatus("expired");
+          }
+
+          if (errorMessage === "Invitation not found") {
+            setStatus("not_found");
           }
 
           setMessage(error?.response?.data.message);
@@ -85,11 +94,11 @@ function RouteComponent() {
     isError,
   } = useMutation({
     mutationFn: async () => {
-      if (!verificationData) throw new Error("No hay datos de verificación");
+      if (!invitation) throw new Error("No hay datos de verificación");
 
       const response = await apiClient.post("/auth/registration/complete", {
-        email: verificationData.email,
-        verificationToken: verificationData.token,
+        email: invitation.email,
+        verificationToken: invitation.token,
         password: formData.password,
         name: formData.name,
       });
@@ -142,13 +151,9 @@ function RouteComponent() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!validateForm() || !verificationData) return;
+    if (!validateForm() || !invitation) return;
 
     completeRegistration();
-  };
-
-  const goToLogin = () => {
-    navigate({ to: "/login" });
   };
 
   useEffect(() => {
@@ -161,7 +166,7 @@ function RouteComponent() {
   const renderContent = () => {
     if (isVerifying || status === "loading") {
       return (
-        <div className="flex flex-col items-center justify-center p-6">
+        <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl">
           <Loader className="animate-spin" />
           <p className="mt-4 text-gray-600">Verificando invitación...</p>
         </div>
@@ -171,14 +176,11 @@ function RouteComponent() {
     switch (status) {
       case "valid":
         return (
-          <div className="p-6">
+          <div className="p-6 bg-white rounded-xl">
             <h2 className="text-2xl font-bold mb-4">Completa tu registro</h2>
             <p className="text-gray-600 mb-6">
-              Has sido invitado a unirte a{" "}
-              <strong>
-                {verificationData?.organizationName || "nuestra plataforma"}
-              </strong>
-              . Por favor, completa la información para finalizar tu registro.
+              Has sido invitado a unirte a <strong>nuestra plataforma</strong>.
+              Por favor, completa la información para finalizar tu registro.
             </p>
 
             {message && (
@@ -189,27 +191,17 @@ function RouteComponent() {
 
             <form onSubmit={handleSubmit}>
               <div className="mb-4">
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium mb-1"
-                >
-                  Email
-                </label>
+                <Label htmlFor="email">Email</Label>
                 <InputText
                   id="email"
-                  value={verificationData?.email || ""}
+                  value={invitation?.email || ""}
                   disabled
                   className="bg-gray-100"
                 />
               </div>
 
               <div className="mb-4">
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium mb-1"
-                >
-                  Nombre completo
-                </label>
+                <Label htmlFor="name">Nombre completo</Label>
                 <InputText
                   id="name"
                   name="name"
@@ -217,18 +209,10 @@ function RouteComponent() {
                   onChange={handleChange}
                   error={errors.name}
                 />
-                {errors.name && (
-                  <p className="text-red-500 text-sm mt-1">{errors.name}</p>
-                )}
               </div>
 
               <div className="mb-4">
-                <label
-                  htmlFor="password"
-                  className="block text-sm font-medium mb-1"
-                >
-                  Contraseña
-                </label>
+                <Label htmlFor="password">Contraseña</Label>
                 <InputText
                   id="password"
                   name="password"
@@ -237,18 +221,10 @@ function RouteComponent() {
                   onChange={handleChange}
                   error={errors.password}
                 />
-                {errors.password && (
-                  <p className="text-red-500 text-sm mt-1">{errors.password}</p>
-                )}
               </div>
 
               <div className="mb-6">
-                <label
-                  htmlFor="confirmPassword"
-                  className="block text-sm font-medium mb-1"
-                >
-                  Confirmar contraseña
-                </label>
+                <Label htmlFor="confirmPassword">Confirmar contraseña</Label>
                 <InputText
                   id="confirmPassword"
                   name="confirmPassword"
@@ -257,28 +233,20 @@ function RouteComponent() {
                   onChange={handleChange}
                   error={errors.confirmPassword}
                 />
-                {errors.confirmPassword && (
-                  <p className="text-red-500 text-sm mt-1">
-                    {errors.confirmPassword}
-                  </p>
-                )}
               </div>
 
-              <Button
-                isLoading={!isError && isSubmitting}
-                type="submit"
-                className="w-full"
-                disabled={!isError && isSubmitting}
-              >
-                Completar registro
-              </Button>
+              <div className="flex justify-center">
+                <Button type="submit" disabled={!isError && isSubmitting}>
+                  Completar registro
+                </Button>
+              </div>
             </form>
           </div>
         );
 
       case "completed":
         return (
-          <div className="p-6 text-center">
+          <div className="p-6 text-center bg-white rounded-xl">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 mb-4">
               <svg
                 className="w-8 h-8 text-green-500"
@@ -307,11 +275,34 @@ function RouteComponent() {
           </div>
         );
 
+      case "not_found":
+        return (
+          <div className="flex flex-col items-center justify-center p-6 bg-white rounded-xl">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-100 mb-4">
+              <svg
+                className="w-8 h-8 text-red-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </div>
+            <p className=" text-gray-600">Invitación no encontrada</p>
+          </div>
+        );
+
       case "expired":
       case "invalid":
       case "already_accepted":
         return (
-          <div className="p-6 text-center">
+          <div className="p-6 text-center bg-white rounded-xl">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-100 mb-4">
               <svg
                 className="w-8 h-8 text-red-500"
@@ -332,7 +323,7 @@ function RouteComponent() {
               No se puede procesar la invitación
             </h2>
             <p className="text-gray-600 mb-6">{message}</p>
-            <Button onClick={goToLogin}>Ir a iniciar sesión</Button>
+            <Link to="/login">Ir a iniciar sesión</Link>
           </div>
         );
 
@@ -342,8 +333,8 @@ function RouteComponent() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-      <Card className="w-full max-w-md shadow-lg">{renderContent()}</Card>
+    <div className="min-h-screen bg-gradient-to-br from-pink-500 to-yellow-500 flex items-center justify-center px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-md shadow-lg">{renderContent()}</div>
     </div>
   );
 }

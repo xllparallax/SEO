@@ -1,7 +1,7 @@
-import { LinkProps, Link as LinkTanstack } from "@tanstack/react-router";
-import { cn } from "../../../lib";
 import { cva, type VariantProps } from "class-variance-authority";
 import { ComponentProps, PropsWithChildren } from "react";
+import { LinkProps, Link as LinkTanstack } from "@tanstack/react-router";
+import { cn } from "../../../lib";
 
 const linkButtonVariants = cva(
   "inline-flex items-center px-4 py-2 font-semibold rounded-lg transition-all duration-300 text-xs group relative cursor-pointer",

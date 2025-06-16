@@ -5,21 +5,15 @@ import { Button } from "./button";
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   searchQuery: string;
   onClear?: () => void;
-  bgInput?: string;
 }
 
-export function InputSearch({
-  searchQuery,
-  onClear,
-  bgInput,
-  ...props
-}: InputProps) {
+export function InputSearch({ searchQuery, onClear, ...props }: InputProps) {
   return (
     <div className="relative">
       <InputText
         {...props}
         value={searchQuery}
-        className={`pl-9 pr-4 py-2 w-64 text-xs border-none ${bgInput}`}
+        className="pl-9 pr-4 py-2 w-64 text-xs font-medium text-gray-600 border-none bg-gray-50"
       />
       <Search size={16} className="absolute left-3 top-2 text-gray-400" />
       {searchQuery && (

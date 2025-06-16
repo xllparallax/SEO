@@ -122,13 +122,8 @@ export function Modal({
           className
         )}
       >
-        {/* {title && <AlertDialogTitle>{title}</AlertDialogTitle>} */}
         <AlertDialogCloseButton onClose={onClose} />
-        {/* {description && (
-          <AlertDialogDescription>{description}</AlertDialogDescription>
-        )} */}
         {children}
-        {/* {footer && <AlertDialogFooter>{footer}</AlertDialogFooter>}  */}
       </div>
     </div>,
     document.body

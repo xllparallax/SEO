@@ -10,7 +10,7 @@ import {
 } from "react-icons/lu";
 import { AlertCircle, CheckCircle, Clock, Loader2, RefreshCw } from 'lucide-react';
 import { Button } from "../../../../../components/ui/button";
-import { useAuth } from "../../../../../auth";
+import { useAuth } from "../../../../../context/auth"
 
 export const Route = createFileRoute(
   "/_authenticated/(agents)/restaurants/messages/"
@@ -508,7 +508,7 @@ function RouteComponent() {
     // const ws = new WebSocket(`${URL}`);
 
     // Añadir ping para mantener la conexión activa
-    let pingInterval: NodeJS.Timeout | null = null;
+    let pingInterval: number | null = null;
 
     ws.onopen = () => {
       console.log("Conectado al WebSocket");

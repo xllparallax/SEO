@@ -10,8 +10,7 @@ import {
   LuSlidersHorizontal,
   LuX,
 } from "react-icons/lu";
-import RestaurantCard from "../../../../../components/restaurants/RestaurantCard";
-
+import RestaurantCard from "../../../../../components/restaurants/RestaurantsCard"; 
 export const Route = createFileRoute(
   "/_authenticated/(agents)/restaurants/restaurants/"
 )({

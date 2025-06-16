@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { authClient } from '../../../../../../lib/auth-client'
 import { Category, Item, MenuRestaurant } from '../../../../../types'
 import axios from 'axios'
 import { Button } from '../../../../../components/ui/button'
@@ -14,11 +13,10 @@ import {
 } from 'react-icons/lu'
 import MenuModal from '../../../../../components/restaurants/MenuModal'
 import { Camera, LucideEdit } from 'lucide-react'
-import { Card } from '../../../../../components/collections'
-import { CardContent } from '../../../../../components/ui/card'
+import Card, { CardContent } from '../../../../../components/restaurants/Card' 
 import restLoading from '../../../../../../public/restaurants-loading.svg'
 import MenuExcelUploader from '../../../../../components/restaurants/MenuExcelUploader'
-import { useAuth } from '../../../../../auth'
+import { useAuth } from "../../../../../context/auth"
 
 export const Route = createFileRoute(
   '/_authenticated/(agents)/restaurants/menu/',

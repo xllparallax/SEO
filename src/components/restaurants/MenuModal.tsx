@@ -5,7 +5,7 @@ import axios from 'axios';
 import ImageUploader from './ImageUploader';
 import Swal from 'sweetalert2';
 import { Modal } from '../ui/modal';
-import { AlertNotification, SuccessNotification } from '../alerts';
+import { AlertNotification, SuccessNotification } from '../ui/alerts'
 
 // Define types if needed
 type CategoryFormData = {

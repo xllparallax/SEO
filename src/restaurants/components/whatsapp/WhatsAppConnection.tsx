@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Button } from '../../../components/ui/button';
-import Card, { CardContent, CardHeader, CardTitle } from '../../../components/ui/card';
-import Badge from '../../../components/ui/badge';
+import Card, { CardContent, CardHeader, CardTitle } from '../../../components/restaurants/Card';
+import Badge from '../../../components/restaurants/Bagde';
 import { QrCode, Smartphone, Wifi, WifiOff, Battery, Plug } from 'lucide-react';
 
 interface ConnectionStatus {
@@ -38,7 +38,7 @@ const WhatsAppConnection: React.FC<WhatsAppConnectionProps> = ({
   const [error, setError] = useState<string | null>(null);
   
   // Referencias para controlar intervalos
-  const statusIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const statusIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const qrAttemptCountRef = useRef(0);
   const maxQrAttempts = 10; // Máximo 10 intentos para obtener QR
 
@@ -421,7 +421,7 @@ const WhatsAppConnection: React.FC<WhatsAppConnectionProps> = ({
         </div>
 
         {/* Estado de runtime - Solo en desarrollo */}
-        {process.env.NODE_ENV === 'development' && (
+        {import.meta.env.MODE === 'development' && (
           <div className="text-xs text-gray-500 space-y-1 p-2 bg-gray-50 rounded">
             <p><strong>Estado BD:</strong> {status?.dbStatus || 'N/A'}</p>
             <p><strong>Estado WS:</strong> {status?.connectionState || 'N/A'}</p>

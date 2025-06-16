@@ -1,21 +1,17 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Card } from "../../../../../components/collections";
-import {
+import Card, {
   CardContent,
   CardHeader,
   CardTitle,
-} from "../../../../../components/ui/card";
+} from "../../../../../components/restaurants/Card";
 import { useState, useEffect, useRef } from 'react';
-import Badge from '../../../../../components/ui/badge';
+import Badge from '../../../../../components/restaurants/Bagde';
 import { Button } from '../../../../../components/ui/button';
 import {
-  Eye,
   Search,
   Calendar,
   Phone,
   MessageSquare,
-  Filter,
-  Loader,
   X,
   AlertCircle,
   CheckCircle,
@@ -23,9 +19,8 @@ import {
   RefreshCw,
   ChevronLeft,
   ChevronRight,
-  Download
 } from 'lucide-react';
-import { useAuth } from '../../../../../auth';
+import { useAuth } from "../../../../../context/auth"
 import restLoading from '../../../../../../public/restaurants-loading.svg'
 import {
   useQuery,

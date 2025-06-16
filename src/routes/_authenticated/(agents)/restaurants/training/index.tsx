@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 // import restLoading from '../../../../../../public/restaurants-loading.svg'
 import { useState } from 'react';
-import { useAuth } from '../../../../../auth';
+import { useAuth } from "../../../../../context/auth"
 import { Button } from '../../../../../components/ui/button';
 import { Modal } from '../../../../../components/ui/modal';
 import { ParticipantForm } from '../../../../../components/restaurants/FormsParticipant';
@@ -9,7 +9,6 @@ import { TrainingForm } from '../../../../../components/restaurants/FormsTrainin
 import { Training } from '../../../../../types';
 import { getAllTraining } from '../../../../../restaurants/hooks/use-get-training';
 import DetailsTrainingDrawer from '../../../../../restaurants/components/trainings/details-training-drawers';
-// import { Label } from '../../../../../components/ui/input';
 import { FilterByDate } from '../../../../../restaurants/components/trainings/filter-by-date';
 import { FilterByDatetime } from '../../../../../restaurants/components/trainings/filter-by-datetime';
 import { FilterByTitle } from '../../../../../restaurants/components/trainings/filter-by-tiltle';

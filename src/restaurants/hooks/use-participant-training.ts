@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
-import { http } from "../../http";
-import { AlertNotification, SuccessNotification } from "../../components/alerts";
+import { http } from "../http";
+import { AlertNotification, SuccessNotification } from "../../components/ui/alerts";
 
 export function useTraining(organizationId: string, userId?: string ) {
   

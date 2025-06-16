@@ -17,21 +17,21 @@ import {
 import clsx from "clsx";
 import { InputText } from "../../../../../components/ui/input";
 import axios from "axios";
-import { AgentConfig } from "../../../../../types/agents";
+import { AgentConfig } from "../../../../../types/index";
 import Card, {
   CardContent,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "../../../../../components/ui/card";
+} from "../../../../../components/restaurants/Card";
 import { Button } from "../../../../../components/ui/button";
 import { Can } from "../../../../../components/can";
-import Badge from "../../../../../components/ui/badge";
+import Badge from "../../../../../components/restaurants/Bagde";
 // import { ScheduleSelectorList } from "../../../../../components/restaurants/ScheduleSelectorList";
 import { RestaurantInfoTab } from "../../../../../components/restaurants/RestaurantScheduleModal";
 import restLoading from '../../../../../../public/restaurants-loading.svg'
-import { useAuth } from "../../../../../auth";
-import { AlertNotification, SuccessNotification } from "../../../../../components/alerts";
+import { useAuth } from "../../../../../context/auth"
+import { AlertNotification, SuccessNotification } from "../../../../../components/ui/alerts";
 
 export const Route = createFileRoute(
   "/_authenticated/(agents)/restaurants/agents/$agentId/config"

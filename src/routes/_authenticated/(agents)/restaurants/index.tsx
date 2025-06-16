@@ -3,11 +3,10 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { Agent, Provider, Restaurant } from "../../../../types";
 import { OrganizationCard } from "../../../../components/restaurants/OrganizationCard";
-import { authClient } from "../../../../../lib/auth-client";
 import { Button } from "../../../../components/ui/button";
 import { LuPlus, LuX } from "react-icons/lu";
 import restLoading from "../../../../../public/restaurants-loading.svg"
-import { useAuth } from "../../../../auth";
+import { useAuth } from "../../../../context/auth"
 
 export const Route = createFileRoute("/_authenticated/(agents)/restaurants/")({
   component: RouteComponent,

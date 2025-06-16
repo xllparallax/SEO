@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { http } from "../../http";
+import { http } from "../http"; 
 
 export function getAllTraining(organizationId: string) {
 

@@ -6,7 +6,7 @@ import { toast } from "react-hot-toast";
 import { v4 as uuidv4 } from "uuid";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
-import { AlertNotification, SuccessNotification } from "../alerts";
+import { AlertNotification, SuccessNotification } from '../ui/alerts'
 
 type ScheduleEntry = {
   dayOfWeek: string;

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import Card, { CardContent, CardHeader, CardTitle } from '../../../components/ui/card';
-import Badge from '../../../components/ui/badge';
+import Card, { CardContent, CardHeader, CardTitle } from '../../../components/restaurants/Card';
+import Badge from '../../../components/restaurants/Bagde';
 import { Button } from '../../../components/ui/button';
 import { MessageCircle, Users, Search, RefreshCw, Send } from 'lucide-react';
 import { InputText } from '../../../components/ui/input'; 

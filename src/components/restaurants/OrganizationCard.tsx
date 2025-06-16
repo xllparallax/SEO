@@ -1,6 +1,6 @@
 import { LuExternalLink, LuMessageSquare } from "react-icons/lu";
-import Card, { CardContent } from "../ui/card";
-import Badge from "../ui/badge";
+import Card, { CardContent } from './Card'
+import Badge from "./Bagde";
 import { Button } from "../ui/button";
 
 interface Agent {

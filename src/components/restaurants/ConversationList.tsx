@@ -1,6 +1,6 @@
 import React from "react";
 import { MessageSquare, Clock, User } from "lucide-react";
-import Badge from "../ui/badge";
+import Badge from "./Bagde";
 // import { conversations } from '../../data/mockData';
 // import { Conversation } from '../../types';
 

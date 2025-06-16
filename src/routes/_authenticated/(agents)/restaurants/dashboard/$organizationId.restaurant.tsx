@@ -2,13 +2,12 @@
 
 import { createFileRoute, useParams } from '@tanstack/react-router';
 import ConversationList from '../../../../../components/restaurants/ConversationList';
-import ActivityChart from '../../../../../components/chart/ActivityChart';
-import StatCard from '../../../../../components/chart/StatCard';
+import ActivityChart from '../../../../../components/restaurants/chart/ActivityChart'; 
+import StatCard from '../../../../../components/restaurants/chart/StatCard';
 import { Button } from '../../../../../components/ui/button';
-import { conversations, metrics } from '../../../../../data/mockData';
-import { Calendar, ContactRound, MessageSquare, CheckCircle, XCircle, AlertCircle, Loader2, TrendingUp, Users, Users2 } from 'lucide-react';
+import { ContactRound, MessageSquare, CheckCircle, XCircle, AlertCircle, Loader2, TrendingUp, Users2 } from 'lucide-react';
 import axios from 'axios';
-import { useAuth } from '../../../../../auth';
+import { useAuth } from "../../../../../context/auth"
 import { useQuery } from '@tanstack/react-query';
 
 export const Route = createFileRoute(

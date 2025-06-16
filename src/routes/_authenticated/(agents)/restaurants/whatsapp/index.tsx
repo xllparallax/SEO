@@ -1,12 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react';
-import { toast } from 'react-hot-toast';
-import axios from 'axios';
 import { InputText } from '../../../../../components/ui/input';
-import { Plus, Smartphone, Settings, Trash2 } from 'lucide-react';
+import { Plus, Smartphone, Trash2 } from 'lucide-react';
 import { Button } from '../../../../../components/ui/button';
-import Card, { CardContent, CardHeader, CardTitle } from '../../../../../components/ui/card';
-import { useAuth } from '../../../../../auth';
+import Card, { CardContent, CardHeader, CardTitle } from '../../../../../components/restaurants/Card';
+import { useAuth } from '../../../../../context/auth';
 import WhatsAppConnection from '../../../../../restaurants/components/whatsapp/WhatsAppConnection';
 import WhatsAppChats from '../../../../../restaurants/components/whatsapp/WhatsAppChats';
 

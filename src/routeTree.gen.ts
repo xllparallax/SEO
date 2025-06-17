@@ -22,7 +22,6 @@ import { Route as AuthenticatedrootAgentsIndexImport } from './routes/_authentic
 import { Route as AuthenticatedrootAdminIndexImport } from './routes/_authenticated/(root)/admin/index'
 import { Route as AuthenticatedretailPricingIndexImport } from './routes/_authenticated/(retail)/pricing/index'
 import { Route as AuthenticatedagentsRestaurantsIndexImport } from './routes/_authenticated/(agents)/restaurants/index'
-import { Route as AuthenticatedagentsRestaurantIndexImport } from './routes/_authenticated/(agents)/restaurant/index'
 import { Route as AuthenticatedretailPricingSellersImport } from './routes/_authenticated/(retail)/pricing/sellers'
 import { Route as AuthenticatedSeoContentScheduleIndexImport } from './routes/_authenticated/seo/content/schedule/index'
 import { Route as AuthenticatedSeoContentGenerateIndexImport } from './routes/_authenticated/seo/content/generate/index'
@@ -113,13 +112,6 @@ const AuthenticatedagentsRestaurantsIndexRoute =
   AuthenticatedagentsRestaurantsIndexImport.update({
     id: '/(agents)/restaurants/',
     path: '/restaurants/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
-const AuthenticatedagentsRestaurantIndexRoute =
-  AuthenticatedagentsRestaurantIndexImport.update({
-    id: '/(agents)/restaurant/',
-    path: '/restaurant/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
@@ -316,13 +308,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedretailPricingSellersImport
       parentRoute: typeof AuthenticatedImport
     }
-    '/_authenticated/(agents)/restaurant/': {
-      id: '/_authenticated/(agents)/restaurant/'
-      path: '/restaurant'
-      fullPath: '/restaurant'
-      preLoaderRoute: typeof AuthenticatedagentsRestaurantIndexImport
-      parentRoute: typeof AuthenticatedImport
-    }
     '/_authenticated/(agents)/restaurants/': {
       id: '/_authenticated/(agents)/restaurants/'
       path: '/restaurants'
@@ -500,7 +485,6 @@ interface AuthenticatedRouteChildren {
   AuthenticatedrootIndexRoute: typeof AuthenticatedrootIndexRoute
   AuthenticatedSeoIndexRoute: typeof AuthenticatedSeoIndexRoute
   AuthenticatedretailPricingSellersRoute: typeof AuthenticatedretailPricingSellersRoute
-  AuthenticatedagentsRestaurantIndexRoute: typeof AuthenticatedagentsRestaurantIndexRoute
   AuthenticatedagentsRestaurantsIndexRoute: typeof AuthenticatedagentsRestaurantsIndexRoute
   AuthenticatedretailPricingIndexRoute: typeof AuthenticatedretailPricingIndexRoute
   AuthenticatedrootAdminIndexRoute: typeof AuthenticatedrootAdminIndexRoute
@@ -532,8 +516,6 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedSeoIndexRoute: AuthenticatedSeoIndexRoute,
   AuthenticatedretailPricingSellersRoute:
     AuthenticatedretailPricingSellersRoute,
-  AuthenticatedagentsRestaurantIndexRoute:
-    AuthenticatedagentsRestaurantIndexRoute,
   AuthenticatedagentsRestaurantsIndexRoute:
     AuthenticatedagentsRestaurantsIndexRoute,
   AuthenticatedretailPricingIndexRoute: AuthenticatedretailPricingIndexRoute,
@@ -591,7 +573,6 @@ export interface FileRoutesByFullPath {
   '/seo': typeof AuthenticatedSeoIndexRoute
   '/invitations/verify': typeof InvitationsVerifyIndexRoute
   '/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
-  '/restaurant': typeof AuthenticatedagentsRestaurantIndexRoute
   '/restaurants': typeof AuthenticatedagentsRestaurantsIndexRoute
   '/pricing': typeof AuthenticatedretailPricingIndexRoute
   '/admin': typeof AuthenticatedrootAdminIndexRoute
@@ -625,7 +606,6 @@ export interface FileRoutesByTo {
   '/seo': typeof AuthenticatedSeoIndexRoute
   '/invitations/verify': typeof InvitationsVerifyIndexRoute
   '/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
-  '/restaurant': typeof AuthenticatedagentsRestaurantIndexRoute
   '/restaurants': typeof AuthenticatedagentsRestaurantsIndexRoute
   '/pricing': typeof AuthenticatedretailPricingIndexRoute
   '/admin': typeof AuthenticatedrootAdminIndexRoute
@@ -661,7 +641,6 @@ export interface FileRoutesById {
   '/_authenticated/seo/': typeof AuthenticatedSeoIndexRoute
   '/invitations/verify/': typeof InvitationsVerifyIndexRoute
   '/_authenticated/(retail)/pricing/sellers': typeof AuthenticatedretailPricingSellersRoute
-  '/_authenticated/(agents)/restaurant/': typeof AuthenticatedagentsRestaurantIndexRoute
   '/_authenticated/(agents)/restaurants/': typeof AuthenticatedagentsRestaurantsIndexRoute
   '/_authenticated/(retail)/pricing/': typeof AuthenticatedretailPricingIndexRoute
   '/_authenticated/(root)/admin/': typeof AuthenticatedrootAdminIndexRoute
@@ -698,7 +677,6 @@ export interface FileRouteTypes {
     | '/seo'
     | '/invitations/verify'
     | '/pricing/sellers'
-    | '/restaurant'
     | '/restaurants'
     | '/pricing'
     | '/admin'
@@ -731,7 +709,6 @@ export interface FileRouteTypes {
     | '/seo'
     | '/invitations/verify'
     | '/pricing/sellers'
-    | '/restaurant'
     | '/restaurants'
     | '/pricing'
     | '/admin'
@@ -765,7 +742,6 @@ export interface FileRouteTypes {
     | '/_authenticated/seo/'
     | '/invitations/verify/'
     | '/_authenticated/(retail)/pricing/sellers'
-    | '/_authenticated/(agents)/restaurant/'
     | '/_authenticated/(agents)/restaurants/'
     | '/_authenticated/(retail)/pricing/'
     | '/_authenticated/(root)/admin/'
@@ -829,7 +805,6 @@ export const routeTree = rootRoute
         "/_authenticated/(root)/",
         "/_authenticated/seo/",
         "/_authenticated/(retail)/pricing/sellers",
-        "/_authenticated/(agents)/restaurant/",
         "/_authenticated/(agents)/restaurants/",
         "/_authenticated/(retail)/pricing/",
         "/_authenticated/(root)/admin/",
@@ -875,10 +850,6 @@ export const routeTree = rootRoute
     },
     "/_authenticated/(retail)/pricing/sellers": {
       "filePath": "_authenticated/(retail)/pricing/sellers.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/(agents)/restaurant/": {
-      "filePath": "_authenticated/(agents)/restaurant/index.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/(agents)/restaurants/": {

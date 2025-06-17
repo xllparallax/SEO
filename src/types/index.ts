@@ -1,3 +1,15 @@
+export interface ServiceCardProps {
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  isRecommended?: boolean;
+  viewMode?: "grid" | "list";
+  gradient?: string;
+  bgColor?: string;
+  textColor?: string;
+  id: string;
+}
+
 export interface AgentConfig {
   id?: string;
   nameOrganization: string;

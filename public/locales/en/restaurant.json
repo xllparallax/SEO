@@ -5,6 +5,7 @@
     "menu": "Menu",
     "agent": "Agent",
     "messages": "Messages",
-    "contacts": "Contacts"
+    "contacts": "Contacts",
+    "training": "training"
   }
 }

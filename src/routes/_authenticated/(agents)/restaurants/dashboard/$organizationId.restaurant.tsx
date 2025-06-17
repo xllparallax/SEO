@@ -2,7 +2,7 @@
 
 import { createFileRoute, useParams } from '@tanstack/react-router';
 import ConversationList from '../../../../../components/restaurants/ConversationList';
-import ActivityChart from '../../../../../components/restaurants/chart/ActivityChart'; 
+import ActivityChart from '../../../../../components/restaurants/chart/ActivityChart';
 import StatCard from '../../../../../components/restaurants/chart/StatCard';
 import { Button } from '../../../../../components/ui/button';
 import { ContactRound, MessageSquare, CheckCircle, XCircle, AlertCircle, Loader2, TrendingUp, Users2 } from 'lucide-react';
@@ -277,12 +277,12 @@ function RouteComponent() {
     // Si está activo (valor es "activate")
     if (status === "activate") {
       return (
-        <div className="p-4 bg-green-50 rounded-md border border-green-200">
+        <div className="p-4 bg-green-50 border-green-200 dark:bg-green-800 dark:text-green-200 dark:border-green-500 rounded-md border ">
           <div className="flex items-center">
-            <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-            <p className="text-sm font-medium text-green-800">Agente IA activado</p>
+            <CheckCircle className="h-4 w-4 text-green-500 dark:text-green-200 mr-2" />
+            <p className="text-sm font-medium text-green-800 dark:text-green-400">Agente IA activado</p>
           </div>
-          <p className="text-xs text-green-700 mt-1">En operacion</p>
+          <p className="text-xs text-green-700 dark:text-green-500 mt-1">En operacion</p>
         </div>
       );
     }
@@ -347,7 +347,7 @@ function RouteComponent() {
 
       {/* Banner con nombre dinámico */}
       <div className='flex flex-col'>
-        <div className="relative mb-12 p-4 md:p-6 rounded-3xl overflow-hidden -z-10">
+        <div className="relative mb-12 p-4 md:p-6 rounded-3xl overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/90 to-purple-600/90 animate-gradient"></div>
           <div className="absolute inset-0">
             <svg
@@ -419,7 +419,7 @@ function RouteComponent() {
           className="lg:col-span-2"
         />
 
-        <div className="bg-white rounded-card shadow-card p-6">
+        <div className="bg-white dark:bg-gray-800 dark:text-white rounded-card rounded-xl shadow-card p-6">
           <h3 className="text-lg font-semibold text-text-dark mb-4">Temas principales</h3>
           <div className="space-y-4">
             {topTopics?.topTopics && topTopics.topTopics.length > 0 ? (
@@ -450,12 +450,12 @@ function RouteComponent() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
           {isLoadingConversations ? (
-            <div className="bg-white rounded-lg shadow-sm p-6 flex justify-center items-center">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 flex justify-center items-center">
               <Loader2 className="h-6 w-6 text-blue-500 mr-2 animate-spin" />
               <p className="text-gray-500">Cargando conversaciones recientes...</p>
             </div>
           ) : recentConversations && recentConversations.length > 0 ? (
-            <div className="bg-white rounded-lg shadow-sm p-4">
+            <div className="bg-white dark:bg-gray-800 dark:text-white rounded-card rounded-xl shadow-sm p-4">
               <h3 className="text-lg font-semibold text-text-dark mb-4 px-2">Conversaciones recientes</h3>
               <ConversationList
                 conversations={recentConversations.map(conv => ({
@@ -469,7 +469,7 @@ function RouteComponent() {
                     ? conv.timestamp
                     : new Date().toISOString(),
                   messages: conv.messageCount,
-                  topic: undefined, 
+                  topic: undefined,
                 }))}
                 onSelect={(id) => id}
               />
@@ -481,12 +481,12 @@ function RouteComponent() {
           )}
         </div>
 
-        <div className="bg-white rounded-card shadow-card p-6">
+        <div className="bg-white dark:bg-gray-800 dark:text-white rounded-card rounded-xl shadow-card p-6">
           <h3 className="text-lg font-semibold text-text-dark mb-4">Acciones rápidas</h3>
           <div className="space-y-3">
             <Button
               variant="outline"
-              className="w-full justify-start"
+              className="w-full justify-start dark:text-white"
               as="link"
               to="/restaurants/messages"
               icon={<MessageSquare size={18} />}
@@ -495,7 +495,7 @@ function RouteComponent() {
             </Button>
             <Button
               variant="outline"
-              className="w-full justify-start"
+              className="w-full justify-start dark:text-white"
               as="link"
               to="/restaurants/contacts"
               icon={<ContactRound size={18} />}
@@ -512,23 +512,6 @@ function RouteComponent() {
               isLoading={isLoading}
             />
           </div>
-
-          {/* Información adicional del agente si está disponible */}
-          {/* {agentInfo && agentInfo.length > 0 && (
-            <div className="mt-4 pt-4 border-t border-gray-200">
-              <h4 className="text-sm font-medium text-gray-700 mb-2">Detalles del agente</h4>
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="bg-gray-50 p-2 rounded">
-                  <span className="block text-gray-500">Proveedor</span>
-                  <span className="font-medium">{agentInfo[0].provider}</span>
-                </div>
-                <div className="bg-gray-50 p-2 rounded">
-                  <span className="block text-gray-500">Modelo</span>
-                  <span className="font-medium">{agentInfo[0].models}</span>
-                </div>
-              </div>
-            </div>
-          )} */}
         </div>
       </div>
     </div>

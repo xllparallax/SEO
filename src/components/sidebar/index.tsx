@@ -268,6 +268,7 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
     </div>
   );
 };
+
 const ThemeOption: React.FC<{
   theme: "light" | "dark" | "system";
   currentTheme: string;

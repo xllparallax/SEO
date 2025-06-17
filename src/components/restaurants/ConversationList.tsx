@@ -45,11 +45,11 @@ const ConversationList: React.FC<ConversationListProps> = ({
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "bot":
-        return <Badge className='bg-blue-100 text-blue-800'>Activo</Badge>;
+        return <Badge className='bg-blue-100 text-blue-800 dark:bg-blue-200 dark:text-blue-900'>Activo</Badge>;
       case "human":
-        return <Badge className='bg-red-100 text-red-800'>Transferido</Badge>;
+        return <Badge className='bg-red-100 text-red-800 dark:bg-red-200 dark:text-red-900'>Transferido</Badge>;
       case "pending":
-        return <Badge className='bg-yellow-100 text-yellow-800'>Pendiente</Badge>;
+        return <Badge className='bg-yellow-100 text-yellow-800 dark:bg-yellow-200 dark:text-yellow-900'>Pendiente</Badge>;
       default:
         return <Badge>{status}</Badge>;
     }
@@ -65,7 +65,7 @@ const ConversationList: React.FC<ConversationListProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-card shadow-card overflow-hidden">
+    <div className="bg-white dark:bg-gray-800 dark:text-white rounded-card rounded-xl shadow-card overflow-hidden">
       {/* <div className="p-4 border-b border-gray-200">
         <h3 className="text-lg font-semibold text-text-dark">
           Recent Conversations
@@ -81,7 +81,7 @@ const ConversationList: React.FC<ConversationListProps> = ({
           conversations.map((conversation) => (
             <div
               key={conversation.id}
-              className={`p-4 hover:bg-gray-50 cursor-pointer transition-colors ${selectedId === conversation.id ? "bg-primary-light/10" : ""
+              className={`p-4 hover:bg-gray-50 hover:dark:bg-gray-600 cursor-pointer transition-colors ${selectedId === conversation.id ? "bg-primary-light/10" : ""
                 }`}
               onClick={() => onSelect(conversation.id)}
             >

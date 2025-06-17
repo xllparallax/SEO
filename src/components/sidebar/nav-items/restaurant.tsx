@@ -8,11 +8,17 @@ import {
   LayoutGrid,
   ChevronLeft,
   MessageCircleMore,
+  FileCheck2,
 } from "lucide-react";
+import { useAuth } from "../../../context/auth";
 
 export const restaurantNavItems = (pathname: string): NavItem[] => {
   // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { data } = useAuth()
   const { t } = useTranslation();
+
+  const organizationId = data?.session?.activeOrganizationId || null
+  const agentId = data?.session?.activeAgentId || null
 
   return [
     {
@@ -29,39 +35,46 @@ export const restaurantNavItems = (pathname: string): NavItem[] => {
       can: "super_admin",
     },
     {
-      path: "/restaurant/dashboard",
+      path: `/restaurants/dashboard/${organizationId}/restaurant`,
       label: t("restaurant:sidebar.dashboard"),
       icon: <LayoutGrid size={17} />,
-      isActive: pathname === "/restaurant/dashboard",
+      isActive: pathname === `/restaurants/dashboard/${organizationId}/restaurant`,
       separator: true,
       can: ["admin", "user"],
     },
     {
-      path: "/restaurant/menu",
+      path: "/restaurants/menu",
       label: t("restaurant:sidebar.menu"),
       icon: <SquareMenu size={17} />,
-      isActive: pathname === "/restaurant/menu",
+      isActive: pathname === "/restaurants/menu",
       can: ["admin", "user"],
     },
     {
-      path: "/restaurant/agent",
+      path: `/restaurants/agents/${agentId}/config`,
       label: t("restaurant:sidebar.agent"),
       icon: <Bot size={17} />,
-      isActive: pathname === "/restaurant/agent",
+      isActive: pathname === `/restaurants/agents/${agentId}/config`,
       can: ["admin", "user"],
     },
     {
-      path: "/restaurant/messages",
+      path: "/restaurants/messages",
       label: t("restaurant:sidebar.messages"),
       icon: <MessageCircleMore size={17} />,
-      isActive: pathname === "/restaurant/messages",
+      isActive: pathname === "/restaurants/messages",
       can: ["admin", "user"],
     },
     {
-      path: "/restaurant/contacts",
+      path: "/restaurants/contacts",
       label: t("restaurant:sidebar.contacts"),
       icon: <Contact size={17} />,
-      isActive: pathname === "/restaurant/contacts",
+      isActive: pathname === "/restaurants/contacts",
+      can: ["admin", "user"],
+    },
+    {
+      path: "/restaurants/training",
+      label: t("restaurant:sidebar.training"),
+      icon: <FileCheck2 size={17} />,
+      isActive: pathname === "/restaurants/training",
       can: ["admin", "user"],
     },
   ];

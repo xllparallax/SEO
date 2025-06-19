@@ -1,15 +1,16 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Link } from "@tanstack/react-router";
-import logoExito from "../../../../../../../public/exito-logo.webp";
-import logoJumbo from "../../../../../../../public/jumbo-logo.webp";
-import logoAlkosto from "../../../../../../../public/alksoto-logo.webp";
-import logoOlimpica from "../../../../../../../public/olimpica-logo.webp";
-import { useQuery } from "@tanstack/react-query";
-import logoFalabella from "../../../../../../../public/falabella-logo.webp";
-import { BetweenHorizontalStart, ShoppingBag } from "lucide-react";
-import { apiClient } from "../../../../../../http";
-import { Column } from "../../-types";
 import { Card } from "../../../../../../components/ui/card";
+import { Column } from "../../-types";
+import logoJumbo from "../../../../../../../public/imgs/jumbo-logo.webp";
+import logoExito from "../../../../../../../public/imgs/exito-logo.webp";
+import logoAlkosto from "../../../../../../../public/imgs/alksoto-logo.webp";
+import logoOlimpica from "../../../../../../../public/imgs/olimpica-logo.webp";
+import logoFalabella from "../../../../../../../public/imgs/falabella-logo.webp";
+import { useQuery } from "@tanstack/react-query";
 import { DataTable } from "../../-components/data-table";
+import { apiClient } from "../../../../../../http";
+import { BetweenHorizontalStart, ShoppingBag } from "lucide-react";
 
 export function RecentProductsTablePricing() {
   const { data } = useQuery({
@@ -107,12 +108,12 @@ export function RecentProductsTablePricing() {
                   row.marketplaces[idx].toLowerCase() === "olimpica"
                     ? "bg-red-50 border-red-200"
                     : row.marketplaces[idx].toLowerCase() === "falabella"
-                    ? "bg-green-50 border-green-200"
-                    : row.marketplaces[idx].toLowerCase() === "jumbo"
-                    ? "bg-green-50 border-green-400"
-                    : row.marketplaces[idx].toLowerCase() === "exito"
-                    ? "bg-yellow-50 border-yellow-200"
-                    : "bg-orange-50 border-orange-200"
+                      ? "bg-green-50 border-green-200"
+                      : row.marketplaces[idx].toLowerCase() === "jumbo"
+                        ? "bg-green-50 border-green-400"
+                        : row.marketplaces[idx].toLowerCase() === "exito"
+                          ? "bg-yellow-50 border-yellow-200"
+                          : "bg-orange-50 border-orange-200"
                 } rounded-full text-xs font-medium text-gray-500`}
               >
                 {row.marketplaces[idx].toLowerCase() === "olimpica" ? (

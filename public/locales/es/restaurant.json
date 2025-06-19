@@ -1,0 +1,11 @@
+{
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "restaurants": "Restaurantes",
+    "menu": "Menú",
+    "agent": "Agente",
+    "messages": "Mensajes",
+    "contacts": "Contactos",
+    "training": "Capacitación"
+  }
+}

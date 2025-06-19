@@ -1,19 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Filter, Grid, List, Text } from "lucide-react";
-import { Section } from "../../../components/ui/secction";
 import { Banner } from "../../../components/ui/banner";
 import { Button } from "../../../components/ui/button";
-import { ContentGrid } from "./content/generate/-components/view-grid";
 import { ContentList } from "./content/generate/-components/view-list";
+import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "../../../http";
+import { Section } from "../../../components/ui/section";
 
 export const Route = createFileRoute("/_authenticated/seo/")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  const { t } = useTranslation(["seo"]);
   const [view, setView] = useState<"grid" | "list">("grid");
 
   const handleChangeView = (view: "grid" | "list") => {
@@ -34,10 +35,10 @@ function RouteComponent() {
   return (
     <Section>
       <Banner
-        title="Contenidos"
-        description="Administra tus contenidos y potencia tu posicionamiento digital"
-        icon={<Text size={100} />}
-        aria-label="Blogs"
+        title={t("seo:banner.title")}
+        description={t("seo:banner.description")}
+        bgBlur="blue"
+        aria-label={t("seo:banner.title")}
       />
       {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 h-auto w-full">
         <Cards
@@ -47,21 +48,33 @@ function RouteComponent() {
           value={10}
         />
         <Cards
-          title="Publicados"
-          icon={<BookCheck size={18} className="text-green-600" />}
-          iconBg="bg-green-100"
+          title={t("seo:stats.published")}
+          icon={
+            <BookCheck
+              size={18}
+              className="text-green-600 dark:text-green-800"
+            />
+          }
+          iconBg="bg-green-100 dark:bg-green-200"
           value={10}
         />
         <Cards
-          title="Palabras Promedio"
-          icon={<CaseSensitive size={18} className="text-purple-500" />}
-          iconBg="bg-purple-100"
+          title={t("seo:stats.averageWords")}
+          icon={
+            <CaseSensitive
+              size={18}
+              className="text-purple-500 dark:text-purple-800"
+            />
+          }
+          iconBg="bg-purple-100 dark:bg-purple-200"
           value={10}
         />
         <Cards
-          title="Puntuación SEO"
-          icon={<Globe size={18} className="text-indigo-500" />}
-          iconBg="bg-indigo-100"
+          title={t("seo:stats.seoScore")}
+          icon={
+            <Globe size={18} className="text-indigo-500 dark:text-indigo-800" />
+          }
+          iconBg="bg-indigo-100 dark:bg-indigo-200"
           value={10}
         />
       </div> */}
@@ -120,109 +133,105 @@ function RouteComponent() {
           </div>
         </div>
       </div>
-      {view === "grid" ? (
-        <ContentGrid contents={contents} />
-      ) : (
-        <ContentList contents={contents} />
-      )}
+      <ContentList contents={contents} />
     </Section>
   );
 }
 
-type CMSOption = "wordpress" | "shopify" | "ghost" | "webflow";
+// type CMSOption = "wordpress" | "shopify" | "ghost" | "webflow";
 
-interface IntegrationFormState {
-  cmsType: CMSOption;
-  config: Record<string, any>;
-}
+// interface IntegrationFormState {
+//   cmsType: CMSOption;
+//   config: Record<string, any>;
+// }
 
-export function CMSIntegrationForm({
-  defaultValues,
-  onSubmit,
-}: {
-  defaultValues?: IntegrationFormState;
-  onSubmit: (data: IntegrationFormState) => void;
-}) {
-  const [cmsType, setCmsType] = useState<CMSOption>(
-    defaultValues?.cmsType || "wordpress"
-  );
-  const [config, setConfig] = useState<Record<string, any>>(
-    defaultValues?.config || {}
-  );
+// export function CMSIntegrationForm({
+//   defaultValues,
+//   onSubmit,
+// }: {
+//   defaultValues?: IntegrationFormState;
+//   onSubmit: (data: IntegrationFormState) => void;
+// }) {
+//   const [cmsType, setCmsType] = useState<CMSOption>(
+//     defaultValues?.cmsType || "wordpress"
+//   );
+//   const [config, setConfig] = useState<Record<string, any>>(
+//     defaultValues?.config || {}
+//   );
 
-  const handleChange = (key: string, value: string) => {
-    setConfig((prev) => ({ ...prev, [key]: value }));
-  };
+//   const handleChange = (key: string, value: string) => {
+//     setConfig((prev) => ({ ...prev, [key]: value }));
+//   };
 
-  const handleSubmit = () => {
-    onSubmit({ cmsType, config });
-  };
+//   const handleSubmit = () => {
+//     onSubmit({ cmsType, config });
+//   };
 
-  return (
-    <div className="space-y-4">
-      <div>
-        <label className="block font-medium">Tipo de CMS</label>
-        <select
-          value={cmsType}
-          onChange={(e) => setCmsType(e.target.value as CMSOption)}
-          className="p-2 border rounded w-full"
-        >
-          <option value="wordpress">WordPress</option>
-          <option value="shopify">Shopify</option>
-          <option value="ghost">Ghost</option>
-          <option value="webflow">Webflow</option>
-        </select>
-      </div>
+//   return (
+//     <div className="space-y-4">
+//       <div>
+//         <label className="block font-medium">Tipo de CMS</label>
+//         <select
+//           value={cmsType}
+//           onChange={(e) => setCmsType(e.target.value as CMSOption)}
+//           className="p-2 border rounded w-full"
+//         >
+//           <option value="wordpress">WordPress</option>
+//           <option value="shopify">Shopify</option>
+//           <option value="ghost">Ghost</option>
+//           <option value="webflow">Webflow</option>
+//         </select>
+//       </div>
 
-      {cmsType === "wordpress" && (
-        <>
-          <div>
-            <label className="block font-medium">
-              Webhook de publicación (n8n)
-            </label>
-            <input
-              type="text"
-              value={config.workflowUrl || ""}
-              onChange={(e) => handleChange("workflowUrl", e.target.value)}
-              className="p-2 border rounded w-full"
-              placeholder="https://n8n.ejemplo.com/webhook/publicar"
-            />
-          </div>
+//       {cmsType === "wordpress" && (
+//         <>
+//           <div>
+//             <label className="block font-medium">
+//               Webhook de publicación (n8n)
+//             </label>
+//             <input
+//               type="text"
+//               value={config.workflowUrl || ""}
+//               onChange={(e) => handleChange("workflowUrl", e.target.value)}
+//               className="p-2 border rounded w-full"
+//               placeholder="https://n8n.ejemplo.com/webhook/publicar"
+//             />
+//           </div>
 
-          <div>
-            <label className="block font-medium">
-              Webhook de categorías (n8n)
-            </label>
-            <input
-              type="text"
-              value={config.categoryWebhookUrl || ""}
-              onChange={(e) =>
-                handleChange("categoryWebhookUrl", e.target.value)
-              }
-              className="p-2 border rounded w-full"
-              placeholder="https://n8n.ejemplo.com/webhook/categorias"
-            />
-          </div>
+//           <div>
+//             <label className="block font-medium">
+//               Webhook de categorías (n8n)
+//             </label>
+//             <input
+//               type="text"
+//               value={config.categoryWebhookUrl || ""}
+//               onChange={(e) =>
+//                 handleChange("categoryWebhookUrl", e.target.value)
+//               }
+//               className="p-2 border rounded w-full"
+//               placeholder="https://n8n.ejemplo.com/webhook/categorias"
+//             />
+//           </div>
 
-          <div>
-            <label className="block font-medium">Token de autorización</label>
-            <input
-              type="text"
-              value={config.token || ""}
-              onChange={(e) => handleChange("token", e.target.value)}
-              className="p-2 border rounded w-full"
-              placeholder="Bearer ..."
-            />
-          </div>
-        </>
-      )}
+//           <div>
+//             <label className="block font-medium">Token de autorización</label>
+//             <input
+//               type="text"
+//               value={config.token || ""}
+//               onChange={(e) => handleChange("token", e.target.value)}
+//               className="p-2 border rounded w-full"
+//               placeholder="Bearer ..."
+//             />
+//           </div>
+//         </>
+//       )}
 
-      <button
-        onClick={handleSubmit}
-        className="bg-blue-600 text-white px-4 py-2 rounded"
-      >
-        Guardar integración
-      </button>
-    </div>
-  );
-}
+//       <button
+//         onClick={handleSubmit}
+//         className="bg-blue-600 text-white px-4 py-2 rounded"
+//       >
+//         Guardar integración
+//       </button>
+//     </div>
+//   );
+// }

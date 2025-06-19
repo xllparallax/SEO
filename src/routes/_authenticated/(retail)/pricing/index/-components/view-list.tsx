@@ -1,7 +1,7 @@
 import { useGetProductsComparison } from "../../-hooks/use-get-products";
+import { ComparisonDataTablePricing } from "./comparison-datatable";
 import { ClearSelectionProductsPricing } from "./clear-selection-products";
 import { CompareSelectedProductsPricing } from "./compare-selected-products";
-import { ComparisonDataTablePricing } from "./comparison-datatable";
 
 interface Props {
   name: string;
@@ -44,8 +44,6 @@ export function ViewListPricing({
     all_marketplaces,
   });
 
-  console.log("data", data);
-
   return isLoading ? (
     <div className="flex justify-center items-center h-64">
       <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-indigo-500"></div>
@@ -53,14 +51,14 @@ export function ViewListPricing({
   ) : (
     <div className="flex flex-col gap-5">
       {selectedProductIds.length > 0 && (
-        <div className="bg-white p-4 rounded-lg flex justify-between items-center">
+        <div className="bg-white p-4 rounded-lg flex flex-col md:flex-row gap-5 md:gap-0 justify-between items-center">
           <div>
-            <span className="text-xs">
+            <span className="text-sm md:text-xs">
               <strong>{selectedProductIds.length}</strong> productos
               seleccionados para comparar.
             </span>
           </div>
-          <div className="flex space-x-3">
+          <div className="flex space-x-3 text-balance">
             <ClearSelectionProductsPricing
               onClick={() => setSelectedProductIds([])}
             />

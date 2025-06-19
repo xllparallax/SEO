@@ -1,8 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { ContentGeneratorPage } from "./-components/content-generator";
 import { useAuth } from "../../../../../context/auth";
 import { useQuery } from "@tanstack/react-query";
 import { getSiteDetails } from "./-api";
+import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated/seo/content/generate/")({
   component: App,

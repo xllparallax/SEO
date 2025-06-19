@@ -105,9 +105,8 @@ export function ViewContent({ content }: { content: any }) {
   return (
     <div>
       <Button
-        className="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all border-none"
+        className="p-2.5 text-purple-500 dark:text-purple-300 bg-white hover:bg-gray-50 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-full transition-all border-none"
         onClick={() => setOpen(true)}
-        variant="outline"
         icon={<Eye size={16} />}
       />
       <Modal

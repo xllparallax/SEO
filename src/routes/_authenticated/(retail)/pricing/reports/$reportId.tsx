@@ -1,11 +1,11 @@
+import { Button } from "../../../../../components/ui/button";
 import { Download } from "lucide-react";
-import { useMemo, useState } from "react";
-import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useGetReport } from "../-hooks/user-get-report";
+import { ComparisonTable } from "../-components/comparison-table";
+import { useMemo, useState } from "react";
 import { useDownloadReport } from "../-hooks/use-download-report";
 import { ProductFilterOptions } from "../-types";
-import { Button } from "../../../../../components/ui/button";
-import { ComparisonTable } from "../-components/comparison-table";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 interface Params {
   reportId: string;

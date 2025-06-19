@@ -2,10 +2,12 @@ import ReactDOM from "react-dom/client";
 import { routeTree } from "./routeTree.gen";
 import { StrictMode } from "react";
 import { SnackbarProvider } from "notistack";
-import { Link, RouterProvider, createRouter } from "@tanstack/react-router";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import "./App.css";
 import { AuthProvider, useAuth } from "./context/auth";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Link, RouterProvider, createRouter } from "@tanstack/react-router";
+
+import "./App.css";
+import "./i18n";
 
 const queryClient = new QueryClient();
 

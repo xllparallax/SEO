@@ -1,6 +1,5 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { Sidebar } from "../components/sidebar";
-import { Navbar } from "../components/ui/navbar";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ context, location }) => {
@@ -37,11 +36,10 @@ export const Route = createFileRoute("/_authenticated")({
     }
   },
   component: () => (
-    <div className="flex">
+    <div className="flex bg-white dark:bg-gray-800">
       <Sidebar />
-      <main className="flex flex-col flex-1">
-        <Navbar />
-        <section className="h-[calc(100vh-3.5rem)] overflow-y-auto">
+      <main className="flex flex-col w-full bg-[#fbfbff] dark:bg-gray-900 md:rounded-tl-4xl border border-gray-200 dark:border-gray-700 transition-all duration-150">
+        <section className="h-[calc(100vh-0.1rem)] overflow-y-auto">
           <Outlet />
         </section>
       </main>

@@ -112,8 +112,6 @@ export const ContentGeneratorPage = () => {
   const [draftSaveError, setDraftSaveError] = useState<string | null>(null);
   const debounceTimeoutRef = useRef<any>(null);
 
-  // publishMutation ya no se define aquí, se ha movido a ContentSchedulerAndPublisher
-
   useEffect(() => {
     if (debounceTimeoutRef.current) {
       clearTimeout(debounceTimeoutRef.current);
@@ -539,7 +537,7 @@ export const ContentGeneratorPage = () => {
   };
 
   return (
-    <div className="container mx-auto p-4">
+    <div className="max-w-[1000px] mx-auto p-4">
       <h1 className="text-3xl font-bold mb-8">Crear Nuevo Contenido</h1>
 
       <div className="mb-8">

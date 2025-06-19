@@ -381,7 +381,7 @@ export const AIGeneratedContentDisplay: React.FC<
   console.log({ editorContent });
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 w-5xl mx-auto">
+    <div className="bg-white rounded-lg shadow-md p-6 w-full mx-auto">
       <h2 className="text-2xl font-semibold text-gray-800 mb-6">
         Generate & Refine Content
       </h2>

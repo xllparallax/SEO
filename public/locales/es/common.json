@@ -1,0 +1,73 @@
+{
+  "buttons": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "add": "Añadir",
+    "close": "Cerrar",
+    "confirm": "Confirmar"
+  },
+  "navigation": {
+    "home": "Inicio",
+    "back": "Volver",
+    "dashboard": "Panel",
+    "profile": "Perfil",
+    "notifications": "Notificaciones",
+    "settings": "Configuración",
+    "administration": "Administración"
+  },
+  "sidebar": {
+    "home": "Inicio",
+    "agent": "Agente",
+    "seo": "SEO",
+    "retail": "Retail",
+    "contents": "Contenidos",
+    "scheduleContents": "Programar Contenidos",
+    "comparison": "Comparación"
+  },
+  "theme": {
+    "light": "Modo Claro",
+    "dark": "Modo Oscuro",
+    "system": "Modo Sistema",
+    "lightAlt": "Modo claro",
+    "darkAlt": "Modo oscuro"
+  },
+  "dashboard": {
+    "greeting": "Hola, {{name}}",
+    "subtitle": "Cómo podemos ayudarte hoy?",
+    "weekdays": {
+      "short": ["Dom", "Lun", "Mar", "Mie", "Jue", "Vie", "Sab"]
+    },
+    "months": {
+      "long": [
+        "Enero",
+        "Febrero",
+        "Marzo",
+        "Abril",
+        "Mayo",
+        "Junio",
+        "Julio",
+        "Agosto",
+        "Septiembre",
+        "Octubre",
+        "Noviembre",
+        "Diciembre"
+      ]
+    },
+    "services": {
+      "seo": {
+        "name": "SEO Inteligente",
+        "description": "Optimiza tu contenido y mejora el posicionamiento de tu tienda."
+      },
+      "agents": {
+        "name": "Agentes Virtuales",
+        "description": "Asistentes virtuales para atención al cliente y gestión de reservas."
+      },
+      "retail": {
+        "name": "Retail Inteligente",
+        "description": "Analiza los precios de tus productos en diferentes marketplaces."
+      }
+    }
+  }
+}

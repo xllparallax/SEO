@@ -6,8 +6,6 @@ export function QueryFilterPricing({ name }: { name: string }) {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState(name);
 
-  console.log({ name });
-
   useEffect(() => {
     setSearchQuery(name);
   }, [name]);
@@ -15,9 +13,7 @@ export function QueryFilterPricing({ name }: { name: string }) {
   useEffect(() => {
     if (!searchQuery) {
       setSearchQuery("");
-      //@ts-ignore
       router.navigate({
-        //@ts-ignore
         search: (prev: any) => {
           const newParams = { ...prev };
           delete newParams.name;
@@ -28,9 +24,7 @@ export function QueryFilterPricing({ name }: { name: string }) {
     }
 
     const handler = setTimeout(() => {
-      //@ts-ignore
       router.navigate({
-        //@ts-ignore
         search: (prev: any) => {
           if (searchQuery) {
             return { name: searchQuery };

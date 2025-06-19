@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import logoExito from "../../../../../../../public/exito-logo.webp";
-import logoJumbo from "../../../../../../../public/jumbo-logo.webp";
-import logoAlkosto from "../../../../../../../public/alksoto-logo.webp";
-import logoOlimpica from "../../../../../../../public/olimpica-logo.webp";
+import logoExito from "../../../../../../../public/imgs/exito-logo.webp";
+import logoJumbo from "../../../../../../../public/imgs/jumbo-logo.webp";
+import logoAlkosto from "../../../../../../../public/imgs/alksoto-logo.webp";
+import logoOlimpica from "../../../../../../../public/imgs/olimpica-logo.webp";
 import { Skeleton } from "../../../../../../components/ui/skeleton";
-import logoFalabella from "../../../../../../../public/falabella-logo.webp";
+import logoFalabella from "../../../../../../../public/imgs/falabella-logo.webp";
 import { Info, Link } from "lucide-react";
 
 interface CurrentPriceInfo {

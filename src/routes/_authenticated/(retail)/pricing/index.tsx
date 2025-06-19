@@ -4,15 +4,17 @@ import {
   useNavigate,
   createFileRoute,
 } from "@tanstack/react-router";
-import { Filter } from "lucide-react";
-import { useCallback, useState } from "react";
-import { QueryFilterPricing } from "./index/-components/query-filter";
-import { MyReportsPricing } from "./-components/my-reports";
-import { ImportCSV } from "./index/-components/import-csv";
+import { Banner } from "../../../../components/ui/banner";
 import { Button } from "../../../../components/ui/button";
-import { FiltersMainPricing } from "./index/-components/filters/filters-main";
+import { Filter } from "lucide-react";
+import { Section } from "../../../../components/ui/section";
+import { ImportCSV } from "./index/-components/import-csv";
 import { ViewListPricing } from "./index/-components/view-list";
+import { MyReportsPricing } from "./-components/my-reports";
+import { QueryFilterPricing } from "./index/-components/query-filter";
+import { FiltersMainPricing } from "./index/-components/filters/filters-main";
 import { SavedReportsDrawer } from "./-components/saved-reports-drawer";
+import { useCallback, useState } from "react";
 import { QuantityProductsPricing } from "./-components/quantity-products";
 
 type PricingFilterProps = {
@@ -79,23 +81,18 @@ function RouteComponent() {
   }, [selectedProductIds, navigate, filters]);
 
   return (
-    <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
-      <div className="bg-linear-to-r rounded-xl from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
-        <div className="w-full flex flex-col gap-3">
-          <p className="text-2xl font-bold text-white">
-            Comparación de Productos
-          </p>
-          <span className="text-xs text-white font-semibold tracking-wide">
-            Compara los precios de tus productos en diferentes marketplaces.
-          </span>
-        </div>
-      </div>
+    <Section>
+      <Banner
+        title="Pricing"
+        description="Compara los precios de tus productos en diferentes marketplaces"
+        bgBlur="green"
+      />
       <div className="w-full flex flex-col">
         <div className="w-full flex flex-col gap-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-5 md:gap-0 md:flex-row w-full items-start md:items-center justify-between">
             <QueryFilterPricing name={filters.name} />
 
-            <div className="flex gap-4 items-center">
+            <div className="flex w-full gap-4 items-center justify-between md:justify-end">
               <MyReportsPricing onClick={() => setIsReportsDrawerOpen(true)} />
               <ImportCSV />
               <QuantityProductsPricing
@@ -149,6 +146,6 @@ function RouteComponent() {
           />
         </div>
       </div>
-    </div>
+    </Section>
   );
 }

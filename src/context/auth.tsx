@@ -9,6 +9,7 @@ type Session = {
   token: string;
   expiresAt: string;
   activeOrganizationId: string | null;
+  activeAgentId: string | null;
 };
 
 type User = {

@@ -27,7 +27,6 @@ export function useExportCsvPricing() {
       return response;
     },
     onSuccess: (data) => {
-      console.log({ data });
       navigate({
         to: "/pricing/comparison",
         search: { urls: data.data.data.join(",") as string[] },

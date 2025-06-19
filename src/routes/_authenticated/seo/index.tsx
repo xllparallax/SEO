@@ -1,13 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { Filter, Grid, List, Text } from "lucide-react";
 import { Banner } from "../../../components/ui/banner";
 import { Button } from "../../../components/ui/button";
-import { ContentList } from "./content/generate/-components/view-list";
-import { useTranslation } from "react-i18next";
+import { Section } from "../../../components/ui/section";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "../../../http";
-import { Section } from "../../../components/ui/section";
+import { ContentList } from "./content/generate/-components/view-list";
+import { useTranslation } from "react-i18next";
+import { createFileRoute } from "@tanstack/react-router";
+import { Filter, Grid, List } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/seo/")({
   component: RouteComponent,
@@ -30,15 +30,13 @@ function RouteComponent() {
     },
   });
 
-  console.log({ contents });
-
   return (
     <Section>
       <Banner
-        title={t("seo:banner.title")}
-        description={t("seo:banner.description")}
+        title={t("seo:content.banner.title")}
+        description={t("seo:content.banner.description")}
         bgBlur="blue"
-        aria-label={t("seo:banner.title")}
+        aria-label={t("seo:content.banner.title")}
       />
       {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 h-auto w-full">
         <Cards
@@ -133,7 +131,7 @@ function RouteComponent() {
           </div>
         </div>
       </div>
-      <ContentList contents={contents} />
+      <ContentList contents={contents?.data} />
     </Section>
   );
 }

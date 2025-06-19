@@ -12,6 +12,7 @@ import { restaurantNavItems } from "./nav-items/restaurant";
 import { UserProfileDropdown } from "./user-profile-dropdown";
 import { Bell, Menu, Monitor, Moon, Settings, Sun } from "lucide-react";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
+import { profileNavItems } from "./nav-items/profile";
 
 export interface NavItem {
   path: string;
@@ -329,6 +330,7 @@ export function Sidebar() {
     const isAgents = pathname === "/agents";
     const isRetail = pathname === "/retail";
     const isAgent = pathname === "/agents";
+    const isProfile = pathname === "/user/profile";
     const isSidebarHome =
       isHome || isAgents || isRetail || isPathInSection("user");
 
@@ -338,6 +340,7 @@ export function Sidebar() {
       isRetail,
       isSidebarHome,
       isAgent,
+      isProfile,
       isPricing: isPathInSection("pricing"),
       isSeo: isPathInSection("seo"),
       isRestaurant: isPathInSection("restaurant"),
@@ -372,6 +375,15 @@ export function Sidebar() {
         onMouseEnter={() => setCollapsed(false)}
         onMouseLeave={() => setCollapsed(true)}
       >
+        {navigationState.isProfile && (
+          <SidebarContent
+            navItems={profileNavItems(pathname)}
+            collapsed={collapsed}
+            setCollapsed={setCollapsed}
+            isOpen={isOpen}
+            setIsOpen={setIsOpen}
+          />
+        )}
         {navigationState.isSidebarHome && (
           <SidebarContent
             navItems={homeNavItems(pathname)}

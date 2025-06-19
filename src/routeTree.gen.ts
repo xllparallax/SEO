@@ -24,6 +24,7 @@ import { Route as AuthenticatedrootAdminIndexImport } from './routes/_authentica
 import { Route as AuthenticatedretailPricingIndexImport } from './routes/_authenticated/(retail)/pricing/index'
 import { Route as AuthenticatedagentsRestaurantsIndexImport } from './routes/_authenticated/(agents)/restaurants/index'
 import { Route as AuthenticatedretailPricingSellersImport } from './routes/_authenticated/(retail)/pricing/sellers'
+import { Route as AuthenticatedSeoContentSyncIndexImport } from './routes/_authenticated/seo/content/sync/index'
 import { Route as AuthenticatedSeoContentScheduleIndexImport } from './routes/_authenticated/seo/content/schedule/index'
 import { Route as AuthenticatedSeoContentGenerateIndexImport } from './routes/_authenticated/seo/content/generate/index'
 import { Route as AuthenticatedrootUserProfileIndexImport } from './routes/_authenticated/(root)/user/profile/index'
@@ -127,6 +128,13 @@ const AuthenticatedretailPricingSellersRoute =
   AuthenticatedretailPricingSellersImport.update({
     id: '/(retail)/pricing/sellers',
     path: '/pricing/sellers',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedSeoContentSyncIndexRoute =
+  AuthenticatedSeoContentSyncIndexImport.update({
+    id: '/seo/content/sync/',
+    path: '/seo/content/sync/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
@@ -470,6 +478,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSeoContentScheduleIndexImport
       parentRoute: typeof AuthenticatedImport
     }
+    '/_authenticated/seo/content/sync/': {
+      id: '/_authenticated/seo/content/sync/'
+      path: '/seo/content/sync'
+      fullPath: '/seo/content/sync'
+      preLoaderRoute: typeof AuthenticatedSeoContentSyncIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
     '/_authenticated/(agents)/restaurants/agents/$agentId/config': {
       id: '/_authenticated/(agents)/restaurants/agents/$agentId/config'
       path: '/restaurants/agents/$agentId/config'
@@ -522,6 +537,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedrootUserProfileIndexRoute: typeof AuthenticatedrootUserProfileIndexRoute
   AuthenticatedSeoContentGenerateIndexRoute: typeof AuthenticatedSeoContentGenerateIndexRoute
   AuthenticatedSeoContentScheduleIndexRoute: typeof AuthenticatedSeoContentScheduleIndexRoute
+  AuthenticatedSeoContentSyncIndexRoute: typeof AuthenticatedSeoContentSyncIndexRoute
   AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute: typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
   AuthenticatedagentsRestaurantsDashboardOrganizationIdRestaurantRoute: typeof AuthenticatedagentsRestaurantsDashboardOrganizationIdRestaurantRoute
   AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute: typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
@@ -570,6 +586,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
     AuthenticatedSeoContentGenerateIndexRoute,
   AuthenticatedSeoContentScheduleIndexRoute:
     AuthenticatedSeoContentScheduleIndexRoute,
+  AuthenticatedSeoContentSyncIndexRoute: AuthenticatedSeoContentSyncIndexRoute,
   AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute:
     AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute,
   AuthenticatedagentsRestaurantsDashboardOrganizationIdRestaurantRoute:
@@ -612,6 +629,7 @@ export interface FileRoutesByFullPath {
   '/user/profile': typeof AuthenticatedrootUserProfileIndexRoute
   '/seo/content/generate': typeof AuthenticatedSeoContentGenerateIndexRoute
   '/seo/content/schedule': typeof AuthenticatedSeoContentScheduleIndexRoute
+  '/seo/content/sync': typeof AuthenticatedSeoContentSyncIndexRoute
   '/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
   '/restaurants/dashboard/$organizationId/restaurant': typeof AuthenticatedagentsRestaurantsDashboardOrganizationIdRestaurantRoute
   '/pricing/products/$mappingId/price-history': typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
@@ -646,6 +664,7 @@ export interface FileRoutesByTo {
   '/user/profile': typeof AuthenticatedrootUserProfileIndexRoute
   '/seo/content/generate': typeof AuthenticatedSeoContentGenerateIndexRoute
   '/seo/content/schedule': typeof AuthenticatedSeoContentScheduleIndexRoute
+  '/seo/content/sync': typeof AuthenticatedSeoContentSyncIndexRoute
   '/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
   '/restaurants/dashboard/$organizationId/restaurant': typeof AuthenticatedagentsRestaurantsDashboardOrganizationIdRestaurantRoute
   '/pricing/products/$mappingId/price-history': typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
@@ -682,6 +701,7 @@ export interface FileRoutesById {
   '/_authenticated/(root)/user/profile/': typeof AuthenticatedrootUserProfileIndexRoute
   '/_authenticated/seo/content/generate/': typeof AuthenticatedSeoContentGenerateIndexRoute
   '/_authenticated/seo/content/schedule/': typeof AuthenticatedSeoContentScheduleIndexRoute
+  '/_authenticated/seo/content/sync/': typeof AuthenticatedSeoContentSyncIndexRoute
   '/_authenticated/(agents)/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
   '/_authenticated/(agents)/restaurants/dashboard/$organizationId/restaurant': typeof AuthenticatedagentsRestaurantsDashboardOrganizationIdRestaurantRoute
   '/_authenticated/(retail)/pricing/products/$mappingId/price-history': typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
@@ -719,6 +739,7 @@ export interface FileRouteTypes {
     | '/user/profile'
     | '/seo/content/generate'
     | '/seo/content/schedule'
+    | '/seo/content/sync'
     | '/restaurants/agents/$agentId/config'
     | '/restaurants/dashboard/$organizationId/restaurant'
     | '/pricing/products/$mappingId/price-history'
@@ -752,6 +773,7 @@ export interface FileRouteTypes {
     | '/user/profile'
     | '/seo/content/generate'
     | '/seo/content/schedule'
+    | '/seo/content/sync'
     | '/restaurants/agents/$agentId/config'
     | '/restaurants/dashboard/$organizationId/restaurant'
     | '/pricing/products/$mappingId/price-history'
@@ -786,6 +808,7 @@ export interface FileRouteTypes {
     | '/_authenticated/(root)/user/profile/'
     | '/_authenticated/seo/content/generate/'
     | '/_authenticated/seo/content/schedule/'
+    | '/_authenticated/seo/content/sync/'
     | '/_authenticated/(agents)/restaurants/agents/$agentId/config'
     | '/_authenticated/(agents)/restaurants/dashboard/$organizationId/restaurant'
     | '/_authenticated/(retail)/pricing/products/$mappingId/price-history'
@@ -850,6 +873,7 @@ export const routeTree = rootRoute
         "/_authenticated/(root)/user/profile/",
         "/_authenticated/seo/content/generate/",
         "/_authenticated/seo/content/schedule/",
+        "/_authenticated/seo/content/sync/",
         "/_authenticated/(agents)/restaurants/agents/$agentId/config",
         "/_authenticated/(agents)/restaurants/dashboard/$organizationId/restaurant",
         "/_authenticated/(retail)/pricing/products/$mappingId/price-history"
@@ -962,6 +986,10 @@ export const routeTree = rootRoute
     },
     "/_authenticated/seo/content/schedule/": {
       "filePath": "_authenticated/seo/content/schedule/index.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/seo/content/sync/": {
+      "filePath": "_authenticated/seo/content/sync/index.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/(agents)/restaurants/agents/$agentId/config": {

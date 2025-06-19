@@ -1,7 +1,50 @@
 {
-  "banner": {
-    "title": "Contenidos",
-    "description": "Administra tus contenidos y potencia tu posicionamiento digital"
+  "sidebar": {
+    "contents": "Contenidos",
+    "scheduleContents": "Programar Contenidos",
+    "syncContents": "Sincronizar Contenidos"
+  },
+  "content": {
+    "banner": {
+      "title": "Contenidos",
+      "description": "Administra tus contenidos y potencia tu posicionamiento digital"
+    }
+  },
+  "sync": {
+    "banner": {
+      "title": "Sincronización",
+      "description": "Sincroniza tus contenidos con tus plataformas"
+    },
+    "stats": {
+      "totalPlatforms": "Total de Plataformas",
+      "activePlatforms": "Plataformas Activas"
+    },
+    "platforms": {
+      "title": "Tus Plataformas"
+    },
+    "details": {
+      "message": "Selecciona una plataforma para ver los detalles",
+      "title": "Configuración de {{platformName}}",
+      "description": "Configuración requerida para la integración con {{platformName}}",
+      "labels": {
+        "accountName": "Nombre de cuenta",
+        "appKey": "App Key",
+        "appToken": "App Token",
+        "siteUrl": "URL del sitio",
+        "apiKey": "API Key",
+        "apiSecret": "API Secret",
+        "shopName": "Nombre de la tienda"
+      },
+      "placeholders": {
+        "accountName": "Ingresa el nombre de tu cuenta",
+        "appKey": "Ingresa tu App Key",
+        "appToken": "Ingresa tu App Token",
+        "siteUrl": "https://tu-sitio.com",
+        "apiKey": "Ingresa tu API Key",
+        "apiSecret": "Ingresa tu API Secret",
+        "shopName": "Ingresa el nombre de tu tienda"
+      }
+    }
   },
   "stats": {
     "totalBlogs": "Total de Contenidos",

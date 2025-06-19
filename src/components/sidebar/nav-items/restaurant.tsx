@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { NavItem } from "..";
 import { useTranslation } from "react-i18next";
 import {
@@ -13,12 +14,11 @@ import {
 import { useAuth } from "../../../context/auth";
 
 export const restaurantNavItems = (pathname: string): NavItem[] => {
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const { data } = useAuth()
+  const { data } = useAuth();
   const { t } = useTranslation();
 
-  const organizationId = data?.session?.activeOrganizationId || null
-  const agentId = data?.session?.activeAgentId || null
+  const organizationId = data?.session?.activeOrganizationId || null;
+  const agentId = data?.session?.activeAgentId || null;
 
   return [
     {
@@ -38,7 +38,8 @@ export const restaurantNavItems = (pathname: string): NavItem[] => {
       path: `/restaurants/dashboard/${organizationId}/restaurant`,
       label: t("restaurant:sidebar.dashboard"),
       icon: <LayoutGrid size={17} />,
-      isActive: pathname === `/restaurants/dashboard/${organizationId}/restaurant`,
+      isActive:
+        pathname === `/restaurants/dashboard/${organizationId}/restaurant`,
       separator: true,
       can: ["admin", "user"],
     },

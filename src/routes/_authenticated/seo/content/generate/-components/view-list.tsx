@@ -1,9 +1,11 @@
-import { BarChart, Trash } from "lucide-react";
 import { Button } from "../../../../../../components/ui/button";
-import { Content, ViewContent } from "./view-grid";
 import { formatDate } from "../../schedule/-components/schedule-contents-table";
+import { BarChart, Trash } from "lucide-react";
+import { Content, ViewContent } from "./view-grid";
 
 export function ContentList({ contents }: { contents: Content[] }) {
+  console.log(contents);
+
   return (
     <div className="w-full bg-white rounded-lg overflow-hidden">
       <div className="grid grid-cols-12 py-3 px-4 bg-gray-50 text-xs font-medium text-gray-600">

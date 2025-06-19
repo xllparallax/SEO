@@ -1,7 +1,50 @@
 {
-  "banner": {
-    "title": "Content",
-    "description": "Manage your content and boost your digital positioning"
+  "sidebar": {
+    "contents": "Contents",
+    "scheduleContents": "Schedule Contents",
+    "syncContents": "Sync Contents"
+  },
+  "content": {
+    "banner": {
+      "title": "Content",
+      "description": "Manage your content and boost your digital positioning"
+    }
+  },
+  "sync": {
+    "banner": {
+      "title": "Sync",
+      "description": "Sync your content with your platforms"
+    },
+    "stats": {
+      "totalPlatforms": "Total Platforms",
+      "activePlatforms": "Active Platforms"
+    },
+    "platforms": {
+      "title": "Your Platforms"
+    },
+    "details": {
+      "message": "Select a platform to view the details",
+      "title": "Configuration of {{platformName}}",
+      "description": "Required configuration for integration with {{platformName}}",
+      "labels": {
+        "accountName": "Account Name",
+        "appKey": "App Key",
+        "appToken": "App Token",
+        "siteUrl": "Site URL",
+        "apiKey": "API Key",
+        "apiSecret": "API Secret",
+        "shopName": "Shop Name"
+      },
+      "placeholders": {
+        "accountName": "Enter your account name",
+        "appKey": "Enter your App Key",
+        "appToken": "Enter your App Token",
+        "siteUrl": "https://your-site.com",
+        "apiKey": "Enter your API Key",
+        "apiSecret": "Enter your API Secret",
+        "shopName": "Enter your shop name"
+      }
+    }
   },
   "stats": {
     "totalBlogs": "Total Contents",

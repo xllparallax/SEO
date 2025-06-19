@@ -1,6 +1,6 @@
 import { NavItem } from "..";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, Clock, LayoutGrid } from "lucide-react";
+import { ChevronLeft, Clock, LayoutGrid, Settings } from "lucide-react";
 
 export const seoNavItems = (pathname: string): NavItem[] => {
   // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -12,6 +12,7 @@ export const seoNavItems = (pathname: string): NavItem[] => {
       label: t("common:navigation.back"),
       icon: <ChevronLeft size={17} />,
       isActive: pathname === "/",
+      can: ["user", "admin", "super_admin"],
     },
     //   {
     //     path: "/admin",
@@ -21,17 +22,26 @@ export const seoNavItems = (pathname: string): NavItem[] => {
     //   },
     {
       path: "/seo",
-      label: t("common:sidebar.contents"),
+      label: t("seo:sidebar.contents"),
       icon: <LayoutGrid size={17} />,
       isActive: pathname === "/seo",
       separator: true,
     },
     {
       path: "/seo/content/schedule",
-      label: t("common:sidebar.scheduleContents"),
+      label: t("seo:sidebar.scheduleContents"),
       icon: <Clock size={17} />,
       isActive: pathname === "/seo/content/schedule",
       separator: true,
+      can: ["user", "admin", "super_admin"],
+    },
+    {
+      path: "/seo/content/sync",
+      label: t("seo:sidebar.syncContents"),
+      icon: <Settings size={17} />,
+      isActive: pathname === "/seo/content/sync",
+      separator: true,
+      can: ["admin", "super_admin"],
     },
   ];
 };

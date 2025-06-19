@@ -8,6 +8,9 @@
     "close": "Close",
     "confirm": "Confirm"
   },
+  "error": {
+    "required": "{{label}} is required"
+  },
   "navigation": {
     "home": "Home",
     "back": "Back",
@@ -22,8 +25,6 @@
     "agent": "Agent",
     "seo": "SEO",
     "retail": "Retail",
-    "contents": "Contents",
-    "scheduleContents": "Schedule Contents",
     "comparison": "Comparison"
   },
   "theme": {

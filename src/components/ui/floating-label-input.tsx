@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 interface FloatingLabelInputProps {
   label: string;
@@ -9,6 +10,7 @@ interface FloatingLabelInputProps {
   onChange?: (value: string) => void;
   className?: string;
   error?: string;
+  disableAutocomplete?: boolean; // Nueva propiedad
 }
 
 export function FloatingLabelInput({
@@ -19,7 +21,10 @@ export function FloatingLabelInput({
   onChange,
   className = "",
   error = "",
+  disableAutocomplete = false, // Por defecto false (autocompletado activado)
 }: FloatingLabelInputProps) {
+  const { t } = useTranslation();
+
   const [internalValue, setInternalValue] = useState("");
   const [isFocused, setIsFocused] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -27,15 +32,29 @@ export function FloatingLabelInput({
 
   const value = controlledValue !== undefined ? controlledValue : internalValue;
 
-  // Determine if field should be required
   const isRequired = type === "email" || type === "password";
 
-  // Determine actual input type (for password visibility toggle)
   const inputType = type === "password" && showPassword ? "text" : type;
+
+  const getAutocompleteProps = () => {
+    if (!disableAutocomplete) {
+      return {};
+    }
+
+    return {
+      autoComplete: type === "password" ? "new-password" : "off",
+      autoCorrect: "off",
+      autoCapitalize: "off",
+      spellCheck: false,
+      "data-form-type": "other",
+      "data-lpignore": "true",
+      name: `secure-field-${Math.random().toString(36).substr(2, 9)}`,
+    };
+  };
 
   const validateField = (fieldValue: string) => {
     if (isRequired && !fieldValue.trim()) {
-      return `${label} es requerido`;
+      return t("common:error.required", { label: label });
     }
 
     if (type === "email" && fieldValue.trim()) {
@@ -57,7 +76,6 @@ export function FloatingLabelInput({
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = e.target.value;
 
-    // Clear validation error when user starts typing
     if (validationError || error) {
       setValidationError("");
     }
@@ -76,7 +94,6 @@ export function FloatingLabelInput({
   const handleBlur = () => {
     setIsFocused(false);
 
-    // Validate on blur
     const errorMsg = validateField(value);
     setValidationError(errorMsg);
   };
@@ -99,10 +116,11 @@ export function FloatingLabelInput({
           onBlur={handleBlur}
           placeholder={isFloating ? placeholder : ""}
           required={isRequired}
-          className={`w-full px-4 py-3 ${type === "password" ? "pr-12" : ""} border rounded-lg focus:outline-none focus:ring-2 transition-all duration-200 peer text-neutral-600 text-sm ${
+          {...getAutocompleteProps()} // Aplica las propiedades de autocompletado
+          className={`w-full px-4 py-3 ${type === "password" ? "pr-12" : ""} border rounded-lg focus:outline-none focus:ring-2 transition-all duration-200 peer text-neutral-600 dark:text-gray-300 text-sm ${
             hasError
               ? "border-red-400 focus:ring-red-500 focus:border-transparent"
-              : "border-gray-400 focus:ring-blue-500 focus:border-transparent"
+              : "border-gray-400 dark:border-gray-500 focus:ring-blue-500 focus:border-transparent"
           }`}
         />
 
@@ -113,13 +131,23 @@ export function FloatingLabelInput({
             className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-600 hover:text-gray-700 focus:outline-none"
             tabIndex={-1}
           >
-            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            {showPassword ? (
+              <EyeOff
+                size={18}
+                className="text-gray-600 dark:text-gray-300 cursor-pointer"
+              />
+            ) : (
+              <Eye
+                size={18}
+                className="text-gray-600 dark:text-gray-300 cursor-pointer"
+              />
+            )}
           </button>
         )}
       </div>
 
       <label
-        className={`absolute left-3 pointer-events-none transition-all duration-200 ease-in-out bg-white rounded px-1 ${
+        className={`absolute left-3 pointer-events-none transition-all dark:text-white duration-200 ease-in-out bg-white dark:bg-gray-800 rounded px-1 ${
           isFloating
             ? `-top-2 text-xs ${hasError ? "text-red-500" : "text-blue-500"}`
             : `top-4 text-xs ${hasError ? "text-red-500" : "text-gray-500"}`
@@ -129,7 +157,6 @@ export function FloatingLabelInput({
         {isRequired && <span className="text-red-500 ml-1">*</span>}
       </label>
 
-      {/* Error message */}
       {hasError && (
         <p className="mt-1 text-xs text-red-500 animate-in slide-in-from-top-1 duration-200">
           {validationError || error}

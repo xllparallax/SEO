@@ -133,6 +133,17 @@ export const ContentGeneratorPage = () => {
     };
   }, [contentData]);
 
+  // Efecto para sincronizar el contenido cuando se navega entre pasos
+  useEffect(() => {
+    // Si hay contenido generado en el estado, asegurar que esté disponible
+    if (contentData.generatedContentDraft && activeStep >= 1) {
+      console.log(
+        "Contenido generado disponible:",
+        contentData.generatedContentDraft
+      );
+    }
+  }, [activeStep, contentData.generatedContentDraft]);
+
   useEffect(() => {
     const fetchActiveSiteDetails = async () => {
       setIsLoadingApp(true);
@@ -182,6 +193,17 @@ export const ContentGeneratorPage = () => {
 
   const handlePrevStep = () => {
     setAppError(null);
+
+    // Asegurar que el contenido se guarde antes de navegar hacia atrás
+    if (contentData.generatedContentDraft && contentData.id) {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(contentData));
+        console.log("Contenido guardado antes de navegar hacia atrás.");
+      } catch (error) {
+        console.error("Failed to save content before navigation:", error);
+      }
+    }
+
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
   };
 
@@ -221,7 +243,19 @@ export const ContentGeneratorPage = () => {
   };
 
   const handleUpdateContentDataState = (newData: Partial<ContentData>) => {
-    setContentData((prevData) => ({ ...prevData, ...newData }));
+    setContentData((prevData) => {
+      const updatedData = { ...prevData, ...newData };
+
+      // Guardar inmediatamente en localStorage para evitar pérdida de datos
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updatedData));
+        console.log("Estado actualizado y guardado en localStorage.");
+      } catch (error) {
+        console.error("Failed to save state to localStorage:", error);
+      }
+
+      return updatedData;
+    });
   };
 
   const handleKeywordChange = (keyword: string) => {
@@ -281,12 +315,11 @@ export const ContentGeneratorPage = () => {
           metaDescription: generatedResult.metaDescription,
         });
 
-        //@ts-ignore
-        handleUpdateContentDataState((prev) => ({
-          ...prev,
+        // Actualizar el estado con el contenido regenerado
+        handleUpdateContentDataState({
           status: updatedDraft.status,
           generatedContentDraft: generatedResult,
-        }));
+        });
       }
     } catch (err: any) {
       setDraftSaveError(
@@ -322,12 +355,13 @@ export const ContentGeneratorPage = () => {
         metaDescription: updatedEditorContent.metaDescription,
       };
       const updatedDraft = await updateContentDraft(contentData.id, dataToSave);
-      //@ts-ignore
-      handleUpdateContentDataState((prev) => ({
-        ...prev,
+
+      // Actualizar el estado con el contenido editado
+      handleUpdateContentDataState({
         status: updatedDraft.status,
         generatedContentDraft: updatedEditorContent,
-      }));
+      });
+
       console.log(`Borrador ${contentData.id} auto-guardado.`);
     } catch (err: any) {
       setDraftSaveError(
@@ -423,6 +457,16 @@ export const ContentGeneratorPage = () => {
             </p>
           );
         }
+
+        if (!contentData.generatedContentDraft) {
+          return (
+            <p className="text-red-500">
+              Error: No hay contenido generado disponible. Por favor, regrese al
+              paso anterior y genere el contenido primero.
+            </p>
+          );
+        }
+
         return (
           <AssetManager
             siteId={currentSiteProfile.id}

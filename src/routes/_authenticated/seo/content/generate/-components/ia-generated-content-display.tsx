@@ -143,10 +143,10 @@ export const AIGeneratedContentDisplay: React.FC<
 
       // Si se regenera una sección específica, actualiza solo esa sección
       if (sectionIdToRegenerate && generatedData.content?.sections) {
-        setEditorContent((prev: any) => ({
-          ...prev,
+        const updatedContent = {
+          ...editorContent,
           content: {
-            sections: prev.content.sections.map((section: any) =>
+            sections: editorContent.content.sections.map((section: any) =>
               section.id === sectionIdToRegenerate
                 ? generatedData.content.sections.find(
                     (s: any) => s.id === sectionIdToRegenerate
@@ -154,23 +154,34 @@ export const AIGeneratedContentDisplay: React.FC<
                 : section
             ),
           },
-        }));
+        };
+
+        setEditorContent(updatedContent);
+
+        // Llamar a onContentGenerated con el contenido actualizado
+        onContentGenerated({
+          title: updatedContent.title,
+          content: updatedContent.content,
+        });
       } else {
         // Si no hay sectionIdToRegenerate, o el backend devuelve el contenido completo, actualiza todo
-        setEditorContent({
+        const newContent = {
           title: generatedData.title,
           content: generatedData.content,
           metaDescription:
             generatedData.content.sections?.find(
               (s: any) => s.id === "meta_description"
             )?.content || "",
+        };
+
+        setEditorContent(newContent);
+
+        // Llamar a onContentGenerated con el contenido completo
+        onContentGenerated({
+          title: generatedData.title,
+          content: generatedData.content,
         });
       }
-
-      onContentGenerated({
-        title: generatedData.title,
-        content: generatedData.content,
-      });
     } catch (err: any) {
       console.error("Error generating content:", err);
       setError(err.message || "Failed to generate content. Please try again.");

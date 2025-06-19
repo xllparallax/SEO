@@ -214,11 +214,13 @@ export const uploadAsset = async (
 export interface PublishContentPayload {
   status: "published" | "scheduled";
   metaTitle: string;
-  metaDescription: string;
+  metaDescription?: string;
   urlSlug: string;
   category?: string;
+  content?: Record<string, any>;
+  title?: string;
   scheduleDetails?: {
-    scheduledFor: string; // O Date, si se convierte antes de enviar
+    scheduledFor: string;
     isRecurring: boolean;
     cronExpression?: string;
   };
@@ -231,14 +233,16 @@ interface PublishContentResponse {
 }
 
 export const publishContent = async (
-  contentId: string
+  contentId: string,
+  payload?: PublishContentPayload
 ): Promise<PublishContentResponse> => {
   console.log(
     `Frontend: Publicando/Programando contenido ${contentId} al backend.`
   );
   try {
     const response = await apiClient.post<PublishContentResponse>(
-      `/${contentId}/publish`
+      `/${contentId}/publish`,
+      payload || {}
     );
     return response.data;
   } catch (error: any) {

@@ -69,7 +69,7 @@ export const ContentSchedulerAndPublisher: React.FC<
 
   const publishMutation = useMutation({
     mutationFn: (data: { contentId: string; payload: any }) =>
-      publishContent(data.contentId),
+      publishContent(data.contentId, data.payload),
     onSuccess: (data) => {
       AlertNotification({
         message: `Contenido ${data.status} con éxito.`,
@@ -160,6 +160,8 @@ export const ContentSchedulerAndPublisher: React.FC<
       // metaDescription: metaDescription,
       urlSlug: urlSlug,
       // category: category || undefined,
+      content: finalContentDraft.content,
+      title: finalContentDraft.title,
       scheduleDetails:
         publishOption === "schedule"
           ? {

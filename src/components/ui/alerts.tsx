@@ -1,7 +1,7 @@
 import { enqueueSnackbar } from "notistack";
 
 export const SuccessNotification = ({ message }: { message: string }) => {
-  enqueueSnackbar(message, {
+  enqueueSnackbar(<span className="text-xs">{message}</span>, {
     variant: "success",
     anchorOrigin: {
       vertical: "bottom",
@@ -11,7 +11,7 @@ export const SuccessNotification = ({ message }: { message: string }) => {
 };
 
 export const AlertNotification = ({ message }: { message: string }) => {
-  enqueueSnackbar(message, {
+  enqueueSnackbar(<span className="text-xs">{message}</span>, {
     variant: "info",
     anchorOrigin: {
       vertical: "bottom",

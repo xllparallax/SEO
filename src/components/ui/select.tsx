@@ -96,7 +96,7 @@ export function Select({
         return "left-full ml-1 top-0";
       case "bottom":
       default:
-        return "top-full mt-1";
+        return "top-full mt-2";
     }
   };
 
@@ -104,7 +104,7 @@ export function Select({
     <div className={`${absolute !== "" ? absolute : ""} text-xs`}>
       <div
         ref={selectRef}
-        className={`relative rounded-md inline-block border-none ${className} ${
+        className={`relative rounded-lg inline-block border border-gray-200 dark:border-none bg-[#fbfbff] dark:bg-gray-900 px-1.5 py-1 ${className} ${
           disabled ? "opacity-50 cursor-not-allowed" : ""
         }`}
       >
@@ -114,17 +114,17 @@ export function Select({
             disabled ? "cursor-not-allowed" : "cursor-pointer"
           }`}
         >
-          <span className="line-clamp-1 text-gray-600">
+          <span className="line-clamp-1 text-gray-500 dark:text-gray-200">
             {selectedOption ? selectedOption.label : placeholder}
           </span>
           <div className="flex items-center space-x-1">
             {selectedOption && showClearButton && !disabled && (
               <Button
                 onClick={handleClearSelection}
-                className="p-1 text-gray-400 bg-transparent hover:bg-gray-100 leading-none cursor-pointer rounded-full"
+                className="p-1 text-gray-400 bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 leading-none cursor-pointer rounded-full"
                 aria-label="Remover producto"
               >
-                <X size={16} />
+                <X size={13} />
               </Button>
             )}
             <ChevronDown
@@ -138,11 +138,11 @@ export function Select({
 
         {open && (
           <div
-            className={`absolute z-20 ${width} bg-white rounded-md shadow-sm ${getDropdownPositionClasses()}`}
+            className={`absolute z-20 ${width} bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm ${getDropdownPositionClasses()}`}
             style={{ maxHeight, overflowY: "auto" }}
           >
             {searchable && (
-              <div className="p-2 border-b border-gray-100">
+              <div className="p-2 border-b border-gray-100 dark:border-gray-700">
                 <input
                   ref={inputRef}
                   type="text"
@@ -156,7 +156,7 @@ export function Select({
             )}
 
             {filteredOptions.length === 0 ? (
-              <div className="p-2 text-xs text-gray-400 text-center">
+              <div className="p-3 text-xs text-gray-500 dark:text-gray-200 text-center">
                 No hay opciones disponibles
               </div>
             ) : (
@@ -164,10 +164,10 @@ export function Select({
                 <div
                   key={option.value}
                   onClick={() => handleOptionClick(option)}
-                  className={`p-2 text-xs cursor-pointer capitalize ${
+                  className={`p-3 text-xs cursor-pointer capitalize ${
                     option.value === value
-                      ? "bg-indigo-50 text-indigo-500 font-semibold"
-                      : "bg-white text-gray-500 hover:bg-gray-50"
+                      ? "bg-indigo-50 text-indigo-500 font-semibold dark:bg-indigo-900 dark:text-indigo-500"
+                      : "bg-white text-gray-500 hover:bg-gray-50 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
                   }`}
                 >
                   {option.label}

@@ -41,6 +41,7 @@ import { Route as AuthenticatedagentsRestaurantsContactsIndexImport } from './ro
 import { Route as AuthenticatedrootAdminUsersUserIdImport } from './routes/_authenticated/(root)/admin/users.$userId'
 import { Route as AuthenticatedrootAdminOrganizationsOrganizationIdImport } from './routes/_authenticated/(root)/admin/organizations.$organizationId'
 import { Route as AuthenticatedretailPricingReportsReportIdImport } from './routes/_authenticated/(retail)/pricing/reports/$reportId'
+import { Route as AuthenticatedSeoContentGenerateCollectionsIndexImport } from './routes/_authenticated/seo/content/generate/collections/index'
 import { Route as AuthenticatedretailPricingProductsMappingIdPriceHistoryImport } from './routes/_authenticated/(retail)/pricing/products/$mappingId.price-history'
 import { Route as AuthenticatedagentsRestaurantsDashboardOrganizationIdRestaurantImport } from './routes/_authenticated/(agents)/restaurants/dashboard/$organizationId.restaurant'
 import { Route as AuthenticatedagentsRestaurantsAgentsAgentIdConfigImport } from './routes/_authenticated/(agents)/restaurants/agents/$agentId.config'
@@ -247,6 +248,13 @@ const AuthenticatedretailPricingReportsReportIdRoute =
   AuthenticatedretailPricingReportsReportIdImport.update({
     id: '/(retail)/pricing/reports/$reportId',
     path: '/pricing/reports/$reportId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedSeoContentGenerateCollectionsIndexRoute =
+  AuthenticatedSeoContentGenerateCollectionsIndexImport.update({
+    id: '/seo/content/generate/collections/',
+    path: '/seo/content/generate/collections/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
@@ -506,6 +514,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryImport
       parentRoute: typeof AuthenticatedImport
     }
+    '/_authenticated/seo/content/generate/collections/': {
+      id: '/_authenticated/seo/content/generate/collections/'
+      path: '/seo/content/generate/collections'
+      fullPath: '/seo/content/generate/collections'
+      preLoaderRoute: typeof AuthenticatedSeoContentGenerateCollectionsIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
   }
 }
 
@@ -541,6 +556,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute: typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
   AuthenticatedagentsRestaurantsDashboardOrganizationIdRestaurantRoute: typeof AuthenticatedagentsRestaurantsDashboardOrganizationIdRestaurantRoute
   AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute: typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
+  AuthenticatedSeoContentGenerateCollectionsIndexRoute: typeof AuthenticatedSeoContentGenerateCollectionsIndexRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
@@ -593,6 +609,8 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
     AuthenticatedagentsRestaurantsDashboardOrganizationIdRestaurantRoute,
   AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute:
     AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute,
+  AuthenticatedSeoContentGenerateCollectionsIndexRoute:
+    AuthenticatedSeoContentGenerateCollectionsIndexRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
@@ -633,6 +651,7 @@ export interface FileRoutesByFullPath {
   '/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
   '/restaurants/dashboard/$organizationId/restaurant': typeof AuthenticatedagentsRestaurantsDashboardOrganizationIdRestaurantRoute
   '/pricing/products/$mappingId/price-history': typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
+  '/seo/content/generate/collections': typeof AuthenticatedSeoContentGenerateCollectionsIndexRoute
 }
 
 export interface FileRoutesByTo {
@@ -668,6 +687,7 @@ export interface FileRoutesByTo {
   '/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
   '/restaurants/dashboard/$organizationId/restaurant': typeof AuthenticatedagentsRestaurantsDashboardOrganizationIdRestaurantRoute
   '/pricing/products/$mappingId/price-history': typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
+  '/seo/content/generate/collections': typeof AuthenticatedSeoContentGenerateCollectionsIndexRoute
 }
 
 export interface FileRoutesById {
@@ -705,6 +725,7 @@ export interface FileRoutesById {
   '/_authenticated/(agents)/restaurants/agents/$agentId/config': typeof AuthenticatedagentsRestaurantsAgentsAgentIdConfigRoute
   '/_authenticated/(agents)/restaurants/dashboard/$organizationId/restaurant': typeof AuthenticatedagentsRestaurantsDashboardOrganizationIdRestaurantRoute
   '/_authenticated/(retail)/pricing/products/$mappingId/price-history': typeof AuthenticatedretailPricingProductsMappingIdPriceHistoryRoute
+  '/_authenticated/seo/content/generate/collections/': typeof AuthenticatedSeoContentGenerateCollectionsIndexRoute
 }
 
 export interface FileRouteTypes {
@@ -743,6 +764,7 @@ export interface FileRouteTypes {
     | '/restaurants/agents/$agentId/config'
     | '/restaurants/dashboard/$organizationId/restaurant'
     | '/pricing/products/$mappingId/price-history'
+    | '/seo/content/generate/collections'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/error'
@@ -777,6 +799,7 @@ export interface FileRouteTypes {
     | '/restaurants/agents/$agentId/config'
     | '/restaurants/dashboard/$organizationId/restaurant'
     | '/pricing/products/$mappingId/price-history'
+    | '/seo/content/generate/collections'
   id:
     | '__root__'
     | '/_authenticated'
@@ -812,6 +835,7 @@ export interface FileRouteTypes {
     | '/_authenticated/(agents)/restaurants/agents/$agentId/config'
     | '/_authenticated/(agents)/restaurants/dashboard/$organizationId/restaurant'
     | '/_authenticated/(retail)/pricing/products/$mappingId/price-history'
+    | '/_authenticated/seo/content/generate/collections/'
   fileRoutesById: FileRoutesById
 }
 
@@ -876,7 +900,8 @@ export const routeTree = rootRoute
         "/_authenticated/seo/content/sync/",
         "/_authenticated/(agents)/restaurants/agents/$agentId/config",
         "/_authenticated/(agents)/restaurants/dashboard/$organizationId/restaurant",
-        "/_authenticated/(retail)/pricing/products/$mappingId/price-history"
+        "/_authenticated/(retail)/pricing/products/$mappingId/price-history",
+        "/_authenticated/seo/content/generate/collections/"
       ]
     },
     "/error/": {
@@ -1002,6 +1027,10 @@ export const routeTree = rootRoute
     },
     "/_authenticated/(retail)/pricing/products/$mappingId/price-history": {
       "filePath": "_authenticated/(retail)/pricing/products/$mappingId.price-history.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/seo/content/generate/collections/": {
+      "filePath": "_authenticated/seo/content/generate/collections/index.tsx",
       "parent": "/_authenticated"
     }
   }

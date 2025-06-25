@@ -1,13 +1,112 @@
 {
   "sidebar": {
     "contents": "Contents",
+    "generateContents": "Generate Contents",
     "scheduleContents": "Schedule Contents",
     "syncContents": "Sync Contents"
   },
   "content": {
     "banner": {
       "title": "Content",
-      "description": "Manage your content and boost your digital positioning"
+      "description": "Manage your content and boost your digital positioning",
+      "button": "Generate Content"
+    },
+    "stats": {
+      "totalContents": "Total Contents",
+      "published": "Published",
+      "averageWords": "Average Words",
+      "seoScore": "SEO Score"
+    },
+    "filters": {
+      "input": "Search content",
+      "placeholder": "Search content...",
+      "selects": {
+        "type_content": "Type content",
+        "category": "Category",
+        "status": "Status"
+      }
+    },
+    "list": {
+      "headers": {
+        "content": "Content",
+        "category": "Category",
+        "status": "Status",
+        "date": "Date",
+        "actions": "Actions"
+      }
+    }
+  },
+  "generate": {
+    "banner": {
+      "title": "Generate Contents",
+      "description": "Select the type of content you want to generate"
+    },
+    "types": {
+      "collections": {
+        "name": "Collections",
+        "description": "Create collection pages to attract traffic to your store. Allows users to add selected products directly to the cart from the collection landing page."
+      },
+      "recipes": {
+        "name": "Recipes",
+        "description": "Generate recipe pages where the products used are displayed, making it easier for users to add all the necessary ingredients or products to the cart with a single click."
+      }
+    },
+    "collections": {
+      "banner": {
+        "title": "Generate Collections",
+        "description": "Create and manage multiple collections simultaneously"
+      },
+      "chats": {
+        "NoContent": "No Content"
+      },
+      "steps": {
+        "information": {
+          "title": "Collection Information",
+          "description": "Fill in the following data to define your collection clearly and precisely.",
+          "labels": {
+            "title": "Title",
+            "searchQuery": "Search Intent",
+            "url": "URL",
+            "textReference": "Text Reference",
+            "keywordsContent": "Keywords Content",
+            "keywordsMetaContent": "Keywords Meta Content",
+            "links": "Links",
+            "hyperlinks": "Hyperlinks"
+          }
+        },
+        "products": {
+          "title": "Product Selection",
+          "description": "Select the products you want to include in your collection",
+          "buttons": {
+            "dynamic": {
+              "title": "Dynamic Filters",
+              "description": "The products will be selected automatically based on criteria such as category, price, popularity, etc.",
+              "tags": {
+                "automatic": "Automatic",
+                "recommended": "Recommended"
+              }
+            },
+            "manual": {
+              "title": "Manual Selection",
+              "description": "Select the products you want to include in your collection manually.",
+              "tags": {
+                "manual": "Manual",
+                "totalControl": "Total Control"
+              }
+            }
+          }
+        },
+        "banners": {
+          "title": "Collection Banner",
+          "description": "Customize the appearance of your collection with banners for different devices."
+        }
+      }
+    }
+  },
+  "schedule": {
+    "banner": {
+      "title": "Schedule Contents",
+      "description": "Create and schedule your contents automatically"
     }
   },
   "sync": {
@@ -45,12 +144,6 @@
         "shopName": "Enter your shop name"
       }
     }
-  },
-  "stats": {
-    "totalBlogs": "Total Contents",
-    "published": "Published",
-    "averageWords": "Average Words",
-    "seoScore": "SEO Score"
   },
   "contents": {
     "deleteAlt": "Delete",

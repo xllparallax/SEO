@@ -38,8 +38,11 @@ export const Route = createFileRoute("/_authenticated")({
   component: () => (
     <div className="flex bg-white dark:bg-gray-800">
       <Sidebar />
-      <main className="flex flex-col w-full bg-[#fbfbff] dark:bg-gray-900 md:rounded-tl-4xl border border-gray-200 dark:border-gray-700 transition-all duration-150">
-        <section className="h-[calc(100vh-0.1rem)] overflow-y-auto">
+      <main className="flex flex-col w-full bg-[#fbfbff] dark:bg-gray-900 md:rounded-tl-4xl md:rounded-br-4xl border border-gray-200 dark:border-gray-700 transition-all duration-150">
+        <section
+          style={{ scrollbarWidth: "none" }}
+          className="h-[calc(100vh-0.1rem)] overflow-y-auto"
+        >
           <Outlet />
         </section>
       </main>

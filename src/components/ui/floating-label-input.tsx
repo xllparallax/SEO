@@ -120,7 +120,7 @@ export function FloatingLabelInput({
           className={`w-full px-4 py-3 ${type === "password" ? "pr-12" : ""} border rounded-lg focus:outline-none focus:ring-2 transition-all duration-200 peer text-neutral-600 dark:text-gray-300 text-sm ${
             hasError
               ? "border-red-400 focus:ring-red-500 focus:border-transparent"
-              : "border-gray-400 dark:border-gray-500 focus:ring-blue-500 focus:border-transparent"
+              : "border-gray-300 dark:border-gray-600 focus:ring-blue-500 focus:border-transparent"
           }`}
         />
 

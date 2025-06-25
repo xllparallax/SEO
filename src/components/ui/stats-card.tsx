@@ -25,7 +25,7 @@ export function StatsCard({
   isLoading,
 }: StatsCardProps) {
   return (
-    <div className="flex items-center justify-between min-h-26 h-auto w-full rounded-lg overflow-hidden bg-white dark:bg-gray-800 p-4 border border-gray-100 dark:border-gray-700">
+    <div className="flex items-center justify-between min-h-26 h-auto w-full rounded-lg overflow-hidden bg-white dark:bg-gray-800 p-4 border border-gray-200 dark:border-gray-700">
       <div className="flex flex-col h-full gap-3 justify-between">
         <p className="text-sm text-neutral-500 dark:text-gray-300">{title}</p>
         <div>

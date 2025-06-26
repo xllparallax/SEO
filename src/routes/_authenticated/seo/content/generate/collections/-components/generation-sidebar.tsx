@@ -1,15 +1,17 @@
+import { Button } from "../../../../../../../components/ui/button";
 import { useGeneration } from "../-context/generation-provaider";
-import { useTranslation } from "react-i18next";
+// import { useTranslation } from "react-i18next";
 import { FileText, Plus, Trash } from "lucide-react";
 
 export function GenerationSidebar() {
-  const { t } = useTranslation();
+  // const { t } = useTranslation();
   const {
     generations,
     currentGeneration,
     createGeneration,
     selectGeneration,
     deleteGeneration,
+    canCreateMore,
   } = useGeneration();
 
   const handleCreateGeneration = () => {
@@ -18,9 +20,8 @@ export function GenerationSidebar() {
 
   const handleDeleteGeneration = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    if (confirm(t("seo:generate.sidebar.confirmDelete"))) {
-      deleteGeneration(id);
-    }
+
+    deleteGeneration(id);
   };
 
   const formatDate = (date: Date) => {
@@ -38,13 +39,20 @@ export function GenerationSidebar() {
         <h3 className="text-xl font-bold text-gray-900 dark:text-gray-200">
           Chats
         </h3>
-        <button
+        <Button
           onClick={handleCreateGeneration}
-          className="inline-flex items-center p-2 bg-blue-50 dark:bg-blue-900/60 rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/90 transition-colors"
-          title={t("seo:generate.sidebar.createNew")}
+          disabled={!canCreateMore}
+          className={`inline-flex items-center p-2 text-sm font-medium rounded-full transition-colors ${
+            canCreateMore ? "" : "text-gray-400 bg-gray-100 cursor-not-allowed"
+          }`}
+          title={
+            canCreateMore
+              ? "Crear nueva generación"
+              : "Límite máximo alcanzado (10)"
+          }
         >
-          <Plus size={16} className="text-blue-600" />
-        </button>
+          <Plus size={16} />
+        </Button>
       </div>
 
       {generations.length === 0 ? (
@@ -71,22 +79,6 @@ export function GenerationSidebar() {
                   <p className="text-xs text-gray-500 mt-1">
                     {formatDate(generation.updatedAt)}
                   </p>
-                  {/* <div className="flex items-center mt-2">
-                    <span
-                      className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium
-                        ${
-                          generation.currentStep === "information"
-                            ? "bg-gray-100 text-gray-800"
-                            : generation.currentStep === "products"
-                              ? "bg-blue-100 text-blue-800"
-                              : generation.currentStep === "banner"
-                                ? "bg-purple-100 text-purple-800"
-                                : "bg-green-100 text-green-800"
-                        }`}
-                    >
-                      {t(`seo:generate.steps.${generation.currentStep}.title`)}
-                    </span>
-                  </div> */}
                 </div>
 
                 <button

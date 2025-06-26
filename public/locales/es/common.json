@@ -2,13 +2,19 @@
   "buttons": {
     "save": "Guardar",
     "cancel": "Cancelar",
-    "delete": "Eliminar",
+    "delete": "Si, Eliminar!",
     "edit": "Editar",
     "add": "Añadir",
     "close": "Cerrar",
     "confirm": "Confirmar",
     "desktop": "Escritorio",
     "mobile": "Móvil"
+  },
+  "modals": {
+    "delete": {
+      "title": "Confirmar eliminación",
+      "description": "Esta generación contiene información. ¿Estás seguro de que quieres eliminarla? Esta acción no se puede deshacer."
+    }
   },
   "messages": {
     "uploadImage": "Arrastra una imagen o haz clic para seleccionar",

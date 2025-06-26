@@ -23,7 +23,7 @@ export function ProductsStep() {
           {t("seo:generate.collections.steps.products.description")}
         </p>
       </div>
-      <div className="flex items-center justify-center gap-4 w-full h-98 rounded-lg">
+      <div className="flex items-center justify-center gap-4 w-full min-h-98 h-auto rounded-lg">
         {formData?.productFilters === "none" ? (
           <div className="flex flex-col items-center justify-center w-1/2 h-1/2 gap-6">
             <div
@@ -106,7 +106,7 @@ export function ProductsStep() {
             </div>
           </div>
         ) : formData?.productFilters === "dynamic" ? (
-          <DynamicFilter />
+          <DynamicFilter formData={formData} updateFormData={updateFormData} />
         ) : (
           <ManualSelection />
         )}

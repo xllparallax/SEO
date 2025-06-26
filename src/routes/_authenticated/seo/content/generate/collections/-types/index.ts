@@ -15,18 +15,20 @@ export interface GenerationData {
     isUrlManuallyEdited?: boolean;
   };
   products: {
-    productFilters: "dynamic" | "manually" | "none";
     selectedProducts: string[];
-    filterDynamic: {
-      category?: number[];
-      brand?: string;
+    productFilters: "none" | "dynamic" | "manually";
+    filterDynamic?: {
+      category?: string[];
+      brand?: string[];
       price_range?: {
-        min: number;
-        max: number;
+        min?: number;
+        max?: number;
       };
-      collection?: string;
-      seller?: string;
+      collection?: string[];
+      seller?: string[];
     };
+    fetchedProducts?: any[];
+    isLoading?: boolean;
   };
   banner: {
     desktop: string;

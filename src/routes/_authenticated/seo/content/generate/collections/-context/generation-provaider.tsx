@@ -1,6 +1,18 @@
+import { Button } from "../../../../../../../components/ui/button";
+import { Trash } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import {
+  AlertNotification,
+  SuccessNotification,
+} from "../../../../../../../components/ui/alerts";
 import { createContext, useContext, useState, ReactNode } from "react";
 import type { Generation, GenerationData, GenerationStep } from "../-types";
+import {
+  Modal,
+  AlertDialogTitle,
+  AlertDialogFooter,
+  AlertDialogDescription,
+} from "../../../../../../../components/ui/modal";
 
 interface GenerationContextType {
   currentGeneration: Generation | null;
@@ -16,6 +28,10 @@ interface GenerationContextType {
   prevStep: () => void;
   canGoNext: boolean;
   canGoPrev: boolean;
+
+  isGenerationEmpty: (generation: Generation) => boolean;
+  canCreateMore: boolean;
+  remainingGenerations: number;
 
   updateStepData: <T extends keyof GenerationData>(
     step: T,
@@ -42,7 +58,21 @@ export function GenerationProvider({ children }: { children: ReactNode }) {
     null
   );
 
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [generationToDelete, setGenerationToDelete] = useState<string | null>(
+    null
+  );
+
   const createGeneration = (name?: string) => {
+    if (generations.length >= 10) {
+      AlertNotification({
+        message:
+          "Has alcanzado el límite máximo de 10 generaciones. Elimina alguna para crear una nueva.",
+      });
+
+      return;
+    }
+
     const newGeneration: Generation = {
       id: crypto.randomUUID(),
       name: name || t("seo:generate.collections.chats.NoContent"),
@@ -63,11 +93,73 @@ export function GenerationProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const deleteGeneration = (id: string) => {
-    setGenerations((prev) => prev.filter((g) => g.id !== id));
-    if (currentGeneration?.id === id) {
+  const isGenerationEmpty = (generation: Generation): boolean => {
+    const { information, products, banner, preview } = generation.data;
+
+    const hasInformation =
+      information?.title ||
+      information?.url ||
+      information?.searchQuery ||
+      information?.textReference ||
+      (information?.keywords_content &&
+        information.keywords_content.length > 0) ||
+      (information?.keywords_meta_content &&
+        information.keywords_meta_content.length > 0) ||
+      (information?.tree_categories &&
+        information.tree_categories.length > 0) ||
+      (information?.links && information.links.length > 0) ||
+      (information?.hyperlinks && information.hyperlinks.length > 0);
+
+    const hasProducts =
+      products?.selectedProducts && products.selectedProducts.length > 0;
+
+    const hasBanner = banner?.desktop || banner?.mobile;
+
+    const hasPreview = preview?.generatedContent;
+
+    return !hasInformation && !hasProducts && !hasBanner && !hasPreview;
+  };
+
+  const confirmDelete = () => {
+    if (!generationToDelete) return;
+
+    setGenerations((prev) => prev.filter((g) => g.id !== generationToDelete));
+    if (currentGeneration?.id === generationToDelete) {
       setCurrentGeneration(null);
     }
+
+    SuccessNotification({
+      message: "Generación eliminada correctamente",
+    });
+
+    setShowDeleteModal(false);
+    setGenerationToDelete(null);
+  };
+
+  const cancelDelete = () => {
+    setShowDeleteModal(false);
+    setGenerationToDelete(null);
+  };
+
+  const deleteGeneration = (id: string) => {
+    const generation = generations.find((g) => g.id === id);
+
+    if (!generation) return;
+
+    if (isGenerationEmpty(generation)) {
+      setGenerations((prev) => prev.filter((g) => g.id !== id));
+      if (currentGeneration?.id === id) {
+        setCurrentGeneration(null);
+      }
+
+      SuccessNotification({
+        message: "Generación eliminada correctamente",
+      });
+      return;
+    }
+
+    setGenerationToDelete(id);
+    setShowDeleteModal(true);
   };
 
   const currentStep = currentGeneration?.currentStep || "information";
@@ -146,11 +238,45 @@ export function GenerationProvider({ children }: { children: ReactNode }) {
     canGoNext,
     canGoPrev,
     updateStepData,
+    isGenerationEmpty,
+    canCreateMore: generations.length < 10,
+    remainingGenerations: Math.max(0, 10 - generations.length),
   };
 
   return (
     <GenerationContext.Provider value={value}>
       {children}
+      <Modal
+        open={showDeleteModal}
+        onClose={cancelDelete}
+        className="max-w-sm dark:bg-gray-800 dark:border-gray-700"
+      >
+        <div className="p-6">
+          <AlertDialogTitle>{t("common:modals.delete.title")}</AlertDialogTitle>
+
+          <AlertDialogDescription>
+            {t("common:modals.delete.description")}
+          </AlertDialogDescription>
+
+          <AlertDialogFooter>
+            <div className="flex gap-3 justify-end">
+              <Button
+                onClick={cancelDelete}
+                className="text-xs bg-white hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 font-semibold dark:text-white"
+              >
+                {t("common:buttons.cancel")}
+              </Button>
+              <Button
+                onClick={confirmDelete}
+                icon={<Trash size={16} />}
+                className="text-xs bg-red-500 hover:bg-red-600 dark:bg-red-600 dark:hover:bg-red-700 text-white"
+              >
+                {t("common:buttons.delete")}
+              </Button>
+            </div>
+          </AlertDialogFooter>
+        </div>
+      </Modal>
     </GenerationContext.Provider>
   );
 }

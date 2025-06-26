@@ -2,13 +2,19 @@
   "buttons": {
     "save": "Save",
     "cancel": "Cancel",
-    "delete": "Delete",
+    "delete": "Yes, Delete!",
     "edit": "Edit",
     "add": "Add",
     "close": "Close",
     "confirm": "Confirm",
     "desktop": "Desktop",
     "mobile": "Mobile"
+  },
+  "modals": {
+    "delete": {
+      "title": "Confirm Delete",
+      "description": "This generation contains information. Are you sure you want to delete it? This action cannot be undone."
+    }
   },
   "messages": {
     "uploadImage": "Drag an image or click to select",

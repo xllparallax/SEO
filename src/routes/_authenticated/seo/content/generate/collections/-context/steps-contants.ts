@@ -1,4 +1,6 @@
-export const DEFAULT_INFORMATION_DATA = {
+import { GenerationData } from "../-types";
+
+export const DEFAULT_INFORMATION_DATA: GenerationData["information"] = {
   title: "",
   url: "",
   searchQuery: "",
@@ -11,22 +13,21 @@ export const DEFAULT_INFORMATION_DATA = {
   isUrlManuallyEdited: false,
 };
 
-export const DEFAULT_BANNER_DATA = {
+export const DEFAULT_BANNER_DATA: GenerationData["banner"] = {
   desktop: "",
   mobile: "",
 };
 
-export const DEFAULT_PRODUCTS_DATA = {
-  productFilters: "none" as "dynamic" | "manually" | "none",
+export const DEFAULT_PRODUCTS_DATA: GenerationData["products"] = {
   selectedProducts: [],
+  productFilters: "none",
   filterDynamic: {
     category: [],
-    brand: "",
-    price_range: {
-      min: 0,
-      max: 0,
-    },
-    collection: "",
-    seller: "",
+    brand: [],
+    price_range: { min: 0, max: 0 },
+    collection: [],
+    seller: [],
   },
+  fetchedProducts: [],
+  isLoading: false,
 };

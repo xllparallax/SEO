@@ -94,6 +94,14 @@
                 "totalControl": "Control Total"
               }
             }
+          },
+          "filters": {
+            "dynamic": {
+              "messages": {
+                "noProducts": "No se encontraron productos",
+                "noProductsDescription": "Intenta ajustar los filtros para encontrar más productos"
+              }
+            }
           }
         },
         "banners": {

@@ -18,6 +18,7 @@ export interface GenerationData {
     selectedProducts: string[];
     productFilters: "none" | "dynamic" | "manually";
     filterDynamic?: {
+      name?: string;
       category?: string[];
       brand?: string[];
       price_range?: {
@@ -27,8 +28,17 @@ export interface GenerationData {
       collection?: string[];
       seller?: string[];
     };
+    filters?: {
+      type: "name" | "productId" | "sku" | "productClusterIds";
+      value?: string;
+      seller?: [];
+      brand?: [];
+      category?: [];
+      price_range?: { min: 0; max: 0 };
+    };
     fetchedProducts?: any[];
     isLoading?: boolean;
+    totalCount?: number;
   };
   banner: {
     desktop: string;

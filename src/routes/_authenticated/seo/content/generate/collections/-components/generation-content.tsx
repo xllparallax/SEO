@@ -4,6 +4,7 @@ import { useGeneration } from "../-context/generation-provaider";
 import { InformationStep } from "./steps/step-information";
 import { MessageCircleIcon } from "lucide-react";
 import { GenerationNavigation } from "./generation-navigation";
+import { motion, AnimatePresence } from "framer-motion";
 
 export function GenerationContent() {
   const { currentStep, currentGeneration } = useGeneration();
@@ -26,6 +27,30 @@ export function GenerationContent() {
     );
   }
 
+  // const pageVariants = {
+  //   initial: {
+  //     opacity: 0,
+  //     x: 50,
+  //     scale: 0.98,
+  //   },
+  //   in: {
+  //     opacity: 1,
+  //     x: 0,
+  //     scale: 1,
+  //   },
+  //   out: {
+  //     opacity: 0,
+  //     x: -50,
+  //     scale: 0.98,
+  //   },
+  // };
+
+  // const pageTransition = {
+  //   type: "tween",
+  //   ease: "anticipate",
+  //   duration: 0.4,
+  // };
+
   const renderStep = () => {
     switch (currentStep) {
       case "information":
@@ -44,7 +69,20 @@ export function GenerationContent() {
   return (
     <div className="flex flex-col items-start justify-start ml-5">
       <div className="w-2/3 flex flex-col items-start justify-start gap-12">
+        {/* <AnimatePresence mode="wait">
+          <motion.div
+            key={currentStep}
+            initial="initial"
+            animate="in"
+            exit="out"
+            variants={pageVariants}
+            transition={pageTransition}
+            className="w-full min-h-[300px]"
+          > */}
         <div className="w-full min-h-[300px]">{renderStep()}</div>
+        {/* </motion.div>
+
+        </AnimatePresence> */}
         <GenerationNavigation />
       </div>
     </div>

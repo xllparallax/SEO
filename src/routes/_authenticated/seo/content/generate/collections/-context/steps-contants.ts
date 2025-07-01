@@ -22,12 +22,22 @@ export const DEFAULT_PRODUCTS_DATA: GenerationData["products"] = {
   selectedProducts: [],
   productFilters: "none",
   filterDynamic: {
+    name: "",
     category: [],
     brand: [],
     price_range: { min: 0, max: 0 },
     collection: [],
     seller: [],
   },
+  filters: {
+    type: "name",
+    value: "",
+    seller: [],
+    brand: [],
+    category: [],
+    price_range: { min: 0, max: 0 },
+  },
   fetchedProducts: [],
   isLoading: false,
+  totalCount: 0,
 };

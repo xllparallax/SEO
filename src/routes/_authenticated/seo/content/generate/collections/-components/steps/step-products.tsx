@@ -108,7 +108,10 @@ export function ProductsStep() {
         ) : formData?.productFilters === "dynamic" ? (
           <DynamicFilter formData={formData} updateFormData={updateFormData} />
         ) : (
-          <ManualSelection />
+          <ManualSelection
+            formData={formData}
+            updateFormData={updateFormData}
+          />
         )}
       </div>
     </div>

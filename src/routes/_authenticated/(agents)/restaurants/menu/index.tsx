@@ -218,8 +218,8 @@ function RouteComponent() {
 
           <div className="flex justify-between items-center mb-6">
             <div>
-              <h1 className="text-2xl font-semibold text-text-dark">Gestión de menús</h1>
-              <p className="text-text-light">Gestiona los elementos del menú de tu restaurante</p>
+              <h1 className="text-2xl font-semibold text-dark dark:text-white">Gestión de menús</h1>
+              <p className="text-light dark:text-white">Gestiona los elementos del menú de tu restaurante</p>
             </div>
             {/* <Button
               icon={<LuPlus size={18} />}
@@ -230,7 +230,7 @@ function RouteComponent() {
                 variant="outline"
                 icon={<LuUpload size={14} />}
                 onClick={toggleExcelUploader}
-                className='px-2 py-1.5'
+                className='px-2 py-1.5 dark:bg-indigo-600 dark:text-gray-200'
               >
                 Cargar desde excel
               </Button>
@@ -247,9 +247,9 @@ function RouteComponent() {
           {/* Modal para cargar archivo Excel */}
           {isExcelUploaderOpen && itemMenu && (
             <div className="fixed inset-0 bg-black/50 bg-opacity-50 flex justify-center items-center z-50">
-              <div className="bg-white rounded-lg shadow-lg w-full max-w-2xl relative z-50">
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg w-full max-w-2xl relative z-50">
                 <div className="flex justify-between items-center p-4 border-b">
-                  <h2 className="text-lg font-semibold">Cargar menú desde Excel</h2>
+                  <h2 className="text-lg font-semibold dark:text-white">Cargar menú desde Excel</h2>
                   <button
                     onClick={toggleExcelUploader}
                     className="text-gray-500 hover:text-gray-700 text-lg"
@@ -273,7 +273,7 @@ function RouteComponent() {
 
           {isOpen && itemMenu && (
             <div className="fixed inset-0 bg-black/50 bg-opacity-50 flex justify-center items-center z-50">
-              <div className="bg-white rounded-lg shadow-lg w-full max-w-3xl relative z-50">
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg w-full max-w-3xl relative z-50">
                 <MenuModal
                   closeModal={closeModal}
                   itemMenu={itemMenu}
@@ -286,7 +286,7 @@ function RouteComponent() {
             </div>
           )}
 
-          <div className="bg-white rounded-card shadow-card p-4 mb-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg rounded-card shadow-card p-4 mb-6">
             <div className="flex flex-col md:flex-row flex-wrap md:items-center gap-4 w-full">
               <div className="relative flex-1 min-w-[200px]">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -295,7 +295,7 @@ function RouteComponent() {
                 <input
                   type="text"
                   placeholder="Buscar elementos del menú..."
-                  className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light sm:text-sm"
+                  className="block w-full pl-10 pr-3 py-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 placeholder-gray-400 sm:text-sm"
                   value={searchTerm}
                   onChange={handleSearch}
                 />
@@ -304,7 +304,7 @@ function RouteComponent() {
               {/* Selector de categoría como botón */}
               <div className="relative min-w-[200px]">
                 <select
-                  className="appearance-none block w-full pl-3 pr-10 py-2 border border-gray-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light sm:text-sm"
+                  className="appearance-none block w-full pl-3 pr-10 py-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                   value={selectedCategory}
                   onChange={handleCategoryChange}
                 >
@@ -325,7 +325,7 @@ function RouteComponent() {
                 <Button
                   variant="outline"
                   onClick={() => handleEditCategory(itemMenu?.categories.find(c => c.id === selectedCategory)!)}
-                  className="px-3 py-1.5 text-xs"
+                  className="px-3 py-1.5 text-xs dark:bg-indigo-600 dark:text-gray-200 dark:border-indigo-600"
                   icon={<LucideEdit size={14} />}
                 >
                   Editar categoría
@@ -333,7 +333,7 @@ function RouteComponent() {
               )}
 
               <div className="flex items-center ml-auto">
-                <label htmlFor="toggle-show" className="text-sm font-medium text-text-dark mr-2">
+                <label htmlFor="toggle-show" className="text-sm font-medium text-text-dark mr-2 dark:text-white">
                   Mostrar no disponibles
                 </label>
 
@@ -389,15 +389,15 @@ function RouteComponent() {
                   <CardContent className="flex flex-col gap-4 p-1">
                     <div className="flex justify-between items-start">
                       <div className='flex flex-col gap-1'>
-                        <h3 className="text-xs text-gray-700 line-clamp-1">{item.nameItem}</h3>
-                        <p className="text-[11px] text-gray-500">{item.categoryName}</p>
+                        <h3 className="text-xs text-gray-700 dark:text-gray-300 line-clamp-1">{item.nameItem}</h3>
+                        <p className="text-[11px] text-gray-500 dark:text-gray-200">{item.categoryName}</p>
                       </div>
-                      <div className="flex items-center text-xs font-semibold text-gray-500">
+                      <div className="flex items-center text-xs font-semibold text-gray-500 dark:text-gray-300">
                         ${new Intl.NumberFormat('es-CO').format(item.priceItem)}
                       </div>
                     </div>
 
-                    <p className="text-xs text-gray-500 line-clamp-2">{item.descriptionItem}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-200 line-clamp-2">{item.descriptionItem}</p>
 
                     <div className="flex flex-col sm:flex-row sm:justify-between gap-2">
                       <Button
@@ -405,7 +405,7 @@ function RouteComponent() {
                         size="sm"
                         icon={<LucideEdit size={14} />}
                         onClick={() => handleEditItem(item)}
-                        className='px-3 py-1.5 text-xs'
+                        className='px-3 py-1.5 text-xs dark:bg-indigo-600 dark:text-gray-200 dark:border-indigo-600'
                       >
                         Editar
                       </Button>
@@ -436,7 +436,7 @@ function RouteComponent() {
                         <select
                           value={item.available ? "available" : "unavailable"}
                           onChange={() => handleToggleAvailability(item.id, item.available)}
-                          className="bg-white border border-gray-300 text-gray-700 rounded-full px-4 py-1 text-xs shadow-sm transition-all duration-200 ease-in-out hover:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400"
+                          className="bg-white border border-gray-300 text-gray-700 dark:bg-gray-700 dark:text-white dark:border-gray-700 rounded-full px-4 py-1 text-xs shadow-sm transition-all duration-200 ease-in-out hover:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400"
                         >
                           <option value="available">Disponible</option>
                           <option value="unavailable">No disponible</option>
@@ -460,7 +460,7 @@ function RouteComponent() {
               >
                 Anterior
               </Button>
-              <span className="flex items-center text-lg">
+              <span className="flex items-center text-lg dark:text-gray-200">
                 Página {currentPage} de {totalPages}
               </span>
               <Button

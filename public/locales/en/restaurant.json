@@ -6,6 +6,60 @@
     "agent": "Agent",
     "messages": "Messages",
     "contacts": "Contacts",
-    "training": "training"
+    "training": "Training",
+    "language": "Language",
+    "notifications": "Notifications",
+    "dark_mode": "Dark Mode",
+    "settings": "Settings"
+  },
+  "welcome": {
+    "title": "Welcome to {{name}}! 👋",
+    "description": "General overview of the AI agent's activity in your restaurant"
+  },
+  "metrics": {
+    "conversations": "Conversations",
+    "resolution_rate": "Resolution Rate",
+    "contacts": "Contacts"
+  },
+  "activity": {
+    "title": "Conversation Activity"
+  },
+  "topics": {
+    "title": "Main Topics",
+    "others": "Others",
+    "reservations": "Reservations",
+    "hours": "Hours",
+    "location": "Location",
+    "menu": "Menu"
+  },
+  "recent_conversations": {
+    "title": "Recent Conversations",
+    "messages": "messages",
+    "started": "Started"
+  },
+  "quick_actions": {
+    "title": "Quick Actions",
+    "view_all_conversations": "View All Conversations",
+    "view_all_contacts": "View All Contacts"
+  },
+  "agent_status": {
+    "title": "Agent Status",
+    "active": "AI Agent Activated",
+    "operating": "Operating"
+  },
+  "status": {
+    "active": "Active",
+    "client": "Client"
+  },
+  "chart": {
+    "days": {
+      "sun": "Sun",
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat"
+    }
   }
 }

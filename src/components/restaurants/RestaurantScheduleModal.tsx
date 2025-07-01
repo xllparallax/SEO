@@ -263,21 +263,21 @@ export function RestaurantInfoTab({
 
   return (
     <div className="pb-4 border-b border-gray-200">
-      <h3 className="text-md font-medium text-black mb-3">Horarios</h3>
+      <h3 className="text-md font-medium text-black mb-3 dark:text-gray-400">Horarios</h3>
       <p className="text-sm text-text-light mb-4">
         Agrega los horarios de apertura, días de cierre o fechas especiales del restaurante.
       </p>
 
       {schedules.length > 0 ? (
         <div className="mb-4">
-          <div className="bg-gray-50 rounded-md p-3">
+          <div className="bg-gray-50 dark:bg-gray-600 rounded-md p-3">
             <div className="flex justify-between items-center mb-2">
               <h4 className="text-sm font-medium">Horarios configurados ({schedules.length})</h4>
             </div>
             <div className="max-h-60 overflow-y-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-xs text-gray-500">
+                  <tr className="text-left text-xs text-gray-500 dark:text-gray-400">
                     <th className="pb-2">Día</th>
                     <th className="pb-2">Horarios</th>
                     <th className="pb-2">Días especiales</th>
@@ -291,10 +291,10 @@ export function RestaurantInfoTab({
                         <td className="py-1.5 font-medium">
                           {timeIdx === 0 ? day : ''}
                         </td>
-                        <td className="py-1.5 text-gray-600">
+                        <td className="py-1.5 text-gray-600 dark:text-gray-300">
                           {formatTime(time.openTime)} - {formatTime(time.closeTime)}
                         </td>
-                        <td className="py-1.5 text-gray-600">
+                        <td className="py-1.5 text-gray-600 dark:text-gray-300">
                           {time.descriptionSpecialDate}
                         </td>
                         <td className="py-1.5 text-center">
@@ -310,7 +310,7 @@ export function RestaurantInfoTab({
                                 specialDate: time.specialDate,
                                 descriptionSpecialDate: time.descriptionSpecialDate
                               })}
-                              className="p-1 h-7 w-7"
+                              className="p-1 h-7 w-7 dark:bg-indigo-600 dark:text-gray-200"
                               title="Editar horario"
                               icon={<Edit size={12} />}
                               disabled={isLoading}
@@ -323,7 +323,7 @@ export function RestaurantInfoTab({
                                 closeTime: time.closeTime,
                                 descriptionSpecialDate: time.descriptionSpecialDate
                               })}
-                              className="p-1 h-7 w-7 bg-white border-red-600 border-2 text-red-400 hover:bg-red-500 hover:text-white"
+                              className="p-1 h-7 w-7 bg-white border-red-600 border-2 text-red-400 hover:bg-red-500 hover:text-white dark:bg-gray-200"
                               title="Eliminar horario"
                               icon={<Trash2 size={12} />}
                               disabled={isLoading}
@@ -341,7 +341,7 @@ export function RestaurantInfoTab({
                 variant="outline"
                 size="sm"
                 onClick={openNewScheduleModal}
-                className="text-xs flex items-center gap-1 text-indigo-600"
+                className="text-xs px-2 py-1.5 flex items-center gap-1 text-indigo-600 dark:bg-indigo-600 dark:text-gray-200"
                 icon={<Plus size={14} />}
                 disabled={isLoading}
               >
@@ -364,18 +364,18 @@ export function RestaurantInfoTab({
           setEditingSchedule(null);
           setError(null);
         }}
-        className="max-w-md p-6"
+        className="max-w-md p-6 dark:bg-gray-800"
       >
-        <div className="pt-6">
-          <h3 className="text-lg font-medium text-black mb-4">
+        <div className="pt-6 dark:bg-gray-800">
+          <h3 className="text-lg font-medium text-black mb-4 dark:text-white">
             {editingSchedule?.id ? "Editar horario" : "Nuevo horario"}
           </h3>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium">Día</label>
+              <label className="block text-sm font-medium dark:text-white">Día</label>
               <select
-                className="w-full p-2 border border-gray-300 rounded-md"
+                className="w-full p-2 mt-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                 value={editingSchedule?.dayOfWeek || ""}
                 onChange={(e) =>
                   setEditingSchedule((prev) => prev && { ...prev, dayOfWeek: e.target.value })
@@ -389,10 +389,10 @@ export function RestaurantInfoTab({
             </div>
 
             <div>
-              <label className="block text-sm font-medium">Hora de apertura</label>
+              <label className="block text-sm font-medium dark:text-white">Hora de apertura</label>
               <input
                 type="time"
-                className="w-full p-2 border rounded"
+                className="w-full p-2 mt-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                 value={editingSchedule?.openTime || ""}
                 onChange={(e) =>
                   setEditingSchedule((prev) => prev && { ...prev, openTime: e.target.value })
@@ -401,10 +401,10 @@ export function RestaurantInfoTab({
             </div>
 
             <div>
-              <label className="block text-sm font-medium">Hora de cierre</label>
+              <label className="block text-sm font-medium dark:text-white">Hora de cierre</label>
               <input
                 type="time"
-                className="w-full p-2 border rounded"
+                className="w-full p-2 mt-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                 value={editingSchedule?.closeTime || ""}
                 onChange={(e) =>
                   setEditingSchedule((prev) => prev && { ...prev, closeTime: e.target.value })
@@ -421,16 +421,16 @@ export function RestaurantInfoTab({
                   setEditingSchedule((prev) => prev && { ...prev, hasSpecialDate: e.target.checked })
                 }
               />
-              <label className="text-sm">Agregar fecha especial</label>
+              <label className="text-sm dark:text-white">Agregar fecha especial</label>
             </div>
 
             {editingSchedule?.hasSpecialDate && (
               <>
                 <div>
-                  <label className="block text-sm font-medium">Fecha especial</label>
+                  <label className="block text-sm font-medium dark:text-white">Fecha especial</label>
                   <input
                     type="date"
-                    className="w-full p-2 border rounded"
+                    className="w-full p-2 mt-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     value={editingSchedule?.specialDate || ""}
                     onChange={(e) =>
                       setEditingSchedule((prev) => prev && { ...prev, specialDate: e.target.value })
@@ -439,10 +439,11 @@ export function RestaurantInfoTab({
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium">Descripción</label>
+                  <label className="block text-sm font-medium dark:text-white">Descripción</label>
+
                   <input
                     type="text"
-                    className="w-full p-2 border rounded"
+                    className="w-full p-2 mt-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     value={editingSchedule?.descriptionSpecialDate || ""}
                     onChange={(e) =>
                       setEditingSchedule((prev) => prev && { ...prev, descriptionSpecialDate: e.target.value })
@@ -457,7 +458,7 @@ export function RestaurantInfoTab({
             <Button 
               variant="outline" 
               onClick={() => setIsEditModalOpen(false)}
-              className="px-2 py-1.5 text-xs"
+              className="px-2 py-1.5 text-xs dark:bg-indigo-600 dark:text-gray-200"
             >
               Cancelar
             </Button>
@@ -485,7 +486,7 @@ export function RestaurantInfoTab({
       <Modal
         open={isDeleteModalOpen}
         onClose={cancelDelete}
-        className="max-w-md p-6"
+        className="max-w-md p-6 dark:bg-gray-800"
       >
         <div className="pt-6">
           <div className="flex flex-row items-center mb-4">
@@ -493,13 +494,13 @@ export function RestaurantInfoTab({
               <AlertTriangle className="w-6 h-6 text-red-600" />
             </div>
             <div className="ml-4">
-              <h3 className="text-lg font-medium text-gray-900">
+              <h3 className="text-lg font-medium text-gray-900 dark:text-gray-400">
                 Eliminar horario
               </h3>
             </div>
           </div>
 
-          <div className="border-s-4 border-red-700 bg-red-50 p-4" role="alert">
+          <div className="border-s-4 border-red-700 bg-red-50 dark:bg-red-200 p-4" role="alert">
             <div className="flex items-center gap-2 text-red-700 mb-1">
               <p className="mt-2 text-sm text-red-700">
                 ¿Estás seguro de que quieres eliminar este horario? Esta acción no se puede deshacer.
@@ -507,12 +508,12 @@ export function RestaurantInfoTab({
             </div>
             
             {scheduleToDelete && (
-              <div className="bg-gray-100 rounded-md p-3 border-2 border-red-700">
+              <div className="bg-gray-100 dark:bg-gray-300 rounded-md p-3 border-2 border-red-700">
                 <div className="text-sm">
-                  <div className="font-medium text-gray-900 mb-1">
+                  <div className="font-medium text-gray-900 dark:text-gray-900 mb-1">
                     {scheduleToDelete.dayOfWeek?.charAt(0).toUpperCase() + scheduleToDelete.dayOfWeek?.slice(1)}
                   </div>
-                  <div className="text-gray-600">
+                  <div className="text-gray-600 dark:text-gray-900">
                     {formatTime(scheduleToDelete.openTime)} - {formatTime(scheduleToDelete.closeTime)}
                   </div>
                   {scheduleToDelete.descriptionSpecialDate && (
@@ -530,7 +531,7 @@ export function RestaurantInfoTab({
               variant="outline" 
               onClick={cancelDelete}
               disabled={isLoading}
-              className="px-2 py-1.5 text-xs"
+              className="px-2 py-1.5 text-xs dark:bg-indigo-600 dark:text-gray-200"
             >
               Cancelar
             </Button>

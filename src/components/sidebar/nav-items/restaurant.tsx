@@ -11,6 +11,7 @@ import {
   FileCheck2,
 } from "lucide-react";
 import { useAuth } from "../../../context/auth";
+import { RiWhatsappLine } from "react-icons/ri";
 
 export const restaurantNavItems = (pathname: string): NavItem[] => {
   // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -75,6 +76,13 @@ export const restaurantNavItems = (pathname: string): NavItem[] => {
       label: t("restaurant:sidebar.training"),
       icon: <FileCheck2 size={17} />,
       isActive: pathname === "/restaurants/training",
+      can: ["admin", "user"],
+    },
+    {
+      path: "/restaurants/whatsapp",
+      label: "WhatsTrigger",
+      icon: <RiWhatsappLine size={17} />,
+      isActive: pathname === "/restaurants/whatsapp",
       can: ["admin", "user"],
     },
   ];

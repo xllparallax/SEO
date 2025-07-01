@@ -64,13 +64,13 @@ export default function ImageUploader({
         required={required}
       />
       
-      <label className="block text-xs text-gray-700 mb-2">
+      <label className="block text-xs text-gray-700 mb-2 dark:text-gray-500">
         {label} {required && '*'}
       </label>
       
       {!previewUrl ? (
         <div
-          className="border border-gray-300 rounded-lg p-4 bg-gray-50 hover:bg-gray-100 transition-colors cursor-pointer"
+          className="border border-gray-300 rounded-lg p-4 bg-gray-50 dark:bg-gray-700 dark:text-white dark:border-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
           onClick={triggerFileInput}
         >
           <div className="flex items-center space-x-3">
@@ -78,7 +78,7 @@ export default function ImageUploader({
               <Camera className="w-5 h-5 text-gray-500" />
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-700">
+              <p className="text-sm font-medium text-gray-700 dark:text-gray-500">
                 Seleccionar imagen
               </p>
               <p className="text-xs text-gray-500">

@@ -15,6 +15,7 @@ import { FilterByTitle } from '../../../../../restaurants/components/trainings/f
 import { FilePlus2, UserPlus2, Loader2 } from 'lucide-react';
 import { RenderPersonalTraining } from '../../../../../restaurants/trainings/renderPersonalTraining';
 import { RenderModuleTraining } from '../../../../../restaurants/trainings/renderModuleTraining';
+import { RenderResultsTraining } from '../../../../../restaurants/trainings/renderResultTraining';
 
 export const Route = createFileRoute(
   '/_authenticated/(agents)/restaurants/training/',
@@ -77,11 +78,11 @@ function RouteComponent() {
   
   const renderTrainings = () => {
     if (isLoading) {
-      return <div className="text-center py-8">Cargando capacitaciones...</div>
+      return <div className="text-center py-8 dark:text-white">Cargando capacitaciones...</div>
     }
 
     if (error) {
-      return <div className="text-center py-8 text-red-500">Error al cargar capacitaciones</div>
+      return <div className="text-center py-8 text-red-500 dark:text-red-200">Error al cargar capacitaciones</div>
     }
 
     if (!trainingsData || trainingsData.length === 0) {
@@ -95,14 +96,14 @@ function RouteComponent() {
     return (
       <div>
         <div className='flex flex-row justify-between items-center gap-5 mb-4 px-4 py-2'>
-          <h4 className='text-lg font-semibold'>Lista de capacitaciones</h4>
+          <h4 className='text-lg font-semibold dark:text-white'>Lista de capacitaciones</h4>
 
           <div className='flex flex-row gap-2'>
             {/* <Label>Filtrar por</Label> */}
             <select
               value={filterType}
               onChange={(c) => setFilterType(c.target.value)}
-              className='w-full sm:w-[200px] border border-indigo-600  bg-white text-[14px] text-gray-800 rounded-2xl px-3 py-2 pr-10 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-300 transition-all'
+              className='w-full sm:w-[200px] bg-white text-[14px] text-gray-800 rounded-2xl px-3 py-2 pr-10 shadow-sm dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all'
             // required
             >
               <option value="">Selecciona un filtro</option>
@@ -121,7 +122,7 @@ function RouteComponent() {
 
             <Button
               variant='outline'
-              className='px-2 py-1.5 text-xs'
+              className='px-2 py-1.5 text-xs dark:bg-indigo-600 dark:text-gray-300'
               disabled={!filterType}
             >
               Aplicar filtros
@@ -133,22 +134,22 @@ function RouteComponent() {
             const isInvalid = isTrainingModuleInvalid(training);
 
             return (
-              <div key={training.id} className="bg-white rounded-lg p-4 hover:shadow-md transition-shadow">
-                <h3 className="font-semibold mb-2">{training.titleTraining}</h3>
-                <p className="text-[12px] text-gray-600 mb-2">{training.typeTraining}</p>
-                <p className="text-[13px]">{training.descriptionTraining}</p>
+              <div key={training.id} className="bg-white dark:bg-gray-800 rounded-lg p-4 hover:shadow-md dark:shadow-gray-600 transition-shadow">
+                <h3 className="font-semibold mb-2 dark:text-white">{training.titleTraining}</h3>
+                <p className="text-[12px] text-gray-600 dark:text-gray-300 mb-2">{training.typeTraining}</p>
+                <p className="text-[13px] dark:text-gray-300">{training.descriptionTraining}</p>
                 <div className="mt-4 flex justify-between items-end">
                   <div className='flex flex-row justify-between items-center gap-8'>
                     <div className='flex flex-col gap-2'>
-                      <h6 className='text-xs font-semibold'>Publicado en</h6>
-                      <span className='flex text-xs py-1'>{new Date(training.createdAt).toLocaleDateString([], { day: '2-digit', month: '2-digit', year: 'numeric' })}</span>
+                      <h6 className='text-xs font-semibold dark:text-white'>Publicado en</h6>
+                      <span className='flex text-xs py-1 dark:text-white'>{new Date(training.createdAt).toLocaleDateString([], { day: '2-digit', month: '2-digit', year: 'numeric' })}</span>
                     </div>
                     {/* <div className='flex flex-col gap-2'>
                   <h6 className='text-xs font-semibold'>Creado por</h6>
                   <span className='flex text-xs py-1'>{training.createdBy}</span>
                 </div> */}
                     <div className='flex flex-col gap-2'>
-                      <h6 className='text-xs font-semibold'>Estado</h6>
+                      <h6 className='text-xs font-semibold dark:text-white'>Estado</h6>
                       <span className={`text-xs px-2 py-1 rounded ${training.status === 'active' ? 'bg-green-100 text-green-800' :
                         training.status === 'draft' ? 'bg-gray-100 text-gray-800' :
                           'bg-blue-100 text-blue-800'
@@ -159,7 +160,7 @@ function RouteComponent() {
                   </div>
                   <Button
                     variant="outline"
-                    className="px-2 py-1.5 text-xs flex items-center gap-2"
+                    className="px-2 py-1.5 text-xs flex items-center gap-2 dark:bg-indigo-600 dark:text-white "
                     onClick={() => handleDetailTraining(training)}
                     disabled={isInvalid}
                   >
@@ -187,8 +188,8 @@ function RouteComponent() {
     <div className='p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4'>
       <div className='flex justify-between items-center mb-6'>
         <div>
-          <h1 className='text-2xl font-semibold text-black'>Capacitaciones</h1>
-          <p className="text-text-light">Gestiona y crea tus propias capacitaciones</p>
+          <h1 className='text-2xl font-semibold text-black dark:text-white'>Capacitaciones</h1>
+          <p className="text-light dark:text-gray-400">Gestiona y crea tus propias capacitaciones</p>
         </div>
 
         <div className="flex gap-2">
@@ -196,7 +197,7 @@ function RouteComponent() {
             variant="outline"
             icon={<UserPlus2 size={14} />}
             onClick={() => openModal('participant')}
-            className='px-2 py-1.5'
+            className='px-2 py-1.5 dark:bg-indigo-600 dark:text-white'
           >
             Agregar personal
           </Button>
@@ -212,7 +213,7 @@ function RouteComponent() {
       </div>
 
       {/* Tabs */}
-      <div className="w-full flex mb-6 bg-gray-100 rounded-lg p-1">
+      <div className="w-full flex mb-6 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
         {[
           { key: 'trainings', label: 'Capacitaciones' },
           { key: 'personal', label: 'Personal' },
@@ -225,7 +226,7 @@ function RouteComponent() {
             className={`py-2 px-6 text-sm font-medium flex-1 rounded-lg transition-all 
         ${activeTab === tab.key
                 ? 'bg-indigo-100 shadow-sm text-indigo-600'
-                : 'text-gray-500 hover:text-gray-700'
+                : 'text-gray-500 dark:text-gray-300 hover:text-gray-700'
               }`}
           >
             {tab.label}
@@ -235,19 +236,19 @@ function RouteComponent() {
 
       {/* Lista de capacitaciones */}
       {activeTab === 'trainings' && renderTrainings()}
-      {activeTab === 'personal' && <RenderPersonalTraining />}
+      {activeTab === 'personal' && <RenderPersonalTraining organizationId={ORGANIZATION_ID || ''} />}
       {activeTab === 'questionnaires' && <RenderModuleTraining trainingData={trainingsData?.data} />}
-      {activeTab === 'results' && 'Contenido de cuestionarios'}
+      {activeTab === 'results' && <RenderResultsTraining organizationId={ORGANIZATION_ID || ''} trainingsData={trainingsData?.data}  /> }
 
       {/* Modal - Agregar personal */}
       {modalType === 'participant' && ORGANIZATION_ID && (
         <Modal
           open={true}
           onClose={closeModal}
-          className='max-w-3xl p-6'
+          className='max-w-3xl p-6 dark:bg-gray-900'
         >
           <div className='pt-6'>
-            <h3 className='text-lg font-medium text-black mb-4'>Agregar personal</h3>
+            <h3 className='text-lg font-medium text-black mb-4 dark:text-white'>Agregar personal</h3>
           </div>
           <ParticipantForm
             organizationId={ORGANIZATION_ID}
@@ -261,10 +262,10 @@ function RouteComponent() {
         <Modal
           open={true}
           onClose={closeModal}
-          className='max-w-3xl p-6'
+          className='max-w-3xl p-6 dark:bg-gray-900'
         >
           <div className='pt-6'>
-            <h3 className='text-lg font-medium text-black mb-4'>Crea una nueva capacitación</h3>
+            <h3 className='text-lg font-medium text-black mb-4 dark:text-white'>Crea una nueva capacitación</h3>
           </div>
 
           <TrainingForm

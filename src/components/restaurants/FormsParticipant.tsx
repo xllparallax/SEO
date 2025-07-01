@@ -12,6 +12,19 @@ const documentTypes = [
   { value: 'nit', label: 'NIT' },
 ];
 
+const roleType = [
+  { value: 'gerente', label: 'Gerente' },
+  { value: 'chef', label: 'Chef' },
+  { value: 'cocinero', label: 'Cocinero' },
+  { value: 'mesero', label: 'Mesero' },
+  { value: 'bartender', label: 'Bartender' },
+  { value: 'ayudante_cocina', label: 'Ayudante de Cocina' },
+  { value: 'lavaplatos', label: 'Lavaplatos' },
+  { value: 'anfitrion', label: 'Anfitrión/a' },
+  { value: 'cajero', label: 'Cajero/a' },
+  { value: 'personal_limpieza', label: 'Personal de Limpieza' }
+];
+
 export function ParticipantForm({ organizationId, onSuccess }: {
   organizationId: string;
   onSuccess?: () => void;
@@ -23,6 +36,8 @@ export function ParticipantForm({ organizationId, onSuccess }: {
   const [numberDocument, setNumberDocument] = useState("");
   const [name, setName] = useState("");
   const [phoneWithCode, setPhoneWithCode] = useState("");
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState("");
 
   const handleNumberDocumentChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     //* Solo permitir números --!>
@@ -38,12 +53,16 @@ export function ParticipantForm({ organizationId, onSuccess }: {
       numberDocument,
       name,
       numberPhone: phoneWithCode,
+      email,
+      role
     }, {
       onSuccess: () => {
         setTypeDocument("");
         setNumberDocument("");
         setName("");
         setPhoneWithCode("");
+        setEmail("");
+        setRole("");
         onSuccess?.();
       }
     })
@@ -58,7 +77,7 @@ export function ParticipantForm({ organizationId, onSuccess }: {
             <select
               value={typeDocument}
               onChange={(e) => setTypeDocument(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md bg-white text-sm focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent"
+              className="w-full px-3 py-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               required
             >
               <option value="">Seleccione...</option>
@@ -76,17 +95,19 @@ export function ParticipantForm({ organizationId, onSuccess }: {
               onChange={handleNumberDocumentChange}
               pattern="[0-9]*"
               inputMode="numeric"
+              className="dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               required
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-4 mb-4">
           <div>
             <Label>Nombre completo</Label>
             <InputText
               value={name}
               onChange={(e) => setName(e.target.value)}
+              className="dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               required
             />
           </div>
@@ -96,6 +117,36 @@ export function ParticipantForm({ organizationId, onSuccess }: {
             onChange={setPhoneWithCode}
             label="Teléfono"
           />
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <Label>Email</Label>
+            <InputText
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              required
+            />
+          </div>
+
+          <div>
+            <Label>Roles</Label>
+            <select
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              className="w-full px-3 py-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              required
+            >
+              <option value="">Seleccione...</option>
+              {roleType.map(type => (
+                <option key={type.value} value={type.value}>
+                  {type.label}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         <div className="pt-4 flex justify-end">

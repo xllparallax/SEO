@@ -290,13 +290,13 @@ function RouteComponent() {
   const getStatusColorNav = (value: string) => {
     switch (value) {
       case "bot":
-        return "border-blue-500 shadow-blue-200 text-blue-800";
+        return "border-blue-500 shadow-blue-200 text-blue-800 dark:text-blue-400";
       case "human":
-        return "border-red-500 shadow-red-200 text-red-800";
+        return "border-red-500 shadow-red-200 text-red-800 dark:text-red-400";
       case "pending":
-        return "border-yellow-500 shadow-yellow-200 text-yellow-800";
+        return "border-yellow-500 shadow-yellow-200 text-yellow-800 dark:text-yellow-400";
       default:
-        return "border-gray-500 shadow-gray-200 text-gray-800";
+        return "border-gray-500 shadow-gray-200 text-gray-800 dark:text-gray-400";
     }
   };
 
@@ -361,8 +361,9 @@ function RouteComponent() {
   return (
     <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
       <div className="mb-6 flex flex-col items-center sm:flex-col sm:items-start">
-        <h1 className="text-2xl font-semibold text-black">Gestión de contactos</h1>
-        <p className="text-gray-500 text-center">
+        <h1 className="text-2xl font-semibold text-black dark:text-white">Gestión de contactos</h1>
+
+        <p className="text-gray-500 text-center dark:text-gray-400">
           Visor de conversaciones y gestión de contactos para restaurante
         </p>
 
@@ -386,7 +387,7 @@ function RouteComponent() {
           </div>
           <input
             type="text"
-            className="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg block w-full pl-10 p-2.5"
+            className="bg-white dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 block w-full pl-10 p-2.5"
             placeholder="Buscar por nombre o número"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -438,7 +439,7 @@ function RouteComponent() {
             <>
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-gray-200">
-                  <thead className="bg-gray-50">
+                  <thead className="bg-gray-50 dark:bg-gray-800">
                     <tr>
                       <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-text-light uppercase tracking-wider">
                         Nombre
@@ -460,13 +461,13 @@ function RouteComponent() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
+                  <tbody className="bg-white divide-y divide-gray-200 dark:bg-gray-800">
                     {currentConversations.map((conversation) => (
-                      <tr key={conversation.conversationId} className="hover:bg-gray-50">
+                      <tr key={conversation.conversationId} className="hover:bg-gray-50 dark:hover:bg-gray-600">
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div className="flex items-center">
                             <div className="flex-shrink-0 h-10 w-10">
-                              <div className="h-10 w-10 rounded-full bg-gray-200 flex items-center justify-center text-primary font-bold">
+                              <div className="h-10 w-10 rounded-full bg-gray-200 flex items-center justify-center text-black font-bold">
                                 {conversation.nameUser ? conversation.nameUser.charAt(0).toUpperCase() : '?'}
                               </div>
                             </div>
@@ -505,7 +506,7 @@ function RouteComponent() {
                           <div className="flex justify-end space-x-2">
                             <Button
                               variant="outline"
-                              className='px-2 py-1.5 text-xs'
+                              className='px-2 py-1.5 text-xs dark:bg-indigo-600 dark:text-gray-300'
                               onClick={() => handleViewConversation(conversation)}
                             >
                               Ver
@@ -595,9 +596,9 @@ function RouteComponent() {
       {/* Modal de Chat estilo WhatsApp */}
       {isOpen && selectedConversation && (
         <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-4">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-3xl h-[80vh] flex flex-col">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-3xl h-[80vh] flex flex-col">
             {/* Cabecera del chat */}
-            <div className="p-3 border-b border-gray-200 flex w-full justify-between items-center bg-white text-[#111821] rounded-t-lg">
+            <div className="p-3 border-b border-gray-200 flex w-full justify-between items-center bg-white dark:bg-gray-800 text-[#111821] rounded-t-lg">
               <div className="flex items-center">
                 <div className="flex-shrink-0 h-10 w-10 mr-3">
                   <div className="h-10 w-10 rounded-full bg-gray-200 flex items-center justify-center text-[#111821] font-bold">
@@ -605,8 +606,8 @@ function RouteComponent() {
                   </div>
                 </div>
                 <div>
-                  <h3 className="font-medium text-[#111821]">{selectedConversation.nameUser || 'Sin nombre'}</h3>
-                  <div className="flex items-center text-xs text-[#111821]">
+                  <h3 className="font-medium text-[#111821] dark:text-gray-200">{selectedConversation.nameUser || 'Sin nombre'}</h3>
+                  <div className="flex items-center text-xs text-[#111821] dark:text-gray-400">
                     <Phone size={12} className="mr-1" />
                     <span>{selectedConversation.numberUser || 'Sin número'}</span>
                     <span className="mx-2">•</span>
@@ -619,7 +620,7 @@ function RouteComponent() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="mr-2"
+                  className="mr-2 dark:bg-indigo-600 dark:text-gray-300"
                   onClick={closeModal}
                 >
                   <X size={20} />
@@ -630,15 +631,16 @@ function RouteComponent() {
             {/* Contenido del chat */}
             <div
               ref={chatContainerRef}
-              className="flex-grow overflow-y-auto bg-[#efeae2]"
-              style={{
-                backgroundImage: "url('https://wiftucmoxgpvkxbyhrmk.supabase.co/storage/v1/object/public/tucan-img/tucan-marketing-digital/bg-whatsapp.png')",
-                backgroundSize: "contain",
-                backgroundRepeat: "repeat",
-                backgroundPosition: "center",
-                position: "relative",
-                minHeight: "200px",
-              }}
+                className="flex-1 overflow-y-auto bg-[#efeae2] p-4 dark:bg-[#161717]"
+                style={{
+                  backgroundImage: "url('https://wiftucmoxgpvkxbyhrmk.supabase.co/storage/v1/object/public/tucan-img/tucan-marketing-digital/bg-whatsapp.png')",
+                  backgroundSize: "cover", 
+                  backgroundRepeat: "repeat", 
+                  backgroundPosition: "center",
+                  position: "relative",
+                  minHeight: "200px",
+                  opacity: 0.7 
+                }}
             >
               <div className="px-4 py-6 space-y-3">
                 {selectedConversation.messages && selectedConversation.messages.length > 0 ? (
@@ -650,7 +652,7 @@ function RouteComponent() {
                         className={`flex ${message.sender === 'user' ? 'justify-start' : 'justify-end'}`}
                       >
                         {message.sender === 'user' && (
-                          <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 mr-2">
+                          <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-black mr-2">
                             {selectedConversation.nameUser?.charAt(0) || "?"}
                           </div>
                         )}
@@ -658,12 +660,12 @@ function RouteComponent() {
                         <div className={`max-w-[70%] ${message.sender === 'user' ? 'order-2' : 'order-1'}`}>
                           <div
                             className={`relative text-sm rounded-lg p-2 leading-snug ${message.sender === 'user'
-                              ? 'bg-white text-[#111821] rounded-tl-none shadow-sm'
-                              : 'bg-[#d9fdd3] text-[#111821] rounded-br-none'
+                              ? 'bg-white text-[#111821] dark:bg-[#242626] dark:text-white rounded-br-none shadow-sm'
+                              : 'bg-[#d9fdd3] text-[#111821] dark:bg-[#144d37] dark:text-white rounded-tl-none shadow-sm'
                               }`}
                           >
                             <div className="pr-16 whitespace-pre-wrap break-words">{message.message}</div>
-                            <span className="absolute bottom-1 right-2 text-[11px] text-gray-500 whitespace-nowrap">
+                            <span className="absolute bottom-1 right-2 text-[11px] text-gray-500 dark:text-gray-300 whitespace-nowrap">
                               {formatDate(message.createdAt).split(',')[1]}
                             </span>
                           </div>
@@ -679,7 +681,7 @@ function RouteComponent() {
             </div>
 
             {/* Pie de chat (modo solo visualización) */}
-            <div className="p-3 border-t bg-gray-50 rounded-b-lg flex justify-center items-center text-gray-500 text-sm">
+            <div className="p-3 border-t bg-gray-50 dark:bg-gray-800 rounded-b-lg flex justify-center items-center text-gray-500 dark:text-gray-300 text-sm">
               <MessageSquare size={16} className="mr-2" />
               Modo visualización - No se pueden enviar mensajes
             </div>

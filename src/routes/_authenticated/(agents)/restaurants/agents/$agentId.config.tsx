@@ -454,7 +454,7 @@ function RouteComponent() {
 
           <div className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-black mb-1">
+              <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">
                 Nombre del agente
               </label>
               <InputText
@@ -462,6 +462,7 @@ function RouteComponent() {
                 value={formData.nameAgent || ''}
                 onChange={(e) => setFormData({ ...formData, nameAgent: e.target.value })}
                 placeholder="Enter a name for the AI assistant"
+                className="dark:bg-gray-700 dark:text-white dark:border-gray-700"
               />
               <p className="text-xs text-text-light mt-1">
                 Este nombre se mostrará a los clientes cuando interactúen con el agente.
@@ -469,7 +470,7 @@ function RouteComponent() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-black mb-1">
+              <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">  
                 Personalidad del agente
               </label>
               <p className="text-xs text-text-light mb-2">
@@ -478,12 +479,12 @@ function RouteComponent() {
               <textarea
                 value={formData.personality || ''}
                 onChange={(e) => setFormData({ ...formData, personality: e.target.value })}
-                className="w-full h-32 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                className="w-full h-32 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-black mb-1">
+              <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">
                 Mensaje de saludo
               </label>
               <p className="text-xs text-text-light mb-2">
@@ -492,12 +493,12 @@ function RouteComponent() {
               <textarea
                 value={formData.greetingMessage || ''}
                 onChange={(e) => setFormData({ ...formData, greetingMessage: e.target.value })}
-                className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                className="w-full h-20 p-3 border dark:bg-gray-700 dark:text-white dark:border-gray-700 border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-black mb-1">
+              <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">
                 Mensaje de despedida
               </label>
               <p className="text-xs text-text-light mb-2">
@@ -506,18 +507,18 @@ function RouteComponent() {
               <textarea
                 value={formData.farewellMessage || ''}
                 onChange={(e) => setFormData({ ...formData, farewellMessage: e.target.value })}
-                className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-black mb-1">
+              <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">
                 Estilo de comunicación
               </label>
               <select
                 value={formData.communicationStyle || ''}
                 onChange={(e) => setFormData({ ...formData, communicationStyle: e.target.value })}
-                className="w-full p-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                className="w-full p-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               >
                 {communicationStyles.map(style => (
                   <option key={style.id} value={style.id}>{style.name}</option>
@@ -548,7 +549,7 @@ function RouteComponent() {
             </div> */}
 
             <div>
-              <label className="block text-sm font-medium text-black mb-1">
+              <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">
                 Lenguaje
               </label>
               <InputText
@@ -563,7 +564,7 @@ function RouteComponent() {
               {/* <select
                 value={getConfigAgent.languageAgent || 'español'}
                 onChange={(e) => setFormData({ ...formData, languageAgent: e.target.value })}
-                className="w-full p-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                className="w-full p-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               >
                 <option value="español">Español</option>
                 <option value="ingles">inglés</option>
@@ -607,15 +608,15 @@ function RouteComponent() {
           <div className="space-y-6">
             {/* Información básica del restaurante */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-black mb-3">Información básica</h3>
+              <h3 className="text-md font-medium text-black mb-3 dark:text-gray-400">Información básica</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Concepto del restaurante</label>
+                  <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">Concepto del restaurante</label>
                   <textarea
                     value={formData.restaurantConcept || ""}
                     onChange={(e) => setFormData({ ...formData, restaurantConcept: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Describa el concepto de su restaurante"
                   />
                   <p className="text-xs text-text-light mt-1">
@@ -624,28 +625,27 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Ubicación</label>
-                  <InputText
-                    type="text"
+                  <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">Ubicación</label>
+                  <textarea
                     value={formData.restaurantLocation || ""}
                     onChange={(e) => setFormData({ ...formData, restaurantLocation: e.target.value })}
+                    className="w-full h-32 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Dirección completa del restaurante"
-                    className="w-full"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Información de contacto</label>
+                  <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">Información de contacto</label>
                   <textarea
                     value={formData.contactRestaurant || ""}
                     onChange={(e) => setFormData({ ...formData, contactRestaurant: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Teléfono, email, sitio web, etc."
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">
+                  <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">
                     Protocolo de recomendación
                   </label>
                   <p className="text-xs text-text-light mb-2">
@@ -654,7 +654,7 @@ function RouteComponent() {
                   <textarea
                     value={formData.questionsToUnderstandPreferences || ''}
                     onChange={(e) => setFormData({ ...formData, questionsToUnderstandPreferences: e.target.value })}
-                    className="w-full h-32 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-32 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
               </div>
@@ -675,67 +675,67 @@ function RouteComponent() {
 
             {/* Información culinaria */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-black mb-3">Información culinaria</h3>
+              <h3 className="text-md font-medium text-black mb-3 dark:text-gray-400">Información culinaria</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Chef principal</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Chef principal</label>
                   <InputText
                     type="text"
                     value={formData.headChef || ""}
                     onChange={(e) => setFormData({ ...formData, headChef: e.target.value })}
                     placeholder="Nombre del chef principal"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 "
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Filosofía culinaria</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Filosofía culinaria</label>
                   <textarea
                     value={formData.culinaryPhilosophy || ""}
                     onChange={(e) => setFormData({ ...formData, culinaryPhilosophy: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Describa la filosofía culinaria del restaurante"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Tipo de cocina</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Tipo de cocina</label>
                   <InputText
                     type="text"
                     value={formData.kitchenType || ""}
                     onChange={(e) => setFormData({ ...formData, kitchenType: e.target.value })}
                     placeholder="Ej: Italiana, Mediterránea, Fusión, etc."
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Platos emblemáticos</label>
+                  <label className="block text-sm font-medium text-blac dark:text-gray-400 mb-1">Platos emblemáticos</label>
                   <textarea
                     value={formData.iconicDishes || ""}
                     onChange={(e) => setFormData({ ...formData, iconicDishes: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Liste los platos más representativos"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Bebidas especiales</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Bebidas especiales</label>
                   <textarea
                     value={formData.specialDrinks || ""}
                     onChange={(e) => setFormData({ ...formData, specialDrinks: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Cócteles o bebidas especiales del restaurante"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Ingredientes destacados</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Ingredientes destacados</label>
                   <textarea
                     value={formData.featuredIngredients || ""}
                     onChange={(e) => setFormData({ ...formData, featuredIngredients: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Ingredientes especiales o de origen local"
                   />
                 </div>
@@ -744,58 +744,58 @@ function RouteComponent() {
 
             {/* Ambiente y políticas */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-black mb-3">Ambiente y políticas</h3>
+              <h3 className="text-md font-medium text-black dark:text-gray-400 mb-3">Ambiente y políticas</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Descripción del ambiente</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Descripción del ambiente</label>
                   <textarea
                     value={formData.environmentDescription || ""}
                     onChange={(e) => setFormData({ ...formData, environmentDescription: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Describa el ambiente y decoración del restaurante"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Código de vestimenta</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Código de vestimenta</label>
                   <textarea
                     value={formData.dressCode || ""}
                     onChange={(e) => setFormData({ ...formData, dressCode: e.target.value })}
                     placeholder="Ej: Casual, Formal, Elegante casual, etc."
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Prohibido</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Prohibido</label>
                   <textarea
                     value={formData.dressCodeProhibited || ""}
                     onChange={(e) => setFormData({ ...formData, dressCodeProhibited: e.target.value })}
-                    className="w-full h-32 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-32 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   // placeholder=""
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Política de mascotas</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Política de mascotas</label>
                   <InputText
                     type="text"
                     value={formData.petPolicy || ""}
                     onChange={(e) => setFormData({ ...formData, petPolicy: e.target.value })}
                     placeholder="¿Se permiten mascotas? ¿Bajo qué condiciones?"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Política para niños</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Política para niños</label>
                   <InputText
                     type="text"
                     value={formData.childrenPolicy || ""}
                     onChange={(e) => setFormData({ ...formData, childrenPolicy: e.target.value })}
                     placeholder="¿Hay menú infantil? ¿Áreas para niños?"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
               </div>
@@ -803,74 +803,74 @@ function RouteComponent() {
 
             {/* Servicios */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-black mb-3">Servicios</h3>
+              <h3 className="text-md font-medium text-black dark:text-gray-400 mb-3">Servicios</h3>
 
               <div className="space-y-4">
 
                 <div className="flex flex-row items-end gap-4 w-full">
                   <div className="flex-1">
-                    <label className="block text-sm font-medium text-black mb-1">Link de reserva</label>
+                    <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Link de reserva</label>
                     <InputText
                       type="text"
                       value={formData.reservationLink || ""}
                       onChange={(e) => setFormData({ ...formData, reservationLink: e.target.value })}
                       placeholder="Detalles sobre servicio a domicilio"
-                      className="w-full"
+                      className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-black mb-1 whitespace-nowrap">
+                    <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1 whitespace-nowrap">
                       Máximo de personas a reservar
                     </label>
                     <InputText
                       type="number"
                       value={formData.numberPeopleToBook || ""}
                       onChange={(e) => setFormData({ ...formData, numberPeopleToBook: e.target.value })}
-                      className="w-24"
+                      className="w-24 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Link de menú</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Link de menú</label>
                   <InputText
                     type="text"
                     value={formData.menuLink || ""}
                     onChange={(e) => setFormData({ ...formData, menuLink: e.target.value })}
                     placeholder="Detalles sobre servicio a domicilio"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Entrega a domicilio</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Entrega a domicilio</label>
                   <InputText
                     type="text"
                     value={formData.homeDelivery || ""}
                     onChange={(e) => setFormData({ ...formData, homeDelivery: e.target.value })}
                     placeholder="Detalles sobre servicio a domicilio"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Servicio de catering</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Servicio de catering</label>
                   <InputText
                     type="text"
                     value={formData.cateringService || ""}
                     onChange={(e) => setFormData({ ...formData, cateringService: e.target.value })}
                     placeholder="¿Ofrece servicio de catering? Detalles"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Acuerdos especiales</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Acuerdos especiales</label>
                   <textarea
                     value={formData.specialAgreements || ""}
                     onChange={(e) => setFormData({ ...formData, specialAgreements: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Acuerdos especiales para grupos, eventos, etc."
                   />
                 </div>
@@ -879,28 +879,28 @@ function RouteComponent() {
 
             {/* Pagos y tarjetas regalo */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-black mb-3">Pagos</h3>
+              <h3 className="text-md font-medium text-black dark:text-gray-400 mb-3">Pagos</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Métodos de pago</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Métodos de pago</label>
                   <InputText
                     type="text"
                     value={formData.paymentMethods || ""}
                     onChange={(e) => setFormData({ ...formData, paymentMethods: e.target.value })}
                     placeholder="Efectivo, tarjetas, transferencias, etc."
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Tarjetas regalo</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Tarjetas regalo</label>
                   <InputText
                     type="text"
                     value={formData.giftCards || ""}
                     onChange={(e) => setFormData({ ...formData, giftCards: e.target.value })}
                     placeholder="¿Ofrece tarjetas regalo? Detalles"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
               </div>
@@ -908,37 +908,37 @@ function RouteComponent() {
 
             {/* Entretenimiento */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-black mb-3">Entretenimiento</h3>
+              <h3 className="text-md font-medium text-black dark:text-gray-400 mb-3">Entretenimiento</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Días de entretenimiento</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Días de entretenimiento</label>
                   <InputText
                     type="text"
                     value={formData.entertainmentDays || ""}
                     onChange={(e) => setFormData({ ...formData, entertainmentDays: e.target.value })}
                     placeholder="Ej: Viernes, Sábados, etc."
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Horarios de entretenimiento</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Horarios de entretenimiento</label>
                   <InputText
                     type="text"
                     value={formData.entertainmentSchedules || ""}
                     onChange={(e) => setFormData({ ...formData, entertainmentSchedules: e.target.value })}
                     placeholder="Ej: 20:00 - 23:00"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Tipos de entretenimiento</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Tipos de entretenimiento</label>
                   <textarea
                     value={formData.typesEntertainment || ""}
                     onChange={(e) => setFormData({ ...formData, typesEntertainment: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Música en vivo, DJ, espectáculos, etc."
                   />
                 </div>
@@ -947,35 +947,35 @@ function RouteComponent() {
 
             {/* Marketing y promociones */}
             <div>
-              <h3 className="text-md font-medium text-black mb-3">Marketing y eventos</h3>
+              <h3 className="text-md font-medium text-black dark:text-gray-400 mb-3">Marketing y eventos</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Redes sociales</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Redes sociales</label>
                   <textarea
                     value={formData.socialNetworks || ""}
                     onChange={(e) => setFormData({ ...formData, socialNetworks: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Enlaces a perfiles de redes sociales"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Promociones permitidas</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Promociones permitidas</label>
                   <textarea
                     value={formData.promotionsAllowed || ""}
                     onChange={(e) => setFormData({ ...formData, promotionsAllowed: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Tipos de promociones que ofrece el restaurante"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Eventos especiales</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Eventos especiales</label>
                   <textarea
                     value={formData.specialEvents || ""}
                     onChange={(e) => setFormData({ ...formData, specialEvents: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Eventos especiales, cenas temáticas, etc."
                   />
                 </div>
@@ -1060,7 +1060,7 @@ function RouteComponent() {
                             disabled={updateAgentMutation.isPending}
                             icon={<LuSave size={14} className="inline-block" />}
                             // className="flex items-center cursor-pointer justify-center gap-2 border-2 px-4 py-2 rounded-full hover:text-white focus:ring-0 focus:outline-none"
-                            className="px-2 py-1.5 text-xs"
+                            className="px-2 py-1.5 text-xs dark:bg-indigo-600 dark:text-gray-200"
                           >
                             {/* <LuSave size={16} className="inline-block" /> */}
                             <span className="leading-none">
@@ -1117,8 +1117,8 @@ function RouteComponent() {
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`flex items-center py-3 px-1 border-b-2 font-medium text-sm ${activeTab === tab.id
-                                  ? 'border-indigo-600 text-black'
-                                  : 'border-transparent text-text-light hover:text-gray-700 hover:border-b-indigo-100'
+                                  ? 'border-indigo-600 text-black dark:text-indigo-600'
+                                  : 'border-transparent text-text-light hover:text-gray-700 dark:hover:text-gray-500 hover:border-b-indigo-100'
                                   }`}
                               >
                                 <span className="mr-2">{tab.icon}</span>
@@ -1338,7 +1338,7 @@ function RouteComponent() {
                                         value={formData.apiKey || ''}
                                         onChange={(e) => setFormData({ ...formData, apiKey: e.target.value })}
                                         // placeholder={`Enter ${providerName} API key`}
-                                        className="pl-10 pr-10 py-2 w-full border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                                        className="pl-10 pr-10 py-2 w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                                       // disabled={loading}
                                       />
                                       <button

@@ -268,3 +268,199 @@ export interface TrueFalseQuestion {
   explicacion: string;
   respuesta_correcta: boolean;
 }
+
+
+export interface DashboardStats {
+  metrics: {
+    conversations: number;
+    resolutionRate: number;
+    reservations: number;
+    contacts: number;
+    satisfaction: number;
+  };
+  activityData: {
+    labels: string[];
+    datasets: {
+      label: string;
+      data: number[];
+      borderColor: string;
+      backgroundColor: string;
+      fill: boolean;
+    }[];
+  };
+}
+
+export interface TopicData {
+  topic: string;
+  count: number;
+}
+
+export interface TopTopicsResponse {
+  topTopics: TopicData[];
+}
+
+export interface RecentConversation {
+  id: string;
+  username: string;
+  numberUser: string;
+  lastMessage: string;
+  lastMessageTime: string | null;
+  lastMessageSender: string;
+  status: string;
+  conversationValue: string;
+  messageCount: number;
+  started: string | null;
+  channel: string;
+  restaurantId: string;
+}
+
+export interface MetricsChange {
+  value: number;
+  change: {
+    value: number;
+    isPositive: boolean;
+  };
+}
+
+export interface OrganizationAgent {
+  agentId: string;
+  organizationId: string;
+  nameOrganization: string;
+  slug: string;
+  provider: string;
+  models: string;
+  context: string;
+  cost: number;
+  isActiveChannelAgent: boolean;
+}
+
+export interface AgentStatusProps {
+  status?: string;
+  isLoading?: boolean;
+}
+
+export interface MetricsChangesResponse {
+  metrics: {
+    conversations: MetricsChange;
+    resolutionRate: MetricsChange;
+    reservations: MetricsChange;
+    contacts: MetricsChange;
+    satisfaction: MetricsChange;
+  };
+}
+
+export interface RecentConversation {
+  id: string;
+  username: string;
+  numberUser: string;
+  lastMessage: string;
+  lastMessageTime: string | null;
+  lastMessageSender: string;
+  status: string;
+  conversationValue: string;
+  startTime: string;
+  messageCount: number;
+  started: string | null;
+  channel: string;
+  restaurantId: string;
+  timestamp: string; // Added the missing property
+}
+
+// types.ts - Tipos e interfaces para el sistema de capacitaciones
+
+export interface TrainingModule {
+  moduleNumber: number;
+  typeTraining: string
+  titulo: string;
+  resumen: string;
+  introduccion: string;
+  puntos_clave: string[];
+  aplicacion_practica: string;
+  contenido_principal: string;
+}
+
+export interface AssignmentStats {
+  totalAssigned: number;
+  statusCounts: {
+    assigned: number;
+    in_progress: number;
+    completed: number;
+  };
+}
+
+// Interfaz para los datos que vienen del API
+export interface TrainingApiResponse {
+  id: string;
+  organizationId: string
+  typeTraining: string
+  nivel: string;
+  version: string;
+  dirigido_a: string;
+  titulo_curso: string;
+  duracion_estimada: string;
+  mensaje_bienvenida: string;
+  sugerencias_mejora: string;
+  descripcion_general: string;
+  objetivos_aprendizaje: string[];
+  totalModules: number;
+  assignmentStats: AssignmentStats;
+  modules: TrainingModule[];
+}
+
+export interface TrainingListApiResponse {
+  message: string;
+  data: {
+    totalTrainings: number;
+    totalAssignments: number;
+    trainings: TrainingApiResponse[];
+  };
+}
+
+// Interfaz normalizada para usar en los componentes (transformada)
+export interface Training {
+  id: string;
+  organizationId: string
+  title: string;
+  description: string;
+  duration: string;
+  difficulty: "beginner" | "intermediate" | "advanced";
+  category: string;
+  objectives: string[];
+  content: {
+    modules: {
+      title: string;
+      duration: string;
+      topics: string[];
+    }[];
+  };
+  requirements: string[];
+  createdAt: string;
+  status: "draft" | "active" | "completed"
+  assignedUsers?: number;
+  welcomeMessage?: string;
+  improvementSuggestions?: string;
+  targetAudience?: string;
+  version?: string;
+  totalModules?: number;
+  assignmentStats?: AssignmentStats;
+}
+
+// Filtros disponibles para las capacitaciones
+export interface TrainingFilters {
+  difficulty?: "Básico" | "Intermedio" | "Avanzado";
+  category?: string;
+  status?: "active" | "draft" | "archived";
+  searchTerm?: string;
+}
+
+// Interfaz para usuarios
+export interface User {
+  id: string;
+  organizationId: string;
+  name: string;
+  email: string;
+  numberPhone: string
+  role: string;
+  status: "active" | "inactive";
+  createdAt: string
+}

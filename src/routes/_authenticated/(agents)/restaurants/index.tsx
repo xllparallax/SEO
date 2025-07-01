@@ -192,16 +192,16 @@ function RouteComponent() {
       <div className=" p-6">
         <div className="flex flex-col items-center justify-center mb-6 lg:flex-row lg:justify-between">
           <div className="flex flex-col items-center sm:flex-col sm:items-start">
-            <h1 className="text-2xl font-semibold">Configuración de Agentes</h1>
-            <p className="text-gray-500 text-center">
+            <h1 className="text-2xl font-semibold dark:text-white">Configuración de Agentes</h1>
+            <p className="text-gray-500 text-center dark:text-gray-400">
               Gestiona los agentes de IA registrados
             </p>
           </div>
           <Button
             onClick={openModal}
-            className="group inline-block rounded-lg bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 p-[2px] focus:ring-3 focus:outline-none mt-4 sm:mt-0"
+            className="group inline-block border-black rounded-lg bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 p-[2px] focus:ring-3 focus:outline-none mt-4 sm:mt-0 hover:scale-105 transition-all duration-150"
           >
-            <span className="flex items-center justify-center gap-2 rounded-md bg-white px-8 py-2 text-sm font-semibold text-black group-hover:bg-transparent hover:text-white leading-none">
+            <span className="flex items-center justify-center gap-2 rounded-md px-2 py-1.5 text-[13px] font-semibold group-hover:bg-transparent leading-none">
               <LuPlus size={16} className="inline-block" />
               Crear agente
             </span>

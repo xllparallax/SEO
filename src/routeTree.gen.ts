@@ -27,6 +27,7 @@ import { Route as AuthenticatedretailPricingSellersImport } from './routes/_auth
 import { Route as AuthenticatedSeoContentSyncIndexImport } from './routes/_authenticated/seo/content/sync/index'
 import { Route as AuthenticatedSeoContentScheduleIndexImport } from './routes/_authenticated/seo/content/schedule/index'
 import { Route as AuthenticatedSeoContentGenerateIndexImport } from './routes/_authenticated/seo/content/generate/index'
+import { Route as AuthenticatedSeoContentFileManagerIndexImport } from './routes/_authenticated/seo/content/file-manager/index'
 import { Route as AuthenticatedrootUserProfileIndexImport } from './routes/_authenticated/(root)/user/profile/index'
 import { Route as AuthenticatedrootAdminUsersIndexImport } from './routes/_authenticated/(root)/admin/users.index'
 import { Route as AuthenticatedrootAdminOrganizationsIndexImport } from './routes/_authenticated/(root)/admin/organizations.index'
@@ -150,6 +151,13 @@ const AuthenticatedSeoContentGenerateIndexRoute =
   AuthenticatedSeoContentGenerateIndexImport.update({
     id: '/seo/content/generate/',
     path: '/seo/content/generate/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+
+const AuthenticatedSeoContentFileManagerIndexRoute =
+  AuthenticatedSeoContentFileManagerIndexImport.update({
+    id: '/seo/content/file-manager/',
+    path: '/seo/content/file-manager/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
@@ -472,6 +480,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedrootUserProfileIndexImport
       parentRoute: typeof AuthenticatedImport
     }
+    '/_authenticated/seo/content/file-manager/': {
+      id: '/_authenticated/seo/content/file-manager/'
+      path: '/seo/content/file-manager'
+      fullPath: '/seo/content/file-manager'
+      preLoaderRoute: typeof AuthenticatedSeoContentFileManagerIndexImport
+      parentRoute: typeof AuthenticatedImport
+    }
     '/_authenticated/seo/content/generate/': {
       id: '/_authenticated/seo/content/generate/'
       path: '/seo/content/generate'
@@ -550,6 +565,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedrootAdminOrganizationsIndexRoute: typeof AuthenticatedrootAdminOrganizationsIndexRoute
   AuthenticatedrootAdminUsersIndexRoute: typeof AuthenticatedrootAdminUsersIndexRoute
   AuthenticatedrootUserProfileIndexRoute: typeof AuthenticatedrootUserProfileIndexRoute
+  AuthenticatedSeoContentFileManagerIndexRoute: typeof AuthenticatedSeoContentFileManagerIndexRoute
   AuthenticatedSeoContentGenerateIndexRoute: typeof AuthenticatedSeoContentGenerateIndexRoute
   AuthenticatedSeoContentScheduleIndexRoute: typeof AuthenticatedSeoContentScheduleIndexRoute
   AuthenticatedSeoContentSyncIndexRoute: typeof AuthenticatedSeoContentSyncIndexRoute
@@ -598,6 +614,8 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedrootAdminUsersIndexRoute: AuthenticatedrootAdminUsersIndexRoute,
   AuthenticatedrootUserProfileIndexRoute:
     AuthenticatedrootUserProfileIndexRoute,
+  AuthenticatedSeoContentFileManagerIndexRoute:
+    AuthenticatedSeoContentFileManagerIndexRoute,
   AuthenticatedSeoContentGenerateIndexRoute:
     AuthenticatedSeoContentGenerateIndexRoute,
   AuthenticatedSeoContentScheduleIndexRoute:
@@ -645,6 +663,7 @@ export interface FileRoutesByFullPath {
   '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsIndexRoute
   '/admin/users': typeof AuthenticatedrootAdminUsersIndexRoute
   '/user/profile': typeof AuthenticatedrootUserProfileIndexRoute
+  '/seo/content/file-manager': typeof AuthenticatedSeoContentFileManagerIndexRoute
   '/seo/content/generate': typeof AuthenticatedSeoContentGenerateIndexRoute
   '/seo/content/schedule': typeof AuthenticatedSeoContentScheduleIndexRoute
   '/seo/content/sync': typeof AuthenticatedSeoContentSyncIndexRoute
@@ -681,6 +700,7 @@ export interface FileRoutesByTo {
   '/admin/organizations': typeof AuthenticatedrootAdminOrganizationsIndexRoute
   '/admin/users': typeof AuthenticatedrootAdminUsersIndexRoute
   '/user/profile': typeof AuthenticatedrootUserProfileIndexRoute
+  '/seo/content/file-manager': typeof AuthenticatedSeoContentFileManagerIndexRoute
   '/seo/content/generate': typeof AuthenticatedSeoContentGenerateIndexRoute
   '/seo/content/schedule': typeof AuthenticatedSeoContentScheduleIndexRoute
   '/seo/content/sync': typeof AuthenticatedSeoContentSyncIndexRoute
@@ -719,6 +739,7 @@ export interface FileRoutesById {
   '/_authenticated/(root)/admin/organizations/': typeof AuthenticatedrootAdminOrganizationsIndexRoute
   '/_authenticated/(root)/admin/users/': typeof AuthenticatedrootAdminUsersIndexRoute
   '/_authenticated/(root)/user/profile/': typeof AuthenticatedrootUserProfileIndexRoute
+  '/_authenticated/seo/content/file-manager/': typeof AuthenticatedSeoContentFileManagerIndexRoute
   '/_authenticated/seo/content/generate/': typeof AuthenticatedSeoContentGenerateIndexRoute
   '/_authenticated/seo/content/schedule/': typeof AuthenticatedSeoContentScheduleIndexRoute
   '/_authenticated/seo/content/sync/': typeof AuthenticatedSeoContentSyncIndexRoute
@@ -758,6 +779,7 @@ export interface FileRouteTypes {
     | '/admin/organizations'
     | '/admin/users'
     | '/user/profile'
+    | '/seo/content/file-manager'
     | '/seo/content/generate'
     | '/seo/content/schedule'
     | '/seo/content/sync'
@@ -793,6 +815,7 @@ export interface FileRouteTypes {
     | '/admin/organizations'
     | '/admin/users'
     | '/user/profile'
+    | '/seo/content/file-manager'
     | '/seo/content/generate'
     | '/seo/content/schedule'
     | '/seo/content/sync'
@@ -829,6 +852,7 @@ export interface FileRouteTypes {
     | '/_authenticated/(root)/admin/organizations/'
     | '/_authenticated/(root)/admin/users/'
     | '/_authenticated/(root)/user/profile/'
+    | '/_authenticated/seo/content/file-manager/'
     | '/_authenticated/seo/content/generate/'
     | '/_authenticated/seo/content/schedule/'
     | '/_authenticated/seo/content/sync/'
@@ -895,6 +919,7 @@ export const routeTree = rootRoute
         "/_authenticated/(root)/admin/organizations/",
         "/_authenticated/(root)/admin/users/",
         "/_authenticated/(root)/user/profile/",
+        "/_authenticated/seo/content/file-manager/",
         "/_authenticated/seo/content/generate/",
         "/_authenticated/seo/content/schedule/",
         "/_authenticated/seo/content/sync/",
@@ -1003,6 +1028,10 @@ export const routeTree = rootRoute
     },
     "/_authenticated/(root)/user/profile/": {
       "filePath": "_authenticated/(root)/user/profile/index.tsx",
+      "parent": "/_authenticated"
+    },
+    "/_authenticated/seo/content/file-manager/": {
+      "filePath": "_authenticated/seo/content/file-manager/index.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/seo/content/generate/": {

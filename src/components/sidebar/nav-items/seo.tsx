@@ -1,6 +1,13 @@
 import { NavItem } from "..";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, Clock, LayoutGrid, Plus, Settings } from "lucide-react";
+import {
+  Plus,
+  Clock,
+  Images,
+  Settings,
+  LayoutGrid,
+  ChevronLeft,
+} from "lucide-react";
 
 export const seoNavItems = (pathname: string): NavItem[] => {
   // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -45,11 +52,18 @@ export const seoNavItems = (pathname: string): NavItem[] => {
       can: ["user", "admin", "super_admin"],
     },
     {
+      path: "/seo/content/file-manager",
+      label: t("seo:sidebar.gallery"),
+      icon: <Images size={17} />,
+      isActive: pathname === "/seo/content/file-manager",
+      separator: true,
+      can: ["user", "admin", "super_admin"],
+    },
+    {
       path: "/seo/content/sync",
       label: t("seo:sidebar.syncContents"),
       icon: <Settings size={17} />,
       isActive: pathname === "/seo/content/sync",
-      separator: true,
       can: ["admin", "super_admin"],
     },
   ];

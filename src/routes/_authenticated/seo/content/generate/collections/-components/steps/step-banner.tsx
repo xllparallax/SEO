@@ -17,6 +17,7 @@ const IMAGE_CONFIG = {
 
 export function BannerStep() {
   const { t } = useTranslation();
+
   const [view, setView] = useState<"desktop" | "mobile">("desktop");
   const [uploadingDesktop, setUploadingDesktop] = useState(false);
   const [uploadingMobile, setUploadingMobile] = useState(false);
@@ -195,9 +196,6 @@ export function BannerStep() {
           }`}
         >
           {t("common:buttons.desktop")}
-          {formData.desktop && (
-            <span className="ml-2 w-2 h-2 bg-green-500 rounded-full"></span>
-          )}
         </Button>
         <Button
           variant="outline"
@@ -210,9 +208,6 @@ export function BannerStep() {
           }`}
         >
           {t("common:buttons.mobile")}
-          {formData.mobile && (
-            <span className="ml-2 w-2 h-2 bg-green-500 rounded-full"></span>
-          )}
         </Button>
       </div>
 

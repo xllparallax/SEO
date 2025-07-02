@@ -3,7 +3,8 @@
     "contents": "Contents",
     "generateContents": "Generate Contents",
     "scheduleContents": "Schedule Contents",
-    "syncContents": "Sync Contents"
+    "syncContents": "Sync Contents",
+    "gallery": "File Manager"
   },
   "content": {
     "banner": {
@@ -107,6 +108,10 @@
         "banners": {
           "title": "Collection Banner",
           "description": "Customize the appearance of your collection with banners for different devices."
+        },
+        "preview": {
+          "title": "Collection Preview",
+          "description": "View the full collection with its additions, remember that this is a generic design."
         }
       }
     }
@@ -115,6 +120,15 @@
     "banner": {
       "title": "Schedule Contents",
       "description": "Create and schedule your contents automatically"
+    }
+  },
+  "gallery": {
+    "banner": {
+      "title": "File Manager",
+      "description": "Manage and upload files for use in your SEO contents."
+    },
+    "buttons": {
+      "fileLibrary": "File library"
     }
   },
   "sync": {

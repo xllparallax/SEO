@@ -4,7 +4,8 @@ import { useGeneration } from "../-context/generation-provaider";
 import { InformationStep } from "./steps/step-information";
 import { MessageCircleIcon } from "lucide-react";
 import { GenerationNavigation } from "./generation-navigation";
-import { motion, AnimatePresence } from "framer-motion";
+// import { motion, AnimatePresence } from "framer-motion";
+import { PreviewStep } from "./steps/step-preview";
 
 export function GenerationContent() {
   const { currentStep, currentGeneration } = useGeneration();
@@ -59,8 +60,8 @@ export function GenerationContent() {
         return <ProductsStep />;
       case "banner":
         return <BannerStep />;
-      //   case "preview":
-      //     return <PreviewStep />;
+      case "preview":
+        return <PreviewStep />;
       default:
         return null;
     }

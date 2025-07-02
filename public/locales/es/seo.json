@@ -3,7 +3,8 @@
     "contents": "Contenidos",
     "generateContents": "Generar Contenidos",
     "scheduleContents": "Programar Contenidos",
-    "syncContents": "Sincronizar Contenidos"
+    "syncContents": "Sincronizar Contenidos",
+    "gallery": "Gestor de Archivos"
   },
   "content": {
     "banner": {
@@ -107,6 +108,10 @@
         "banners": {
           "title": "Banner de la colección",
           "description": "Añade un banner a tu colección"
+        },
+        "preview": {
+          "title": "Preview de la Colección",
+          "description": "Vea la colección completa con sus añadidos, recuerde que este es un diseño genérico."
         }
       }
     }
@@ -115,6 +120,15 @@
     "banner": {
       "title": "Programación de Contenidos",
       "description": "Crea y programa tus cotenidos de forma automatizada"
+    }
+  },
+  "gallery": {
+    "banner": {
+      "title": "Gestor de Archivos",
+      "description": "Administra y sube archivos para usar en tus contenidos SEO."
+    },
+    "buttons": {
+      "fileLibrary": "Biblioteca de archivos"
     }
   },
   "sync": {

@@ -38,7 +38,9 @@ function RouteComponent() {
   const { reportId } = Route.useParams();
   const { isLoading, data } = useGetReport(reportId);
 
-  const mappingIds = data?.map((p: any) => p.mappingId);
+  const products = data?.products || [];
+  const comparisonDate = data?.comparisonDate;
+  const mappingIds = products?.map((p: any) => p.mappingId);
 
   const { dowloadReport } = useDownloadReport();
 
@@ -118,7 +120,7 @@ function RouteComponent() {
               onClick={() =>
                 dowloadReport.mutate({
                   ids: mappingIds,
-                  sale_direct: data?.[0]?.sale_direct || false,
+                  sale_direct: products?.[0]?.sale_direct || false,
                 })
               }
               className="px-3 py-2 text-xs bg-green-500 text-white hover:bg-green-600"
@@ -128,9 +130,10 @@ function RouteComponent() {
           </div>
         </div>
         <ComparisonTable
-          products={data}
+          products={products}
           isLoading={isLoading}
           selectedMarketplaces={sortedSelectedMarketplaces}
+          comparisonDate={comparisonDate}
         />
       </div>
     </div>

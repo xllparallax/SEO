@@ -25,6 +25,15 @@ export function ComparisonDataTablePricing({
 }: Props) {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
+  // Verificar si data existe
+  if (!data || !data.data) {
+    return (
+      <div className="flex justify-center items-center h-64">
+        <p className="text-gray-500">No hay datos disponibles</p>
+      </div>
+    );
+  }
+
   const toggleProductSelection = (productId: number) => {
     setSelectedProductIds((prev) =>
       prev.includes(productId)

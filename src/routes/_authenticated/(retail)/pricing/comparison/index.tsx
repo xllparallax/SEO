@@ -56,6 +56,9 @@ function PricinComparisionPage() {
     sale_direct,
   });
 
+  const products = data?.products || [];
+  const comparisonDate = data?.comparisonDate;
+
   const { dowloadReport, saveReport } = useDownloadReport();
 
   const availableMarketplaces = useMemo(
@@ -75,9 +78,9 @@ function PricinComparisionPage() {
     [availableMarketplaces, filters.marketplace]
   );
 
-  const mappingIds = data?.map((product: any) => product.mappingId) || [];
+  const mappingIds = products?.map((product: any) => product.mappingId) || [];
 
-  const hasDataToExport = data && data.length > 0 && mappingIds.length > 0;
+  const hasDataToExport = products && products.length > 0 && mappingIds.length > 0;
 
   return (
     <Section>
@@ -209,9 +212,10 @@ function PricinComparisionPage() {
             )}
           </div>
           <ComparisonTable
-            products={data}
+            products={products}
             isLoading={isLoading}
             selectedMarketplaces={sortedSelectedMarketplaces}
+            comparisonDate={comparisonDate}
           />
         </div>
       </div>

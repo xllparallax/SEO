@@ -21,23 +21,26 @@ import {
 
 type CardPrice = {
   price: number;
-  cardType: string;
-  paymentMethodInfo: string;
-  description?: string;
+  cardName: string;
+  cardImageUrl?: string;
+  savings: number;
 };
 
 type MarketplaceOffer = {
-  lowestAvailablePrice: number;
+  lowestAvailablePrice: number | null;
   currency: string;
   extractionDate: string;
   productUrl: string;
   sellerName: string;
   imageUrl?: string;
-  originalPrice?: number;
-  salePrice?: number;
-  discountPercentage?: number;
+  originalPrice?: number | null;
+  currentPrice: number | null;
+  discountPercentage?: string | null;
   cardPrices?: CardPrice[];
-  priceOtrosMedios?: number;
+  priceOtrosMedios?: number | null;
+  isAvailable?: boolean;
+  lastSeenDate?: string;
+  isCurrentPrice?: boolean;
 };
 
 export type ComparisonProduct = {
@@ -51,12 +54,14 @@ interface ComparisonTableProps {
   products: ComparisonProduct[];
   isLoading: boolean;
   selectedMarketplaces: string[];
+  comparisonDate?: string;
 }
 
 export function ComparisonTable({
   products,
   isLoading,
   selectedMarketplaces,
+  comparisonDate,
 }: ComparisonTableProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
@@ -147,19 +152,41 @@ export function ComparisonTable({
     }).format(value);
   };
 
-  const getCardImage = (cardType: string) => {
-    switch (cardType) {
-      case "Tarjeta Éxito":
+  const formatDate = (dateString: string | null | undefined) => {
+    if (!dateString) return "No disponible";
+    // Agregar T12:00:00 para evitar problemas de timezone
+    const date = new Date(dateString + 'T12:00:00');
+    return date.toLocaleDateString('es-CO', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  };
+
+  const getCardImage = (cardName: string) => {
+    if (!cardName) return null;
+    
+    const normalizedName = cardName.toUpperCase();
+    
+    switch (normalizedName) {
+      case "TARJETA ÉXITO":
+      case "TARJETA EXITO":
         return ExitoCard;
-      case "Tarjeta Cencosud":
+      case "TARJETA CENCOSUD":
+      case "CENCOSUD":
         return CencosudCard;
-      case "Tarjeta Olímpica":
+      case "TARJETA OLÍMPICA":
+      case "TARJETA OLIMPICA":
         return OlimpicaCard;
-      case "Tarjeta CMR":
+      case "TARJETA CMR":
+      case "CMR":
         return CMRCard;
-      case "Tarjeta Codensa":
+      case "TARJETA CODENSA":
+      case "CODENSA":
         return CodensaCard;
-      case "Tarjeta Alkosto":
+      case "TARJETA ALKOSTO":
+      case "BANCO POPULAR":
+      case "ALKOSTO":
         return AlkostoCard;
       default:
         return null;
@@ -198,6 +225,34 @@ export function ComparisonTable({
       },
     };
   });
+
+  // Obtener la fecha más reciente de extracción
+  const getLatestExtractionDate = () => {
+    let latestDate = null;
+    products?.forEach(product => {
+      Object.values(product.marketplaceOffers).forEach(offers => {
+        if (Array.isArray(offers)) {
+          offers.forEach(offer => {
+            if (offer.extractionDate) {
+              const date = new Date(offer.extractionDate);
+              if (!latestDate || date > latestDate) {
+                latestDate = date;
+              }
+            }
+          });
+        }
+      });
+    });
+    
+    if (latestDate) {
+      return latestDate.toLocaleDateString('es-CO', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+    return 'No disponible';
+  };
 
   const MobileProductCard = ({ product }: { product: any }) => {
     const cardId = `product-${product.mappingId}`;
@@ -339,6 +394,16 @@ export function ComparisonTable({
                     </div>
                   </div>
 
+                  {bestOffer.isCurrentPrice === false && (
+                    <div className="bg-amber-50 border border-amber-200 rounded-md px-2 py-1 mb-2">
+                      <p className="text-xs text-amber-700">
+                        <span className="font-semibold">Sin oferta para este día</span>
+                        <br />
+                        Último precio: {formatDate(bestOffer.extractionDate)}
+                      </p>
+                    </div>
+                  )}
+
                   <div
                     className={`text-xl font-bold mb-2 ${
                       isLowestPrice
@@ -346,7 +411,7 @@ export function ComparisonTable({
                         : isHighestPrice
                           ? "text-red-600"
                           : "text-gray-900"
-                    }`}
+                    } ${bestOffer.isCurrentPrice === false ? "opacity-60" : ""}`}
                   >
                     {formatCurrency(bestOffer.lowestAvailablePrice)}
                   </div>
@@ -379,7 +444,7 @@ export function ComparisonTable({
                     bestOffer.cardPrices
                       .filter(
                         (cardPrice: any) =>
-                          cardPrice.cardType?.trim() &&
+                          cardPrice.cardName?.trim() &&
                           cardPrice.paymentMethodInfo?.trim()
                       )
                       .map((cardPrice: any, index: number) => (
@@ -388,10 +453,10 @@ export function ComparisonTable({
                           className="flex items-center justify-between p-2 bg-white rounded border border-gray-200 mb-2"
                         >
                           <div className="flex items-center gap-2">
-                            {getCardImage(cardPrice.cardType) && (
+                            {getCardImage(cardPrice.cardName) && (
                               <img
-                                src={getCardImage(cardPrice.cardType)!}
-                                alt={cardPrice.cardType}
+                                src={getCardImage(cardPrice.cardName)!}
+                                alt={cardPrice.cardName}
                                 className="w-auto h-5 object-contain rounded"
                                 loading="lazy"
                                 draggable={false}
@@ -504,6 +569,14 @@ export function ComparisonTable({
   if (isMobile) {
     return (
       <div className="relative flex flex-col flex-1">
+        {/* Fecha de última extracción móvil */}
+        <div className="bg-white rounded-t-lg px-4 py-2 mb-4 border-b border-gray-200">
+          <p className="text-xs text-gray-500">
+            <span className="font-medium">Última actualización:</span>{" "}
+            <span className="text-gray-700">{comparisonDate ? formatDate(comparisonDate) : getLatestExtractionDate()}</span>
+          </p>
+        </div>
+        
         <div className="space-y-4">
           {productsWithPriceComparison?.map((product, index) => (
             <MobileProductCard
@@ -597,7 +670,7 @@ export function ComparisonTable({
                           selectedOffers.mainOffer.cardPrices
                             .filter(
                               (cardPrice) =>
-                                cardPrice.cardType?.trim() &&
+                                cardPrice.cardName?.trim() &&
                                 cardPrice.paymentMethodInfo?.trim()
                             )
                             .map((cardPrice, index) => (
@@ -606,10 +679,10 @@ export function ComparisonTable({
                                 className="flex items-center justify-between p-2 bg-white rounded border mb-2"
                               >
                                 <div className="flex items-center gap-2">
-                                  {getCardImage(cardPrice.cardType) && (
+                                  {getCardImage(cardPrice.cardName) && (
                                     <img
-                                      src={getCardImage(cardPrice.cardType)!}
-                                      alt={cardPrice.cardType}
+                                      src={getCardImage(cardPrice.cardName)!}
+                                      alt={cardPrice.cardName}
                                       className="w-auto h-5 object-contain rounded"
                                       loading="lazy"
                                       draggable={false}
@@ -684,7 +757,7 @@ export function ComparisonTable({
                               offer.cardPrices
                                 .filter(
                                   (cardPrice) =>
-                                    cardPrice.cardType?.trim() &&
+                                    cardPrice.cardName?.trim() &&
                                     cardPrice.paymentMethodInfo?.trim()
                                 )
                                 .map((cardPrice, index) => (
@@ -693,12 +766,12 @@ export function ComparisonTable({
                                     className="flex items-center justify-between p-2 bg-white rounded border mb-2"
                                   >
                                     <div className="flex items-center gap-2">
-                                      {getCardImage(cardPrice.cardType) && (
+                                      {getCardImage(cardPrice.cardName) && (
                                         <img
                                           src={
-                                            getCardImage(cardPrice.cardType)!
+                                            getCardImage(cardPrice.cardName)!
                                           }
-                                          alt={cardPrice.cardType}
+                                          alt={cardPrice.cardName}
                                           className="w-auto h-4 object-contain rounded"
                                           loading="lazy"
                                           draggable={false}
@@ -743,7 +816,15 @@ export function ComparisonTable({
 
   return (
     <div className="relative flex flex-col flex-1">
-      <div className="bg-white rounded-lg relative">
+      {/* Fecha de última extracción */}
+      <div className="bg-white rounded-t-lg px-4 py-2 border-b border-gray-200">
+        <p className="text-xs text-gray-500">
+          <span className="font-medium">Última actualización de precios:</span>{" "}
+          <span className="text-gray-700">{comparisonDate ? formatDate(comparisonDate) : getLatestExtractionDate()}</span>
+        </p>
+      </div>
+      
+      <div className="bg-white rounded-b-lg relative">
         <div
           className="overflow-x-auto max-h-[600px] overflow-y-auto"
           style={{ scrollbarWidth: "none" }}
@@ -846,6 +927,9 @@ export function ComparisonTable({
 
                     const isOlimpica = marketplace === "olimpica";
                     const hasMultipleOffers = hasOffers && offers.length > 1;
+                    
+                    // Verificar si el marketplace tiene el producto pero sin disponibilidad
+                    const hasProductWithoutPrice = hasOffers && bestOffer && !bestOffer.isAvailable;
 
                     const isLowestPrice =
                       bestOffer &&
@@ -866,12 +950,24 @@ export function ComparisonTable({
                           isOlimpica ? "bg-indigo-50 shadow-inner" : ""
                         }`}
                       >
-                        {bestOffer ? (
+                        {bestOffer && bestOffer.isAvailable !== false ? (
                           <div className="w-full flex flex-col items-start gap-3">
+                            {/* Indicador si el precio no es de la fecha actual */}
+                            {bestOffer.isCurrentPrice === false && (
+                              <div className="w-full bg-amber-50 border border-amber-200 rounded-md px-2 py-1">
+                                <p className="text-xs text-amber-700">
+                                  <span className="font-semibold">Sin oferta para este día</span>
+                                  <br />
+                                  Último precio: {formatDate(bestOffer.extractionDate)}
+                                </p>
+                              </div>
+                            )}
                             <div
                               className={`w-full flex items-center justify-between text-lg font-medium ${
                                 isLowestPrice ? "text-green-500" : ""
-                              } ${isHighestPrice ? "text-red-500" : ""}`}
+                              } ${isHighestPrice ? "text-red-500" : ""} ${
+                                bestOffer.isCurrentPrice === false ? "opacity-60" : ""
+                              }`}
                             >
                               <p>
                                 {formatCurrency(bestOffer.lowestAvailablePrice)}
@@ -902,13 +998,13 @@ export function ComparisonTable({
                                           )}
                                         </span>
                                       )
-                                    : bestOffer?.salePrice !== 0
+                                    : bestOffer?.currentPrice !== 0
                                       ? null
-                                      : bestOffer?.salePrice !==
+                                      : bestOffer?.currentPrice !==
                                           bestOffer.originalPrice && (
                                           <span className="text-sm">
                                             {formatCurrency(
-                                              bestOffer?.salePrice
+                                              bestOffer?.currentPrice
                                             )}
                                           </span>
                                         )}
@@ -920,7 +1016,7 @@ export function ComparisonTable({
                                     )}
                                     <span
                                       className={`${
-                                        bestOffer?.salePrice ===
+                                        bestOffer?.currentPrice ===
                                         bestOffer.originalPrice
                                           ? "text-sm"
                                           : "line-through text-gray-500 text-xs"
@@ -935,8 +1031,8 @@ export function ComparisonTable({
                               bestOffer.cardPrices
                                 .filter(
                                   (cardPrice) =>
-                                    cardPrice.cardType &&
-                                    cardPrice.cardType.trim() !== "" &&
+                                    cardPrice.cardName &&
+                                    cardPrice.cardName.trim() !== "" &&
                                     cardPrice.paymentMethodInfo &&
                                     cardPrice.paymentMethodInfo.trim() !== ""
                                 )
@@ -945,12 +1041,12 @@ export function ComparisonTable({
                                     key={index}
                                     className="text-xs text-gray-600 flex items-center justify-between gap-2"
                                   >
-                                    {getCardImage(cardPrice.cardType) && (
+                                    {getCardImage(cardPrice.cardName) && (
                                       <img
-                                        src={getCardImage(cardPrice.cardType)!}
+                                        src={getCardImage(cardPrice.cardName)!}
                                         loading="lazy"
                                         draggable="false"
-                                        alt={cardPrice.cardType}
+                                        alt={cardPrice.cardName}
                                         className="w-auto h-4 object-cover object-center rounded"
                                       />
                                     )}
@@ -1003,6 +1099,14 @@ export function ComparisonTable({
                                   </button>
                                 )}
                               </div>
+                            </div>
+                          </div>
+                        ) : hasOffers && bestOffer && bestOffer.isAvailable === false ? (
+                          <div className="flex flex-col items-center justify-center text-gray-400 gap-4 text-xs">
+                            <ShoppingBag size={20} className="text-gray-300" />
+                            <div className="flex flex-col gap-1 text-gray-500 text-center">
+                              <p className="font-medium">Temporalmente no disponible</p>
+                              <span className="text-[10px]">Este marketplace sí vende el producto</span>
                             </div>
                           </div>
                         ) : (
@@ -1089,7 +1193,7 @@ export function ComparisonTable({
                             ) : (
                               <span className="text-sm">
                                 {formatCurrency(
-                                  selectedOffers.mainOffer?.salePrice
+                                  selectedOffers.mainOffer?.currentPrice
                                 )}
                               </span>
                             )}
@@ -1113,8 +1217,8 @@ export function ComparisonTable({
                         selectedOffers?.mainOffer.cardPrices
                           .filter(
                             (cardPrice) =>
-                              cardPrice.cardType &&
-                              cardPrice.cardType.trim() !== "" &&
+                              cardPrice.cardName &&
+                              cardPrice.cardName.trim() !== "" &&
                               cardPrice.paymentMethodInfo &&
                               cardPrice.paymentMethodInfo.trim() !== ""
                           )
@@ -1123,12 +1227,12 @@ export function ComparisonTable({
                               key={index}
                               className="flex text-xs text-gray-600 items-center justify-start gap-2 "
                             >
-                              {getCardImage(cardPrice.cardType) && (
+                              {getCardImage(cardPrice.cardName) && (
                                 <img
-                                  src={getCardImage(cardPrice.cardType)!}
+                                  src={getCardImage(cardPrice.cardName)!}
                                   loading="lazy"
                                   draggable="false"
-                                  alt={cardPrice.cardType}
+                                  alt={cardPrice.cardName}
                                   className="w-auto h-5 object-cover object-center rounded"
                                 />
                               )}
@@ -1183,7 +1287,7 @@ export function ComparisonTable({
                                   </span>
                                 ) : (
                                   <span className="text-sm">
-                                    {formatCurrency(offer.salePrice)}
+                                    {formatCurrency(offer.currentPrice)}
                                   </span>
                                 )}
                                 <div className="flex items-center gap-2">
@@ -1203,8 +1307,8 @@ export function ComparisonTable({
                             offer.cardPrices
                               .filter(
                                 (cardPrice) =>
-                                  cardPrice.cardType &&
-                                  cardPrice.cardType.trim() !== "" &&
+                                  cardPrice.cardName &&
+                                  cardPrice.cardName.trim() !== "" &&
                                   cardPrice.paymentMethodInfo &&
                                   cardPrice.paymentMethodInfo.trim() !== ""
                               )
@@ -1213,12 +1317,12 @@ export function ComparisonTable({
                                   key={index}
                                   className="flex text-xs text-gray-600 items-center justify-start gap-2 "
                                 >
-                                  {getCardImage(cardPrice.cardType) && (
+                                  {getCardImage(cardPrice.cardName) && (
                                     <img
-                                      src={getCardImage(cardPrice.cardType)!}
+                                      src={getCardImage(cardPrice.cardName)!}
                                       loading="lazy"
                                       draggable="false"
-                                      alt={cardPrice.cardType}
+                                      alt={cardPrice.cardName}
                                       className="w-auto h-4 object-cover object-center rounded"
                                     />
                                   )}

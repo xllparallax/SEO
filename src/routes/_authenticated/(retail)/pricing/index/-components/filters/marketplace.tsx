@@ -1,11 +1,12 @@
-import { useRouter } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { X } from "lucide-react";
 import { Label } from "../../../../../../../components/ui/label";
-import { Skeleton } from "../../../../../../../components/ui/skeleton";
 import { Select } from "../../../../../../../components/ui/select";
 import { Button } from "../../../../../../../components/ui/button";
+import { Skeleton } from "../../../../../../../components/ui/skeleton";
+import { useRouter } from "@tanstack/react-router";
 import { useGetMarketplace } from "../../-hooks/use-get-marketplace";
+import { useEffect, useState } from "react";
 
 export function MarketplaceFilter({ marketplace }: { marketplace: string }) {
   const router = useRouter();
@@ -26,7 +27,6 @@ export function MarketplaceFilter({ marketplace }: { marketplace: string }) {
 
   useEffect(() => {
     const handler = setTimeout(() => {
-      //@ts-ignore
       router.navigate({
         search: ((prev: any) => {
           const { name, ...rest } = prev;
@@ -40,7 +40,6 @@ export function MarketplaceFilter({ marketplace }: { marketplace: string }) {
             delete newSearch.marketplace;
           }
           return newSearch;
-          //@ts-ignore
         }) as (typeof router.navigate.arguments)[0]["search"],
       });
     }, 500);
@@ -58,7 +57,7 @@ export function MarketplaceFilter({ marketplace }: { marketplace: string }) {
     <div className="flex flex-col flex-1 gap-1 w-auto items-start justify-start p-2">
       <Label>Marketplace</Label>
       {isLoading ? (
-        <Skeleton w="36" h="8" />
+        <Skeleton w="100%" h="2rem" />
       ) : (
         <div className="w-full relative">
           <Select

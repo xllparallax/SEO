@@ -65,7 +65,7 @@ export function CategoryFilter({ category }: { category: string }) {
     <div className="flex flex-col flex-1 gap-1 w-auto items-start justify-start p-2">
       <Label>Categorías</Label>
       {isLoading ? (
-        <Skeleton w="36" h="8" />
+        <Skeleton w="100%" h="2rem" />
       ) : (
         <div className="w-full relative">
           <Select

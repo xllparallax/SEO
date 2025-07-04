@@ -5,6 +5,7 @@ import { seoNavItems } from "./nav-items/seo";
 import { homeNavItems } from "./nav-items/home";
 import { usePermissions } from "../can";
 import { useTranslation } from "react-i18next";
+import { profileNavItems } from "./nav-items/profile";
 import { pricingNavItems } from "./nav-items/pricing";
 import { LanguageSelector } from "./language-selector";
 import { useLocation, Link } from "@tanstack/react-router";
@@ -12,7 +13,6 @@ import { restaurantNavItems } from "./nav-items/restaurant";
 import { UserProfileDropdown } from "./user-profile-dropdown";
 import { Bell, Menu, Monitor, Moon, Settings, Sun } from "lucide-react";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
-import { profileNavItems } from "./nav-items/profile";
 
 export interface NavItem {
   path: string;
@@ -21,6 +21,7 @@ export interface NavItem {
   isActive: boolean;
   separator?: boolean;
   can?: string | string[];
+  onClick?: () => void;
 }
 
 interface SidebarContentProps {
@@ -151,7 +152,7 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
           loading="eager"
         />
         <UserProfileDropdown collapsed={collapsed} />
-        <div className="flex flex-col gap-2 flex-1 overflow-y-auto">
+        <div className="flex flex-col gap-2 flex-1">
           {filteredNavItems.map((item) => (
             <React.Fragment key={item.path}>
               {item.separator && (
@@ -162,28 +163,64 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
                   )}
                 </div>
               )}
-              <Link
-                to={item.path}
-                className={`flex items-center ${collapsed ? "py-2 ml-1" : "p-2"} rounded-lg transition-all duration-200
-                ${
-                  item.isActive
-                    ? "bg-[#fbfbff] text-neutral-700 dark:bg-gray-800 dark:text-gray-200"
-                    : "text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-                }`}
-              >
-                <div
-                  className={`${item.isActive ? "text-indigo-400" : "text-neutral-700 dark:text-gray-300"}`}
+
+              {item.onClick ? (
+                <button
+                  onClick={item.onClick}
+                  className={`w-full flex items-center ${
+                    collapsed ? "py-2 ml-1" : "p-2"
+                  } rounded-lg transition-all duration-200 ${
+                    item.isActive
+                      ? "bg-[#fbfbff] text-neutral-700 dark:bg-gray-800 dark:text-gray-200"
+                      : "text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+                  }`}
                 >
-                  {item.icon}
-                </div>
-                <span
-                  className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${
-                    collapsed ? "opacity-0 w-0" : "opacity-100"
-                  } ${item.isActive ? "text-indigo-400" : ""}`}
+                  <div
+                    className={`${
+                      item.isActive
+                        ? "text-indigo-400"
+                        : "text-neutral-700 dark:text-gray-300"
+                    }`}
+                  >
+                    {item.icon}
+                  </div>
+                  <span
+                    className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${
+                      collapsed ? "opacity-0 w-0" : "opacity-100"
+                    } ${item.isActive ? "text-indigo-400" : ""}`}
+                  >
+                    {item.label}
+                  </span>
+                </button>
+              ) : (
+                // 🧭 Caso con Link (comportamiento normal)
+                <Link
+                  to={item.path}
+                  className={`flex items-center ${collapsed ? "py-2 ml-1" : "p-2"} rounded-lg transition-all duration-200
+        ${
+          item.isActive
+            ? "bg-[#fbfbff] text-neutral-700 dark:bg-gray-800 dark:text-gray-200"
+            : "text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+        }`}
                 >
-                  {item.label}
-                </span>
-              </Link>
+                  <div
+                    className={`${
+                      item.isActive
+                        ? "text-indigo-400"
+                        : "text-neutral-700 dark:text-gray-300"
+                    }`}
+                  >
+                    {item.icon}
+                  </div>
+                  <span
+                    className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${
+                      collapsed ? "opacity-0 w-0" : "opacity-100"
+                    } ${item.isActive ? "text-indigo-400" : ""}`}
+                  >
+                    {item.label}
+                  </span>
+                </Link>
+              )}
             </React.Fragment>
           ))}
         </div>

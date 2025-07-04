@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { NavItem } from "..";
 import { useTranslation } from "react-i18next";
 import {
@@ -8,7 +9,6 @@ import {
 } from "lucide-react";
 
 export const pricingNavItems = (pathname: string): NavItem[] => {
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = useTranslation();
 
   return [
@@ -17,6 +17,7 @@ export const pricingNavItems = (pathname: string): NavItem[] => {
       label: t("common:navigation.back"),
       icon: <ChevronLeft size={17} />,
       isActive: pathname === "/",
+      onClick: () => window.history.back(),
     },
     //   {
     //     path: "/admin",

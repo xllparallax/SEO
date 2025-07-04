@@ -12,6 +12,7 @@ import { useGetComparisonProducts } from "./-hooks/use-get-comparison-products";
 import { createFileRoute, useSearch } from "@tanstack/react-router";
 import { ProductFilterOptions, ProductIds, ProductSearch } from "../-types";
 import { Section } from "../../../../../components/ui/section";
+import { Banner } from "../../../../../components/ui/banner";
 
 export const Route = createFileRoute(
   "/_authenticated/(retail)/pricing/comparison/"
@@ -82,25 +83,13 @@ function PricinComparisionPage() {
   return (
     <Section>
       <div className="flex-1 flex flex-col gap-4 h-full">
-        <div className="rounded-xl bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
-          <p className="text-2xl font-bold text-white">
-            Comparación de Productos
-          </p>
-          <span className="text-xs text-white font-semibold tracking-wide">
-            Compara los precios de tus productos en diferentes marketplaces.
-          </span>
-        </div>
+        <Banner
+          title="Comparación de Productos"
+          description="Compara los precios de tus productos en diferentes marketplaces."
+          bgBlur="green"
+        />
       </div>
       <div className="flex-1 flex flex-col gap-4 h-full">
-        <div className="rounded-xl bg-linear-to-r from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
-          <p className="text-2xl font-bold text-white">
-            Comparación de Productos
-          </p>
-          <span className="text-xs text-white font-semibold tracking-wide">
-            Compara los precios de tus productos en diferentes marketplaces.
-          </span>
-        </div>
-
         <div className="flex flex-col flex-1">
           <div className="w-full flex flex-col md:flex-row gap-8 md:gap-0 items-center justify-between bg-white rounded-lg p-4 mb-6">
             <div className=" w-full flex flex-col">

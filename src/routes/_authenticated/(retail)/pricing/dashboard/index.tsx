@@ -8,6 +8,7 @@ import { CategoryPriceLineChart } from "./-components/category-price-chart";
 import { DistributionMarketplacePricing } from "./-components/distribution-marketplace";
 import { RecentProductsTablePricing } from "./-components/recent-products-table";
 import { Section } from "../../../../../components/ui/section";
+import { Banner } from "../../../../../components/ui/banner";
 
 export const Route = createFileRoute(
   "/_authenticated/(retail)/pricing/dashboard/"
@@ -45,20 +46,16 @@ const tableVariants = {
 function RouteComponent() {
   return (
     <Section>
+      <Banner
+        title="Dashboard"
+        description="Conoce las estadísticas de tus productos."
+        bgBlur="green"
+      />
       <div
         className="w-full h-full flex flex-col overflow-y-auto"
         style={{ scrollbarWidth: "none" }}
       >
         <div className="h-full w-full flex flex-col gap-4 items-start justify-start">
-          <div className="bg-linear-to-r rounded-xl from-indigo-500 to-indigo-600 w-full flex flex-col items-start justify-end gap-3 px-5 py-10">
-            <div className="w-full flex flex-col gap-3">
-              <p className="text-2xl font-bold text-white">Dashboard</p>
-              <span className="text-xs text-white font-semibold tracking-wide">
-                Conoce las estadísticas de tus productos.
-              </span>
-            </div>
-          </div>
-
           <div className="flex flex-col gap-6">
             <motion.div
               className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"

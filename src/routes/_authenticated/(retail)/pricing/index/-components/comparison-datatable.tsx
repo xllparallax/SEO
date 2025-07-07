@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Link } from "@tanstack/react-router";
 import logoExito from "../../../../../../../public/imgs/exito-logo.webp";
@@ -9,7 +10,7 @@ import { DataTable } from "../../-components/data-table";
 import logoAlkosto from "../../../../../../../public/imgs/alksoto-logo.webp";
 import logoOlimpica from "../../../../../../../public/imgs/olimpica-logo.webp";
 import logoFalabella from "../../../../../../../public/imgs/falabella-logo.webp";
-import { ShoppingBag, Eye } from "lucide-react";
+import { ShoppingBag, Eye, Clock } from "lucide-react";
 
 interface Props {
   data: any;
@@ -18,12 +19,25 @@ interface Props {
   setSelectedProductIds: React.Dispatch<React.SetStateAction<number[]>>;
 }
 
+interface Marketplace {
+  name: string;
+  hasCurrentPrice: boolean;
+}
+
 export function ComparisonDataTablePricing({
   data,
   selectedProductIds,
   setSelectedProductIds,
 }: Props) {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  if (!data || !data.data) {
+    return (
+      <div className="flex justify-center items-center h-64">
+        <p className="text-gray-500">No hay datos disponibles</p>
+      </div>
+    );
+  }
 
   const toggleProductSelection = (productId: number) => {
     setSelectedProductIds((prev) =>
@@ -61,10 +75,14 @@ export function ComparisonDataTablePricing({
     return allProductIds.every((id: number) => selectedProductIds.includes(id));
   };
 
-  const hasOlimpica = (marketplaces: string[] | undefined) => {
+  // Función actualizada para verificar si tiene Olimpica con precio actual
+  const hasOlimpicaCurrentPrice = (marketplaces: Marketplace[] | undefined) => {
     if (!marketplaces || !Array.isArray(marketplaces)) return false;
     return marketplaces.some(
-      (mp) => mp.toLowerCase() === "olimpica" || mp.toLowerCase() === "olímpica"
+      (mp) =>
+        (mp.name.toLowerCase() === "olimpica" ||
+          mp.name.toLowerCase() === "olímpica") &&
+        mp.hasCurrentPrice === true
     );
   };
 
@@ -88,27 +106,29 @@ export function ComparisonDataTablePricing({
     const mp = marketplace.toLowerCase();
     switch (mp) {
       case "olimpica":
-        return "bg-red-50 border-red-200";
+        return "bg-red-50 border-red-200 text-red-600";
       case "falabella":
-        return "bg-green-50 border-green-200";
+        return "bg-green-50 border-green-200 text-green-600";
       case "jumbo":
-        return "bg-green-50 border-green-400";
+        return "bg-green-50 border-green-400 text-green-600";
       case "exito":
-        return "bg-yellow-50 border-yellow-200";
+        return "bg-yellow-50 border-yellow-200 text-yellow-600";
+      case "alkosto":
+        return "bg-orange-50 border-orange-200 text-orange-600";
       default:
-        return "bg-orange-50 border-orange-200";
+        return "bg-gray-50 border-gray-200 text-gray-600";
     }
   };
 
   const MobileProductCard = ({ row }: { row: any }) => {
-    const isOlimpica = hasOlimpica(row.marketplaces);
+    const hasOlimpicaCurrent = hasOlimpicaCurrentPrice(row.marketplaces);
     const isSelected = selectedProductIds.includes(row.mappingId);
 
     return (
       <div className="flex flex-col gap-4 bg-white rounded-xl border border-gray-100 p-4 shadow-sm">
         <div className="flex items-center justify-center gap-6 mb-4">
           <div className="relative">
-            {isOlimpica && (
+            {hasOlimpicaCurrent && (
               <img
                 src={logoOlimpica}
                 alt="Olimpica"
@@ -166,18 +186,28 @@ export function ComparisonDataTablePricing({
               Disponible en:
             </span>
             <div className="flex flex-wrap gap-2">
-              {row.marketplaces?.map((mp: string, idx: number) => (
+              {row.marketplaces?.map((mp: Marketplace, idx: number) => (
                 <div
                   key={idx}
-                  className={`inline-flex gap-3 items-center capitalize px-3 py-2 ${getMarketplaceColor(mp)} rounded-full text-sm font-medium text-gray-600`}
+                  className={`inline-flex gap-3 items-center capitalize px-3 py-2 ${getMarketplaceColor(mp.name)} rounded-full text-sm font-medium relative border ${
+                    !mp.hasCurrentPrice ? "opacity-50" : ""
+                  }`}
+                  title={
+                    !mp.hasCurrentPrice
+                      ? "Sin ofertas actuales"
+                      : "Ofertas actuales disponibles"
+                  }
                 >
                   <img
-                    src={getMarketplaceLogo(mp)}
+                    src={getMarketplaceLogo(mp.name)}
                     className="w-5 h-5 rounded-full"
                     loading="lazy"
                     draggable={false}
                   />
-                  <span>{mp}</span>
+                  <span>{mp.name}</span>
+                  {!mp.hasCurrentPrice && (
+                    <Clock className="w-3 h-3 text-gray-400" />
+                  )}
                 </div>
               ))}
             </div>
@@ -187,7 +217,6 @@ export function ComparisonDataTablePricing({
         <div className="flex gap-2 pt-3 border-t border-gray-100">
           <Link
             // @ts-expect-error All
-
             to={`/pricing/products/${row?.mappingId}/price-history`}
             className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-gray-50 text-gray-600 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
           >
@@ -214,11 +243,11 @@ export function ComparisonDataTablePricing({
       header: "Producto",
       accessor: "name",
       cell: (value: string, row: any) => {
-        const isOlimpica = hasOlimpica(row.marketplaces);
+        const hasOlimpicaCurrent = hasOlimpicaCurrentPrice(row.marketplaces);
 
         return (
           <div className="relative flex items-center gap-4">
-            {isOlimpica && (
+            {hasOlimpicaCurrent && (
               <img
                 src={logoOlimpica}
                 alt="Olimpica"
@@ -276,7 +305,7 @@ export function ComparisonDataTablePricing({
         return (
           <div className="flex items-center gap-2">
             <span className="text-xs text-gray-500 bg-white px-2 py-1 rounded-md">
-              {row.normalizedModel}
+              {row.normalizedModel ? row.normalizedModel : "Sin Datos"}
             </span>
           </div>
         );
@@ -288,18 +317,28 @@ export function ComparisonDataTablePricing({
       cell: (_: any, row: any) => {
         return (
           <div className="flex flex-wrap gap-2.5">
-            {row.marketplaces?.map((mp: string, idx: number) => (
+            {row.marketplaces?.map((mp: Marketplace, idx: number) => (
               <div
                 key={idx}
-                className={`inline-flex gap-1.5 items-center capitalize px-2.5 py-1 ${getMarketplaceColor(mp)} rounded-full text-xs font-medium text-gray-500`}
+                className={`inline-flex gap-1.5 items-center capitalize px-2.5 py-1 ${getMarketplaceColor(mp.name)} rounded-full text-xs font-medium relative border ${
+                  !mp.hasCurrentPrice ? "opacity-50" : ""
+                }`}
+                title={
+                  !mp.hasCurrentPrice
+                    ? "Sin ofertas actuales"
+                    : "Ofertas actuales disponibles"
+                }
               >
                 <img
-                  src={getMarketplaceLogo(mp)}
+                  src={getMarketplaceLogo(mp.name)}
                   className="w-3.5 h-3.5 rounded-full"
                   loading="lazy"
                   draggable={false}
                 />
-                <span>{mp}</span>
+                <span className="text-gray-600">{mp.name}</span>
+                {!mp.hasCurrentPrice && (
+                  <Clock className="w-3 h-3 text-gray-400" />
+                )}
               </div>
             ))}
           </div>

@@ -8,7 +8,7 @@ export function useGetReport(id: string) {
       try {
         const response = await apiClient.get(`/pricing/report/${id}`);
 
-        return response.data;
+        return response.data.data || response.data;
       } catch (error) {
         console.error("Error durante la descarga (fetch):", error);
         throw error;

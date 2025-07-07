@@ -34,9 +34,12 @@ export function useGetComparisonProducts({
 
       const url = `/pricing/products/comparison?${params.toString()}`;
 
-      const data = await apiClient.get<{ data: any }>(url);
+      const data = await apiClient.get<{ data: { products: any[], comparisonDate: string } }>(url);
 
-      return data.data.data;
+      return {
+        products: data.data.data.products,
+        comparisonDate: data.data.data.comparisonDate,
+      };
     },
   });
 }

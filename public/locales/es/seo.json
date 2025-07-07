@@ -136,6 +136,10 @@
       "title": "Sincronización",
       "description": "Sincroniza tus contenidos con tus plataformas"
     },
+    "emptyState": {
+      "title": "No hay plataformas configuradas",
+      "description": "Configura una o muchas plataformas para sincronizar tus contenidos"
+    },
     "stats": {
       "totalPlatforms": "Total de Plataformas",
       "activePlatforms": "Plataformas Activas"

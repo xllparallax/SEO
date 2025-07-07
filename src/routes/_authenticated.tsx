@@ -5,34 +5,40 @@ export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ context, location }) => {
     const isAdminLocation = location.pathname.startsWith("/admin");
     const isOrganizationLocation = location.pathname === "/admin/organizations";
+    try {
+      if (context.auth.status === "PENDING") {
+        const data = await context.auth.ensureData();
 
-    if (context.auth.status === "PENDING") {
-      const data = await context.auth.ensureData();
-
-      if (!data) {
-        throw redirect({
-          to: "/login",
-        });
-      }
-      const userRole = data?.user?.role;
-      const isAdmin = userRole === "admin" || userRole === "super_admin";
-
-      if (
-        (isAdminLocation && !isAdmin) ||
-        (userRole === "admin" && isOrganizationLocation)
-      ) {
-        if (isAdminLocation && !isAdmin) {
+        if (!data) {
           throw redirect({
-            to: "/",
+            to: "/login",
           });
         }
+        const userRole = data?.user?.role;
+        const isAdmin = userRole === "admin" || userRole === "super_admin";
 
-        if (userRole === "admin" && isOrganizationLocation) {
-          throw redirect({
-            to: "/admin/users",
-          });
+        if (
+          (isAdminLocation && !isAdmin) ||
+          (userRole === "admin" && isOrganizationLocation)
+        ) {
+          if (isAdminLocation && !isAdmin) {
+            throw redirect({
+              to: "/",
+            });
+          }
+
+          if (userRole === "admin" && isOrganizationLocation) {
+            throw redirect({
+              to: "/admin/users",
+            });
+          }
         }
       }
+    } catch (error) {
+      console.log(error);
+      // throw redirect({
+      //   to: "/login",
+      // });
     }
   },
   component: () => (

@@ -7,6 +7,9 @@ import { PlatformDetails } from "./-components/plat-form-details";
 import { createFileRoute } from "@tanstack/react-router";
 import { AppWindow, Power } from "lucide-react";
 import { useState, MouseEvent } from "react";
+import useSync from "./-hooks/useSync";
+import LoadingIntegrationCard from "./-components/LoadingIntegrationCard";
+import EmptyIntegrations from "./-components/EmptyIntegrations";
 
 export const Route = createFileRoute("/_authenticated/seo/content/sync/")({
   component: RouteComponent,
@@ -110,6 +113,8 @@ function RouteComponent(): JSX.Element {
     }
   };
 
+  const { integrations, isFetching } = useSync();
+
   return (
     <Section>
       <Banner
@@ -149,16 +154,24 @@ function RouteComponent(): JSX.Element {
             </p>
           </div>
           <div className="flex flex-col w-full gap-2">
-            {data?.map((platform: Platform) => (
-              <PlatformCard
-                key={platform.id}
-                platform={platform}
-                isSelected={selectedPlatform?.id === platform.id}
-                onClick={() => setSelectedPlatform(platform)}
-                onMouseMove={handleMouseMove}
-                onMouseLeave={handleMouseLeave}
-              />
-            ))}
+            {isFetching ? (
+              Array.from({ length: 3 }, (_, index) => index).map((item) => (
+                <LoadingIntegrationCard key={item} />
+              ))
+            ) : integrations.length > 0 ? (
+              data?.map((platform: Platform) => (
+                <PlatformCard
+                  key={platform.id}
+                  platform={platform}
+                  isSelected={selectedPlatform?.id === platform.id}
+                  onClick={() => setSelectedPlatform(platform)}
+                  onMouseMove={handleMouseMove}
+                  onMouseLeave={handleMouseLeave}
+                />
+              ))
+            ) : (
+              <EmptyIntegrations />
+            )}
           </div>
         </div>
         <div className="flex-[2] flex items-center justify-center min-h-96 h-auto bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-100 dark:border-gray-700 rounded-lg p-4">

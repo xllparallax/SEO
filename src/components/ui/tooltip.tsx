@@ -4,15 +4,17 @@ interface InfoTooltipProps {
   message: string;
   iconClassName?: string;
   tooltipClassName?: string;
+  mb?: string;
 }
 
 const InfoTooltip: React.FC<InfoTooltipProps> = ({
   message,
   iconClassName = "",
   tooltipClassName = "",
+  mb = "mb-3",
 }) => {
   return (
-    <div className="hidden md:inline-block relative group mb-3">
+    <div className={`hidden md:inline-block relative group ${mb}`}>
       <span
         className={`rounded-full bg-gray-400 text-white text-[9px] font-bold w-4 h-4 flex items-center justify-center cursor-default ${iconClassName}`}
       >

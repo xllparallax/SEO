@@ -203,7 +203,7 @@ export function InformationStep() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 h-full gap-6">
           <FloatingLabelInput
             label={t("seo:generate.collections.steps.information.labels.links")}
-            value={formData.links}
+            value={String(formData.links)}
             onChange={(value: string) => handleInputChange("links", value)}
             placeholder={t(
               "seo:generate.collections.steps.information.labels.links"
@@ -215,7 +215,7 @@ export function InformationStep() {
             label={t(
               "seo:generate.collections.steps.information.labels.hyperlinks"
             )}
-            value={formData.hyperlinks}
+            value={String(formData.hyperlinks)}
             onChange={(value: string) => handleInputChange("hyperlinks", value)}
             placeholder={t(
               "seo:generate.collections.steps.information.labels.hyperlinks"

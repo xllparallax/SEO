@@ -36,9 +36,9 @@ export const Route = createFileRoute("/_authenticated")({
       }
     } catch (error) {
       console.log(error);
-      // throw redirect({
-      //   to: "/login",
-      // });
+      throw redirect({
+        to: "/login",
+      });
     }
   },
   component: () => (

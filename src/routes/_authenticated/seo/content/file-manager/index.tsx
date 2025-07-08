@@ -4,7 +4,7 @@ import { Section } from "../../../../../components/ui/section";
 import { useCallback, useMemo, useState } from "react";
 import { Images, Upload } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import useFileManager from "./-hooks/useFileManager";
 import UploadFiles from "./-components/upload-files";
 import { FloatingLabelInput } from "../../../../../components/ui/floating-label-input";
@@ -20,6 +20,7 @@ const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB total
 
 function RouteComponent() {
   const { t } = useTranslation();
+  const router = useRouter();
   const {
     files,
     handleDropChange,
@@ -50,6 +51,9 @@ function RouteComponent() {
     );
   }, []);
 
+  const handleGoToFiles = () =>
+    router.navigate({ to: "/seo/content/file-manager/files" });
+
   return (
     <Section>
       <Banner
@@ -74,7 +78,8 @@ function RouteComponent() {
           <Button
             variant="outline"
             icon={<Images size={16} />}
-            onClick={() => setView("library")}
+            // onClick={() => setView("library")}
+            onClick={handleGoToFiles}
             className={`text-xs border-none ${
               view === "library"
                 ? "bg-white hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-black dark:text-white"

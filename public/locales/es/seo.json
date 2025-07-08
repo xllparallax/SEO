@@ -170,5 +170,17 @@
         "shopName": "Ingresa el nombre de tu tienda"
       }
     }
+  },
+  "filesManager": {
+    "header": {
+      "title": "Gestor de Archivos",
+      "description": "Organiza y gestiona tus archivos por carpetas"
+    },
+    "emptyStates": {
+      "directories": {
+        "title": "No se encontraron directorios",
+        "description": "Puedes crear un nuevo directorio para comenzar a subir archivos."
+      }
+    }
   }
 }

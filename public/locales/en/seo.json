@@ -171,6 +171,18 @@
       }
     }
   },
+  "filesManager": {
+    "header": {
+      "title": "File Manager",
+      "description": "Organize and manage your files by folders"
+    },
+    "emptyStates": {
+      "directories": {
+        "title": "Directories not found",
+        "description": "You can create a new directory to start uploading files."
+      }
+    }
+  },
   "contents": {
     "deleteAlt": "Delete",
     "viewStatisticsAlt": "View Statistics"

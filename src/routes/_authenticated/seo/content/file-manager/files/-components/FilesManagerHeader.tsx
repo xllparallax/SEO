@@ -1,24 +1,26 @@
 import { Search } from "lucide-react";
-import { useTranslation } from "react-i18next";
 
 interface Props {
   searchQuery: string;
   handleSearchChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  title?: string;
+  description?: string;
 }
 
 const FilesManagerHeader: React.FC<Props> = ({
   searchQuery,
   handleSearchChange,
+  title,
+  description,
 }) => {
-  const { t } = useTranslation();
   return (
     <header className="bg-slate-800 border-b border-slate-700 p-4 flex flex-col md:flex-row md:justify-between gap-2 items-start md:items-center mt-16 md:mt-0">
       <div>
         <h3 className="text-lg font-semibold text-white">
-          {t("seo:filesManager.header.title")}
+          {title}
         </h3>
         <p className="text-sm text-slate-400">
-          {t("seo:filesManager.header.description")}
+          {description}
         </p>
       </div>
       {/* Custom input search */}

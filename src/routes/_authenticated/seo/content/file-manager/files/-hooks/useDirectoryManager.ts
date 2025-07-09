@@ -2,11 +2,6 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { Route } from "..";
 
-// Tipo que esperamos en los search params
-type SearchParams = {
-  search?: string;
-};
-
 const useDirectoryManager = () => {
   const navigate = useNavigate();
   const { search } = useSearch({

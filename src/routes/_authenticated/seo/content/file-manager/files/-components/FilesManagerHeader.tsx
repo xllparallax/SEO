@@ -1,3 +1,4 @@
+import { ReactNode } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 
 interface Props {
@@ -5,6 +6,7 @@ interface Props {
   handleSearchChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   title?: string;
   description?: string;
+  children?: ReactNode;
 }
 
 const FilesManagerHeader: React.FC<Props> = ({
@@ -12,19 +14,18 @@ const FilesManagerHeader: React.FC<Props> = ({
   handleSearchChange,
   title,
   description,
+  children,
 }) => {
   return (
-    <header className="bg-slate-800 border-b border-slate-700 p-4 flex flex-col md:flex-row md:justify-between gap-2 items-start md:items-center mt-16 md:mt-0">
+    <header className="bg-gray-100 dark:bg-slate-800 border-b border-gray-50 dark:border-slate-700 p-4 flex flex-col md:flex-row md:justify-between gap-2 items-start md:items-center mt-16 md:mt-0">
       <div>
-        <h3 className="text-lg font-semibold text-white">
+        <h3 className="text-lg font-semibold text-slate-800 dark:text-white">
           {title}
         </h3>
-        <p className="text-sm text-slate-400">
-          {description}
-        </p>
+        <p className="text-sm text-slate-400">{description}</p>
       </div>
       {/* Custom input search */}
-      <div className="relative">
+      <div className="relative flex items-center gap-2">
         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
         <input
           type="text"
@@ -34,6 +35,7 @@ const FilesManagerHeader: React.FC<Props> = ({
           onChange={handleSearchChange}
           name="search"
         />
+        {children}
       </div>
     </header>
   );

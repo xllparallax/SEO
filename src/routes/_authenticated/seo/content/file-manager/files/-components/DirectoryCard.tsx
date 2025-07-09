@@ -1,12 +1,14 @@
 import { Calendar, FolderOpen, HardDrive } from "lucide-react";
 import React from "react";
 import { IFolder } from "../-interfaces/fileManager.interface";
+import { useNavigate } from "@tanstack/react-router";
 
 interface Props {
   folder: IFolder;
 }
 
 const DirectoryCard = React.memo<Props>(({ folder }: Props) => {
+  const navigate = useNavigate();
   const formatFileSize = (bytes: number): string => {
     if (bytes === 0) return "0 Bytes";
     const k = 1024;
@@ -24,10 +26,12 @@ const DirectoryCard = React.memo<Props>(({ folder }: Props) => {
       year: "numeric",
     });
   };
+  const handleGoToFile = () =>
+    navigate({ to: `/seo/content/file-manager/files/${folder.id}` });
+
   return (
     <article
-      key={folder.id}
-      //   onClick={() => onFolderClick(folder)}
+      onClick={handleGoToFile}
       className="bg-white border-gray-200 hover:bg-gray-50 hover:border-gray-300 dark:bg-slate-800/50 dark:border-slate-700/50 dark:hover:bg-slate-800/70 dark:hover:border-slate-600 border rounded-lg p-4 cursor-pointer transition-all duration-200 group"
     >
       <div className="flex items-start gap-3">
@@ -68,5 +72,5 @@ const DirectoryCard = React.memo<Props>(({ folder }: Props) => {
   );
 });
 
-DirectoryCard.displayName = "DirectoryCard"
+DirectoryCard.displayName = "DirectoryCard";
 export default DirectoryCard;

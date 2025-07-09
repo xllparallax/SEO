@@ -1,6 +1,5 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import React, { useCallback, useEffect, useState } from "react";
-import { Route } from "..";
 
 const useDirectoryFiles = (directoryId: string) => {
   const navigate = useNavigate();
@@ -15,7 +14,7 @@ const useDirectoryFiles = (directoryId: string) => {
       setSearchQuery(newValue);
 
       navigate({
-        to: Route.fullPath,
+        to: `/seo/content/file-manager/files/${directoryId}`,
         search: (prev) => ({
           ...prev,
           search: newValue || undefined,

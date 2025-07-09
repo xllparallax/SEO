@@ -16,8 +16,9 @@ import {
   Training,
   User,
 } from "../../../../../types"
-import { assignTrainingToParticipant, useTrainingAssignment } from '../../../../../restaurants/hooks/use-trainigs';
+import { useTrainingAssignment } from '../../../../../restaurants/hooks/use-trainigs';
 import { AlertNotification, SuccessNotification } from '../../../../../components/ui/alerts';
+import { Section } from '../../../../../components/ui/section';
 
 
 export const Route = createFileRoute(
@@ -54,6 +55,7 @@ function RouteComponent() {
   const [isOpenQR, setIsOpenQR] = useState(false)
   const [creating, setCreating] = useState(false);
   const [tokenSession, setTokenSession] = useState<string>()
+  const [isMobileView, setIsMobileView] = useState(false)
 
   const [selectedUsers, setSelectedUsers] = useState<User[]>([])
   const [selectedTraining, setSelectedTraining] = useState<Training | null>(null)
@@ -62,6 +64,16 @@ function RouteComponent() {
 
   const handleOpenQR = () => setIsOpenQR(true);
   const handleCloseQR = () => setIsOpenQR(false);
+
+  useEffect(() => {
+    const checkMobileView = () => {
+      setIsMobileView(window.innerWidth < 1024)
+    }
+
+    checkMobileView()
+    window.addEventListener('resize', checkMobileView)
+    return () => window.removeEventListener('resize', checkMobileView)
+  }, [])
 
   const setToken = () => {
 
@@ -116,17 +128,15 @@ function RouteComponent() {
 
   const renderConnectionNotFound = () => {
     return (
-      <div className='bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 pg-60'>
+      <div className='bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 lg:p-12'>
         <div className='text-center'>
-          <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4 mt-4">
-            <span className="text-2xl">
-              <CircleX className='w-10 h-10 text-indigo-600' />
-            </span>
+          <div className="w-12 h-12 lg:w-16 lg:h-16 bg-indigo-100 dark:bg-indigo-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <CircleX className='w-6 h-6 lg:w-10 lg:h-10 text-indigo-600 dark:text-indigo-400' />
           </div>
-          <h3 className='text-md font-semibold text-gray-900 dark:text-gray-400 mb-2'>
+          <h3 className='text-base lg:text-lg font-semibold text-gray-900 dark:text-white mb-2'>
             Sin conexión asignada
           </h3>
-          <p className="text-gray-600 dark:text-gray-500 mb-6 max-w-md mx-auto">
+          <p className="text-sm lg:text-base text-gray-600 dark:text-gray-400 mb-6 max-w-md mx-auto">
             Crea una conexión para comenzar a enviar capacitaciones y gestionar usuarios
           </p>
         </div>
@@ -136,41 +146,43 @@ function RouteComponent() {
 
   const renderAsyncConnection = () => {
     return (
-      <div className='bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6'>
+      <div className='bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 lg:p-6 border border-gray-200 dark:border-gray-700'>
         <div className='mb-6'>
-          <div className=''>
-            <h1 className='text-sm font-semibold dark:text-white'>Tus conexiones</h1>
-          </div>
+          <h1 className='text-base lg:text-lg font-semibold dark:text-white mb-4'>Tus conexiones</h1>
 
-          {/* Tabla de tus conexciones */}
+          {/* Tabla responsive */}
           <div className='overflow-x-auto'>
-            <table className='w-full text-xs'>
-              <thead className='text-left text-gray-400 border-b'>
+            <table className='w-full text-sm'>
+              <thead className='text-left text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-600'>
                 <tr>
-                  <th className='py-2'>Nombre de la conexion</th>
-                  <th>Status</th>
-                  <th>Acciones</th>
+                  <th className='py-3 font-medium'>Nombre de la conexión</th>
+                  <th className='py-3 font-medium'>Estado</th>
+                  <th className='py-3 font-medium'>Acciones</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td className='py-3 text-sm font-medium dark:text-white'>Conecction Test</td>
-                  <td className='py-3 text-sm font-medium dark:text-white'>
+                <tr className='border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700'>
+                  <td className='py-4 text-sm font-medium dark:text-white'>Connection Test</td>
+                  <td className='py-4'>
                     <Badge variant='error'>
                       DISCONNECTED
                     </Badge>
                   </td>
-                  <td className='py-3 text-sm font-medium'>
-                    <div className='flex flex-row gap-4'>
-                      <span
+                  <td className='py-4'>
+                    <div className='flex flex-row gap-3'>
+                      <button
                         onClick={handleOpenQR}
-                        className='relative flex items-center cursor-pointer text-gray-600 dark:text-white dark:hover:text-gray-400 hover:text-gray-800 focus:outline-none'
+                        className='p-2 text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white focus:outline-none rounded-md hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors'
+                        title="Ver código QR"
                       >
                         <QrCode className='w-4 h-4' />
-                      </span>
-                      <span className='relative flex items-center cursor-pointer text-red-600 hover:text-red-700 focus:outline-none'>
+                      </button>
+                      <button
+                        className='p-2 text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 focus:outline-none rounded-md hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors'
+                        title="Eliminar conexión"
+                      >
                         <Trash2 className='w-4 h-4' />
-                      </span>
+                      </button>
                     </div>
                   </td>
                 </tr>
@@ -183,45 +195,60 @@ function RouteComponent() {
   }
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-2xl font-semibold text-black dark:text-white">WhatsTrigger</h1>
-          <p className="text-light dark:text-gray-400 dark:dark:text-gray-200">
-            Gestiona tus conexiones y envios de tus capacitaciones
-          </p>
-        </div>
-        {/* <Button
+    <Section>
+      <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <h1 className="text-xl lg:text-2xl font-semibold text-black dark:text-white">WhatsTrigger</h1>
+            <p className="text-sm lg:text-base text-gray-600 dark:text-gray-400">
+              Gestiona tus conexiones y envíos de capacitaciones
+            </p>
+          </div>
+          {/* <Button
           onClick={() => setCreateNewConnection(true)}
           className="flex items-center gap-2 px-2 py-1.5"
           icon={<Plus className="w-4 h-4" />}
         >
           Nueva Conexión
         </Button> */}
-      </div>
+        </div>
 
-      {/* <div className='flex-1 p-6'> */}
-      {/* {renderConnectionNotFound()} */}
-      {/* {renderAsyncConnection()} */}
-      {/* </div> */}
+        {/* <div className='flex-1 p-6'> */}
+        {/* {renderConnectionNotFound()} */}
+        {/* {renderAsyncConnection()} */}
+        {/* </div> */}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        {/* Filtro de usuarios */}
-        <UserFilter
-          organizationId={ORGANIZATION_ID || ''}
-          onUsersSelected={handleUsersSelected}
-        />
+        <div className={`grid grid-cols-1 ${isMobileView ? 'gap-4' : 'lg:grid-cols-2 gap-6 min-h-[600px] items-stretch'}`}>
+          {/* Filtro de usuarios */}
+          <div className={`${isMobileView ? 'order-1' : ''}`}>
+            <UserFilter
+              organizationId={ORGANIZATION_ID || ''}
+              onUsersSelected={handleUsersSelected}
+            />
+          </div>
 
-        {/* Lista de capacitaciones */}
-        <TrainingList
-          onSelectTraining={handleSelectTraining}
-          organizationId={ORGANIZATION_ID || ''}
-        />
-      </div>
+          {/* Lista de capacitaciones */}
+          <div className={`${isMobileView ? 'order-2' : ''}`}>
+            <TrainingList
+              onSelectTraining={handleSelectTraining}
+              organizationId={ORGANIZATION_ID || ''}
+            />
+          </div>
+        </div>
 
-      {/* Crear nueva conexion */}
-      {createNewConnection && (
-        <>
+        {/* Resumen de selección en móvil */}
+        {isMobileView && (selectedUsers.length > 0 || selectedTraining) && (
+          <div className="bg-indigo-50 dark:bg-indigo-900/20 rounded-lg p-4 border border-indigo-200 dark:border-indigo-700">
+            <h3 className="font-medium text-indigo-900 dark:text-indigo-300 mb-2">Resumen de Selección</h3>
+            <div className="text-sm text-indigo-800 dark:text-indigo-200 space-y-1">
+              <p>Usuarios seleccionados: {selectedUsers.length}</p>
+              {selectedTraining && <p>Capacitación: {selectedTraining.title}</p>}
+            </div>
+          </div>
+        )}
+
+        {/* Crear nueva conexion */}
+        {createNewConnection && (
           <Modal
             open={createNewConnection}
             onClose={() => setCreateNewConnection(false)}
@@ -229,35 +256,35 @@ function RouteComponent() {
           >
             <Card>
               <CardHeader>
-                <h1 className='font-semibold text-[14px]'>Nueva conexión WhatsApp</h1>
+                <h1 className='font-semibold text-sm lg:text-base'>Nueva conexión WhatsApp</h1>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium mb-2">
+                  <label className="block text-sm font-medium mb-2 dark:text-gray-300">
                     Nombre de la conexión
                   </label>
                   <InputText
                     placeholder="WhatsApp Principal"
-                    className='dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 placeholder-gray-400 sm:text-sm'
+                    className='dark:bg-gray-700 dark:text-white dark:border-gray-600 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 placeholder-gray-400'
                   />
                 </div>
                 <div className='flex gap-2 justify-end'>
                   <Button
                     variant="outline"
                     onClick={() => setCreateNewConnection(false)}
-                    className='px-2 py-1.5 text-[12px] dark:bg-indigo-600 dark:text-gray-300'
+                    className='px-3 py-2 text-sm dark:bg-gray-600 dark:text-white dark:border-gray-500'
                   >
                     Cancelar
                   </Button>
                   <Button
                     onClick={createConnection}
                     disabled={creating}
-                    className='px-2 py-1.5 text-[12px]'
+                    className='px-3 py-2 text-sm'
                   >
                     {creating ? (
                       <>
                         <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                        Creando..
+                        Creando...
                       </>
                     ) : (
                       'Crear'
@@ -267,24 +294,24 @@ function RouteComponent() {
               </CardContent>
             </Card>
           </Modal>
-        </>
-      )}
+        )}
 
-      <QRModal
-        isOpen={isOpenQR}
-        onClose={handleCloseQR}
-        onConnectionSuccess={handleConnectionSuccess}
-      />
+        <QRModal
+          isOpen={isOpenQR}
+          onClose={handleCloseQR}
+          onConnectionSuccess={handleConnectionSuccess}
+        />
 
-      {/* Modal de detalles de capacitación */}
-      <TrainingDetailsModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        training={selectedTraining}
-        selectedUsers={selectedUsers}
-        onAssignTraining={handleAssignTraining}
-      />
+        {/* Modal de detalles de capacitación */}
+        <TrainingDetailsModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          training={selectedTraining}
+          selectedUsers={selectedUsers}
+          onAssignTraining={handleAssignTraining}
+        />
 
-    </div>
+      </div>
+    </Section>
   );
 }

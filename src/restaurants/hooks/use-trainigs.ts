@@ -36,28 +36,28 @@ export interface AssignmentResult {
   error?: string;
 }
 
-export async function assignTrainingToParticipant(
-  organizationId: string,
-  trainingId: string,
-  participantId: string
-): Promise<AssignTrainingResponse> {
-  try {
-    const response = await http(
-      `/trainings/${organizationId}/training/${trainingId}/assign-participant/${participantId}`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        }
-      }
-    );
+// export async function assignTrainingToParticipant(
+//   organizationId: string,
+//   trainingId: string,
+//   participantId: string
+// ): Promise<AssignTrainingResponse> {
+//   try {
+//     const response = await http(
+//       `/trainings/${organizationId}/training/${trainingId}/assign-participant/${participantId}`,
+//       {
+//         method: 'POST',
+//         headers: {
+//           'Content-Type': 'application/json',
+//         }
+//       }
+//     );
 
-    return response as AssignTrainingResponse;
-  } catch (error: any) {
-    console.error(`Error asignando capacitación a participante ${participantId}:`, error);
-    throw new Error(error.message || 'Error al asignar capacitación');
-  }
-}
+//     return response as AssignTrainingResponse;
+//   } catch (error: any) {
+//     console.error(`Error asignando capacitación a participante ${participantId}:`, error);
+//     throw new Error(error.message || 'Error al asignar capacitación');
+//   }
+// }
 
 export async function assignTrainingToMultipleParticipants(
   organizationId: string,

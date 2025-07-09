@@ -164,11 +164,10 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
               <Link
                 to={item.path}
                 className={`flex items-center ${collapsed ? "py-2 ml-1" : "p-2"} rounded-lg transition-all duration-200
-                ${
-                  item.isActive
+                ${item.isActive
                     ? "bg-[#fbfbff] text-neutral-700 dark:bg-gray-800 dark:text-gray-200"
                     : "text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-                }`}
+                  }`}
               >
                 <div
                   className={`${item.isActive ? "text-indigo-400" : "text-neutral-700 dark:text-gray-300"}`}
@@ -176,9 +175,8 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
                   {item.icon}
                 </div>
                 <span
-                  className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${
-                    collapsed ? "opacity-0 w-0" : "opacity-100"
-                  } ${item.isActive ? "text-indigo-400" : ""}`}
+                  className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${collapsed ? "opacity-0 w-0" : "opacity-100"
+                    } ${item.isActive ? "text-indigo-400" : ""}`}
                 >
                   {item.label}
                 </span>
@@ -198,9 +196,8 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
             <Bell size={17} />
           </div>
           <span
-            className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${
-              collapsed ? "opacity-0 w-0" : "opacity-100"
-            }`}
+            className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${collapsed ? "opacity-0 w-0" : "opacity-100"
+              }`}
           >
             {t("common:navigation.notifications")}
           </span>
@@ -215,9 +212,8 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
               {themeConfig.icon}
             </div>
             <span
-              className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${
-                collapsed ? "opacity-0 w-0" : "opacity-100"
-              }`}
+              className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${collapsed ? "opacity-0 w-0" : "opacity-100"
+                }`}
             >
               {!collapsed && themeConfig.text}
             </span>
@@ -257,9 +253,8 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
             <Settings size={17} />
           </div>
           <span
-            className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${
-              collapsed ? "opacity-0 w-0" : "opacity-100"
-            }`}
+            className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${collapsed ? "opacity-0 w-0" : "opacity-100"
+              }`}
           >
             {t("common:navigation.settings")}
           </span>
@@ -284,9 +279,8 @@ const ThemeOption: React.FC<{
 
   return (
     <div
-      className={`flex flex-col gap-3 w-54 p-3 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer ${
-        isActive ? "bg-gray-100 dark:bg-gray-700" : ""
-      }`}
+      className={`flex flex-col gap-3 w-54 p-3 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer ${isActive ? "bg-gray-100 dark:bg-gray-700" : ""
+        }`}
       onClick={handleClick}
     >
       {image ? (
@@ -366,9 +360,8 @@ export function Sidebar() {
       )}
 
       <aside
-        className={`hidden md:flex flex-col justify-between h-screen bg-white transition-all duration-300 ease-in-out ${
-          collapsed ? "w-16" : "w-64"
-        }`}
+        className={`hidden md:flex flex-col justify-between h-screen bg-white transition-all duration-300 ease-in-out ${collapsed ? "w-16" : "w-64"
+          }`}
         onMouseEnter={() => setCollapsed(false)}
         onMouseLeave={() => setCollapsed(true)}
       >
@@ -419,7 +412,7 @@ export function Sidebar() {
         {navigationState.isSidebarHome && (
           <SidebarContent
             navItems={homeNavItems(pathname)}
-            setCollapsed={() => {}}
+            setCollapsed={() => { }}
             isOpen={isOpen}
             setIsOpen={setIsOpen}
           />
@@ -427,7 +420,7 @@ export function Sidebar() {
         {navigationState.isPricing && (
           <SidebarContent
             navItems={pricingNavItems(pathname)}
-            setCollapsed={() => {}}
+            setCollapsed={() => { }}
             isOpen={isOpen}
             setIsOpen={setIsOpen}
           />
@@ -435,7 +428,15 @@ export function Sidebar() {
         {navigationState.isSeo && (
           <SidebarContent
             navItems={seoNavItems(pathname)}
-            setCollapsed={() => {}}
+            setCollapsed={() => { }}
+            isOpen={isOpen}
+            setIsOpen={setIsOpen}
+          />
+        )}
+        {navigationState.isRestaurant && (
+          <SidebarContent
+            navItems={restaurantNavItems(pathname)}
+            setCollapsed={() => { }}
             isOpen={isOpen}
             setIsOpen={setIsOpen}
           />

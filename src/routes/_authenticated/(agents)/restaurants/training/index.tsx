@@ -16,18 +16,13 @@ import { FilePlus2, UserPlus2, Loader2 } from 'lucide-react';
 import { RenderPersonalTraining } from '../../../../../restaurants/trainings/renderPersonalTraining';
 import { RenderModuleTraining } from '../../../../../restaurants/trainings/renderModuleTraining';
 import { RenderResultsTraining } from '../../../../../restaurants/trainings/renderResultTraining';
+import { Section } from '../../../../../components/ui/section';
 
 export const Route = createFileRoute(
   '/_authenticated/(agents)/restaurants/training/',
 )({
   component: RouteComponent,
 })
-
-const filterTypes = [
-  { value: 'date', label: 'Fecha' },
-  { value: 'datetime', label: 'Fecha y hora' },
-  { value: 'title_training', label: 'Nombre de la capacitación' },
-];
 
 function RouteComponent() {
   const { data: authData } = useAuth()
@@ -58,6 +53,12 @@ function RouteComponent() {
     setModalType(type);
   }
 
+  const filterTypes = [
+    { value: 'date', label: 'Fecha' },
+    { value: 'datetime', label: 'Fecha y hora' },
+    { value: 'title_training', label: 'Nombre de la capacitación' },
+  ];
+
   const closeModal = () => {
     setModalType(null);
   }
@@ -75,7 +76,7 @@ function RouteComponent() {
       'notFound' in training.modules[0]
     );
   };
-  
+
   const renderTrainings = () => {
     if (isLoading) {
       return <div className="text-center py-8 dark:text-white">Cargando capacitaciones...</div>
@@ -95,26 +96,22 @@ function RouteComponent() {
 
     return (
       <div>
-        <div className='flex flex-row justify-between items-center gap-5 mb-4 px-4 py-2'>
+        <div className='flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-4 px-4 py-2'>
           <h4 className='text-lg font-semibold dark:text-white'>Lista de capacitaciones</h4>
 
-          <div className='flex flex-row gap-2'>
-            {/* <Label>Filtrar por</Label> */}
+          <div className='flex flex-col sm:flex-row gap-2 w-full sm:w-auto'>
             <select
               value={filterType}
               onChange={(c) => setFilterType(c.target.value)}
-              className='w-full sm:w-[200px] bg-white text-[14px] text-gray-800 rounded-2xl px-3 py-2 pr-10 shadow-sm dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all'
-            // required
+              className='w-full sm:w-[200px] bg-white text-sm text-gray-800 rounded-2xl px-3 py-2 pr-10 shadow-sm dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500'
             >
               <option value="">Selecciona un filtro</option>
               {filterTypes.map(type => (
-                <option key={type.value} value={type.value} >
-                  {type.label}
-                </option>
+                <option key={type.value} value={type.value}>{type.label}</option>
               ))}
             </select>
 
-            <div>
+            <div className='w-full sm:w-auto'>
               {filterType === 'date' && <FilterByDate />}
               {filterType === 'datetime' && <FilterByDatetime />}
               {filterType === 'title_training' && <FilterByTitle />}
@@ -122,13 +119,14 @@ function RouteComponent() {
 
             <Button
               variant='outline'
-              className='px-2 py-1.5 text-xs dark:bg-indigo-600 dark:text-gray-300'
+              className="flex justify-center items-center px-2 py-1.5 text-xs lg:text-sm dark:bg-indigo-600 dark:text-gray-300 w-full sm:w-auto text-center"
               disabled={!filterType}
             >
               Aplicar filtros
             </Button>
           </div>
         </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {trainingsData.data.map((training: Training) => {
             const isInvalid = isTrainingModuleInvalid(training);
@@ -185,102 +183,130 @@ function RouteComponent() {
   }
 
   return (
-    <div className='p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4'>
-      <div className='flex justify-between items-center mb-6'>
-        <div>
-          <h1 className='text-2xl font-semibold text-black dark:text-white'>Capacitaciones</h1>
-          <p className="text-light dark:text-gray-400">Gestiona y crea tus propias capacitaciones</p>
-        </div>
-
-        <div className="flex gap-2">
-          <Button
-            variant="outline"
-            icon={<UserPlus2 size={14} />}
-            onClick={() => openModal('participant')}
-            className='px-2 py-1.5 dark:bg-indigo-600 dark:text-white'
-          >
-            Agregar personal
-          </Button>
-          <Button
-            variant="default"
-            icon={<FilePlus2 size={14} />}
-            onClick={() => openModal('training')}
-            className='px-2 py-1.5'
-          >
-            Crear capacitación
-          </Button>
-        </div>
-      </div>
-
-      {/* Tabs */}
-      <div className="w-full flex mb-6 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
-        {[
-          { key: 'trainings', label: 'Capacitaciones' },
-          { key: 'personal', label: 'Personal' },
-          { key: 'questionnaires', label: 'Cuestionarios' },
-          { key: 'results', label: 'Resultados' }
-        ].map((tab) => (
-          <button
-            key={tab.key}
-            onClick={() => setActiveTab(tab.key as typeof activeTab)}
-            className={`py-2 px-6 text-sm font-medium flex-1 rounded-lg transition-all 
-        ${activeTab === tab.key
-                ? 'bg-indigo-100 shadow-sm text-indigo-600'
-                : 'text-gray-500 dark:text-gray-300 hover:text-gray-700'
-              }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Lista de capacitaciones */}
-      {activeTab === 'trainings' && renderTrainings()}
-      {activeTab === 'personal' && <RenderPersonalTraining organizationId={ORGANIZATION_ID || ''} />}
-      {activeTab === 'questionnaires' && <RenderModuleTraining trainingData={trainingsData?.data} />}
-      {activeTab === 'results' && <RenderResultsTraining organizationId={ORGANIZATION_ID || ''} trainingsData={trainingsData?.data}  /> }
-
-      {/* Modal - Agregar personal */}
-      {modalType === 'participant' && ORGANIZATION_ID && (
-        <Modal
-          open={true}
-          onClose={closeModal}
-          className='max-w-3xl p-6 dark:bg-gray-900'
-        >
-          <div className='pt-6'>
-            <h3 className='text-lg font-medium text-black mb-4 dark:text-white'>Agregar personal</h3>
-          </div>
-          <ParticipantForm
-            organizationId={ORGANIZATION_ID}
-            onSuccess={closeModal}
-          />
-        </Modal>
-      )}
-
-      {/* Modal - Crear capacitación */}
-      {modalType === 'training' && ORGANIZATION_ID && (
-        <Modal
-          open={true}
-          onClose={closeModal}
-          className='max-w-3xl p-6 dark:bg-gray-900'
-        >
-          <div className='pt-6'>
-            <h3 className='text-lg font-medium text-black mb-4 dark:text-white'>Crea una nueva capacitación</h3>
+    <Section>
+      <div className='p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4'>
+        <div className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6'>
+          <div>
+            <h1 className='text-2xl font-semibold text-black dark:text-white'>Capacitaciones</h1>
+            <p className="text-light dark:text-gray-400">Gestiona y crea tus propias capacitaciones</p>
           </div>
 
-          <TrainingForm
-            organizationId={ORGANIZATION_ID}
-            userId={USER_ID || ''}
-            onSuccess={closeModal}
-          />
-        </Modal>
-      )}
+          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            <Button
+              variant="outline"
+              icon={<UserPlus2 size={14} />}
+              onClick={() => openModal('participant')}
+              className='w-full sm:w-auto px-2 py-1.5 dark:bg-indigo-600 dark:text-white'
+            >
+              Agregar personal
+            </Button>
+            <Button
+              variant="default"
+              icon={<FilePlus2 size={14} />}
+              onClick={() => openModal('training')}
+              className='w-full sm:w-auto px-2 py-1.5'
+            >
+              Crear capacitación
+            </Button>
+          </div>
+        </div>
 
-      <DetailsTrainingDrawer
-        isOpen={isDetailTrainingOpen}
-        onClose={() => setIsDetailTrainingOpen(false)}
-        training={selectedTraining}
-      />
-    </div>
+        {/* Tabs */}
+        <div className="w-full mb-6">
+          {/* Tabs para desktop */}
+          <div className="hidden sm:flex bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
+            {[
+              { key: 'trainings', label: 'Capacitaciones' },
+              { key: 'personal', label: 'Personal' },
+              { key: 'questionnaires', label: 'Cuestionarios' },
+              { key: 'results', label: 'Resultados' }
+            ].map((tab) => (
+              <button
+                key={tab.key}
+                onClick={() => setActiveTab(tab.key as typeof activeTab)}
+                className={`py-2 px-4 lg:px-6 text-sm font-medium flex-1 rounded-lg transition-all duration-200
+                  ${activeTab === tab.key
+                    ? 'bg-white dark:bg-gray-700 shadow-sm text-indigo-600 dark:text-indigo-400'
+                    : 'text-gray-500 dark:text-gray-300 hover:text-gray-700 dark:hover:text-gray-100'
+                  }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Tabs para móvil - dropdown */}
+          <div className="sm:hidden">
+            <select
+              value={activeTab}
+              onChange={(e) => setActiveTab(e.target.value as typeof activeTab)}
+              className={`
+                w-full rounded-lg px-4 py-3 text-sm border transition-all duration-200 focus:outline-none focus:ring-2
+                ${activeTab === 'trainings' && 'bg-white dark:bg-gray-700 text-black dark:text-gray-300 border-gray-300 dark:border-gray-600 focus:ring-indigo-500'}
+                ${activeTab === 'personal' && 'bg-white dark:bg-gray-700 text-black dark:text-gray-300 border-gray-300 dark:border-gray-600 focus:ring-indigo-500'}
+                ${activeTab === 'questionnaires' && 'bg-white dark:bg-gray-700 text-black dark:text-gray-300 border-gray-300 dark:border-gray-600 focus:ring-indigo-500'}
+                ${activeTab === 'results' && 'bg-white dark:bg-gray-700 text-black dark:text-gray-300 border-gray-300 dark:border-gray-600 focus:ring-indigo-500'}
+              `}
+            >
+              <option value="trainings">Capacitaciones</option>
+              <option value="personal">Personal</option>
+              <option value="questionnaires">Cuestionarios</option>
+              <option value="results">Resultados</option>
+            </select>
+          </div>
+
+        </div>
+
+        {/* Contenido de las pestañas */}
+        <div className="flex-1">
+          {activeTab === 'trainings' && renderTrainings()}
+          {activeTab === 'personal' && <RenderPersonalTraining organizationId={ORGANIZATION_ID || ''} />}
+          {activeTab === 'questionnaires' && <RenderModuleTraining trainingData={trainingsData?.data} />}
+          {activeTab === 'results' && <RenderResultsTraining organizationId={ORGANIZATION_ID || ''} trainingsData={trainingsData?.data} />}
+        </div>
+
+        {/* Modal - Agregar personal */}
+        {modalType === 'participant' && ORGANIZATION_ID && (
+          <Modal
+            open={true}
+            onClose={closeModal}
+            className='max-w-3xl p-6 dark:bg-gray-900'
+          >
+            <div className='pt-6'>
+              <h3 className='text-lg font-medium text-black mb-4 dark:text-white'>Agregar personal</h3>
+            </div>
+            <ParticipantForm
+              organizationId={ORGANIZATION_ID}
+              onSuccess={closeModal}
+            />
+          </Modal>
+        )}
+
+        {/* Modal - Crear capacitación */}
+        {modalType === 'training' && ORGANIZATION_ID && (
+          <Modal
+            open={true}
+            onClose={closeModal}
+            className='max-w-3xl p-6 dark:bg-gray-900'
+          >
+            <div className='pt-6'>
+              <h3 className='text-lg font-medium text-black mb-4 dark:text-white'>Crea una nueva capacitación</h3>
+            </div>
+
+            <TrainingForm
+              organizationId={ORGANIZATION_ID}
+              userId={USER_ID || ''}
+              onSuccess={closeModal}
+            />
+          </Modal>
+        )}
+
+        <DetailsTrainingDrawer
+          isOpen={isDetailTrainingOpen}
+          onClose={() => setIsDetailTrainingOpen(false)}
+          training={selectedTraining}
+        />
+      </div>
+    </Section>
   )
 }

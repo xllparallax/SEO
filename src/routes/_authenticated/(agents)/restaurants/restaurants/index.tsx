@@ -67,7 +67,6 @@ function RouteComponent() {
       try {
         const [restRes] = await Promise.all([
           axios.get(`${URL}/agents/all/restaurant`),
-          // axios.get("http://localhost:3000/agents/all/provider"),
         ]);
 
         console.log(restRes.data)

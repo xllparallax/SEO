@@ -53,13 +53,13 @@
   },
   "chart": {
     "days": {
-      "sun": "Dom",
       "mon": "Lun",
-      "tue": "Mar",
+      "tue": "Mar", 
       "wed": "Mié",
       "thu": "Jue",
       "fri": "Vie",
-      "sat": "Sáb"
+      "sat": "Sáb",
+      "sun": "Dom"
     }
   }
 }

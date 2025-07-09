@@ -1,55 +1,5 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { http } from "../http";
-
-interface TrainingResult {
-  trainingInfo: {
-    trainingId: string;
-    trainingTitle: string;
-    totalModules: number;
-  };
-  summary: {
-    totalParticipants: number;
-    participantsApproved: number;
-    participantsReprobated: number;
-    participantsInProgress: number;
-    overallAverageScore: number;
-  };
-  participants: Array<{
-    participant: {
-      id: string;
-      typeDocument: string;
-      numberDocument: string;
-      name: string;
-      numberPhone: string;
-      email: string;
-      role: string;
-    };
-    totalModules: number;
-    completedModules: number;
-    averageScore: number;
-    overallStatus: 'APROBADO' | 'EN_PROGRESO' | 'REPROBADO';
-    evaluations: Array<{
-      id: string;
-      moduleKey: string;
-      moduleNumber: number;
-      answers: Array<{
-        isCorrect: boolean;
-        explanation: string;
-        questionText: string;
-        correctAnswer: string | boolean;
-        questionIndex: number;
-        participantAnswer: string | boolean;
-      }>;
-      correctAnswers: number;
-      totalQuestions: number;
-      scorePercentage: number;
-      isPassed: boolean;
-      timeSpent: number | null;
-      attempts: number;
-      completedAt: string;
-    }>;
-  }>;
-}
 
 export function getAllTraining(organizationId: string) {
 

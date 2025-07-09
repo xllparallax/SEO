@@ -1,0 +1,174 @@
+{
+  "sidebar": {
+    "contents": "Contenidos",
+    "generateContents": "Generar Contenidos",
+    "scheduleContents": "Programar Contenidos",
+    "syncContents": "Sincronizar Contenidos",
+    "gallery": "Gestor de Archivos"
+  },
+  "content": {
+    "banner": {
+      "title": "Contenidos",
+      "description": "Administra tus contenidos y potencia tu posicionamiento digital",
+      "button": "Generar Contenido"
+    },
+    "stats": {
+      "totalContents": "Total de Contenidos",
+      "published": "Publicados",
+      "averageWords": "Palabras Promedio",
+      "seoScore": "Puntuación SEO"
+    },
+    "filters": {
+      "input": "Buscar contenido",
+      "placeholder": "Buscar contenido...",
+      "selects": {
+        "type_content": "Tipo de contenido",
+        "category": "Categoría",
+        "status": "Estado"
+      }
+    },
+    "list": {
+      "headers": {
+        "content": "Contenido",
+        "category": "Categoría",
+        "status": "Estado",
+        "date": "Fecha",
+        "actions": "Acciones"
+      }
+    }
+  },
+  "generate": {
+    "banner": {
+      "title": "Generación de Contenidos",
+      "description": "Selecciona el tipo de contenido que deseas generar"
+    },
+    "types": {
+      "collections": {
+        "name": "Colecciones",
+        "description": "Crea páginas de colecciones de productos para atraer tráfico a tu tienda. Permite a los usuarios agregar productos seleccionados directamente al carrito desde la landing de la colección."
+      },
+      "recipes": {
+        "name": "Recetas",
+        "description": "Genera páginas de recetas donde se muestran los productos utilizados, facilitando que los usuarios agreguen todos los ingredientes o productos necesarios al carrito con un solo clic."
+      }
+    },
+    "collections": {
+      "banner": {
+        "title": "Generar Colecciones",
+        "description": "Crea y administra múltiples colecciones simultáneamente"
+      },
+      "chats": {
+        "NoContent": "Sin contenido"
+      },
+      "steps": {
+        "information": {
+          "title": "Información de la colección",
+          "description": "Rellena los datos a continuación para definir tu colección de forma clara y precisa.",
+          "labels": {
+            "title": "Título",
+            "searchQuery": "Intención de Búsqueda",
+            "url": "URL",
+            "textReference": "Texto de Referencia",
+            "keywordsContent": "Keywords del Contenido",
+            "keywordsMetaContent": "Keywords del Meta Contenido",
+            "links": "Enlaces",
+            "hyperlinks": "Hiperlinks"
+          }
+        },
+        "products": {
+          "title": "Selección de Productos",
+          "description": "Personaliza la apariencia de tu colección con banners para diferentes dispositivos.",
+          "buttons": {
+            "dynamic": {
+              "title": "Filtros Dinámicos",
+              "description": "Los productos se seleccionarán automáticamente basándose en criterios como categoría, precio, popularidad, etc.",
+              "tags": {
+                "automatic": "Automático",
+                "recommended": "Recomendado"
+              }
+            },
+            "manual": {
+              "title": "Selección Manual",
+              "description": "Elige específicamente qué productos incluir en tu colección. Control total sobre la selección.",
+              "tags": {
+                "manual": "Manual",
+                "totalControl": "Control Total"
+              }
+            }
+          },
+          "filters": {
+            "dynamic": {
+              "messages": {
+                "noProducts": "No se encontraron productos",
+                "noProductsDescription": "Intenta ajustar los filtros para encontrar más productos"
+              }
+            }
+          }
+        },
+        "banners": {
+          "title": "Banner de la colección",
+          "description": "Añade un banner a tu colección"
+        },
+        "preview": {
+          "title": "Preview de la Colección",
+          "description": "Vea la colección completa con sus añadidos, recuerde que este es un diseño genérico."
+        }
+      }
+    }
+  },
+  "schedule": {
+    "banner": {
+      "title": "Programación de Contenidos",
+      "description": "Crea y programa tus cotenidos de forma automatizada"
+    }
+  },
+  "gallery": {
+    "banner": {
+      "title": "Gestor de Archivos",
+      "description": "Administra y sube archivos para usar en tus contenidos SEO."
+    },
+    "buttons": {
+      "fileLibrary": "Biblioteca de archivos"
+    }
+  },
+  "sync": {
+    "banner": {
+      "title": "Sincronización",
+      "description": "Sincroniza tus contenidos con tus plataformas"
+    },
+    "emptyState": {
+      "title": "No hay plataformas configuradas",
+      "description": "Configura una o muchas plataformas para sincronizar tus contenidos"
+    },
+    "stats": {
+      "totalPlatforms": "Total de Plataformas",
+      "activePlatforms": "Plataformas Activas"
+    },
+    "platforms": {
+      "title": "Tus Plataformas"
+    },
+    "details": {
+      "message": "Selecciona una plataforma para ver los detalles",
+      "title": "Configuración de {{platformName}}",
+      "description": "Configuración requerida para la integración con {{platformName}}",
+      "labels": {
+        "accountName": "Nombre de cuenta",
+        "appKey": "App Key",
+        "appToken": "App Token",
+        "siteUrl": "URL del sitio",
+        "apiKey": "API Key",
+        "apiSecret": "API Secret",
+        "shopName": "Nombre de la tienda"
+      },
+      "placeholders": {
+        "accountName": "Ingresa el nombre de tu cuenta",
+        "appKey": "Ingresa tu App Key",
+        "appToken": "Ingresa tu App Token",
+        "siteUrl": "https://tu-sitio.com",
+        "apiKey": "Ingresa tu API Key",
+        "apiSecret": "Ingresa tu API Secret",
+        "shopName": "Ingresa el nombre de tu tienda"
+      }
+    }
+  }
+}

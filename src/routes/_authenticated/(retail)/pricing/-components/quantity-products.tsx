@@ -22,7 +22,7 @@ export function QuantityProductsPricing({
 
   return (
     <div className="flex items-center justify-center gap-3">
-      <span className="text-xs text-gray-700">
+      <span className="hidden md:block text-xs text-gray-700">
         Cantidad de items por página
       </span>
       <div className="bg-white rounded-md p-1">

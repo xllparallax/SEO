@@ -1,11 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Modal } from "../../../../../components/ui/modal";
-import { ScheduleFormContent } from "./-components/schedule-form-content";
-import { useState } from "react";
+import { Banner } from "../../../../../components/ui/banner";
 import { Button } from "../../../../../components/ui/button";
+import { Section } from "../../../../../components/ui/section";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { createFileRoute } from "@tanstack/react-router";
+import { ScheduleFormContent } from "./-components/schedule-form-content";
+import { SchduleContentsTable } from "./-components/schedule-contents-table";
 import { useGetScheduleContents } from "./-hooks/use-get-schedule-content";
 import { Calendar, Clock, Sheet } from "lucide-react";
-import { SchduleContentsTable } from "./-components/schedule-contents-table";
 import { ScheduleContentsCalendar } from "./-components/calendar";
 
 export const Route = createFileRoute("/_authenticated/seo/content/schedule/")({
@@ -13,12 +16,19 @@ export const Route = createFileRoute("/_authenticated/seo/content/schedule/")({
 });
 
 function RouteComponent() {
-  const [view, setView] = useState<"table" | "calendar">("table");
+  const { t } = useTranslation();
+
   const { schedules } = useGetScheduleContents();
+  const [view, setView] = useState<"table" | "calendar">("table");
 
   return (
-    <div className="p-6 flex-1 flex flex-col gap-4">
-      <div className="bg-linear-to-r rounded-xl from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
+    <Section>
+      <Banner
+        title={t("seo:schedule.banner.title")}
+        description={t("seo:schedule.banner.description")}
+        bgBlur="blue"
+      />
+      {/* <div className="bg-linear-to-r rounded-xl from-indigo-500 to-indigo-600 flex flex-col items-start justify-end gap-3 px-5 py-10">
         <div className="w-full flex flex-col gap-3">
           <p className="text-2xl font-bold text-white">
             Programación de Contenidos
@@ -27,7 +37,7 @@ function RouteComponent() {
             Crea y programa tus cotenidos de forma automatizada
           </span>
         </div>
-      </div>
+      </div> */}
       <div className="flex justify-center gap-5 w-full h-full ">
         <div className="flex flex-col flex-1 h-full gap-6 bg-white rounded-2xl p-6">
           <div className="flex flex-col w-full gap-4">
@@ -91,7 +101,7 @@ function RouteComponent() {
           </div>
         </div>
       </div>
-    </div>
+    </Section>
   );
 }
 

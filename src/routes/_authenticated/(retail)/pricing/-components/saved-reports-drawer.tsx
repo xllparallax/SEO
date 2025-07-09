@@ -48,8 +48,6 @@ export function SavedReportsDrawer({
     });
   };
 
-  console.log({ reports });
-
   return (
     <>
       {isOpen && (

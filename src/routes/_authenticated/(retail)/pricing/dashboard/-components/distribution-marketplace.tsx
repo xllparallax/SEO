@@ -205,8 +205,6 @@ export function DistributionMarketplacePricing(): JSX.Element {
     },
   });
 
-  console.log({ data });
-
   return (
     <Card>
       <div className="w-full flex items-center justify-between pb-3 border-b border-gray-50">

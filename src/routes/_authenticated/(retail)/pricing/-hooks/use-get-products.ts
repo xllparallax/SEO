@@ -33,6 +33,8 @@ export function useGetProductsComparison(filters: {
 
       const response = await apiClient(url);
 
+      console.log(response);
+
       return response.data;
     },
   });

@@ -11,12 +11,16 @@ interface ExpandableDescriptionProps {
 export const AlertDialogTitle: React.FC<{ children: ReactNode }> = ({
   children,
 }) => (
-  <h3 className="text-sm font-semibold text-gray-700 text-left">{children}</h3>
+  <h3 className="text-sm font-bold text-gray-700 dark:text-white text-left">
+    {children}
+  </h3>
 );
 
 export const AlertDialogDescription: React.FC<{ children: ReactNode }> = ({
   children,
-}) => <p className="text-xs mt-4 text-gray-600">{children}</p>;
+}) => (
+  <p className="text-xs/5 mt-4 text-gray-600 dark:text-gray-400">{children}</p>
+);
 
 export const ExpandableDescription: React.FC<ExpandableDescriptionProps> = ({
   primary,
@@ -25,7 +29,7 @@ export const ExpandableDescription: React.FC<ExpandableDescriptionProps> = ({
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="flex w-full h-full overflow-auto rounded">
+    <div className="flex w-full h-full overflow-auto rounded-xl">
       <div
         className={`transition-all duration-300 ${
           expanded ? "w-3/5" : "w-[calc(100%-3rem)]"
@@ -65,7 +69,7 @@ export const AlertDialogCloseButton: React.FC<{ onClose: () => void }> = ({
 }) => (
   <button
     onClick={onClose}
-    className="absolute top-1 right-1 p-1 text-gray-500 hover:bg-gray-100 text-2xl leading-none cursor-pointer rounded-full"
+    className="absolute top-3 right-3 p-1 text-gray-500 hover:bg-gray-100 text-2xl leading-none cursor-pointer rounded-full"
     aria-label="Cerrar diálogo"
   >
     <X size={16} />
@@ -117,7 +121,7 @@ export function Modal({
       ></div>
       <div
         className={cn(
-          "relative bg-white rounded-lg shadow-lg z-10 w-[720px] mx-auto transform transition-all duration-200",
+          "relative bg-white rounded-xl shadow-lg z-10 w-[720px] mx-auto transform transition-all duration-200",
           animateIn ? "opacity-100 scale-100" : "opacity-0 scale-95",
           className
         )}

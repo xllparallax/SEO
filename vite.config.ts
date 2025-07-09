@@ -7,8 +7,8 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), TanStackRouterVite(), tailwindcss()],
   server: {
-    host: "0.0.0.0",
+    // host: '0.0.0.0', //TODO: descomentar para que funcione en google cloud run
     port: 5173,
-    allowedHosts: ["https://nebula-server-843813356799.us-central1.run.app"],
-  },
+    // allowedHosts: ['nebula-client-restaurants-843813356799.us-central1.run.app'] //TODO: Remplaza por la url del front para que google cloud run lo permita
+  }
 });

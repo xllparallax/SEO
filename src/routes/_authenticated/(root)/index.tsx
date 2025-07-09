@@ -1,139 +1,129 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Search, MessageCircle, ShoppingBag, ChevronRight } from "lucide-react";
-import { Button } from "../../../components/ui/button";
 import { useAuth } from "../../../context/auth";
+import { Section } from "../../../components/ui/section";
+import { useTranslation } from "react-i18next";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Search, ShoppingBag, ChevronRight, MessageCircle } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/(root)/")({
   component: App,
 });
 
-const services = [
-  {
-    id: "",
-    name: "SEO Inteligente",
-    description:
-      "Optimiza tu contenido y mejora  el posicionamiento de tu tienda.",
-    icon: <Search className="w-8 h-8" />,
-    color: "from-indigo-600 to-blue-600",
-    lightColor: "from-indigo-50 to-blue-50",
-    darkColor: "dark:from-indigo-900/50",
-    iconBg: "bg-indigo-100",
-    iconColor: "text-indigo-600 dark:text-indigo-400",
-  },
-  {
-    id: "agents",
-    name: "Agentes Virtuales",
-    description:
-      "Asistentes virtuales para atención al cliente y gestión de reversas.",
-    icon: <MessageCircle className="w-8 h-8" />,
-    color: "from-blue-600 to-cyan-600",
-    lightColor: "from-blue-50 to-cyan-50",
-    darkColor: "dark:from-blue-900/50 dark:to-cyan-900/50",
-    iconBg: "bg-blue-100",
-    iconColor: "text-blue-600 dark:text-blue-400",
-  },
-  {
-    id: "retail",
-    name: "Retail Intelligence",
-    description:
-      "Analiza los precios de tus productos en diferentes marketplaces.",
-    icon: <ShoppingBag className="w-8 h-8" />,
-    color: "from-purple-600 to-fuchsia-600",
-    lightColor: "from-purple-50 to-fuchsia-50",
-    darkColor: "dark:from-purple-900/50 dark:to-fuchsia-900/50",
-    iconBg: "bg-purple-100 ",
-    iconColor: "text-purple-600 dark:text-purple-400",
-  },
-];
+export function TimeDisplay() {
+  const { t } = useTranslation();
+
+  const formatDate = () => {
+    const date = new Date();
+
+    const days = t("common:dashboard.weekdays.short", {
+      returnObjects: true,
+    }) as string[];
+    const months = t("common:dashboard.months.long", {
+      returnObjects: true,
+    }) as string[];
+
+    const dayName = days[date.getDay()];
+    const monthName = months[date.getMonth()];
+    const dayNumber = date.getDate();
+
+    return `${dayName}, ${monthName} ${dayNumber}`;
+  };
+
+  return (
+    <span className="text-xs font-semibold text-neutral-700 dark:text-gray-200">
+      {formatDate()}
+    </span>
+  );
+}
+
+export function ServicesCards() {
+  const navigate = useNavigate();
+  const { t } = useTranslation();
+
+  const services = [
+    {
+      id: "seo",
+      name: t("common:dashboard.services.seo.name"),
+      description: t("common:dashboard.services.seo.description"),
+      icon: <Search className="w-6 h-6" />,
+      gradient: "from-purple-200 to-purple-400",
+      iconColor: "text-white dark:text-gray-900",
+      path: "/seo",
+      colorArrow: "text-blue-400",
+    },
+    {
+      id: "agents",
+      name: t("common:dashboard.services.agents.name"),
+      description: t("common:dashboard.services.agents.description"),
+      icon: <MessageCircle className="w-6 h-6" />,
+      gradient: "from-blue-200 to-blue-400",
+      iconColor: "text-white dark:text-gray-900",
+      path: "/agents",
+      colorArrow: "text-purple-400",
+    },
+    {
+      id: "retail",
+      name: t("common:dashboard.services.retail.name"),
+      description: t("common:dashboard.services.retail.description"),
+      icon: <ShoppingBag className="w-6 h-6" />,
+      gradient: "from-green-200 to-green-400",
+      iconColor: "text-white dark:text-gray-900",
+      path: "/retail",
+      colorArrow: "text-green-400",
+    },
+  ];
+
+  return (
+    <div className="flex flex-wrap items-center gap-7 w-full">
+      {services.map((service) => (
+        <div
+          key={service.id}
+          onClick={() => navigate({ to: service.path })}
+          className="flex flex-col items-center h-auto w-full sm:w-72 border border-gray-200 dark:border-gray-700 rounded-2xl cursor-pointer bg-white overflow-hidden hover:scale-105 transition-all duration-150"
+        >
+          <div
+            className={`flex items-center justify-center h-42 w-full bg-gradient-to-br ${service.gradient} ${service.iconColor}`}
+          >
+            {service.icon}
+          </div>
+          <div className="flex flex-col gap-4 md:gap-2 w-full p-5 dark:bg-gray-800">
+            <h2 className="text-sm font-semibold text-neutral-700 dark:text-gray-200">
+              {service.name}
+            </h2>
+            <p className="text-sm md:text-xs text-neutral-600 dark:text-gray-200">
+              {service.description}
+            </p>
+            <div className="flex items-center justify-end">
+              <ChevronRight className={`${service.colorArrow}`} />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function App() {
   const { data } = useAuth();
+  const { t } = useTranslation();
 
   return (
-    <div className="p-6 md:p-10 max-w-7xl mx-auto">
-      <div className="relative mb-16 p-8 md:p-12 rounded-3xl overflow-hidden -z-10">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/90 to-purple-600/90 animate-gradient"></div>
-        <div className="absolute inset-0">
-          <svg
-            className="absolute inset-0 h-full w-full"
-            preserveAspectRatio="none"
-            viewBox="0 0 1280 720"
-          >
-            <g
-              className="wave"
-              fill="none"
-              stroke="rgba(255,255,255,0.1)"
-              strokeWidth="2"
-            >
-              <path d="M0,160 C320,300,420,300,740,160 C1060,20,1120,20,1280,160 V720 H0 V160 Z" />
-            </g>
-            <g
-              className="wave"
-              fill="none"
-              stroke="rgba(255,255,255,0.1)"
-              strokeWidth="2"
-            >
-              <path d="M0,220 C320,360,420,360,740,220 C1060,80,1120,80,1280,220 V720 H0 V220 Z" />
-            </g>
-            <g
-              className="wave"
-              fill="none"
-              stroke="rgba(255,255,255,0.05)"
-              strokeWidth="2"
-            >
-              <path d="M0,280 C320,420,420,420,740,280 C1060,140,1120,140,1280,280 V720 H0 V280 Z" />
-            </g>
-          </svg>
-        </div>
-        <div className="relative z-10">
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
-            ¡Hola, {data?.user?.name}! 👋
-          </h1>
-          <p className="text-white/90 text-lg md:text-xl max-w-2xl">
-            Explora el poder de la automatización con IA. ¿Por dónde quieres
-            comenzar?
+    <Section>
+      <header className="flex flex-col w-full items-start md:mt-6 gap-4 md:gap-8">
+        <TimeDisplay />
+        <div className="flex flex-col">
+          <p className="font-semibold text-2xl md:text-3xl dark:text-white">
+            {t("common:dashboard.greeting", { name: data?.user?.name })}
+          </p>
+          <p className="flex items-end gap-7 font-semibold text-2xl md:text-3xl">
+            <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+              {t("common:dashboard.subtitle")}
+            </span>
           </p>
         </div>
+      </header>
+      <div className="mt-5 flex w-full">
+        <ServicesCards />
       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {services.map((service) => (
-          <Button
-            as="link"
-            //@ts-ignore
-            to={service.id}
-            key={service.id}
-            className="bg-white group relative rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-lg cursor-pointer hover:bg-transparent"
-          >
-            <div
-              className={`absolute inset-0 opacity-0 group-hover:opacity-100  ${service.lightColor} ${service.darkColor} transition-opacity duration-500`}
-            ></div>
-
-            <div className="relative p-6 md:p-8 z-10">
-              <div
-                className={`text-black ${service.iconColor} ${service.iconBg} mb-6 p-4 rounded-2xl inline-flex transform transition-transform duration-500 group-hover:scale-110`}
-              >
-                {service.icon}
-              </div>
-              <h3
-                className="text-xl md:text-2xl font-bold mb-3 text-black"
-                style={{
-                  backgroundImage: `linear-gradient(to right, ${service.color})`,
-                }}
-              >
-                {service.name}
-              </h3>
-              <p className="text-gray-600 font-light mb-6">
-                {service.description}
-              </p>
-              <div className="flex items-center text-indigo-600 dark:text-indigo-400 transition-all">
-                <span>Explorar</span>
-                <ChevronRight className="ml-1 w-5 h-5 transform transition-transform group-hover:translate-x-1" />
-              </div>
-            </div>
-          </Button>
-        ))}
-      </div>
-    </div>
+    </Section>
   );
 }

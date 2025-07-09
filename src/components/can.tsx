@@ -1,6 +1,8 @@
 import { useAuth } from "../context/auth";
+import { memo, useCallback, useMemo } from "react";
 
 const ROLES = ["super_admin", "user", "admin", "editor", "viewer"] as const;
+
 const SCOPES = [
   "read:users",
   "create:posts",
@@ -17,29 +19,62 @@ type CanProps = {
   children: React.ReactNode;
 };
 
-const usePermissions = () => {
+export const usePermissions = () => {
   const { data } = useAuth();
 
-  const hasScope = (scope: Scope) => {
-    return data?.user?.scopes.includes(scope);
-  };
+  const userRole = useMemo(() => data?.user?.role, [data?.user?.role]);
+  const userScopes = useMemo(
+    () => data?.user?.scopes || [],
+    [data?.user?.scopes]
+  );
 
-  const hasRole = (role: Role | Role[]) => {
-    if (Array.isArray(role)) {
-      return role.includes(data?.user?.role as Role);
-    }
-    return data?.user?.role === role;
-  };
+  const hasScope = useCallback(
+    (scope: Scope) => {
+      return userScopes.includes(scope);
+    },
+    [userScopes]
+  );
 
-  return { hasScope, hasRole };
+  const hasRole = useCallback(
+    (role: Role | Role[]) => {
+      if (Array.isArray(role)) {
+        return role.includes(userRole as Role);
+      }
+      return userRole === role;
+    },
+    [userRole]
+  );
+
+  const canAccess = useCallback(
+    (allowedRoles?: string | string[]) => {
+      if (!allowedRoles) return true;
+
+      const rolesArray = Array.isArray(allowedRoles)
+        ? allowedRoles
+        : [allowedRoles];
+
+      return rolesArray.includes(userRole as string);
+    },
+    [userRole]
+  );
+
+  return { hasScope, hasRole, canAccess };
 };
 
-export const Can = ({ scope, role, children }: CanProps) => {
+export const Can = memo(({ scope, role, children }: CanProps) => {
   const { hasScope, hasRole } = usePermissions();
 
-  const allowed = (scope && hasScope(scope)) || (role && hasRole(role));
+  const allowed = useMemo(() => {
+    if (!scope && !role) return true;
+
+    if (scope && role) {
+      return hasScope(scope) && hasRole(role);
+    }
+
+    return (scope && hasScope(scope)) || (role && hasRole(role));
+  }, [scope, role, hasScope, hasRole]);
 
   if (!allowed) return null;
 
   return <>{children}</>;
-};
+});

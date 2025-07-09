@@ -18,13 +18,15 @@ export function Cards({
   isLoading,
 }: Props) {
   return (
-    <div className="flex items-center justify-between w-full h-24 px-4 py-6 bg-white rounded-lg">
+    <div className="flex items-center justify-between w-full h-24 px-4 py-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
       <div className="flex flex-col gap-4 flex-1">
         <div className="flex items-center justify-between w-full">
-          <p className="text-xs text-gray-500 font-semibold">{title}</p>
+          <p className="text-xs text-neutral-600 dark:text-white font-semibold">
+            {title}
+          </p>
         </div>
         <div className="flex items-center justify-between w-full">
-          <p className="text-xl font-semibold text-gray-500">
+          <p className="text-xl font-semibold text-neutral-600 dark:text-white">
             {isLoading ? <Skeleton h="2rem" w="3rem" /> : value}
           </p>
           <p>{isLoading ? <Skeleton h="2rem" w="3rem" /> : percentage}</p>

@@ -20,8 +20,10 @@ export interface ProductData {
   id: number;
   nombre: string;
   marca: string;
-  precio: number;
-  precioAnterior: number | null;
+  currentPrice: number;
+  originalPrice: number | null;
+  discountPercentage?: string | null;
+  cardPrices?: CardPrice[];
   marketplace: string;
   seller: string;
   stock: number;
@@ -32,6 +34,13 @@ export interface ProductData {
   sku?: string;
   caracteristicas?: ProductCharacteristic[];
   productoBaseId?: number;
+}
+
+export interface CardPrice {
+  price: number;
+  cardName: string;
+  cardImageUrl?: string;
+  savings: number;
 }
 
 export interface ChartData {
@@ -82,8 +91,10 @@ export interface ProductFilterOptions {
 export interface ProductVariant {
   id: number;
   marketplace: string;
-  precio: number;
-  precioAnterior: number | null;
+  currentPrice: number;
+  originalPrice: number | null;
+  discountPercentage?: string | null;
+  cardPrices?: CardPrice[];
   stock: number;
   url: string;
   imagen: string | null;

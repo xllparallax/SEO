@@ -2,8 +2,8 @@ import { useMutation } from "@tanstack/react-query";
 import { http } from "../http";
 import { AlertNotification, SuccessNotification } from "../../components/ui/alerts";
 
-export function useTraining(organizationId: string, userId?: string ) {
-  
+export function useTraining(organizationId: string, userId?: string) {
+
   const createParticipantToTraining = useMutation({
     mutationKey: ["create-participant-to-training", organizationId],
     mutationFn: async ({
@@ -11,11 +11,15 @@ export function useTraining(organizationId: string, userId?: string ) {
       numberDocument,
       name,
       numberPhone,
-    }:{
+      email,
+      role
+    }: {
       typeDocument: string;
       numberDocument: string;
       name: string;
       numberPhone: string;
+      email: string;
+      role: string;
     }) => {
       try {
         const response = await http(`/trainings/participant-create/${organizationId}`, {
@@ -24,7 +28,9 @@ export function useTraining(organizationId: string, userId?: string ) {
             typeDocument,
             numberDocument,
             name,
-            numberPhone
+            numberPhone,
+            email,
+            role
           })
         })
         return response;
@@ -47,29 +53,35 @@ export function useTraining(organizationId: string, userId?: string ) {
       typeTraining,
       titleTraining,
       descriptionTraining,
-      status, 
-      createByUserId
-    }:{
+      status,
+      role,
+      difficulty,
+      keyPoints
+    }: {
       typeTraining: string;
       titleTraining: string;
       descriptionTraining: string;
       status: string;
-      createByUserId: string;
+      role: string;
+      difficulty: string;
+      keyPoints: string[];
     }) => {
       try {
-        const response = await http(`/trainings/training-create/${organizationId}`, {
+        const response = await http(`/trainings/training-create/${organizationId}/by-user/${userId}`, {
           method: "POST",
           body: JSON.stringify({
             typeTraining,
             titleTraining,
             descriptionTraining,
             status,
-            createByUserId
+            role,
+            difficulty,
+            keyPoints
           })
         })
         return response;
       } catch (error) {
-        console.error("Error al crear participante (fetch):", error);
+        console.error("Error al crear capacitación (fetch):", error);
         throw error;
       }
     },

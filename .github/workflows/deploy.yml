@@ -3,7 +3,7 @@ name: Deploy nebula-client-restaurants to Cloud Run
 on:
   push:
     branches:
-      - restdev
+      - samudev
 
 env:
   PROJECT_ID: data-ventas-vtex

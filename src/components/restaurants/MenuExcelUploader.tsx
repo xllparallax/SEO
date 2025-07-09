@@ -123,7 +123,7 @@ const MenuExcelUploader: React.FC<MenuExcelUploaderProps> = ({ organizationId, o
   return (
     <div className="space-y-6">
       <div className="flex flex-col space-y-2">
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-gray-600 dark:text-white">
           Carga un archivo Excel con la estructura correcta para importar categorías y platos a tu menú.
           Descarga la plantilla para ver el formato requerido.
         </p>
@@ -132,7 +132,7 @@ const MenuExcelUploader: React.FC<MenuExcelUploaderProps> = ({ organizationId, o
           variant="outline"
           size="sm"
           onClick={downloadTemplate}
-          className="flex items-center self-start px-2.5 py-1"
+          className="flex items-center self-start px-2.5 py-1 dark:bg-indigo-600 dark:text-gray-200"
           icon={<LuDownload size={16} className="mr-2" />}
         >
           Descargar plantilla
@@ -191,7 +191,7 @@ const MenuExcelUploader: React.FC<MenuExcelUploaderProps> = ({ organizationId, o
             </div>
           ) : (
             <>
-              <p className="text-sm font-medium">
+              <p className="text-sm font-medium dark:text-gray-400">
                 {isDragOver 
                   ? 'Suelta el archivo aquí' 
                   : 'Arrastra tu archivo Excel aquí o haz clic para seleccionar'

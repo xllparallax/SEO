@@ -1,5 +1,3 @@
-// Implementación mejorada para el estado del agente y manejo de carga
-
 import { createFileRoute, useParams } from '@tanstack/react-router';
 import ConversationList from '../../../../../components/restaurants/ConversationList';
 import ActivityChart from '../../../../../components/restaurants/chart/ActivityChart';
@@ -9,108 +7,23 @@ import { ContactRound, MessageSquare, CheckCircle, XCircle, AlertCircle, Loader2
 import axios from 'axios';
 import { useAuth } from "../../../../../context/auth"
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import {
+  AgentStatusProps,
+  DashboardStats,
+  MetricsChangesResponse,
+  OrganizationAgent,
+  RecentConversation,
+  TopTopicsResponse,
+} from '../../../../../types';
+import { Section } from '../../../../../components/ui/section';
+import { useMemo } from 'react';
 
 export const Route = createFileRoute(
   '/_authenticated/(agents)/restaurants/dashboard/$organizationId/restaurant',
 )({
   component: RouteComponent,
 });
-
-interface DashboardStats {
-  metrics: {
-    conversations: number;
-    resolutionRate: number;
-    reservations: number;
-    contacts: number;
-    satisfaction: number;
-  };
-  activityData: {
-    labels: string[];
-    datasets: {
-      label: string;
-      data: number[];
-      borderColor: string;
-      backgroundColor: string;
-      fill: boolean;
-    }[];
-  };
-}
-
-interface TopicData {
-  topic: string;
-  count: number;
-}
-
-interface TopTopicsResponse {
-  topTopics: TopicData[];
-}
-
-interface RecentConversation {
-  id: string;
-  username: string;
-  numberUser: string;
-  lastMessage: string;
-  lastMessageTime: string | null;
-  lastMessageSender: string;
-  status: string;
-  conversationValue: string;
-  messageCount: number;
-  started: string | null;
-  channel: string;
-  restaurantId: string;
-}
-
-interface MetricsChange {
-  value: number;
-  change: {
-    value: number;
-    isPositive: boolean;
-  };
-}
-
-interface OrganizationAgent {
-  agentId: string;
-  organizationId: string;
-  nameOrganization: string;
-  slug: string;
-  provider: string;
-  models: string;
-  context: string;
-  cost: number;
-  isActiveChannelAgent: boolean;
-}
-
-interface AgentStatusProps {
-  status?: string;
-  isLoading?: boolean;
-}
-
-interface MetricsChangesResponse {
-  metrics: {
-    conversations: MetricsChange;
-    resolutionRate: MetricsChange;
-    reservations: MetricsChange;
-    contacts: MetricsChange;
-    satisfaction: MetricsChange;
-  };
-}
-
-interface RecentConversation {
-  id: string;
-  username: string;
-  numberUser: string;
-  lastMessage: string;
-  lastMessageTime: string | null;
-  lastMessageSender: string;
-  status: string;
-  conversationValue: string;
-  startTime: string;
-  messageCount: number;
-  started: string | null;
-  channel: string;
-  restaurantId: string;
-  timestamp: string; // Added the missing property
-}
 
 // Hook personalizado para obtener cambios en métricas
 function useMetricsChanges(organizationId: string | undefined, agentId: string | undefined) {
@@ -191,6 +104,7 @@ function useRecentConversations(organizationId: string | undefined, agentId: str
 function RouteComponent() {
   const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
   const { data } = useAuth();
+  const { t } = useTranslation();
 
   const agentId = data?.session?.activeAgentId || undefined
   const ORGANIZATION_ID = data?.session?.activeOrganizationId || undefined
@@ -252,12 +166,12 @@ function RouteComponent() {
   const AgentStatus = ({ status, isLoading = false }: AgentStatusProps) => {
     if (isLoading) {
       return (
-        <div className="p-4 bg-blue-50 rounded-md border border-blue-200">
+        <div className="p-4 bg-blue-50 dark:bg-blue-800 dark:text-blue-200 dark:border-blue-500 rounded-md border border-blue-200">
           <div className="flex items-center">
-            <Loader2 className="h-4 w-4 text-blue-500 mr-2 animate-spin" />
-            <p className="text-sm font-medium text-blue-800">Cargando estado del agente...</p>
+            <Loader2 className="h-4 w-4 text-blue-500 dark:text-blue-200 mr-2 animate-spin" />
+            <p className="text-sm font-medium text-blue-800 dark:text-blue-400">Cargando estado del agente...</p>
           </div>
-          <p className="text-xs text-blue-700 mt-1">Verificando canales</p>
+          <p className="text-xs text-blue-700 dark:text-blue-400 mt-1">Verificando canales</p>
         </div>
       );
     }
@@ -277,7 +191,7 @@ function RouteComponent() {
     // Si está activo (valor es "activate")
     if (status === "activate") {
       return (
-        <div className="p-4 bg-green-50 border-green-200 dark:bg-green-800 dark:text-green-200 dark:border-green-500 rounded-md border ">
+        <div className="p-4 bg-green-50 border-green-200 dark:bg-green-800 dark:text-green-200 dark:border-green-500 rounded-md border">
           <div className="flex items-center">
             <CheckCircle className="h-4 w-4 text-green-500 dark:text-green-200 mr-2" />
             <p className="text-sm font-medium text-green-800 dark:text-green-400">Agente IA activado</p>
@@ -333,10 +247,72 @@ function RouteComponent() {
     );
   }
 
+  // Solución más simple - reemplaza tu código actual
+  const translatedActivityData = useMemo(() => {
+    // Datos por defecto que siempre funcionarán
+    const defaultLabels = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+    const defaultData = [0, 0, 0, 0, 0, 0, 0];
+
+    // Si no hay datos del dashboard, usar los por defecto
+    if (!dashboardStats?.activityData?.datasets?.[0]?.data) {
+      return {
+        labels: defaultLabels,
+        datasets: [{
+          label: 'Conversaciones',
+          data: defaultData,
+          borderColor: '#1E3A8A',
+          backgroundColor: 'rgba(30, 58, 138, 0.1)',
+          fill: true,
+        }],
+      };
+    }
+
+    // Si hay datos, usarlos pero mantener la estructura simple
+    const originalData = dashboardStats.activityData.datasets[0].data;
+
+    return {
+      labels: defaultLabels,
+      datasets: [{
+        label: 'Conversaciones',
+        data: originalData.length === 7 ? originalData : defaultData,
+        borderColor: '#1E3A8A',
+        backgroundColor: 'rgba(30, 58, 138, 0.1)',
+        fill: true,
+      }],
+    };
+  }, [dashboardStats]);
+
+  const translatedActivityDataWithI18n = useMemo(() => {
+    const dayTranslations = [
+      t('chart.days.mon', 'Lun'),
+      t('chart.days.tue', 'Mar'),
+      t('chart.days.wed', 'Mié'),
+      t('chart.days.thu', 'Jue'),
+      t('chart.days.fri', 'Vie'),
+      t('chart.days.sat', 'Sáb'),
+      t('chart.days.sun', 'Dom')
+    ];
+
+    const defaultData = [0, 0, 0, 0, 0, 0, 0];
+    const actualData = dashboardStats?.activityData?.datasets?.[0]?.data || defaultData;
+
+    return {
+      labels: dayTranslations,
+      datasets: [{
+        label: t("restaurant:metrics.conversations", "Conversaciones"),
+        data: actualData.length === 7 ? actualData : defaultData,
+        borderColor: '#1E3A8A',
+        backgroundColor: 'rgba(30, 58, 138, 0.1)',
+        fill: true,
+      }],
+    };
+  }, [dashboardStats, t]);
+
   return (
-    <div className="flex flex-col p-6 gap-4 h-full">
-      {/* Estado general de carga */}
-      {/* {isLoading && (
+    <Section>
+      <div className="flex flex-col p-6 gap-4 h-full">
+        {/* Estado general de carga */}
+        {/* {isLoading && (
         <div className="bg-blue-50 border border-blue-200 rounded p-3 mb-4">
           <div className="flex items-center justify-center">
             <Loader2 className="h-5 w-5 text-blue-500 mr-2 animate-spin" />
@@ -345,175 +321,166 @@ function RouteComponent() {
         </div>
       )} */}
 
-      {/* Banner con nombre dinámico */}
-      <div className='flex flex-col'>
-        <div className="relative mb-12 p-4 md:p-6 rounded-3xl overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/90 to-purple-600/90 animate-gradient"></div>
-          <div className="absolute inset-0">
-            <svg
-              className="absolute inset-0 h-full w-full"
-              preserveAspectRatio="none"
-              viewBox="0 0 1280 720"
-            >
-              <g className="wave" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="2">
-                <path d="M0,160 C320,300,420,300,740,160 C1060,20,1120,20,1280,160 V720 H0 V160 Z" />
-              </g>
-              <g className="wave" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="2">
-                <path d="M0,220 C320,360,420,360,740,220 C1060,80,1120,80,1280,220 V720 H0 V220 Z" />
-              </g>
-              <g className="wave" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="2">
-                <path d="M0,280 C320,420,420,420,740,280 C1060,140,1120,140,1280,280 V720 H0 V280 Z" />
-              </g>
-            </svg>
-          </div>
-          <div className="relative z-10">
-            <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
-              ¡Bienvenido{agentInfo && agentInfo.length > 0 ? ` a ${agentInfo[0].nameOrganization}` : ''}! 👋
-            </h1>
-            <p className="text-white/90 text-lg md:text-xl max-w-2xl">
-              Descripción general de la actividad del agente de IA de su restaurante
-            </p>
+        {/* Banner con nombre dinámico */}
+        <div className='flex flex-col'>
+          <div className="relative mb-12 p-4 md:p-6 rounded-3xl overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/90 to-purple-600/90 animate-gradient"></div>
+            <div className="absolute inset-0">
+              <svg
+                className="absolute inset-0 h-full w-full"
+                preserveAspectRatio="none"
+                viewBox="0 0 1280 720"
+              >
+                <g className="wave" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="2">
+                  <path d="M0,160 C320,300,420,300,740,160 C1060,20,1120,20,1280,160 V720 H0 V160 Z" />
+                </g>
+                <g className="wave" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="2">
+                  <path d="M0,220 C320,360,420,360,740,220 C1060,80,1120,80,1280,220 V720 H0 V220 Z" />
+                </g>
+                <g className="wave" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="2">
+                  <path d="M0,280 C320,420,420,420,740,280 C1060,140,1120,140,1280,280 V720 H0 V280 Z" />
+                </g>
+              </svg>
+            </div>
+            <div className="relative z-10">
+              <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
+                {t("restaurant:welcome.title", {
+                  name: agentInfo && agentInfo.length > 0 ? agentInfo[0].nameOrganization : ""
+                })}
+              </h1>
+              <p className="text-white/90 text-lg md:text-xl max-w-2xl">
+                {t("restaurant:welcome.description")}
+              </p>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Tarjetas de estadísticas */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
-        <StatCard
-          title="Conversaciones"
-          value={metricsChanges?.metrics.conversations.value || 0}
-          icon={<MessageSquare size={24} />}
-          change={metricsChanges?.metrics.conversations.change || { value: 0, isPositive: true }}
-        />
-        <StatCard
-          title="Tasa de resolución"
-          value={`${metricsChanges?.metrics.resolutionRate.value.toFixed(1) || 0}%`}
-          icon={<TrendingUp size={24} />}
-          change={metricsChanges?.metrics.resolutionRate.change || { value: 0, isPositive: true }}
-        />
-        <StatCard
-          title="Contactos"
-          value={metricsChanges?.metrics.contacts.value || 0}
-          icon={<Users2 size={24} />}
-          change={metricsChanges?.metrics.contacts.change || { value: 0, isPositive: true }}
-        />
-      </div>
+        {/* Tarjetas de estadísticas */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+          <StatCard
+            title={t("restaurant:metrics.conversations")}
+            value={metricsChanges?.metrics.conversations.value || 0}
+            icon={<MessageSquare size={24} />}
+            change={metricsChanges?.metrics.conversations.change || { value: 0, isPositive: true }}
+          />
+          <StatCard
+            title={t("restaurant:metrics.resolution_rate")}
+            value={`${metricsChanges?.metrics.resolutionRate.value.toFixed(1) || 0}%`}
+            icon={<TrendingUp size={24} />}
+            change={metricsChanges?.metrics.resolutionRate.change || { value: 0, isPositive: true }}
+          />
+          <StatCard
+            title={t("restaurant:metrics.contacts")}
+            value={metricsChanges?.metrics.contacts.value || 0}
+            icon={<Users2 size={24} />}
+            change={metricsChanges?.metrics.contacts.change || { value: 0, isPositive: true }}
+          />
+        </div>
 
-      {/* Gráfico de actividad y temas principales */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-        <ActivityChart
-          title="Actividad de conversación"
-          // data={activityData}
-          data={dashboardStats?.activityData || {
-            labels: ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Dom'],
-            datasets: [
-              {
-                label: 'Conversaciones',
-                data: [0, 0, 0, 0, 0, 0, 0],
-                borderColor: '#1E3A8A',
-                backgroundColor: 'rgba(30, 58, 138, 0.1)',
-                fill: true,
-              },
-            ],
-          }}
-          className="lg:col-span-2"
-        />
+        {/* Gráfico de actividad y temas principales */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+          <ActivityChart
+            title={t("restaurant:activity.title")}
+            data={translatedActivityData}
+            className="lg:col-span-2"
+          />
 
-        <div className="bg-white dark:bg-gray-800 dark:text-white rounded-card rounded-xl shadow-card p-6">
-          <h3 className="text-lg font-semibold text-text-dark mb-4">Temas principales</h3>
-          <div className="space-y-4">
-            {topTopics?.topTopics && topTopics.topTopics.length > 0 ? (
-              topTopics.topTopics.map((topic, index) => (
-                <div key={index}>
-                  <div className="flex justify-between mb-1">
-                    <span className="text-sm font-medium text-text-dark">{topic.topic}</span>
-                    <span className="text-sm text-text-light">{topic.count}</span>
+          <div className="bg-white dark:bg-gray-800 dark:text-white rounded-card rounded-xl shadow-card p-6">
+            <h3 className="text-lg font-semibold text-text-dark mb-4">Temas principales</h3>
+            <div className="space-y-4">
+              {topTopics?.topTopics && topTopics.topTopics.length > 0 ? (
+                topTopics.topTopics.map((topic, index) => (
+                  <div key={index}>
+                    <div className="flex justify-between mb-1">
+                      <span className="text-sm font-medium text-text-dark">{topic.topic}</span>
+                      <span className="text-sm text-text-light">{topic.count}</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-1.5">
+                      <div
+                        className="bg-indigo-600 h-1.5 rounded-full"
+                        style={{
+                          width: `${(topic.count / Math.max(...topTopics.topTopics.map(t => t.count)) * 100).toFixed(0)}%`,
+                        }}
+                      ></div>
+                    </div>
                   </div>
-                  <div className="w-full bg-gray-200 rounded-full h-1.5">
-                    <div
-                      className="bg-indigo-600 h-1.5 rounded-full"
-                      style={{
-                        width: `${(topic.count / Math.max(...topTopics.topTopics.map(t => t.count)) * 100).toFixed(0)}%`,
-                      }}
-                    ></div>
-                  </div>
-                </div>
-              ))
+                ))
+              ) : (
+                <p className="text-sm text-gray-500">No hay datos de temas disponibles</p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Lista de conversaciones y acciones rápidas */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-2">
+            {isLoadingConversations ? (
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 flex justify-center items-center">
+                <Loader2 className="h-6 w-6 text-blue-500 mr-2 animate-spin" />
+                <p className="text-gray-500">Cargando conversaciones recientes...</p>
+              </div>
+            ) : recentConversations && recentConversations.length > 0 ? (
+              <div className="bg-white dark:bg-gray-800 dark:text-white rounded-card rounded-xl shadow-sm p-4">
+                <h3 className="text-lg font-semibold text-text-dark mb-4 px-2">Conversaciones recientes</h3>
+                <ConversationList
+                  conversations={recentConversations.map(conv => ({
+                    id: conv.id,
+                    restaurantId: conv.restaurantId,
+                    channel: ["whatsapp", "facebook", "web", "instagram"].includes(conv.channel) ? conv.channel as "whatsapp" | "facebook" | "web" | "instagram" : "whatsapp",
+                    customerName: conv.username, // mapped from `username`
+                    status: conv.status as "active" | "resolved" | "transferred",
+                    startTime: conv.started ?? new Date().toISOString(),
+                    lastMessageTime: conv.timestamp && !isNaN(new Date(conv.timestamp).getTime())
+                      ? conv.timestamp
+                      : new Date().toISOString(),
+                    messages: conv.messageCount,
+                    topic: undefined,
+                  }))}
+                  onSelect={(id) => id}
+                />
+              </div>
             ) : (
-              <p className="text-sm text-gray-500">No hay datos de temas disponibles</p>
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 text-center">
+                <p className="text-gray-500 darK:text-white">No hay conversaciones recientes</p>
+              </div>
             )}
           </div>
-        </div>
-      </div>
 
-      {/* Lista de conversaciones y acciones rápidas */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2">
-          {isLoadingConversations ? (
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 flex justify-center items-center">
-              <Loader2 className="h-6 w-6 text-blue-500 mr-2 animate-spin" />
-              <p className="text-gray-500">Cargando conversaciones recientes...</p>
+          <div className="bg-white dark:bg-gray-800 dark:text-white rounded-card rounded-xl shadow-card p-6">
+            <h3 className="text-lg font-semibold text-text-dark mb-4">Acciones rápidas</h3>
+            <div className="space-y-3">
+              <Button
+                variant="outline"
+                className="w-full justify-start dark:text-white"
+                as="link"
+                to="/restaurants/messages"
+                icon={<MessageSquare size={18} />}
+              >
+                Ver todas las conversaciones
+              </Button>
+              <Button
+                variant="outline"
+                className="w-full justify-start dark:text-white"
+                as="link"
+                to="/restaurants/contacts"
+                icon={<ContactRound size={18} />}
+              >
+                Ver todos los contactos
+              </Button>
             </div>
-          ) : recentConversations && recentConversations.length > 0 ? (
-            <div className="bg-white dark:bg-gray-800 dark:text-white rounded-card rounded-xl shadow-sm p-4">
-              <h3 className="text-lg font-semibold text-text-dark mb-4 px-2">Conversaciones recientes</h3>
-              <ConversationList
-                conversations={recentConversations.map(conv => ({
-                  id: conv.id,
-                  restaurantId: conv.restaurantId,
-                  channel: ["whatsapp", "facebook", "web", "instagram"].includes(conv.channel) ? conv.channel as "whatsapp" | "facebook" | "web" | "instagram" : "whatsapp",
-                  customerName: conv.username, // mapped from `username`
-                  status: conv.status as "active" | "resolved" | "transferred",
-                  startTime: conv.started ?? new Date().toISOString(),
-                  lastMessageTime: conv.timestamp && !isNaN(new Date(conv.timestamp).getTime())
-                    ? conv.timestamp
-                    : new Date().toISOString(),
-                  messages: conv.messageCount,
-                  topic: undefined,
-                }))}
-                onSelect={(id) => id}
+
+            {/* Estado del agente con componente dinámico */}
+            <h3 className="text-lg font-semibold text-text-dark mt-6 mb-4">Estado del agente</h3>
+            <div className='flex gap-2 flex-col'>
+              <AgentStatus
+                status={agentInfo?.[0]?.isActiveChannelAgent ? "activate" : "desactivate"}
+                isLoading={isLoading}
               />
             </div>
-          ) : (
-            <div className="bg-white rounded-lg shadow-sm p-6 text-center">
-              <p className="text-gray-500">No hay conversaciones recientes</p>
-            </div>
-          )}
-        </div>
-
-        <div className="bg-white dark:bg-gray-800 dark:text-white rounded-card rounded-xl shadow-card p-6">
-          <h3 className="text-lg font-semibold text-text-dark mb-4">Acciones rápidas</h3>
-          <div className="space-y-3">
-            <Button
-              variant="outline"
-              className="w-full justify-start dark:text-white"
-              as="link"
-              to="/restaurants/messages"
-              icon={<MessageSquare size={18} />}
-            >
-              Ver todas las conversaciones
-            </Button>
-            <Button
-              variant="outline"
-              className="w-full justify-start dark:text-white"
-              as="link"
-              to="/restaurants/contacts"
-              icon={<ContactRound size={18} />}
-            >
-              Ver todos los contactos
-            </Button>
-          </div>
-
-          {/* Estado del agente con componente dinámico */}
-          <h3 className="text-lg font-semibold text-text-dark mt-6 mb-4">Estado del agente</h3>
-          <div className='flex gap-2 flex-col'>
-            <AgentStatus
-              status={agentInfo?.[0]?.isActiveChannelAgent ? "activate" : "desactivate"}
-              isLoading={isLoading}
-            />
           </div>
         </div>
       </div>
-    </div>
+    </Section>
   );
 }

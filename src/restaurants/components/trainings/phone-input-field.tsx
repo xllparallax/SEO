@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Label } from '../../../components/ui/input'; 
+import { Label } from '../../../components/ui/input';
 
 interface Country {
   code: string;
@@ -25,7 +25,7 @@ function formatPhoneNumber(value: string, mask: string): string {
   const numbers = value.replace(/\D/g, '');
   let formatted = '';
   let numberIndex = 0;
-  
+
   for (let i = 0; i < mask.length && numberIndex < numbers.length; i++) {
     if (mask[i] === '#') {
       formatted += numbers[numberIndex];
@@ -34,12 +34,12 @@ function formatPhoneNumber(value: string, mask: string): string {
       formatted += mask[i];
     }
   }
-  
+
   return formatted;
 }
 
-export function PhoneInputDropdown({ 
-  value, 
+export function PhoneInputDropdown({
+  value,
   onChange,
   label = "Teléfono"
 }: {
@@ -51,11 +51,11 @@ export function PhoneInputDropdown({
   const [phoneNumber, setPhoneNumber] = useState('');
   const [formattedPhone, setFormattedPhone] = useState('');
   const [isOpen, setIsOpen] = useState(false);
-  
+
   // Inicializar el valor si viene con código de país
   useEffect(() => {
     if (value) {
-      const countryMatch = countries.find(c => 
+      const countryMatch = countries.find(c =>
         value.startsWith(c.dialCode.replace('+', ''))
       );
       if (countryMatch) {
@@ -79,15 +79,15 @@ export function PhoneInputDropdown({
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const inputValue = e.target.value;
     const numbersOnly = inputValue.replace(/\D/g, '');
-    
+
     setPhoneNumber(numbersOnly);
-    
+
     if (selectedCountry.mask) {
       setFormattedPhone(formatPhoneNumber(numbersOnly, selectedCountry.mask));
     } else {
       setFormattedPhone(numbersOnly);
     }
-    
+
     const fullNumber = selectedCountry.dialCode.replace('+', '') + numbersOnly;
     onChange(fullNumber);
   };
@@ -95,56 +95,67 @@ export function PhoneInputDropdown({
   return (
     <div>
       <Label>{label}</Label>
-      <div className="flex">
+
+      <div className="flex items-center space-x-2">
+        {/* Selector de país */}
         <div className="relative">
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="flex items-center px-3 py-2 border border-gray-300 rounded-l-md bg-white text-sm focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent cursor-pointer hover:bg-gray-50"
+            className="flex items-center px-3 py-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-400 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           >
-            <img 
-              src={selectedCountry.flag} 
+            <img
+              src={selectedCountry.flag}
               alt={`${selectedCountry.name} flag`}
               className="w-5 h-3.5 mr-2"
             />
-            <span className="text-gray-700">{selectedCountry.dialCode}</span>
-            <svg className="fill-current h-4 w-4 ml-2 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-              <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+            <span className="text-gray-700 dark:text-white">{selectedCountry.dialCode}</span>
+            <svg
+              className="fill-current h-4 w-4 ml-2 text-gray-400"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+            >
+              <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
             </svg>
           </button>
-          
+
           {/* Dropdown */}
           {isOpen && (
-            <div className="absolute top-full left-0 mt-1 w-full bg-white border border-gray-300 rounded-md shadow-lg z-20">
-              {countries.map(country => (
+            <div className="absolute top-full left-0 mt-1 w-full bg-white border-gray-300 dark:bg-gray-700 dark:text-white dark:border-gray-700 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-lg z-20">
+              {countries.map((country) => (
                 <button
                   key={country.code}
                   type="button"
                   onClick={() => handleCountrySelect(country)}
-                  className="w-full px-3 py-2 text-left hover:bg-gray-50 flex items-center space-x-2"
+                  className="w-full px-3 py-2 text-left hover:bg-gray-50 dark:hover:bg-gray-600 flex items-center space-x-2"
                 >
-                  <img 
-                    src={country.flag} 
+                  <img
+                    src={country.flag}
                     alt={`${country.name} flag`}
                     className="w-5 h-3.5"
                   />
-                  {/* <span className="text-sm text-gray-700">{country.dialCode}</span> */}
-                  <span className="text-sm text-gray-500">{country.code}</span>
+                  <span className="text-sm text-gray-500 dark:text-gray-200">
+                    {country.code}
+                  </span>
                 </button>
               ))}
             </div>
           )}
         </div>
-        
+
+        {/* Input de teléfono */}
         <input
           type="tel"
           value={formattedPhone}
           onChange={handlePhoneChange}
-          placeholder={selectedCountry.mask?.replace(/#/g, '0') || "Número de teléfono"}
-          className="flex-1 px-3 py-2 border border-l-0 border-gray-300 rounded-r-md text-sm focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent"
+          placeholder={
+            selectedCountry.mask?.replace(/#/g, "0") || "Número de teléfono"
+          }
+          className="w-64 px-3 py-2 rounded-md text-sm focus:outline-none focus:ring-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus:ring-indigo-500 focus:border-indigo-500"
           required
         />
       </div>
     </div>
+
   );
 }

@@ -67,7 +67,6 @@ function RouteComponent() {
       try {
         const [restRes] = await Promise.all([
           axios.get(`${URL}/agents/all/restaurant`),
-          // axios.get("http://localhost:3000/agents/all/provider"),
         ]);
 
         console.log(restRes.data)
@@ -103,8 +102,8 @@ function RouteComponent() {
 
         <div className="flex flex-col items-center justify-center mb-6 lg:flex-row lg:justify-between">
           <div className="flex flex-col items-center sm:flex-col sm:items-start">
-            <h1 className="text-2xl font-semibold">Restaurantes</h1>
-            <p className="text-gray-500 text-center">
+            <h1 className="text-2xl font-semibold dark:text-white">Restaurantes</h1>
+            <p className="text-gray-500 dark:text-gray-400 text-center">
               Gestionar todos los espacios de trabajo del restaurante
             </p>
           </div>

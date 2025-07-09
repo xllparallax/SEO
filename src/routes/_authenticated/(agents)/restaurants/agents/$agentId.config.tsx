@@ -32,6 +32,7 @@ import { RestaurantInfoTab } from "../../../../../components/restaurants/Restaur
 import restLoading from '../../../../../../public/restaurants-loading.svg'
 import { useAuth } from "../../../../../context/auth"
 import { AlertNotification, SuccessNotification } from "../../../../../components/ui/alerts";
+import { Section } from "../../../../../components/ui/section";
 
 export const Route = createFileRoute(
   "/_authenticated/(agents)/restaurants/agents/$agentId/config"
@@ -112,6 +113,8 @@ interface RestaurantInfoFormData {
   reservationLink: string | null;
   menuLink: string | null;
   numberPeopleToBook: string | null;
+  Tripadvisor: string | null,
+  TyC: string | null,
 }
 
 function RouteComponent() {
@@ -192,6 +195,8 @@ function RouteComponent() {
     reservationLink: "",
     menuLink: "",
     numberPeopleToBook: "",
+    Tripadvisor: "",
+    TyC: "",
     updatedAt: "",
     restaurantSchedule: [],
   });
@@ -282,6 +287,8 @@ function RouteComponent() {
         reservationLink: formData.reservationLink,
         menuLink: formData.menuLink,
         numberPeopleToBook: formData.numberPeopleToBook,
+        Tripadvisor: formData.Tripadvisor,
+        TyC: formData.TyC,
       },
       restaurantSchedule: formData.restaurantSchedule || [],
     };
@@ -366,6 +373,8 @@ function RouteComponent() {
         menuLink: getConfigAgent?.menuLink || "",
         numberPeopleToBook: getConfigAgent?.numberPeopleToBook || "",
         questionsToUnderstandPreferences: getConfigAgent?.questionsToUnderstandPreferences || "",
+        Tripadvisor: getConfigAgent?.Tripadvisor || "",
+        TyC: getConfigAgent?.TyC || "",
         // add restaurantSchedule
         restaurantSchedule: formattedSchedules,
       });
@@ -454,7 +463,7 @@ function RouteComponent() {
 
           <div className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-black mb-1">
+              <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">
                 Nombre del agente
               </label>
               <InputText
@@ -462,6 +471,7 @@ function RouteComponent() {
                 value={formData.nameAgent || ''}
                 onChange={(e) => setFormData({ ...formData, nameAgent: e.target.value })}
                 placeholder="Enter a name for the AI assistant"
+                className="dark:bg-gray-700 dark:text-white dark:border-gray-700"
               />
               <p className="text-xs text-text-light mt-1">
                 Este nombre se mostrará a los clientes cuando interactúen con el agente.
@@ -469,7 +479,7 @@ function RouteComponent() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-black mb-1">
+              <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">
                 Personalidad del agente
               </label>
               <p className="text-xs text-text-light mb-2">
@@ -478,12 +488,12 @@ function RouteComponent() {
               <textarea
                 value={formData.personality || ''}
                 onChange={(e) => setFormData({ ...formData, personality: e.target.value })}
-                className="w-full h-32 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                className="w-full h-32 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-black mb-1">
+              <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">
                 Mensaje de saludo
               </label>
               <p className="text-xs text-text-light mb-2">
@@ -492,12 +502,12 @@ function RouteComponent() {
               <textarea
                 value={formData.greetingMessage || ''}
                 onChange={(e) => setFormData({ ...formData, greetingMessage: e.target.value })}
-                className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                className="w-full h-20 p-3 border dark:bg-gray-700 dark:text-white dark:border-gray-700 border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-black mb-1">
+              <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">
                 Mensaje de despedida
               </label>
               <p className="text-xs text-text-light mb-2">
@@ -506,18 +516,18 @@ function RouteComponent() {
               <textarea
                 value={formData.farewellMessage || ''}
                 onChange={(e) => setFormData({ ...formData, farewellMessage: e.target.value })}
-                className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-black mb-1">
+              <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">
                 Estilo de comunicación
               </label>
               <select
                 value={formData.communicationStyle || ''}
                 onChange={(e) => setFormData({ ...formData, communicationStyle: e.target.value })}
-                className="w-full p-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                className="w-full p-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               >
                 {communicationStyles.map(style => (
                   <option key={style.id} value={style.id}>{style.name}</option>
@@ -548,7 +558,7 @@ function RouteComponent() {
             </div> */}
 
             <div>
-              <label className="block text-sm font-medium text-black mb-1">
+              <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">
                 Lenguaje
               </label>
               <InputText
@@ -563,7 +573,7 @@ function RouteComponent() {
               {/* <select
                 value={getConfigAgent.languageAgent || 'español'}
                 onChange={(e) => setFormData({ ...formData, languageAgent: e.target.value })}
-                className="w-full p-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                className="w-full p-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               >
                 <option value="español">Español</option>
                 <option value="ingles">inglés</option>
@@ -607,15 +617,15 @@ function RouteComponent() {
           <div className="space-y-6">
             {/* Información básica del restaurante */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-black mb-3">Información básica</h3>
+              <h3 className="text-md font-medium text-black mb-3 dark:text-gray-400">Información básica</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Concepto del restaurante</label>
+                  <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">Concepto del restaurante</label>
                   <textarea
                     value={formData.restaurantConcept || ""}
                     onChange={(e) => setFormData({ ...formData, restaurantConcept: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Describa el concepto de su restaurante"
                   />
                   <p className="text-xs text-text-light mt-1">
@@ -624,28 +634,27 @@ function RouteComponent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Ubicación</label>
-                  <InputText
-                    type="text"
+                  <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">Ubicación</label>
+                  <textarea
                     value={formData.restaurantLocation || ""}
                     onChange={(e) => setFormData({ ...formData, restaurantLocation: e.target.value })}
+                    className="w-full h-32 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Dirección completa del restaurante"
-                    className="w-full"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Información de contacto</label>
+                  <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">Información de contacto</label>
                   <textarea
                     value={formData.contactRestaurant || ""}
                     onChange={(e) => setFormData({ ...formData, contactRestaurant: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Teléfono, email, sitio web, etc."
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">
+                  <label className="block text-sm font-medium text-black mb-1 dark:text-gray-400">
                     Protocolo de recomendación
                   </label>
                   <p className="text-xs text-text-light mb-2">
@@ -654,7 +663,7 @@ function RouteComponent() {
                   <textarea
                     value={formData.questionsToUnderstandPreferences || ''}
                     onChange={(e) => setFormData({ ...formData, questionsToUnderstandPreferences: e.target.value })}
-                    className="w-full h-32 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-32 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
               </div>
@@ -675,67 +684,67 @@ function RouteComponent() {
 
             {/* Información culinaria */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-black mb-3">Información culinaria</h3>
+              <h3 className="text-md font-medium text-black mb-3 dark:text-gray-400">Información culinaria</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Chef principal</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Chef principal</label>
                   <InputText
                     type="text"
                     value={formData.headChef || ""}
                     onChange={(e) => setFormData({ ...formData, headChef: e.target.value })}
                     placeholder="Nombre del chef principal"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 "
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Filosofía culinaria</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Filosofía culinaria</label>
                   <textarea
                     value={formData.culinaryPhilosophy || ""}
                     onChange={(e) => setFormData({ ...formData, culinaryPhilosophy: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Describa la filosofía culinaria del restaurante"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Tipo de cocina</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Tipo de cocina</label>
                   <InputText
                     type="text"
                     value={formData.kitchenType || ""}
                     onChange={(e) => setFormData({ ...formData, kitchenType: e.target.value })}
                     placeholder="Ej: Italiana, Mediterránea, Fusión, etc."
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Platos emblemáticos</label>
+                  <label className="block text-sm font-medium text-blac dark:text-gray-400 mb-1">Platos emblemáticos</label>
                   <textarea
                     value={formData.iconicDishes || ""}
                     onChange={(e) => setFormData({ ...formData, iconicDishes: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Liste los platos más representativos"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Bebidas especiales</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Bebidas especiales</label>
                   <textarea
                     value={formData.specialDrinks || ""}
                     onChange={(e) => setFormData({ ...formData, specialDrinks: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Cócteles o bebidas especiales del restaurante"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Ingredientes destacados</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Ingredientes destacados</label>
                   <textarea
                     value={formData.featuredIngredients || ""}
                     onChange={(e) => setFormData({ ...formData, featuredIngredients: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Ingredientes especiales o de origen local"
                   />
                 </div>
@@ -744,133 +753,187 @@ function RouteComponent() {
 
             {/* Ambiente y políticas */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-black mb-3">Ambiente y políticas</h3>
+              <h3 className="text-md font-medium text-black dark:text-gray-400 mb-3">Ambiente y políticas</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Descripción del ambiente</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Descripción del ambiente</label>
                   <textarea
                     value={formData.environmentDescription || ""}
                     onChange={(e) => setFormData({ ...formData, environmentDescription: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Describa el ambiente y decoración del restaurante"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Código de vestimenta</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Código de vestimenta</label>
                   <textarea
                     value={formData.dressCode || ""}
                     onChange={(e) => setFormData({ ...formData, dressCode: e.target.value })}
                     placeholder="Ej: Casual, Formal, Elegante casual, etc."
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Prohibido</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Prohibido</label>
                   <textarea
                     value={formData.dressCodeProhibited || ""}
                     onChange={(e) => setFormData({ ...formData, dressCodeProhibited: e.target.value })}
-                    className="w-full h-32 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-32 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   // placeholder=""
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Política de mascotas</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Política de mascotas</label>
                   <InputText
                     type="text"
                     value={formData.petPolicy || ""}
                     onChange={(e) => setFormData({ ...formData, petPolicy: e.target.value })}
                     placeholder="¿Se permiten mascotas? ¿Bajo qué condiciones?"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Política para niños</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Política para niños</label>
                   <InputText
                     type="text"
                     value={formData.childrenPolicy || ""}
                     onChange={(e) => setFormData({ ...formData, childrenPolicy: e.target.value })}
                     placeholder="¿Hay menú infantil? ¿Áreas para niños?"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Link Tripadvisor</label>
+                  <InputText
+                    value={formData.Tripadvisor || ""}
+                    onChange={(e) => setFormData({ ...formData, Tripadvisor: e.target.value })}
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Terminos y condiciones</label>
+                  <div className="flex flex-row gap-2">
+                    <div className="flex items-center">
+                      <input
+                        type="checkbox"
+                        id="yes"
+                        name="TyC"
+                        value="yes"
+                        checked={formData.TyC === "yes"}
+                        onChange={() =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            TyC: prev.TyC === "yes" ? "" : "yes",
+                          }))
+                        }
+                        className="h-4 w-4 text-primary focus:ring-primary-light rounded"
+                      />
+                      <label htmlFor="yes" className="ml-2 text-sm text-gray-700 dark:text-white">
+                        Si
+                      </label>
+                    </div>
+
+                    <div className="flex items-center">
+                      <input
+                        type="checkbox"
+                        id="no"
+                        name="TyC"
+                        value="no"
+                        checked={formData.TyC === "no"}
+                        onChange={() =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            TyC: prev.TyC === "no" ? "" : "no",
+                          }))
+                        }
+                        className="h-4 w-4 text-primary focus:ring-primary-light rounded"
+                      />
+                      <label htmlFor="no" className="ml-2 text-sm text-gray-700 dark:text-white">
+                        No
+                      </label>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Servicios */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-black mb-3">Servicios</h3>
+              <h3 className="text-md font-medium text-black dark:text-gray-400 mb-3">Servicios</h3>
 
               <div className="space-y-4">
 
-                <div className="flex flex-row items-end gap-4 w-full">
-                  <div className="flex-1">
-                    <label className="block text-sm font-medium text-black mb-1">Link de reserva</label>
+                <div className="flex flex-col lg:flex-row items-start lg:items-end gap-4 w-full">
+                  <div className="flex-1 w-full">
+                    <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Link de reserva</label>
                     <InputText
                       type="text"
                       value={formData.reservationLink || ""}
                       onChange={(e) => setFormData({ ...formData, reservationLink: e.target.value })}
                       placeholder="Detalles sobre servicio a domicilio"
-                      className="w-full"
+                      className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-sm font-medium text-black mb-1 whitespace-nowrap">
+                  <div className="w-full lg:w-auto">
+                    <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1 whitespace-nowrap">
                       Máximo de personas a reservar
                     </label>
                     <InputText
                       type="number"
                       value={formData.numberPeopleToBook || ""}
                       onChange={(e) => setFormData({ ...formData, numberPeopleToBook: e.target.value })}
-                      className="w-24"
+                      className="w-full lg:w-24 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Link de menú</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Link de menú</label>
                   <InputText
                     type="text"
                     value={formData.menuLink || ""}
                     onChange={(e) => setFormData({ ...formData, menuLink: e.target.value })}
                     placeholder="Detalles sobre servicio a domicilio"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Entrega a domicilio</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Entrega a domicilio</label>
                   <InputText
                     type="text"
                     value={formData.homeDelivery || ""}
                     onChange={(e) => setFormData({ ...formData, homeDelivery: e.target.value })}
                     placeholder="Detalles sobre servicio a domicilio"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Servicio de catering</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Servicio de catering</label>
                   <InputText
                     type="text"
                     value={formData.cateringService || ""}
                     onChange={(e) => setFormData({ ...formData, cateringService: e.target.value })}
                     placeholder="¿Ofrece servicio de catering? Detalles"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Acuerdos especiales</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Acuerdos especiales</label>
                   <textarea
                     value={formData.specialAgreements || ""}
                     onChange={(e) => setFormData({ ...formData, specialAgreements: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Acuerdos especiales para grupos, eventos, etc."
                   />
                 </div>
@@ -879,28 +942,28 @@ function RouteComponent() {
 
             {/* Pagos y tarjetas regalo */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-black mb-3">Pagos</h3>
+              <h3 className="text-md font-medium text-black dark:text-gray-400 mb-3">Pagos</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Métodos de pago</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Métodos de pago</label>
                   <InputText
                     type="text"
                     value={formData.paymentMethods || ""}
                     onChange={(e) => setFormData({ ...formData, paymentMethods: e.target.value })}
                     placeholder="Efectivo, tarjetas, transferencias, etc."
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Tarjetas regalo</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Tarjetas regalo</label>
                   <InputText
                     type="text"
                     value={formData.giftCards || ""}
                     onChange={(e) => setFormData({ ...formData, giftCards: e.target.value })}
                     placeholder="¿Ofrece tarjetas regalo? Detalles"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
               </div>
@@ -908,37 +971,37 @@ function RouteComponent() {
 
             {/* Entretenimiento */}
             <div className="pb-4 border-b border-gray-200">
-              <h3 className="text-md font-medium text-black mb-3">Entretenimiento</h3>
+              <h3 className="text-md font-medium text-black dark:text-gray-400 mb-3">Entretenimiento</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Días de entretenimiento</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Días de entretenimiento</label>
                   <InputText
                     type="text"
                     value={formData.entertainmentDays || ""}
                     onChange={(e) => setFormData({ ...formData, entertainmentDays: e.target.value })}
                     placeholder="Ej: Viernes, Sábados, etc."
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Horarios de entretenimiento</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Horarios de entretenimiento</label>
                   <InputText
                     type="text"
                     value={formData.entertainmentSchedules || ""}
                     onChange={(e) => setFormData({ ...formData, entertainmentSchedules: e.target.value })}
                     placeholder="Ej: 20:00 - 23:00"
-                    className="w-full"
+                    className="w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Tipos de entretenimiento</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Tipos de entretenimiento</label>
                   <textarea
                     value={formData.typesEntertainment || ""}
                     onChange={(e) => setFormData({ ...formData, typesEntertainment: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Música en vivo, DJ, espectáculos, etc."
                   />
                 </div>
@@ -947,35 +1010,35 @@ function RouteComponent() {
 
             {/* Marketing y promociones */}
             <div>
-              <h3 className="text-md font-medium text-black mb-3">Marketing y eventos</h3>
+              <h3 className="text-md font-medium text-black dark:text-gray-400 mb-3">Marketing y eventos</h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Redes sociales</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Redes sociales</label>
                   <textarea
                     value={formData.socialNetworks || ""}
                     onChange={(e) => setFormData({ ...formData, socialNetworks: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Enlaces a perfiles de redes sociales"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Promociones permitidas</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Promociones permitidas</label>
                   <textarea
                     value={formData.promotionsAllowed || ""}
                     onChange={(e) => setFormData({ ...formData, promotionsAllowed: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Tipos de promociones que ofrece el restaurante"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1">Eventos especiales</label>
+                  <label className="block text-sm font-medium text-black dark:text-gray-400 mb-1">Eventos especiales</label>
                   <textarea
                     value={formData.specialEvents || ""}
                     onChange={(e) => setFormData({ ...formData, specialEvents: e.target.value })}
-                    className="w-full h-20 p-3 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                    className="w-full h-20 p-3 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Eventos especiales, cenas temáticas, etc."
                   />
                 </div>
@@ -1005,156 +1068,149 @@ function RouteComponent() {
   }
 
   return (
-    <div className='w-full p-6'>
-      {isLoading && (
-        <>
-          <div className="flex justify-center items-center w-full h-[calc(100vh-100px)]">
-            <img
-              src={restLoading}
-              alt="Cargando menú..."
-              className="w-36 h-36 animate-spin"
-              style={{ animationDuration: '3s' }}
-              draggable="false"
-            />
-          </div>
-          {/* <div className="flex justify-center items-center h-64">Cargando menú...</div> */}
-        </>
-      )}
-      {agentError && <p>Error al cargar datos</p>}
+    <Section>
+      <div className='w-full p-6'>
+        {isLoading && (
+          <>
+            <div className="flex justify-center items-center w-full h-[calc(100vh-100px)]">
+              <img
+                src={restLoading}
+                alt="Cargando menú..."
+                className="w-36 h-36 animate-spin"
+                style={{ animationDuration: '3s' }}
+                draggable="false"
+              />
+            </div>
+            {/* <div className="flex justify-center items-center h-64">Cargando menú...</div> */}
+          </>
+        )}
+        {agentError && <p>Error al cargar datos</p>}
 
-      {!isLoading && (
-        <>
-          <div
-            className={clsx(
-              // 'w-full',
-              isBasicUser(userRole) && 'flex justify-center',
-              userRole === 'super_admin' && 'grid grid-cols-1 lg:grid-cols-3 gap-6',
-            )}
-          >
-            {getConfigAgent ? (
-              <>
-                <div
-                  className={clsx(
-                    'space-y-6',
-                    isBasicUser(userRole) ? 'w-full max-w-6xl mx-auto' : 'lg:col-span-2'
-                  )}
-                >
-                  <Card>
-                    <CardHeader>
-                      <div className="flex justify-between items-center">
-                        <CardTitle>
-                          Configuración del agente para <span>{getConfigAgent.nameOrganization}</span>
-                        </CardTitle>
-                        <div className="flex justify-center items-center space-x-2">
-                          {/* <Button
-                        variant="outline"
-                        className="flex items-center cursor-pointer justify-center gap-2 border-2 px-4 py-2 rounded-full hover:text-white focus:ring-0 focus:outline-none"
-                      >
-                        <LuHistory size={16} className="inline-block" />
-                        <span className="leading-none ml-1">Historial</span>
-                      </Button> */}
+        {!isLoading && (
+          <>
+            <div
+              className={clsx(
+                // 'w-full',
+                isBasicUser(userRole) && 'flex justify-center',
+                userRole === 'super_admin' && 'grid grid-cols-1 lg:grid-cols-3 gap-6',
+              )}
+            >
+              {getConfigAgent ? (
+                <>
+                  <div
+                    className={clsx(
+                      'space-y-6',
+                      isBasicUser(userRole) ? 'w-full max-w-6xl mx-auto' : 'lg:col-span-2'
+                    )}
+                  >
+                    <Card>
+                      <CardHeader>
+                        <div className="flex flex-col md:flex-row justify-between md:items-center mb-6 gap-4 md:gap-0">
+                          <CardTitle>
+                            Configuración del agente para <span>{getConfigAgent.nameOrganization}</span>
+                          </CardTitle>
 
-                          <Button
-                            variant="outline"
-                            onClick={handleSaveConfig}
-                            disabled={updateAgentMutation.isPending}
-                            icon={<LuSave size={14} className="inline-block" />}
-                            // className="flex items-center cursor-pointer justify-center gap-2 border-2 px-4 py-2 rounded-full hover:text-white focus:ring-0 focus:outline-none"
-                            className="px-2 py-1.5 text-xs"
-                          >
-                            {/* <LuSave size={16} className="inline-block" /> */}
-                            <span className="leading-none">
-                              {updateAgentMutation.isPending ? "Actualizando..." : "Actualizar"}
-                            </span>
-                          </Button>
-                        </div>
-                      </div>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="border-b border-gray-200">
-                        <nav className="flex space-x-8">
-                          {[
-                            {
-                              id: 'personality',
-                              label: 'Personalidad',
-                              icon: <LuPalette size={16} />,
-                              allowedRoles: ['super_admin', 'admin', 'user']
-                            },
-                            {
-                              id: 'information',
-                              label: 'Información',
-                              icon: <LuFilePen size={16} />,
-                              allowedRoles: ['super_admin', 'admin', 'user']
-                            },
-                            {
-                              id: 'instructions',
-                              label: 'Instrucciones',
-                              icon: <LuMessageSquare size={16} />,
-                              allowedRoles: ['super_admin']
-                            },
-                            {
-                              id: 'functions',
-                              label: 'Funciones',
-                              icon: <LuCode size={16} />,
-                              allowedRoles: ['super_admin']
-                            },
-                            {
-                              id: 'parameters',
-                              label: 'Parámetros',
-                              icon: <LuSparkles size={16} />,
-                              allowedRoles: ['super_admin']
-                            },
-                            {
-                              id: 'apikeys',
-                              label: 'API Keys',
-                              icon: <LuKey size={16} />,
-                              allowedRoles: ['super_admin']
-                            },
-                          ]
-                            .filter((tab) => tab.allowedRoles.includes(userRole))
-                            .map((tab) => (
-                              <button
-                                key={tab.id}
-                                onClick={() => setActiveTab(tab.id)}
-                                className={`flex items-center py-3 px-1 border-b-2 font-medium text-sm ${activeTab === tab.id
-                                  ? 'border-indigo-600 text-black'
-                                  : 'border-transparent text-text-light hover:text-gray-700 hover:border-b-indigo-100'
-                                  }`}
-                              >
-                                <span className="mr-2">{tab.icon}</span>
-                                {tab.label}
-                              </button>
-                            ))}
-                        </nav>
-                      </div>
-
-                      <div className="mt-4">
-                        {activeTab === 'instructions' && (
-                          <div>
-                            <p className="text-sm text-text-light mb-2">
-                              Define las instrucciones básicas para todos los agentes del
-                              restaurante. Estas instrucciones se aplicarán a todos los
-                              agentes y se pueden personalizar para cada restaurante.
-                            </p>
-                            <textarea
-                              value={formData.instruction}
-                              onChange={(e) => setFormData({ ...formData, instruction: e.target.value })}
-                              className="w-full h-80 p-3 border border-gray-300 rounded-md font-mono text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
-                            />
+                          <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+                            <Button
+                              variant="outline"
+                              onClick={handleSaveConfig}
+                              disabled={updateAgentMutation.isPending}
+                              className="w-full sm:w-auto px-2 py-1.5 text-xs dark:bg-indigo-600 dark:text-gray-200 flex items-center justify-center gap-2"
+                            >
+                              <LuSave size={14} className="inline-block -translate-y-[1px] mr-1" />
+                              <span className="leading-none text-center">
+                                {updateAgentMutation.isPending ? "Actualizando..." : "Actualizar"}
+                              </span>
+                            </Button>
                           </div>
-                        )}
+                        </div>
+                      </CardHeader>
 
-                        {activeTab === 'personality' && renderPersonalityTab()}
+                      <CardContent>
+                        <div className="border-b border-gray-200 overflow-x-auto">
+                          <nav className="flex flex-nowrap sm:flex-wrap gap-4 sm:gap-6 px-1">
+                            {[
+                              {
+                                id: 'personality',
+                                label: 'Personalidad',
+                                icon: <LuPalette size={16} />,
+                                allowedRoles: ['super_admin', 'admin', 'user']
+                              },
+                              {
+                                id: 'information',
+                                label: 'Información',
+                                icon: <LuFilePen size={16} />,
+                                allowedRoles: ['super_admin', 'admin', 'user']
+                              },
+                              {
+                                id: 'instructions',
+                                label: 'Instrucciones',
+                                icon: <LuMessageSquare size={16} />,
+                                allowedRoles: ['super_admin']
+                              },
+                              {
+                                id: 'functions',
+                                label: 'Funciones',
+                                icon: <LuCode size={16} />,
+                                allowedRoles: ['super_admin']
+                              },
+                              {
+                                id: 'parameters',
+                                label: 'Parámetros',
+                                icon: <LuSparkles size={16} />,
+                                allowedRoles: ['super_admin']
+                              },
+                              {
+                                id: 'apikeys',
+                                label: 'API Keys',
+                                icon: <LuKey size={16} />,
+                                allowedRoles: ['super_admin']
+                              },
+                            ]
+                              .filter((tab) => tab.allowedRoles.includes(userRole))
+                              .map((tab) => (
+                                <button
+                                  key={tab.id}
+                                  onClick={() => setActiveTab(tab.id)}
+                                  className={`flex items-center whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm ${activeTab === tab.id
+                                      ? 'border-indigo-600 text-black dark:text-indigo-600'
+                                      : 'border-transparent text-text-light hover:text-gray-700 dark:hover:text-gray-500 hover:border-b-indigo-100'
+                                    }`}
+                                >
+                                  <span className="mr-2">{tab.icon}</span>
+                                  {tab.label}
+                                </button>
+                              ))}
+                          </nav>
+                        </div>
 
-                        {activeTab === 'functions' && (
-                          <div>
-                            <p className="text-sm text-text-light mb-4">
-                              Configure llamadas de función que los agentes pueden usar
-                              para interactuar con sus servicios de backend.
-                            </p>
+                        <div className="mt-4">
+                          {activeTab === 'instructions' && (
+                            <div>
+                              <p className="text-sm text-text-light mb-2">
+                                Define las instrucciones básicas para todos los agentes del
+                                restaurante. Estas instrucciones se aplicarán a todos los
+                                agentes y se pueden personalizar para cada restaurante.
+                              </p>
+                              <textarea
+                                value={formData.instruction}
+                                onChange={(e) => setFormData({ ...formData, instruction: e.target.value })}
+                                className="w-full h-80 p-3 border border-gray-300 rounded-md font-mono text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
+                              />
+                            </div>
+                          )}
 
-                            <div className="space-y-4">
-                              {/* {functionExamples.map((func, index) => (
+                          {activeTab === 'personality' && renderPersonalityTab()}
+
+                          {activeTab === 'functions' && (
+                            <div>
+                              <p className="text-sm text-text-light mb-4">
+                                Configure llamadas de función que los agentes pueden usar
+                                para interactuar con sus servicios de backend.
+                              </p>
+
+                              <div className="space-y-4">
+                                {/* {functionExamples.map((func, index) => (
                             <div
                               key={index}
                               className="border border-gray-200 rounded-md p-4"
@@ -1204,153 +1260,153 @@ function RouteComponent() {
                             </div>
                           ))} */}
 
-                              <Button
-                                variant="outline"
-                                className="w-full cursor-pointer hover:text-white focus:ring-0 focus:outline-none"
-                              >
-                                Agregar nueva función
-                              </Button>
-                            </div>
-                          </div>
-                        )}
-
-                        {activeTab === 'information' && renderRestaurantInfoTab()}
-
-                        {activeTab === 'parameters' && (
-                          <div>
-                            <p className="text-sm text-text-light mb-4">
-                              Configurar parámetros globales para todos los agentes.
-                            </p>
-
-                            <div className="space-y-4">
-                              <div>
-                                <label className="block text-sm font-medium text-black mb-1">
-                                  Temperatura
-                                </label>
-                                <div className="flex items-center">
-                                  <input
-                                    type="range"
-                                    min="0"
-                                    max="2"
-                                    step="0.1"
-                                    defaultValue="0.7"
-                                    className="w-full mr-3"
-                                  />
-                                  <span className="text-sm font-medium w-10">0.7</span>
-                                </div>
-                                <p className="text-xs text-text-light mt-1">
-                                  <span className="font-bold">
-                                    Controla la aleatoriedad:
-                                  </span>{' '}
-                                  los valores más bajos son más deterministas, los valores
-                                  más altos son más creativos.
-                                </p>
-                              </div>
-
-                              <div>
-                                <label className="block text-sm font-medium text-black mb-1">
-                                  Longitud máxima de respuesta
-                                </label>
-                                <InputText
-                                  type="number"
-                                  defaultValue={1000}
-                                  className="w-full"
-                                />
-                                <p className="text-xs text-text-light mt-1">
-                                  Número máximo de tokens en la respuesta del agente.
-                                </p>
-                              </div>
-
-                              <div>
-                                <label className="block text-sm font-medium text-black mb-1">
-                                  Umbral de transferencia humana
-                                </label>
-                                <div className="flex items-center">
-                                  <InputText
-                                    type="range"
-                                    min="0"
-                                    max="1"
-                                    step="0.05"
-                                    defaultValue="0.35"
-                                    className="w-full mr-3"
-                                  />
-                                  <span className="text-sm font-medium w-10">0.35</span>
-                                </div>
-                                <p className="text-xs text-text-light mt-1">
-                                  Umbral de confianza por debajo del cual el agente
-                                  sugerirá la transferencia a un humano.
-                                </p>
+                                <Button
+                                  variant="outline"
+                                  className="w-full cursor-pointer hover:text-white focus:ring-0 focus:outline-none"
+                                >
+                                  Agregar nueva función
+                                </Button>
                               </div>
                             </div>
-                          </div>
-                        )}
+                          )}
 
-                        {activeTab === 'apikeys' && (
-                          <Card>
-                            <CardHeader>
-                              <CardTitle>
-                                API Key Configuration
-                              </CardTitle>
-                            </CardHeader>
-                            <CardContent>
+                          {activeTab === 'information' && renderRestaurantInfoTab()}
+
+                          {activeTab === 'parameters' && (
+                            <div>
                               <p className="text-sm text-text-light mb-4">
-                                Configura las claves API para diferentes proveedores de IA en cada restaurante.
-                                Cada restaurante puede tener sus propias claves API para el seguimiento del uso y la facturación.
+                                Configurar parámetros globales para todos los agentes.
                               </p>
 
-                              <div className="p-4 bg-gray-50 rounded-md mb-4">
-                                <div className="flex items-center mb-2">
-                                  {getConfigAgent?.logo ? (
-                                    <img
-                                      src={getConfigAgent.logo}
-                                      alt={getConfigAgent.nameOrganization}
-                                      className="w-8 h-8 rounded-md mr-3"
+                              <div className="space-y-4">
+                                <div>
+                                  <label className="block text-sm font-medium text-black mb-1">
+                                    Temperatura
+                                  </label>
+                                  <div className="flex items-center">
+                                    <input
+                                      type="range"
+                                      min="0"
+                                      max="2"
+                                      step="0.1"
+                                      defaultValue="0.7"
+                                      className="w-full mr-3"
                                     />
-                                  ) : (
-                                    <div className="w-8 h-8 rounded-md bg-primary-light/10 flex items-center justify-center text-primary font-bold mr-3">
-                                      {getConfigAgent?.nameOraganization || '?'}
-                                    </div>
-                                  )}
-                                  <h3 className="font-medium">
-                                    {getConfigAgent?.nameOrganization || 'Unknown Restaurant'}
-                                  </h3>
-                                </div>
-                                <p className="text-sm text-text-light">
-                                  {getConfigAgent?.address || 'Address not available'}
-                                </p>
-                              </div>
-
-                              <div className='space-y-6'>
-                                <div className="flex flex-col space-y-2">
-                                  <div className="flex items-center justify-between mb-1">
-                                    <label className="text-sm font-medium text-black">
-                                      {getConfigAgent.provider} API Key
-                                    </label>
+                                    <span className="text-sm font-medium w-10">0.7</span>
                                   </div>
+                                  <p className="text-xs text-text-light mt-1">
+                                    <span className="font-bold">
+                                      Controla la aleatoriedad:
+                                    </span>{' '}
+                                    los valores más bajos son más deterministas, los valores
+                                    más altos son más creativos.
+                                  </p>
+                                </div>
 
-                                  <div className="flex">
-                                    <div className="relative flex-1">
-                                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <LuKey size={16} className="text-gray-400" />
-                                      </div>
-                                      <input
-                                        type={showKey ? "text" : "password"}
-                                        value={formData.apiKey || ''}
-                                        onChange={(e) => setFormData({ ...formData, apiKey: e.target.value })}
-                                        // placeholder={`Enter ${providerName} API key`}
-                                        className="pl-10 pr-10 py-2 w-full border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-primary-light focus:border-transparent"
-                                      // disabled={loading}
+                                <div>
+                                  <label className="block text-sm font-medium text-black mb-1">
+                                    Longitud máxima de respuesta
+                                  </label>
+                                  <InputText
+                                    type="number"
+                                    defaultValue={1000}
+                                    className="w-full"
+                                  />
+                                  <p className="text-xs text-text-light mt-1">
+                                    Número máximo de tokens en la respuesta del agente.
+                                  </p>
+                                </div>
+
+                                <div>
+                                  <label className="block text-sm font-medium text-black mb-1">
+                                    Umbral de transferencia humana
+                                  </label>
+                                  <div className="flex items-center">
+                                    <InputText
+                                      type="range"
+                                      min="0"
+                                      max="1"
+                                      step="0.05"
+                                      defaultValue="0.35"
+                                      className="w-full mr-3"
+                                    />
+                                    <span className="text-sm font-medium w-10">0.35</span>
+                                  </div>
+                                  <p className="text-xs text-text-light mt-1">
+                                    Umbral de confianza por debajo del cual el agente
+                                    sugerirá la transferencia a un humano.
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          )}
+
+                          {activeTab === 'apikeys' && (
+                            <Card>
+                              <CardHeader>
+                                <CardTitle>
+                                  API Key Configuration
+                                </CardTitle>
+                              </CardHeader>
+                              <CardContent>
+                                <p className="text-sm text-text-light mb-4">
+                                  Configura las claves API para diferentes proveedores de IA en cada restaurante.
+                                  Cada restaurante puede tener sus propias claves API para el seguimiento del uso y la facturación.
+                                </p>
+
+                                <div className="p-4 bg-gray-50 rounded-md mb-4">
+                                  <div className="flex items-center mb-2">
+                                    {getConfigAgent?.logo ? (
+                                      <img
+                                        src={getConfigAgent.logo}
+                                        alt={getConfigAgent.nameOrganization}
+                                        className="w-8 h-8 rounded-md mr-3"
                                       />
-                                      <button
-                                        type="button"
-                                        onClick={() => setShowKey(!showKey)}
-                                        className="absolute inset-y-0 right-0 pr-3 flex items-center"
-                                      >
-                                        {showKey ? <LuEyeOff size={16} className="text-gray-400" /> : <LuEye size={16} className="text-gray-400" />}
-                                      </button>
+                                    ) : (
+                                      <div className="w-8 h-8 rounded-md bg-primary-light/10 flex items-center justify-center text-primary font-bold mr-3">
+                                        {getConfigAgent?.nameOraganization || '?'}
+                                      </div>
+                                    )}
+                                    <h3 className="font-medium">
+                                      {getConfigAgent?.nameOrganization || 'Unknown Restaurant'}
+                                    </h3>
+                                  </div>
+                                  <p className="text-sm text-text-light">
+                                    {getConfigAgent?.address || 'Address not available'}
+                                  </p>
+                                </div>
+
+                                <div className='space-y-6'>
+                                  <div className="flex flex-col space-y-2">
+                                    <div className="flex items-center justify-between mb-1">
+                                      <label className="text-sm font-medium text-black">
+                                        {getConfigAgent.provider} API Key
+                                      </label>
                                     </div>
 
-                                    {/* <div className="flex ml-2 space-x-1">
+                                    <div className="flex">
+                                      <div className="relative flex-1">
+                                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                          <LuKey size={16} className="text-gray-400" />
+                                        </div>
+                                        <input
+                                          type={showKey ? "text" : "password"}
+                                          value={formData.apiKey || ''}
+                                          onChange={(e) => setFormData({ ...formData, apiKey: e.target.value })}
+                                          // placeholder={`Enter ${providerName} API key`}
+                                          className="pl-10 pr-10 py-2 w-full dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                                        // disabled={loading}
+                                        />
+                                        <button
+                                          type="button"
+                                          onClick={() => setShowKey(!showKey)}
+                                          className="absolute inset-y-0 right-0 pr-3 flex items-center"
+                                        >
+                                          {showKey ? <LuEyeOff size={16} className="text-gray-400" /> : <LuEye size={16} className="text-gray-400" />}
+                                        </button>
+                                      </div>
+
+                                      {/* <div className="flex ml-2 space-x-1">
                                 <Button
                                   size="sm"
                                   variant="outline"
@@ -1373,186 +1429,190 @@ function RouteComponent() {
                                   </Button>
                                 )}
                               </div> */}
+                                    </div>
+
+                                    <p className="text-xs text-text-light mt-1">
+                                      {getConfigAgent.provider === 'openai' ?
+                                        'Get your API key from OpenAI dashboard' :
+                                        getConfigAgent.provider === 'anthropic' ?
+                                          'Get your API key from Anthropic Console' :
+                                          `Enter your ${getConfigAgent.provider} API key`}
+                                    </p>
                                   </div>
-
-                                  <p className="text-xs text-text-light mt-1">
-                                    {getConfigAgent.provider === 'openai' ?
-                                      'Get your API key from OpenAI dashboard' :
-                                      getConfigAgent.provider === 'anthropic' ?
-                                        'Get your API key from Anthropic Console' :
-                                        `Enter your ${getConfigAgent.provider} API key`}
-                                  </p>
                                 </div>
-                              </div>
-                            </CardContent>
-                          </Card>
-                        )}
+                              </CardContent>
+                            </Card>
+                          )}
 
-                      </div>
-                    </CardContent>
-                    <CardFooter>
-                      <div className="flex justify-between items-center w-full">
-                        <div className="flex items-center">
-                          <Can role='super_admin'>
-                            <Button
-                              variant="outline"
-                              className="cursor-pointer hover:text-white focus:ring-0 focus:outline-none"
-                            >
-                              Probar Agente
-                            </Button>
-                          </Can>
                         </div>
-                        <p className="text-xs text-text-light">
-                          <span className="font-bold">Última actualización: </span>
-                          A las {new Date(getConfigAgent.updatedAt).toLocaleTimeString([], {
-                            hour: 'numeric',
-                            minute: '2-digit',
-                            hour12: true,
-                          }).replace('.', '').toLowerCase()}
-                        </p>
-                      </div>
-                    </CardFooter>
-                  </Card>
-
-                  <Can role="super_admin">
-                    <Card>
-                      <CardHeader className="bg-main text-white py-3 px-4 rounded-sm">
-                        <CardTitle className="flex items-center gap-3 text-base font-medium">
-                          <div className="w-10 h-10 rounded-full bg-main-hover flex items-center justify-center text-white">
-                            {getConfigAgent.nameAgent?.charAt(0) || "A"}
+                      </CardContent>
+                      <CardFooter>
+                        <div className="flex justify-between items-center w-full">
+                          <div className="flex items-center">
+                            <Can role='super_admin'>
+                              <Button
+                                variant="outline"
+                                className="cursor-pointer hover:text-white focus:ring-0 focus:outline-none"
+                              >
+                                Probar Agente
+                              </Button>
+                            </Can>
                           </div>
-                          <div>
-                            <p className="font-semibold">{getConfigAgent.nameAgent}</p>
-                            <p className="text-xs text-emerald-100">En línea</p>
-                          </div>
-                        </CardTitle>
-                      </CardHeader>
+                          <p className="text-xs text-text-light">
+                            <span className="font-bold">Última actualización: </span>
+                            {new Date(getConfigAgent.updatedAt).toLocaleTimeString([], {
+                              hour: 'numeric',
+                              minute: '2-digit',
+                              hour12: true,
+                              day: '2-digit',
+                              weekday: 'long',
+                              month: 'long',
+                              year: 'numeric',
+                            }).replace('.', '').toLowerCase()}
+                          </p>
+                        </div>
+                      </CardFooter>
+                    </Card>
 
-                      <CardContent className="p-0 flex-1 flex flex-col h-[400px]">
-                        <div
-                          ref={chatContainerRef}
-                          className="bg-[#e5ddd5] bg-opacity-30 p-3 flex-1 overflow-y-auto space-y-3 rounded-sm"
-                        >
-                          {chatHistory.map((chat, index) => (
-                            <div
-                              key={index}
-                              className={`flex items-start mb-4 ${chat.role === "user" ? "justify-end" : "justify-start"
-                                }`}
-                            >
+                    <Can role="super_admin">
+                      <Card>
+                        <CardHeader className="bg-main text-white py-3 px-4 rounded-sm">
+                          <CardTitle className="flex items-center gap-3 text-base font-medium">
+                            <div className="w-10 h-10 rounded-full bg-main-hover flex items-center justify-center text-white">
+                              {getConfigAgent.nameAgent?.charAt(0) || "A"}
+                            </div>
+                            <div>
+                              <p className="font-semibold">{getConfigAgent.nameAgent}</p>
+                              <p className="text-xs text-emerald-100">En línea</p>
+                            </div>
+                          </CardTitle>
+                        </CardHeader>
+
+                        <CardContent className="p-0 flex-1 flex flex-col h-[400px]">
+                          <div
+                            ref={chatContainerRef}
+                            className="bg-[#e5ddd5] bg-opacity-30 p-3 flex-1 overflow-y-auto space-y-3 rounded-sm"
+                          >
+                            {chatHistory.map((chat, index) => (
                               <div
-                                className={`max-w-[75%] md:max-w-[60%] ${chat.role === "user" ? "ml-2" : "mr-2"
+                                key={index}
+                                className={`flex items-start mb-4 ${chat.role === "user" ? "justify-end" : "justify-start"
                                   }`}
                               >
                                 <div
-                                  className={`${chat.role === "user"
-                                    ? "bg-white"
-                                    : chat.isError
-                                      ? "bg-red-100"
-                                      : "bg-main-light text-white"
-                                    } rounded-lg p-3 shadow-sm`}
+                                  className={`max-w-[75%] md:max-w-[60%] ${chat.role === "user" ? "ml-2" : "mr-2"
+                                    }`}
                                 >
-                                  <p className="text-sm">{chat.content}</p>
-                                  {chat.functionCall && (
-                                    <div className="mt-2 p-2 bg-[#605EA1] rounded text-xs font-mono">
-                                      Function called: {chat.functionCall}
-                                    </div>
-                                  )}
-                                  {chat.additionalContent && (
-                                    <p className="text-sm mt-2">{chat.additionalContent}</p>
-                                  )}
-                                  <p className="text-[10px] text-gray-500 text-right mt-1 flex items-center justify-end gap-1">
-                                    {chat.timestamp
-                                      ? chat.timestamp.toLocaleTimeString([], {
-                                        hour: "2-digit",
-                                        minute: "2-digit",
-                                      })
-                                      : new Date().toLocaleTimeString([], {
-                                        hour: "2-digit",
-                                        minute: "2-digit",
-                                      })}
-                                  </p>
+                                  <div
+                                    className={`${chat.role === "user"
+                                      ? "bg-white"
+                                      : chat.isError
+                                        ? "bg-red-100"
+                                        : "bg-main-light text-white"
+                                      } rounded-lg p-3 shadow-sm`}
+                                  >
+                                    <p className="text-sm">{chat.content}</p>
+                                    {chat.functionCall && (
+                                      <div className="mt-2 p-2 bg-[#605EA1] rounded text-xs font-mono">
+                                        Function called: {chat.functionCall}
+                                      </div>
+                                    )}
+                                    {chat.additionalContent && (
+                                      <p className="text-sm mt-2">{chat.additionalContent}</p>
+                                    )}
+                                    <p className="text-[10px] text-gray-500 text-right mt-1 flex items-center justify-end gap-1">
+                                      {chat.timestamp
+                                        ? chat.timestamp.toLocaleTimeString([], {
+                                          hour: "2-digit",
+                                          minute: "2-digit",
+                                        })
+                                        : new Date().toLocaleTimeString([], {
+                                          hour: "2-digit",
+                                          minute: "2-digit",
+                                        })}
+                                    </p>
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                          ))}
-                        </div>
-
-                        <form onSubmit={handleSendMessage} className="flex items-center bg-[#f0f2f5] p-2 rounded-sm">
-                          <div className="flex-1 flex items-center bg-white rounded-full px-3 py-2">
-                            <input
-                              type="text"
-                              value={message}
-                              onChange={(e) => setMessage(e.target.value)}
-                              placeholder="Escribe un mensaje..."
-                              className="flex-1 outline-none text-sm border-none focus:ring-0"
-                            />
+                            ))}
                           </div>
-                          <Button
-                            type="submit"
-                            disabled={sendMessageMutation.isPending || !message.trim()}
-                            className={`ml-2 ${sendMessageMutation.isPending || !message.trim()
-                              ? ""
-                              : ""
-                              } text-white rounded-full p-3 flex items-center justify-center`}
-                          >
-                            <LuSendHorizontal size={16} />
-                          </Button>
-                        </form>
-                      </CardContent>
-                    </Card>
-                  </Can>
-                </div>
 
-                <Can role="super_admin">
-                  <div className="space-y-6">
-                    <Card>
-                      <CardHeader>
-                        <CardTitle>Model Selection</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-text-light mb-4">
-                          Select the default AI model for all agents. This can be overridden
-                          per restaurant.
-                        </p>
-
-                        <div className="space-y-3">
-                          {providers?.map((model) => (
-                            <div
-                              key={model.id}
-                              onClick={() => setSelectedModel(model.models)}
-                              className={`p-3 border rounded-md cursor-pointer transition-colors ${selectedModel === model.models
-                                ? 'border-primary bg-primary-light/10'
-                                : 'border-gray-200 hover:bg-gray-50'
-                                }`}
-                            >
-                              <div className="flex justify-between items-center">
-                                <div className="flex items-center">
-                                  <LuCpu
-                                    size={18}
-                                    className={
-                                      selectedModel === model.id
-                                        ? 'text-primary'
-                                        : 'text-gray-400'
-                                    }
-                                  />
-                                  <span className="ml-2 font-medium">{model.models}</span>
-                                </div>
-                                {selectedModel === model.models && (
-                                  <Badge variant="primary">Selected</Badge>
-                                )}
-                              </div>
-                              <div className="mt-2 flex items-center text-xs text-text-light">
-                                <span className="mr-3">Provider: {model.provider}</span>
-                                <span className="mr-3">Context: --- </span>
-                                <span>Cost: ---</span>
-                              </div>
+                          <form onSubmit={handleSendMessage} className="flex items-center bg-[#f0f2f5] p-2 rounded-sm">
+                            <div className="flex-1 flex items-center bg-white rounded-full px-3 py-2">
+                              <input
+                                type="text"
+                                value={message}
+                                onChange={(e) => setMessage(e.target.value)}
+                                placeholder="Escribe un mensaje..."
+                                className="flex-1 outline-none text-sm border-none focus:ring-0"
+                              />
                             </div>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
+                            <Button
+                              type="submit"
+                              disabled={sendMessageMutation.isPending || !message.trim()}
+                              className={`ml-2 ${sendMessageMutation.isPending || !message.trim()
+                                ? ""
+                                : ""
+                                } text-white rounded-full p-3 flex items-center justify-center`}
+                            >
+                              <LuSendHorizontal size={16} />
+                            </Button>
+                          </form>
+                        </CardContent>
+                      </Card>
+                    </Can>
+                  </div>
 
-                    {/* <Card>
+                  <Can role="super_admin">
+                    <div className="space-y-6">
+                      <Card>
+                        <CardHeader>
+                          <CardTitle>Model Selection</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="text-sm text-text-light mb-4">
+                            Select the default AI model for all agents. This can be overridden
+                            per restaurant.
+                          </p>
+
+                          <div className="space-y-3">
+                            {providers?.map((model) => (
+                              <div
+                                key={model.id}
+                                onClick={() => setSelectedModel(model.models)}
+                                className={`p-3 border rounded-md cursor-pointer transition-colors ${selectedModel === model.models
+                                  ? 'border-primary bg-primary-light/10'
+                                  : 'border-gray-200 hover:bg-gray-50'
+                                  }`}
+                              >
+                                <div className="flex justify-between items-center">
+                                  <div className="flex items-center">
+                                    <LuCpu
+                                      size={18}
+                                      className={
+                                        selectedModel === model.id
+                                          ? 'text-primary'
+                                          : 'text-gray-400'
+                                      }
+                                    />
+                                    <span className="ml-2 font-medium">{model.models}</span>
+                                  </div>
+                                  {selectedModel === model.models && (
+                                    <Badge variant="primary">Selected</Badge>
+                                  )}
+                                </div>
+                                <div className="mt-2 flex items-center text-xs text-text-light">
+                                  <span className="mr-3">Provider: {model.provider}</span>
+                                  <span className="mr-3">Context: --- </span>
+                                  <span>Cost: ---</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* <Card>
               <CardHeader>
                 <CardTitle>Restaurant-Specific Overrides</CardTitle>
               </CardHeader>
@@ -1624,16 +1684,17 @@ function RouteComponent() {
                 </div>
               </CardContent>
             </Card> */}
-                  </div>
-                </Can>
-              </>
+                    </div>
+                  </Can>
+                </>
 
-            ) : (
-              <p>No hay configuración disponible.</p>
-            )}
-          </div>
-        </>
-      )}
-    </div>
+              ) : (
+                <p>No hay configuración disponible.</p>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+    </Section>
   )
 }

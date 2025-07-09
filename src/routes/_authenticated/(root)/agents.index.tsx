@@ -69,7 +69,7 @@ function Restaurant() {
           as="link"
           to="/"
           variant="ghost"
-          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group mb-4`}
+          className={`font-light bg-transparent flex items-center text-gray-600 py-2.5 px-2 rounded-lg  hover:bg-blue-50 hover:text-blue-600 transition-all text-sm group mb-4`}
           icon={<ChevronLeft size={16} />}
         >
           <span>Volver</span>
@@ -84,14 +84,14 @@ function Restaurant() {
           </span>
           <div>
             <h1
-              className="text-2xl md:text-3xl font-bold transition-all duration-300"
+              className="text-2xl md:text-3xl font-bold transition-all duration-300 dark:text-white"
               style={{
                 backgroundImage: `linear-gradient(to right, ${content.color})`,
               }}
             >
               {content.title}
             </h1>
-            <p className="text-gray-600 mt-1 max-w-2xl">
+            <p className="text-gray-600 mt-1 max-w-2xl dark:text-gray-400">
               {content.description}
             </p>
           </div>
@@ -174,7 +174,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
           }}
           className={`
         rounded-xl overflow-hidden cursor-pointer
-        transition-all duration-300 hover:shadow-md bg-white
+        transition-all duration-300 hover:shadow-md bg-white dark:bg-gray-800
       `}
         // onClick={navigate}
         >
@@ -190,12 +190,12 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
 
             <div className="flex-1 min-w-0">
               <div className="flex items-center mb-1">
-                <h3 className="text-lg font-bold truncate ">{title}</h3>
+                <h3 className="text-lg font-bold truncate dark:text-white">{title}</h3>
               </div>
-              <p className="text-gray-600 text-sm line-clamp-1">{description}</p>
+              <p className="text-gray-600 dark:text-gray-400 text-sm line-clamp-1">{description}</p>
             </div>
 
-            <button className="shrink-0 ml-4 px-4 py-2 rounded-lg bg-white border border-indigo-200  text-indigo-600 transition-all duration-300 flex items-center">
+            <button className="shrink-0 ml-4 px-4 py-2 rounded-lg bg-white dark:bg-gray-800 dark:text-gray-400 border border-indigo-200  text-indigo-600 transition-all duration-300 flex items-center">
               <span>Usar</span>
               <ArrowRight className="w-4 h-4 ml-1" />
             </button>
@@ -223,7 +223,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
       }}
       className={`hover:bg-transparent
       group relative rounded-xl overflow-hidden 
-      transition-all duration-300 hover:shadow-lg bg-white border border-gray-200
+      transition-all duration-300 hover:shadow-lg bg-white border border-gray-200 dark:border-gray-700 dark:bg-gray-800
     `}
     // onClick={handleNavigate}
     >
@@ -241,14 +241,14 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
         </div>
 
         <h3
-          className="text-lg font-bold mb-2 text-black"
+          className="text-lg font-bold mb-2 text-black dark:text-white"
           style={{ backgroundImage: `linear-gradient(to right, ${gradient})` }}
         >
           {title}
         </h3>
-        <p className="text-gray-600 text-sm mb-6">{description}</p>
+        <p className="text-gray-600 dark:text-gray-400 text-sm mb-6">{description}</p>
 
-        <div className="w-full text-black border border-gray-200 flex items-center justify-center space-x-2 px-5 py-2.5 ">
+        <div className="w-full text-black border border-gray-200 dark:text-gray-400 flex items-center justify-center space-x-2 px-5 py-2.5 ">
           <span>Usar ahora</span>
           <ArrowRight className="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1" />
         </div>

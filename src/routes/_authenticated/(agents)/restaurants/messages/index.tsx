@@ -2,11 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { RiFacebookCircleFill, RiWhatsappLine } from "react-icons/ri";
 import {
-  LuClock,
   LuEarth,
   LuInstagram,
   LuMessageCircle,
   LuSearch,
+  LuArrowLeft,
+  LuX
 } from "react-icons/lu";
 import { AlertCircle, CheckCircle, Clock, Loader2, RefreshCw } from 'lucide-react';
 import { Button } from "../../../../../components/ui/button";
@@ -55,9 +56,7 @@ interface TimestampChecker {
 
 function RouteComponent() {
   const URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
-
   const { data } = useAuth();
-
   const organizationId = data?.session?.activeOrganizationId;
   const agentId = data?.session?.activeAgentId;
 
@@ -69,12 +68,16 @@ function RouteComponent() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [channelFilter, setChannelFilter] = useState("all");
 
+  // Estado para controlar la vista móvil
+  const [isMobileView, setIsMobileView] = useState(false);
+  const [showConversationList, setShowConversationList] = useState(true);
+
   // Referencias
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const conversationsRef = useRef<Conversation[]>([]);
   const agentIdRef = useRef<string | null>(null);
 
-  // WebSockect
+  // WebSocket
   const processedMessagesRef = useRef<Set<string>>(new Set());
   const sentMessageIdsRef = useRef<Set<string>>(new Set());
   const selectedConversationRef = useRef<Conversation | null>(null);
@@ -83,6 +86,46 @@ function RouteComponent() {
   const processedBroadcastIds = useRef<Set<string>>(new Set());
 
   const [isLoading, setIsLoading] = useState(true);
+
+  // Detectar si es vista móvil
+  useEffect(() => {
+    const checkMobileView = () => {
+      const isMobile = window.innerWidth < 1024; // lg breakpoint
+      setIsMobileView(isMobile);
+
+      // En móvil, mostrar lista por defecto si no hay conversación seleccionada
+      if (isMobile && !selectedConversation) {
+        setShowConversationList(true);
+      }
+    };
+
+    checkMobileView();
+    window.addEventListener('resize', checkMobileView);
+    return () => window.removeEventListener('resize', checkMobileView);
+  }, [selectedConversation]);
+
+  // Función para manejar selección de conversación en móvil
+  const handleConversationSelect = (conversation: Conversation) => {
+    setSelectedConversation(conversation);
+    setConversations((prev) =>
+      prev.map((conv) =>
+        conv.id === conversation.id ? { ...conv, isUnread: false } : conv
+      )
+    );
+
+    // En móvil, ocultar la lista y mostrar el chat
+    if (isMobileView) {
+      setShowConversationList(false);
+    }
+  };
+
+  // Función para volver a la lista en móvil
+  const handleBackToList = () => {
+    if (isMobileView) {
+      setShowConversationList(true);
+      setSelectedConversation(null);
+    }
+  };
 
   const scrollToBottom = (smooth = true) => {
     if (messagesEndRef.current) {
@@ -115,13 +158,13 @@ function RouteComponent() {
   const getStatusColorNav = (value: string) => {
     switch (value) {
       case "Active":
-        return "border-blue-500 shadow-blue-200 text-blue-800";
+        return "border-blue-500 shadow-blue-200 text-blue-800 dark:text-blue-400";
       case "Transferred":
-        return "border-red-500 shadow-red-200 text-red-800";
+        return "border-red-500 shadow-red-200 text-red-800 dark:text-red-400";
       case "Pending":
-        return "border-yellow-500 shadow-yellow-200 text-yellow-800";
+        return "border-yellow-500 shadow-yellow-200 text-yellow-800 dark:text-yellow-400";
       default:
-        return "border-gray-500 shadow-gray-200 text-gray-800";
+        return "border-gray-500 shadow-gray-200 text-gray-800 dark:text-gray-400";
     }
   };
 
@@ -208,7 +251,6 @@ function RouteComponent() {
           channelConfigId: msg.channelConfigId,
         }));
 
-        // Obtener el timestamp del último mensaje para ordenar
         const lastMessageTimestamp = messages.length > 0
           ? new Date(messages[messages.length - 1].timestamp).getTime()
           : 0;
@@ -250,12 +292,10 @@ function RouteComponent() {
             hour12: true
           }).replace('.', '').toLowerCase(),
           messages,
-          // Agregar el timestamp para ordenar
           lastMessageTimestamp
         };
       });
 
-      // Ordenar las conversaciones por la hora del último mensaje (más reciente primero)
       const sortedConversations = mappedConversations.sort((a, b) =>
         b.lastMessageTimestamp - a.lastMessageTimestamp
       );
@@ -265,11 +305,9 @@ function RouteComponent() {
     } catch (error) {
       console.error("Error al obtener las conversaciones:", error);
     } finally {
-      // Opcional: agregar un pequeño delay para que se vea la animación
       setTimeout(() => {
         setIsLoading(false);
       }, 500);
-
     }
   };
 
@@ -301,13 +339,8 @@ function RouteComponent() {
 
     const lastMessageTime = new Date(timestamp).getTime();
     const currentTime = new Date().getTime();
-
-    // Calcular la diferencia en milisegundos
     const differenceMs = currentTime - lastMessageTime;
-
-    // 24 horas en milisegundos = 24 * 60 * 60 * 1000 = 86400000
     return differenceMs > 86400000;
-    // return differenceMs > 60000;
   };
 
   // Manejar envío de mensajes
@@ -331,12 +364,9 @@ function RouteComponent() {
       const msgToSend = newMessage;
       setNewMessage("");
 
-      // Generar un id único para este mensaje
       const messageId = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
-      sentMessageIdsRef.current.add(messageId); //Previene duplicación cuando vuelva por WebSocket
+      sentMessageIdsRef.current.add(messageId);
 
-
-      // Añadir mensaje optimista localmente
       const optimisticMessage: Message = {
         id: messageId,
         content: msgToSend,
@@ -345,7 +375,6 @@ function RouteComponent() {
         channelConfigId: selectedConversation.channelConfigId,
       };
 
-      // Actualizar localmente primero (optimistic update)
       setSelectedConversation(prev => {
         if (!prev) return prev;
 
@@ -358,7 +387,6 @@ function RouteComponent() {
         };
       });
 
-      // Actualizar también en la lista de conversaciones
       setConversations(prev => {
         return prev.map(conv => {
           if (conv.id === selectedConversation.id) {
@@ -375,10 +403,8 @@ function RouteComponent() {
         }).sort((a, b) => b.lastMessageTimestamp - a.lastMessageTimestamp);
       });
 
-      // Hacer scroll al fondo
       scrollToBottom();
 
-      // Hacer la petición al servidor
       const res = await fetch(`${URL}/agents/message/client`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -388,14 +414,13 @@ function RouteComponent() {
           senderId: selectedConversation.senderId,
           channelConfigId: selectedConversation.channelConfigId,
           organzationId: organizationId,
-          messageId // Incluir el ID para poder correlacionar la respuesta
+          messageId
         }),
       });
 
       if (!res.ok) {
         const err = await res.json();
         console.error("❌ Error al enviar mensaje:", err);
-
         return;
       }
 
@@ -408,10 +433,7 @@ function RouteComponent() {
   const handleStatusChange = async () => {
     if (!selectedConversation) return;
 
-    // Estado actual
     const currentStatu = selectedConversation.statusConversation;
-
-    // Determinar nuevo valor
     let newValue: "bot" | "human" = "bot";
     if (currentStatu === "bot" || currentStatu === "pending") {
       newValue = "human";
@@ -437,7 +459,6 @@ function RouteComponent() {
       if (res.ok) {
         const updatedStatus = newValue === "human" ? "Transferred" : "Active";
 
-        // Actualizar la lista
         setConversations((prev) =>
           prev.map((conv) =>
             conv.id === selectedConversation.id
@@ -450,7 +471,6 @@ function RouteComponent() {
           )
         );
 
-        // Actualizar la conversación seleccionada
         setSelectedConversation((prev) =>
           prev
             ? {
@@ -481,18 +501,20 @@ function RouteComponent() {
       const data = await res.json();
 
       if (res.ok) {
-        // Eliminar la conversación de la lista
         setConversations((prev) =>
           prev.filter((conv) => conv.id !== selectedConversation.id)
         );
 
-        // Actualizar la referencia también
         conversationsRef.current = conversationsRef.current.filter(
           (conv) => conv.id !== selectedConversation.id
         );
 
-        // Deseleccionar la conversación
         setSelectedConversation(null);
+
+        // En móvil, volver a la lista
+        if (isMobileView) {
+          setShowConversationList(true);
+        }
       } else {
         console.error("Error desde el servidor:", data);
       }
@@ -501,7 +523,7 @@ function RouteComponent() {
     }
   };
 
-  // Configurar WebSocket
+  // WebSocket effect (manteniendo la lógica original)
   useEffect(() => {
     const protocol = window.location.protocol === "https:" ? "wss" : "ws";
     const ws = new WebSocket(`${protocol}://nebula-server-test-843813356799.us-central1.run.app`);
@@ -514,7 +536,7 @@ function RouteComponent() {
       console.log("Conectado al WebSocket");
 
       // Configurar ping cada 30 segundos para mantener la conexión viva
-      pingInterval = setInterval(() => {
+      pingInterval = window.setInterval(() => {
         if (ws && ws.readyState === WebSocket.OPEN) {
           try {
             ws.send(JSON.stringify({ type: "ping", timestamp: Date.now() }));
@@ -869,13 +891,18 @@ function RouteComponent() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setSelectedConversation(null);
+        if (isMobileView) {
+          setShowConversationList(true);
+          setSelectedConversation(null);
+        } else {
+          setSelectedConversation(null);
+        }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [isMobileView]);
 
   // Componente de skeleton para una conversación
   const ConversationSkeleton = () => (
@@ -901,16 +928,23 @@ function RouteComponent() {
 
   // Renderizado del componente principal
   return (
-    <div className="flex flex-col p-6 gap-4 h-full">
-      <div>
-        <h1 className="text-2xl font-semibold text-text-dark">Conversaciones</h1>
-        <p className="text-text-light">Gestionar y supervisar las interacciones con los clientes</p>
+    <div className="flex flex-col h-screen lg:p-6 lg:gap-4">
+      {/* Header - Siempre visible */}
+      <div className="p-4 lg:p-0">
+        <h1 className="text-xl lg:text-2xl font-semibold text-dark dark:text-white">Conversaciones</h1>
+        <p className="text-sm lg:text-base text-light dark:text-gray-400">Gestionar y supervisar las interacciones con los clientes</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 flex-1 h-[calc(100vh-10rem)]">
+      {/* Container principal */}
+      <div className="flex-1 flex flex-col lg:grid lg:grid-cols-5 lg:gap-6 min-h-0">
+
         {/* Lista de conversaciones */}
-        <div className="lg:col-span-2 flex flex-col h-full">
-          <div className="bg-white rounded-t-lg shadow-sm p-4 border-b border-gray-200">
+        <div className={`
+          lg:col-span-2 flex flex-col h-full
+          ${isMobileView ? (showConversationList ? 'flex' : 'hidden') : 'flex'}
+        `}>
+          <div className="bg-white dark:bg-gray-800 lg:rounded-t-lg shadow-sm p-4 border-b border-gray-200">
+            {/* Buscador */}
             <div className="relative mb-4">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <LuSearch size={16} className="text-gray-400" />
@@ -920,22 +954,23 @@ function RouteComponent() {
                 placeholder="Buscar conversaciones..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light sm:text-sm"
+                className="block w-full pl-10 pr-3 py-2 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
               />
             </div>
 
+            {/* Filtros */}
             <div className="space-y-2">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-1">
                 {[
-                  { label: "Todos", value: "all", icon: <AlertCircle className="w-4 h-4" /> },
-                  { label: "Activo", value: "Active", icon: <CheckCircle className="w-4 h-4" /> },
-                  { label: "Pendiente", value: "Pending", icon: <Clock className="w-4 h-4" /> },
-                  { label: "Transferido", value: "Transferred", icon: <RefreshCw className="w-4 h-4" /> },
+                  { label: "Todos", value: "all", icon: <AlertCircle className="w-3 h-3 lg:w-4 lg:h-4" /> },
+                  { label: "Activo", value: "Active", icon: <CheckCircle className="w-3 h-3 lg:w-4 lg:h-4" /> },
+                  { label: "Pendiente", value: "Pending", icon: <Clock className="w-3 h-3 lg:w-4 lg:h-4" /> },
+                  { label: "Transferido", value: "Transferred", icon: <RefreshCw className="w-3 h-3 lg:w-4 lg:h-4" /> },
                 ].map((item) => (
                   <div key={item.value} className="relative flex justify-center">
                     <button
                       onClick={() => setStatusFilter(item.value)}
-                      className={`flex items-center gap-1 py-2 px-2 border-b-2 font-medium text-xs transition-all duration-200 ease-in-out w-full justify-center ${statusFilter === item.value
+                      className={`flex items-center gap-1 py-2 px-1 lg:px-2 border-b-2 font-medium text-xs transition-all duration-200 ease-in-out w-full justify-center ${statusFilter === item.value
                         ? `shadow-sm ${getStatusColorNav(item.value)}`
                         : 'border-transparent text-gray-500 hover:text-gray-300 hover:border-gray-300'
                         }`}
@@ -944,62 +979,49 @@ function RouteComponent() {
                       <span className="flex items-center justify-center">
                         {getStatusIcon(item.value)}
                       </span>
-                      <span className="truncate">{item.label}</span>
+                      <span className="">{item.label}</span>
                     </button>
                   </div>
                 ))}
               </div>
             </div>
-
           </div>
 
-          <div className="flex-1 overflow-y-auto bg-white rounded-b-lg shadow-sm max-h-[calc(100vh-16rem)]">
-            <h3 className="flex p-2 font-medium text-xs justify-center items-center text-gray-700 border-b shadow-xs border-gray-200">
+          {/* Lista de conversaciones */}
+          <div className="flex-1 overflow-y-auto bg-white dark:bg-gray-800 lg:rounded-b-lg shadow-sm">
+            <h3 className="flex p-2 font-medium text-xs justify-center items-center text-gray-700 dark:text-gray-400 border-b shadow-xs border-gray-200">
               Conversaciones recientes
             </h3>
 
             {isLoading ? (
-              // Loader con skeletons
               <div>
-                {/* Loader principal */}
                 <div className="flex items-center justify-center p-4 border-b border-gray-200">
                   <Loader2 className="w-5 h-5 text-blue-600 animate-spin mr-2" />
-                  <span className="text-sm text-gray-500">Cargando...</span>
+                  <span className="text-sm text-gray-500 dark:text-gray-200">Cargando...</span>
                 </div>
-
-                {/* Skeletons de conversaciones */}
                 {Array.from({ length: 3 }).map((_, index) => (
                   <ConversationSkeleton key={index} />
                 ))}
               </div>
             ) : filteredConversations.length === 0 ? (
-              // Sin conversaciones
-              <div className="p-4 text-center text-gray-500">
+              <div className="p-4 text-center text-gray-500 dark:text-gray-200">
                 No se encontraron conversaciones
               </div>
             ) : (
-              // Lista de conversaciones
               <div>
                 {filteredConversations.map((conversation) => (
                   <div
                     key={conversation.id}
-                    onClick={() => {
-                      setSelectedConversation(conversation);
-                      setConversations((prev) =>
-                        prev.map((conv) =>
-                          conv.id === conversation.id ? { ...conv, isUnread: false } : conv
-                        )
-                      );
-                    }}
-                    className={`p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer transition-colors
-            ${selectedConversation?.id === conversation.id ? "bg-gray-100" : ""}
-            ${conversation.isUnread ? "bg-blue-50" : ""}
-          `}
+                    onClick={() => handleConversationSelect(conversation)}
+                    className={`p-3 lg:p-4 border-b border-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 cursor-pointer transition-colors
+                      ${selectedConversation?.id === conversation.id ? "bg-gray-100 dark:bg-gray-700" : ""}
+                      ${conversation.isUnread ? "bg-blue-50 dark:bg-gray-700" : ""}
+                    `}
                   >
                     <div className="flex justify-between items-start mb-1">
                       <div className="flex items-center">
                         <div className="relative mr-3">
-                          <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600">
+                          <div className="w-8 h-8 lg:w-10 lg:h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 text-sm lg:text-base">
                             {conversation.username.charAt(0)}
                           </div>
                           {conversation.isUnread && (
@@ -1007,10 +1029,12 @@ function RouteComponent() {
                           )}
                         </div>
 
-                        <div>
-                          <h4 className="font-medium text-sm">{conversation.username}</h4>
-                          <div className="flex items-center text-sm text-gray-500">
-                            <span className="mr-2 text-[13px]">{conversation.messageCount} mensajes</span>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-medium text-sm lg:text-base dark:text-gray-100 truncate">
+                            {conversation.username}
+                          </h4>
+                          <div className="flex items-center text-xs lg:text-sm text-gray-500 dark:text-gray-300">
+                            <span className="mr-2">{conversation.messageCount} mensajes</span>
                             <span>•</span>
                             <span className="ml-2">
                               {getChannelIcon(conversation.channel)}
@@ -1018,17 +1042,19 @@ function RouteComponent() {
                           </div>
                         </div>
                       </div>
-                      <div className="text-xs text-gray-500 mt-2">{conversation.lastUpdated}</div>
+                      <div className="text-xs text-gray-500 dark:text-gray-300">
+                        {conversation.lastUpdated}
+                      </div>
                     </div>
 
                     <div className="flex justify-between items-center mt-2">
-                      <div className="flex items-center text-xs text-gray-500">
+                      <div className="flex items-center text-xs text-gray-500 dark:text-gray-300">
                         <Clock size={12} className="mr-1" />
-                        <span>Started {conversation.started}</span>
+                        <span className="truncate">Started {conversation.started}</span>
                       </div>
                       <div>
                         <span
-                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(conversation.status)}`}
+                          className={`inline-flex items-center px-2 lg:px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(conversation.status)}`}
                         >
                           {
                             conversation.status === "Active" ? "Activo"
@@ -1042,50 +1068,76 @@ function RouteComponent() {
               </div>
             )}
           </div>
-
         </div>
 
         {/* Panel de chat */}
-        <div className="lg:col-span-3 flex flex-col bg-white rounded-lg shadow-sm h-full overflow-hidden">
+        <div className={`
+          lg:col-span-3 flex flex-col bg-white dark:bg-gray-800 lg:rounded-lg shadow-sm h-full overflow-hidden
+          ${isMobileView ? (showConversationList ? 'hidden' : 'flex') : 'flex'}
+        `}>
           {selectedConversation ? (
             <>
               {/* Cabecera del chat */}
-              <div className="p-4 border-b border-gray-200 flex justify-between items-center">
-                <div className="flex items-center">
-                  <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 mr-3">
+              <div className="p-3 lg:p-4 border-b border-gray-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0">
+                <div className="flex items-center w-full sm:w-auto">
+                  {/* Botón de volver en móvil */}
+                  {isMobileView && (
+                    <button
+                      onClick={handleBackToList}
+                      className="mr-3 p-2 hover:bg-gray-900 rounded-full transition-colors"
+                    >
+                      <LuArrowLeft className="w-5 h-5 dark:text-white text-black" />
+                    </button>
+                  )}
+
+                  <div className="w-8 h-8 lg:w-10 lg:h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 mr-3">
                     {selectedConversation.username.charAt(0)}
                   </div>
-                  <div>
-                    <h3 className="font-medium text-md">{selectedConversation.username}</h3>
-                    <div className="flex items-center text-xs text-gray-500">
+
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-medium text-sm lg:text-base dark:text-gray-200 truncate">
+                      {selectedConversation.username}
+                    </h3>
+                    <div className="flex flex-wrap items-center text-xs text-gray-500 dark:text-gray-300">
                       <span className="flex items-center">
                         {getChannelIcon(selectedConversation.channel)}
                         <span className="ml-1">{selectedConversation.channel}</span>
                       </span>
                       <span className="mx-2">•</span>
-                      <span>Started {selectedConversation.started}</span>
+                      <span className="truncate">Started {selectedConversation.started}</span>
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center space-x-2">
-                  {/* <span
-                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(selectedConversation.status)}`}
+
+                {/* Botones de acción */}
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-1 w-full sm:w-auto">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleStatusChange}
+                    className="flex justify-center items-center px-2 py-1.5 text-xs lg:text-sm dark:bg-indigo-600 dark:text-gray-300 w-full sm:w-auto text-center"
                   >
-                    {selectedConversation.status}
-                  </span> */}
-                  <Button variant="outline" size="sm" onClick={handleStatusChange}>
-                    {
-                      selectedConversation.statusConversation === "human"
-                        ? "Abandonar chat"
-                        : selectedConversation.statusConversation === "pending"
-                          ? "Controlar chat"
-                          : "Tomar el chat"
-                    }
+                    <span className="block w-full text-center leading-none">
+                      {
+                        selectedConversation.statusConversation === "human"
+                          ? "Abandonar"
+                          : selectedConversation.statusConversation === "pending"
+                            ? "Controlar"
+                            : "Tomar"
+                      }
+                    </span>
                   </Button>
 
                   {selectedConversation.statusConversation === "human" && (
-                    <Button variant="outline" size="sm" className="bg-main text-white" onClick={handleResolvedConversation}>
-                      Resuelto
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={handleResolvedConversation}
+                      className="flex justify-center items-center bg-main text-white px-2 py-1.5 text-xs lg:text-sm dark:bg-indigo-600 dark:text-gray-300 w-full sm:w-auto text-center"
+                    >
+                      <span className="block w-full text-center leading-none">
+                        Resuelto
+                      </span>
                     </Button>
                   )}
                 </div>
@@ -1093,39 +1145,39 @@ function RouteComponent() {
 
               {/* Mensajes */}
               <div
-                className="flex-1 overflow-y-auto bg-[#efeae2] p-4"
+                className="flex-1 overflow-y-auto bg-[#efeae2] p-3 lg:p-4 dark:bg-[#161717]"
                 style={{
                   backgroundImage: "url('https://wiftucmoxgpvkxbyhrmk.supabase.co/storage/v1/object/public/tucan-img/tucan-marketing-digital/bg-whatsapp.png')",
                   backgroundSize: "contain",
                   backgroundRepeat: "repeat",
                   backgroundPosition: "center",
                   position: "relative",
-                  minHeight: "200px"
+                  minHeight: "200px",
                 }}
               >
                 {selectedConversation.messages.map((message) => (
                   <div
                     key={message.id}
-                    className={`mb-4 flex ${message.sender === "agent" ? "justify-end" : "justify-start"}`}
+                    className={`mb-3 lg:mb-4 flex ${message.sender === "agent" ? "justify-end" : "justify-start"}`}
                   >
                     {message.sender === "user" && (
-                      <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 mr-2">
+                      <div className="w-6 h-6 lg:w-8 lg:h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 mr-2 text-xs lg:text-sm flex-shrink-0">
                         {selectedConversation.username.charAt(0)}
                       </div>
                     )}
 
-                    <div className={`max-w-[70%] ${message.sender === "agent" ? "order-1" : "order-2"}`}>
+                    <div className={`max-w-[85%] lg:max-w-[70%] ${message.sender === "agent" ? "order-1" : "order-2"}`}>
                       <div
-                        className={`relative text-sm rounded-lg p-2 leading-snug ${message.sender === "agent"
-                          ? "bg-[#d9fdd3] text-[#111821] rounded-br-none"
-                          : "bg-white text-[#111821] rounded-tl-none shadow-sm"
+                        className={`relative text-sm lg:text-base rounded-lg p-2 lg:p-3 leading-snug ${message.sender === "agent"
+                          ? "bg-[#d9fdd3] text-[#111821] dark:bg-[#144d37] dark:text-white rounded-br-none"
+                          : "bg-white text-[#111821] dark:bg-[#242626] dark:text-white rounded-tl-none shadow-sm"
                           }`}
                       >
-                        <div className="pr-16 whitespace-pre-wrap break-words">
+                        <div className="pr-12 lg:pr-16 whitespace-pre-wrap break-words">
                           {message.content}
                         </div>
 
-                        <span className="absolute bottom-1 right-2 text-[11px] text-gray-500 whitespace-nowrap">
+                        <span className="absolute bottom-1 right-2 text-[10px] lg:text-[11px] text-gray-500 dark:text-gray-200 whitespace-nowrap">
                           {formatMessageTime(message.timestamp)}
                         </span>
                       </div>
@@ -1133,7 +1185,6 @@ function RouteComponent() {
                   </div>
                 ))}
 
-                {/* Este div invisible marca el fondo para hacer scroll automático */}
                 <div
                   ref={messagesEndRef}
                   style={{
@@ -1144,35 +1195,15 @@ function RouteComponent() {
               </div>
 
               {/* Input para enviar mensajes */}
-              <div className="p-4 border-t border-gray-200 mt-auto">
-                {/* <div className="flex space-x-2">
-                  <input
-                    value={newMessage}
-                    onChange={(e) => setNewMessage(e.target.value)}
-                    disabled={selectedConversation.statusConversation !== "human"}
-                    placeholder="Escribe un mensaje..."
-                    className="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light disabled:opacity-50"
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && !e.shiftKey) {
-                        e.preventDefault();
-                        handleSendMessage();
-                      }
-                    }}
-                  />
-
-                  <Button onClick={handleSendMessage} disabled={selectedConversation.statusConversation !== "human"}>
-                    Enviar
-                  </Button>
-                </div> */}
-
+              <div className="p-3 lg:p-4 border-t border-gray-200 mt-auto">
                 <div className="flex flex-col space-y-2">
                   {/* Mensaje de advertencia si la conversación está inactiva por más de 24 horas */}
                   {selectedConversation && selectedConversation.messages.length > 0 &&
                     isMessageOlderThan24Hours(selectedConversation.messages[selectedConversation.messages.length - 1].timestamp) && (
-                      <div className="bg-yellow-50 border border-yellow-200 rounded p-2 text-sm text-yellow-800">
+                      <div className="bg-yellow-50 border border-yellow-200 dark:border-yellow-400 rounded p-2 text-xs lg:text-sm text-yellow-800">
                         <div className="flex items-center">
-                          <AlertCircle className="w-4 h-4 mr-2" />
-                          Esta conversación ha estado inactiva por más de 24 horas y no se pueden enviar nuevos mensajes.
+                          <AlertCircle className="w-4 h-4 mr-2 flex-shrink-0" />
+                          <span>Esta conversación ha estado inactiva por más de 24 horas y no se pueden enviar nuevos mensajes.</span>
                         </div>
                       </div>
                     )}
@@ -1194,7 +1225,7 @@ function RouteComponent() {
                             ? "Conversación inactiva por más de 24h..."
                             : "Escribe un mensaje..."
                       }
-                      className="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-light focus:border-primary-light disabled:opacity-50"
+                      className="flex-grow p-2 lg:p-3 bg-gray-100 dark:bg-gray-700 dark:text-white dark:border-gray-700 border border-gray-300 focus rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 disabled:opacity-50"
                       onKeyDown={(e) => {
                         if (e.key === "Enter" && !e.shiftKey) {
                           e.preventDefault();
@@ -1210,6 +1241,7 @@ function RouteComponent() {
                         (selectedConversation.messages.length > 0 &&
                           isMessageOlderThan24Hours(selectedConversation.messages[selectedConversation.messages.length - 1].timestamp))
                       }
+                      className="px-3 lg:px-4 py-2 lg:py-3 text-sm"
                     >
                       Enviar
                     </Button>
@@ -1218,11 +1250,20 @@ function RouteComponent() {
               </div>
             </>
           ) : (
-            <div className="flex flex-col items-center justify-center h-full text-gray-500">
-              <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+            <div className="flex flex-col items-center justify-center h-full text-gray-500 p-4">
+              {isMobileView && (
+                <button
+                  onClick={handleBackToList}
+                  className="absolute top-4 left-4 p-2 hover:bg-gray-100 rounded-full transition-colors"
+                >
+                  <LuArrowLeft className="w-5 h-5 " />
+                </button>
+              )}
+
+              <div className="w-16 h-16 lg:w-20 lg:h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-10 w-10 text-gray-400"
+                  className="h-8 w-8 lg:h-10 lg:w-10 text-gray-400"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1235,15 +1276,14 @@ function RouteComponent() {
                   />
                 </svg>
               </div>
-              <h3 className="text-xl font-medium mb-2">No conversation selected</h3>
-              <p className="text-center max-w-md">
+              <h3 className="text-lg lg:text-xl font-medium mb-2">No conversation selected</h3>
+              <p className="text-center max-w-md text-sm lg:text-base">
                 Select a conversation from the list to view the messages and interact with the customer.
               </p>
             </div>
           )}
         </div>
       </div>
-
     </div>
   );
 }

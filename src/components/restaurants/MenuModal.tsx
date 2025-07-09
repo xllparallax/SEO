@@ -230,10 +230,10 @@ export default function MenuModal({
     <Modal
       open={isOpenModal}
       onClose={handleCloseModal}
-      className="p-6 max-h-screen overflow-y-auto">
+      className="p-6 max-h-screen overflow-y-auto dark:bg-gray-800">
 
       <div className="mb-6">
-        <h2 className="text-md font-medium mb-2 text-left">
+        <h2 className="text-md font-medium mb-2 text-left dark:text-white">
           {editMode ?
             (formMode === 'category' ? 'Editar categoría' : 'Editar plato') :
             (formMode === 'category' ? 'Crear nueva categoría' : 'Crear nuevo plato')
@@ -246,14 +246,14 @@ export default function MenuModal({
               <Button
                 variant={formMode === 'category' ? 'default' : 'outline'}
                 onClick={() => setFormMode('category')}
-                className='px-2 py-1.5 text-xs'
+                className='px-2 py-1.5 text-xs dark:text-gray-200'
               >
                 Categoría
               </Button>
               <Button
                 variant={formMode === 'item' ? 'default' : 'outline'}
                 onClick={() => setFormMode('item')}
-                className='px-2 py-1.5 text-xs'
+                className='px-2 py-1.5 text-xs dark:text-gray-200'
               >
                 Plato
               </Button>
@@ -266,7 +266,7 @@ export default function MenuModal({
         // Category form
         <form onSubmit={handleCreateCategory}>
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-500 mb-1">
               Nombre de la categoría
             </label>
             <input
@@ -274,7 +274,7 @@ export default function MenuModal({
               name="nameCategory"
               value={categoryForm.nameCategory}
               onChange={handleCategoryChange}
-              className="w-full p-2 border px-2 py-1.5 text-sm border-gray-300 rounded-md"
+              className="w-full p-2 border px-2 py-1.5 text-sm border-gray-300 rounded-md dark:bg-gray-700 dark:text-white dark:border-gray-700"
               required
             />
           </div>
@@ -284,7 +284,7 @@ export default function MenuModal({
               type="button"
               variant="outline"
               onClick={handleCloseModal}
-              className="px-2 py-1.5 text-xs mr-2"
+              className="px-2 py-1.5 text-xs mr-2 dark:bg-indigo-900 dark:text-white"
             >
               Cancelar
             </Button>
@@ -308,7 +308,7 @@ export default function MenuModal({
               name="organizationRestaurantMenuCategoryId"
               value={itemForm.organizationRestaurantMenuCategoryId}
               onChange={handleItemChange}
-              className="w-full p-2 px-2 py-1.5 text-sm border border-gray-300 rounded-md"
+              className="w-full p-2 px-2 py-1.5 text-sm border border-gray-300 rounded-md dark:bg-gray-700 dark:text-white dark:border-gray-700"
               required
             >
               <option value="" className='text-xs text-gray-400'>- Seleccionar categoría -</option>
@@ -329,7 +329,7 @@ export default function MenuModal({
               name="nameItem"
               value={itemForm.nameItem}
               onChange={handleItemChange}
-              className="w-full p-2 px-2 py-1.5 text-sm border border-gray-300 rounded-md"
+              className="w-full p-2 px-2 py-1.5 text-sm border border-gray-300 rounded-md dark:bg-gray-700 dark:text-white dark:border-gray-700"
               placeholder='Nombre del plato'
               required
             />
@@ -343,7 +343,7 @@ export default function MenuModal({
               name="descriptionItem"
               value={itemForm.descriptionItem}
               onChange={handleItemChange}
-              className="w-full p-2 text-sm border border-gray-300 rounded-md"
+              className="w-full p-2 text-sm border border-gray-300 rounded-md dark:bg-gray-700 dark:text-white dark:border-gray-700"
               placeholder='Descripción del plato, cartacteristicas, etc.'
               rows={3}
             />
@@ -367,10 +367,10 @@ export default function MenuModal({
           )} */}
 
           {/* PRECING */}
-          <div className="bg-gray-50 p-4 rounded-lg mb-6">
-            <h3 className="text-sm font-medium text-gray-700 mb-4">Configuración de Precios</h3>
+          <div className="bg-gray-50 dark:bg-gray-600 dark:text-white dark:border-gray-700 p-4 rounded-lg mb-6">
+            <h3 className="text-sm font-medium text-gray-700 dark:text-white mb-4">Configuración de Precios</h3>
 
-            <div className="text-sm text-gray-600 mb-4">
+            <div className="text-sm text-gray-600 dark:text-white mb-4">
               <p className="mb-1">Notas</p>
               <ul className="list-disc list-inside space-y-1 text-xs">
                 <li>El precio es opcional. Si no se asigna, el plato se guardará sin precio.</li>
@@ -388,13 +388,13 @@ export default function MenuModal({
 
               <div className="flex flex-col gap-4 items-end">
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">$</span>
+                  <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 dark:text-gray-200">$</span>
                   <input
                     type="text"
                     name="priceItem"
                     value={formatPriceDisplay(itemForm.priceItem)}
                     onChange={handleFormattedPriceChange}
-                    className="w-36 pl-6 pr-3 px-2 py-1 border border-gray-300 rounded-md text-sm"
+                    className="w-36 pl-6 pr-3 px-2 py-1 border border-gray-300 rounded-md text-sm dark:text-white dark:border-gray-500"
                     placeholder="25.000"
                   />
                 </div>
@@ -435,7 +435,7 @@ export default function MenuModal({
                 onChange={handleItemChange}
                 className="h-4 w-4 text-primary focus:ring-primary-light rounded"
               />
-              <label htmlFor="vegetarianItem" className="ml-2 text-sm text-gray-700">
+              <label htmlFor="vegetarianItem" className="ml-2 text-sm text-gray-700 dark:text-white">
                 Vegetariano
               </label>
             </div>
@@ -449,7 +449,7 @@ export default function MenuModal({
                 onChange={handleItemChange}
                 className="h-4 w-4 text-primary focus:ring-primary-light rounded"
               />
-              <label htmlFor="available" className="ml-2 text-sm text-gray-700">
+              <label htmlFor="available" className="ml-2 text-sm text-gray-700 dark:text-white">
                 Disponible
               </label>
             </div>
@@ -463,7 +463,7 @@ export default function MenuModal({
                 onChange={handleItemChange}
                 className="h-4 w-4 text-primary focus:ring-primary-light rounded"
               />
-              <label htmlFor="recommended" className="ml-2 text-sm text-gray-700">
+              <label htmlFor="recommended" className="ml-2 text-sm text-gray-700 dark:text-white">
                 Recomendado
               </label>
             </div>
@@ -475,7 +475,7 @@ export default function MenuModal({
               type="button"
               variant="outline"
               onClick={handleCloseModal}
-              className="px-2 py-1.5 text-xs mr-2"
+              className="px-2 py-1.5 text-xs mr-2 dark:bg-indigo-600 dark:text-gray-200"
             >
               Cancelar
             </Button>

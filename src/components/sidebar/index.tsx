@@ -163,7 +163,6 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
                   )}
                 </div>
               )}
-<<<<<<< HEAD
 
               {item.onClick ? (
                 <button
@@ -197,30 +196,14 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
                 // 🧭 Caso con Link (comportamiento normal)
                 <Link
                   to={item.path}
-                  className={`flex items-center ${collapsed ? "py-2 ml-1" : "p-2"} rounded-lg transition-all duration-200
+                  className={`flex items-center ${
+                    collapsed ? "py-2 ml-1" : "p-2"
+                  } rounded-lg transition-all duration-200
         ${
           item.isActive
             ? "bg-[#fbfbff] text-neutral-700 dark:bg-gray-800 dark:text-gray-200"
             : "text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
         }`}
-=======
-              <Link
-                to={item.path}
-                className={`flex items-center ${collapsed ? "py-2 ml-1" : "p-2"} rounded-lg transition-all duration-200
-                ${item.isActive
-                    ? "bg-[#fbfbff] text-neutral-700 dark:bg-gray-800 dark:text-gray-200"
-                    : "text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-                  }`}
-              >
-                <div
-                  className={`${item.isActive ? "text-indigo-400" : "text-neutral-700 dark:text-gray-300"}`}
-                >
-                  {item.icon}
-                </div>
-                <span
-                  className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${collapsed ? "opacity-0 w-0" : "opacity-100"
-                    } ${item.isActive ? "text-indigo-400" : ""}`}
->>>>>>> 4ca43bdf4ab93bbf3a52aa1dcbddb916d42a8f3c
                 >
                   <div
                     className={`${
@@ -249,14 +232,17 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
         <LanguageSelector collapsed={collapsed} />
 
         <button
-          className={`w-full flex items-center ${collapsed ? "py-2 ml-1" : "p-2"} cursor-pointer rounded-lg transition-all duration-200 text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800`}
+          className={`w-full flex items-center ${
+            collapsed ? "py-2 ml-1" : "p-2"
+          } cursor-pointer rounded-lg transition-all duration-200 text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800`}
         >
           <div className="text-neutral-700 dark:text-gray-300">
             <Bell size={17} />
           </div>
           <span
-            className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${collapsed ? "opacity-0 w-0" : "opacity-100"
-              }`}
+            className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${
+              collapsed ? "opacity-0 w-0" : "opacity-100"
+            }`}
           >
             {t("common:navigation.notifications")}
           </span>
@@ -265,14 +251,17 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
         <div className="relative">
           <button
             onClick={handleThemeMenuToggle}
-            className={`w-full flex items-center ${collapsed ? "py-2 ml-1" : "p-2"} cursor-pointer rounded-lg transition-all duration-200 text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800`}
+            className={`w-full flex items-center ${
+              collapsed ? "py-2 ml-1" : "p-2"
+            } cursor-pointer rounded-lg transition-all duration-200 text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800`}
           >
             <div className="text-neutral-700 dark:text-gray-300">
               {themeConfig.icon}
             </div>
             <span
-              className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${collapsed ? "opacity-0 w-0" : "opacity-100"
-                }`}
+              className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${
+                collapsed ? "opacity-0 w-0" : "opacity-100"
+              }`}
             >
               {!collapsed && themeConfig.text}
             </span>
@@ -306,14 +295,17 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
         <Link
           // @ts-expect-error Allow
           to="/settings"
-          className={`flex items-center ${collapsed ? "py-2 ml-1" : "p-2"} rounded-lg transition-all duration-200 text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800`}
+          className={`flex items-center ${
+            collapsed ? "py-2 ml-1" : "p-2"
+          } rounded-lg transition-all duration-200 text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800`}
         >
           <div className="text-neutral-700 dark:text-gray-300">
             <Settings size={17} />
           </div>
           <span
-            className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${collapsed ? "opacity-0 w-0" : "opacity-100"
-              }`}
+            className={`text-xs font-semibold ml-3 transition-all duration-300 line-clamp-1 ${
+              collapsed ? "opacity-0 w-0" : "opacity-100"
+            }`}
           >
             {t("common:navigation.settings")}
           </span>
@@ -338,8 +330,9 @@ const ThemeOption: React.FC<{
 
   return (
     <div
-      className={`flex flex-col gap-3 w-54 p-3 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer ${isActive ? "bg-gray-100 dark:bg-gray-700" : ""
-        }`}
+      className={`flex flex-col gap-3 w-54 p-3 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer ${
+        isActive ? "bg-gray-100 dark:bg-gray-700" : ""
+      }`}
       onClick={handleClick}
     >
       {image ? (
@@ -383,8 +376,7 @@ export function Sidebar() {
     const isRetail = pathname === "/retail";
     const isAgent = pathname === "/agents";
     const isProfile = pathname === "/user/profile";
-    const isSidebarHome =
-      isHome || isAgents || isRetail || isPathInSection("user");
+    const isSidebarHome = isHome || isAgents || isRetail;
 
     return {
       isHome,
@@ -421,8 +413,9 @@ export function Sidebar() {
       )}
 
       <aside
-        className={`hidden md:flex flex-col justify-between h-screen bg-white transition-all duration-300 ease-in-out ${collapsed ? "w-16" : "w-64"
-          }`}
+        className={`hidden md:flex flex-col justify-between h-screen bg-white transition-all duration-300 ease-in-out ${
+          collapsed ? "w-16" : "w-64"
+        }`}
         onMouseEnter={() => setCollapsed(false)}
         onMouseLeave={() => setCollapsed(true)}
       >
@@ -482,7 +475,7 @@ export function Sidebar() {
         {navigationState.isSidebarHome && (
           <SidebarContent
             navItems={homeNavItems(pathname)}
-            setCollapsed={() => { }}
+            setCollapsed={() => {}}
             isOpen={isOpen}
             setIsOpen={setIsOpen}
           />
@@ -490,7 +483,7 @@ export function Sidebar() {
         {navigationState.isPricing && (
           <SidebarContent
             navItems={pricingNavItems(pathname)}
-            setCollapsed={() => { }}
+            setCollapsed={() => {}}
             isOpen={isOpen}
             setIsOpen={setIsOpen}
           />
@@ -498,7 +491,7 @@ export function Sidebar() {
         {navigationState.isSeo && (
           <SidebarContent
             navItems={seoNavItems(pathname)}
-            setCollapsed={() => { }}
+            setCollapsed={() => {}}
             isOpen={isOpen}
             setIsOpen={setIsOpen}
           />
@@ -506,7 +499,7 @@ export function Sidebar() {
         {navigationState.isRestaurant && (
           <SidebarContent
             navItems={restaurantNavItems(pathname)}
-            setCollapsed={() => { }}
+            setCollapsed={() => {}}
             isOpen={isOpen}
             setIsOpen={setIsOpen}
           />

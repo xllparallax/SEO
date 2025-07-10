@@ -942,7 +942,7 @@ function RouteComponent() {
 
           {/* Lista de conversaciones */}
           <div className={`
-          lg:col-span-2 flex flex-col h-full
+          lg:col-span-2 flex flex-col h-full overflow-y-auto
           ${isMobileView ? (showConversationList ? 'flex' : 'hidden') : 'flex'}
         `}>
             <div className="bg-white dark:bg-gray-800 lg:rounded-t-lg shadow-sm p-4 border-b border-gray-200">

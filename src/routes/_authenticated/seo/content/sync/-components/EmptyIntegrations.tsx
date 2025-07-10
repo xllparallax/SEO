@@ -6,7 +6,7 @@ const EmptyIntegrations = () => {
   return (
     <div className="text-center grid place-items-center my-12" >
       <div className="rounded-full bg-red-500/20 dark:bg-red-500/30 p-3 mb-2">
-        <RefreshCwOff className="w-6 h-6 text-destructive dark:text-destructive/90" />
+        <RefreshCwOff className="w-6 h-6 text-destructive text-red-500" />
       </div>
       <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
         {t("seo:sync.emptyState.title")}

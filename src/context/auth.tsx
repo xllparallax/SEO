@@ -60,12 +60,26 @@ export function authOptions() {
   return queryOptions({
     queryKey: ["auth"],
     queryFn: async () => {
+      console.log("🔄 Auth query: Checking session...");
+      const userAgent = navigator.userAgent;
+      const isSafari = userAgent.includes("Safari") && !userAgent.includes("Chrome");
+      
+      console.log("🌍 Browser info:", {
+        userAgent,
+        isSafari,
+        cookies: document.cookie || "No cookies visible",
+      });
+      
       const data = await getSession();
+      
+      console.log("🔐 Session response:", data);
 
       if (data.message === "No hay sesión activa.") {
+        console.log("⚠️ No active session found");
         return null;
       }
 
+      console.log("✅ Session data retrieved:", data.data);
       return data.data;
     },
     staleTime: 1000 * 60 * 5,

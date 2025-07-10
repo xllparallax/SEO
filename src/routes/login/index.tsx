@@ -1,11 +1,10 @@
 import axios from "axios";
 import { Logo } from "../../components/ui/logo";
 import { Info } from "lucide-react";
-// import ImgRoot from "../../../public/imgs/root.webp";
 import { Button } from "../../components/ui/button";
 import { useState } from "react";
 import { apiClient } from "../../http";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { DecorativeArea } from "./-components/decorative-area";
 import { createFileRoute } from "@tanstack/react-router";
 import { AlertNotification } from "../../components/ui/alerts";
@@ -22,14 +21,21 @@ function Login() {
     password: "",
   });
 
+  const queryClient = useQueryClient();
+
   const {
     mutateAsync: signIn,
     isPending,
-    isError,
   } = useMutation({
     mutationKey: ["signIn"],
     mutationFn: async (data: UserSignIn) => {
-      await apiClient.post(
+      console.log("🚀 Starting login request...", {
+        email: data.email,
+        withCredentials: true,
+        baseURL: apiClient.defaults.baseURL,
+      });
+      
+      const response = await apiClient.post(
         "/auth/sign-in",
         {
           email: data.email,
@@ -39,13 +45,54 @@ function Login() {
           withCredentials: true,
         }
       );
+      
+      console.log("🎯 Login response:", {
+        status: response.status,
+        data: response.data,
+        headers: response.headers,
+      });
+      
+      // Check if cookies are visible (they won't be due to httpOnly)
+      console.log("🍪 Document cookies after login:", document.cookie);
+      
+      return response.data;
     },
-    onSuccess: () => {
-      window.location.href = "/";
+    onSuccess: async (data) => {
+      console.log("✅ Login successful:", data);
+      
+      // Clear the cache to ensure fresh data
+      queryClient.clear();
+      
+      // Increase delay for Safari
+      const delay = navigator.userAgent.includes("Safari") && !navigator.userAgent.includes("Chrome") ? 500 : 100;
+      console.log(`⏱️ Waiting ${delay}ms before redirect (Safari: ${navigator.userAgent.includes("Safari") && !navigator.userAgent.includes("Chrome")})`);
+      
+      await new Promise(resolve => setTimeout(resolve, delay));
+      
+      // Check session immediately
+      try {
+        console.log("🔍 Checking session after login...");
+        const sessionResponse = await apiClient.get("/session");
+        console.log("🔐 Session check result:", sessionResponse.data);
+      } catch (error) {
+        console.error("❌ Session check failed:", error);
+      }
+      
+      // Use replace to prevent back button issues
+      console.log("🚦 Redirecting to home...");
+      window.location.replace("/");
     },
     onError: (error) => {
+      console.error("❌ Login error:", error);
       if (axios.isAxiosError(error)) {
-        AlertNotification({ message: error.response?.data.message });
+        console.error("📊 Error details:", {
+          status: error.response?.status,
+          data: error.response?.data,
+          headers: error.response?.headers,
+        });
+        AlertNotification({ 
+          message: error.response?.data?.message || "Error al iniciar sesión" 
+        });
       }
     },
   });
@@ -53,23 +100,16 @@ function Login() {
   const handleOnSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    signIn({ email: user.email, password: user.password });
+    if (!user.email || !user.password) {
+      AlertNotification({ message: "Por favor completa todos los campos" });
+      return;
+    }
+
+    await signIn({ email: user.email, password: user.password });
   };
 
   return (
     <div className="h-screen w-full flex items-center justify-center bg-[#fbfbff] dark:bg-gray-900">
-      {/* Área decorativa */}
-      {/* <aside
-        className="hidden md:block flex-1 h-full w-full"
-        aria-hidden="true"
-      >
-        <img
-          src={ImgRoot}
-          alt="Imagen decorativa"
-          draggable="false"
-          className="w-full h-full object-cover object-left"
-        />
-      </aside> */}
       <div className="flex items-center justify-center flex-1 h-full w-full p-7 md:p-5">
         <section
           className="flex flex-col gap-7 w-96 h-auto"
@@ -107,6 +147,7 @@ function Login() {
                 placeholder="rXbYI@example.com"
                 onChange={(e) => setUser({ ...user, email: e })}
                 aria-describedby="email-help"
+                required
               />
 
               <FloatingLabelInput
@@ -116,6 +157,7 @@ function Login() {
                 placeholder="••••••••"
                 onChange={(e) => setUser({ ...user, password: e })}
                 aria-describedby="password-help"
+                required
               />
             </fieldset>
 
@@ -123,7 +165,7 @@ function Login() {
               isLoading={isPending}
               type="submit"
               className="flex items-center justify-center text-sm font-normal px-4 py-3 bg-indigo-500"
-              disabled={!isError && isPending}
+              disabled={isPending}
               aria-describedby="submit-help"
             >
               Iniciar Sesión

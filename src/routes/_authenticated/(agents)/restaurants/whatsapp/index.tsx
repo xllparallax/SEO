@@ -196,7 +196,7 @@ function RouteComponent() {
 
   return (
     <Section>
-      <div className="p-4 lg:p-6 space-y-4 lg:space-y-6">
+      <div className="lg:p-6 space-y-4 lg:space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h1 className="text-xl lg:text-2xl font-semibold text-black dark:text-white">WhatsTrigger</h1>

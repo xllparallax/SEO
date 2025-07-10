@@ -202,7 +202,7 @@ function RouteComponent() {
   return (
     <>
       {isLoading ? (
-        <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
+        <div className="flex-1 flex flex-col h-full overflow-y-auto gap-4">
           <div className="flex flex-col justify-center items-center h-full">
             <img
               src={restLoading}
@@ -216,7 +216,7 @@ function RouteComponent() {
         </div>
       ) : (
         <Section>
-          <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
+          <div className="flex-1 flex flex-col h-full overflow-y-auto gap-4">
 
             <div className="flex flex-col md:flex-row justify-between md:items-center mb-6 gap-4 md:gap-0">
               <div>
@@ -346,12 +346,12 @@ function RouteComponent() {
                     />
                     <div className="w-11 h-6 bg-slate-300 rounded-full transition-colors duration-300 
                       peer-checked:bg-indigo-500
-                      group-hover:brightness-95" 
+                      group-hover:brightness-95"
                     />
                     <div className="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-md 
                       transition-transform duration-300 
                       peer-checked:translate-x-5 
-                      group-hover:brightness-105" 
+                      group-hover:brightness-105"
                     />
                   </label>
                 </div>
@@ -406,7 +406,7 @@ function RouteComponent() {
                           size="sm"
                           icon={<LucideEdit size={14} />}
                           onClick={() => handleEditItem(item)}
-                          className='px-3 py-1.5 text-xs dark:bg-indigo-600 dark:text-gray-200 dark:border-indigo-600'
+                          className='px-2 py-1.5 text-xs justify-center dark:bg-indigo-600 dark:text-gray-200 dark:border-indigo-600'
                         >
                           Editar
                         </Button>
@@ -433,7 +433,7 @@ function RouteComponent() {
                     </label>
                   </div> */}
 
-                        <div className="flex gap-2">
+                        <div className="flex gap-2 sm:flex-row justify-center items-center text-center">
                           <select
                             value={item.available ? "available" : "unavailable"}
                             onChange={() => handleToggleAvailability(item.id, item.available)}
@@ -452,21 +452,23 @@ function RouteComponent() {
             </div>
 
             {totalItems > 0 && (
-              <div className="flex justify-center mt-6 gap-4">
+              <div className="flex flex-col sm:flex-row justify-center items-center mt-6 gap-3 sm:gap-4 text-center">
                 <Button
                   onClick={() => handlePagination(currentPage - 1)}
-                  className='px-3 py-1.5 text-xs'
+                  className="px-2 py-1.5 text-sm w-full justify-center sm:w-auto"
                   disabled={currentPage === 1}
                   icon={<LuArrowLeft size={16} />}
                 >
                   Anterior
                 </Button>
-                <span className="flex items-center text-lg dark:text-gray-200">
+
+                <span className="text-sm sm:text-base text-gray-700 dark:text-gray-200">
                   Página {currentPage} de {totalPages}
                 </span>
+
                 <Button
                   onClick={() => handlePagination(currentPage + 1)}
-                  className='px-3 py-1.5 text-xs'
+                  className="px-2 py-1.5 text-sm w-full justify-center sm:w-auto"
                   disabled={currentPage === totalPages}
                   icon={<LuArrowRight size={16} />}
                 >

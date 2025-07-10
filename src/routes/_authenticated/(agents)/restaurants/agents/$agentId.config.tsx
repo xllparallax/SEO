@@ -1069,7 +1069,7 @@ function RouteComponent() {
 
   return (
     <Section>
-      <div className='w-full p-6'>
+      <div className='w-full'>
         {isLoading && (
           <>
             <div className="flex justify-center items-center w-full h-[calc(100vh-100px)]">
@@ -1088,8 +1088,7 @@ function RouteComponent() {
 
         {!isLoading && (
           <>
-            <div
-              className={clsx(
+            <div className={clsx(
                 // 'w-full',
                 isBasicUser(userRole) && 'flex justify-center',
                 userRole === 'super_admin' && 'grid grid-cols-1 lg:grid-cols-3 gap-6',

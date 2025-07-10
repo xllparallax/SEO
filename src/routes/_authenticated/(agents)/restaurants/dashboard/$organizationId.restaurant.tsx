@@ -310,7 +310,7 @@ function RouteComponent() {
 
   return (
     <Section>
-      <div className="flex flex-col p-6 gap-4 h-full">
+      <div className="flex flex-col gap-4 h-full">
         {/* Estado general de carga */}
         {/* {isLoading && (
         <div className="bg-blue-50 border border-blue-200 rounded p-3 mb-4">

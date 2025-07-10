@@ -11,6 +11,7 @@ import {
   LuX,
 } from "react-icons/lu";
 import RestaurantCard from "../../../../../components/restaurants/RestaurantsCard"; 
+import { Section } from "../../../../../components/ui/section";
 export const Route = createFileRoute(
   "/_authenticated/(agents)/restaurants/restaurants/"
 )({
@@ -97,8 +98,8 @@ function RouteComponent() {
   const handleViewRestaurant = () => { }
 
   return (
-    <>
-      <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
+    <Section>
+      <div className="flex-1 flex flex-col h-full overflow-y-auto gap-4">
 
         <div className="flex flex-col items-center justify-center mb-6 lg:flex-row lg:justify-between">
           <div className="flex flex-col items-center sm:flex-col sm:items-start">
@@ -222,6 +223,6 @@ function RouteComponent() {
         </div>
 
       </div>
-    </>
+    </Section>
   );
 }

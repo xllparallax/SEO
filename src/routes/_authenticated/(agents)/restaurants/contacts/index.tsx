@@ -362,7 +362,7 @@ function RouteComponent() {
 
   return (
     <Section>
-      <div className="p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4">
+      <div className="flex-1 flex flex-col h-full overflow-y-auto gap-4">
         <div className="mb-6 flex flex-col items-center sm:items-start text-center sm:text-left">
           <h1 className="text-2xl font-semibold text-black dark:text-white">Gestión de contactos</h1>
           <p className="text-gray-500 dark:text-gray-400 mt-1">

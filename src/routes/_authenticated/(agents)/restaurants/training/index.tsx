@@ -184,7 +184,7 @@ function RouteComponent() {
 
   return (
     <Section>
-      <div className='p-6 flex-1 flex flex-col h-full overflow-y-auto gap-4'>
+      <div className='flex-1 flex flex-col h-full overflow-y-auto gap-4'>
         <div className='flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6'>
           <div>
             <h1 className='text-2xl font-semibold text-black dark:text-white'>Capacitaciones</h1>

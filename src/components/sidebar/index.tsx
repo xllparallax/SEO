@@ -199,11 +199,11 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
                   className={`flex items-center ${
                     collapsed ? "py-2 ml-1" : "p-2"
                   } rounded-lg transition-all duration-200
-        ${
-          item.isActive
-            ? "bg-[#fbfbff] text-neutral-700 dark:bg-gray-800 dark:text-gray-200"
-            : "text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-        }`}
+                ${
+                  item.isActive
+                    ? "bg-[#fbfbff] text-neutral-700 dark:bg-gray-800 dark:text-gray-200"
+                    : "text-neutral-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+                }`}
                 >
                   <div
                     className={`${

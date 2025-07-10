@@ -1,4 +1,3 @@
-// import { Can } from "../can";
 import { Link } from "@tanstack/react-router";
 import { useAuth } from "../../context/auth";
 import { apiClient } from "../../http";
@@ -76,11 +75,13 @@ export function UserProfileDropdown({
               className="w-8 h-8 rounded-full object-cover"
             />
           ) : (
-            <div className="relative flex items-center justify-center h-8 w-8 flex-shrink-0 rounded-full bg-white">
-              <span className="text-base font-semibold text-purple-700">
-                {data?.user?.name?.charAt(0).toUpperCase()}
-              </span>
-              <div className="absolute bottom-0.5 right-0.5 w-2 h-2 bg-green-500 rounded-full" />
+            <div className="relative flex items-center justify-center h-14 w-8 flex-shrink-0 rounded-full ">
+              <div className="bg-white rounded-full w-8 h-8">
+                <span className="text-base font-semibold text-purple-700">
+                  {data?.user?.name?.charAt(0).toUpperCase()}
+                </span>
+                <div className="absolute bottom-3 right-0.5 w-2 h-2 bg-green-500 rounded-full" />
+              </div>
             </div>
           )
         ) : (
@@ -113,7 +114,9 @@ export function UserProfileDropdown({
             </div>
             <ChevronDown
               size={16}
-              className={`text-gray-400 flex-shrink-0 transition-transform ml-2 ${isOpen ? "rotate-180" : ""}`}
+              className={`text-gray-400 flex-shrink-0 transition-transform ml-2 ${
+                isOpen ? "rotate-180" : ""
+              }`}
             />
           </div>
         )}
@@ -121,7 +124,7 @@ export function UserProfileDropdown({
 
       {isOpen && !collapsed && (
         <div
-          className="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-lg py-1 z-10 border border-gray-200"
+          className="absolute left-0 trasition-all duration-600 mt-2 w-56 bg-white rounded-lg shadow-lg py-1 z-10 border border-gray-200"
           onClick={handleDropdownClick}
         >
           <div className="flex flex-col gap-0.5 px-4 py-3 border-b border-gray-100">

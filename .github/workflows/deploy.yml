@@ -1,4 +1,4 @@
-name: Deploy nebula-client-restaurants to Cloud Run
+name: Deploy client to Cloud Run
 
 on:
   push:
@@ -34,21 +34,21 @@ jobs:
         run: gcloud auth configure-docker
 
       - name: Build Docker image
-        run: docker-compose -f docker-compose.yml build nebula-client-restaurants
+        run: docker-compose -f docker-compose.yml build client
 
       - name: Configure Docker for Artifact Registry
         run: gcloud auth configure-docker us-central1-docker.pkg.dev
 
       - name: Tag Docker image
-        run: docker tag nebula-client-restaurants:latest us-central1-docker.pkg.dev/${{ env.PROJECT_ID }}/backend-images/nebula-client-restaurants
+        run: docker tag client:latest us-central1-docker.pkg.dev/${{ env.PROJECT_ID }}/nebula/client
 
       - name: Push Docker image
-        run: docker push us-central1-docker.pkg.dev/${{ env.PROJECT_ID }}/backend-images/nebula-client-restaurants
+        run: docker push us-central1-docker.pkg.dev/${{ env.PROJECT_ID }}/nebula/client
 
       - name: Deploy to Cloud Run
         run: |
-          gcloud run deploy nebula-client-restaurants \
-            --image us-central1-docker.pkg.dev/${{ env.PROJECT_ID }}/backend-images/nebula-client-restaurants \
+          gcloud run deploy client \
+            --image us-central1-docker.pkg.dev/${{ env.PROJECT_ID }}/nebula/client \
             --platform managed \
             --region us-central1 \
             --allow-unauthenticated \

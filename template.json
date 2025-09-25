@@ -1,0 +1,72 @@
+{
+  "template_id": "template_1",
+  "page_type": "category_business",
+  "sections": [
+    {
+      "section_type": "hero",
+      "components": [
+        {
+          "component_type": "text",
+          "props": {
+            "type": "h1"
+          }
+        },
+        {
+          "component_type": "text",
+          "props": {
+            "type": "p"
+          }
+        },
+        {
+          "component_type": "image",
+          "props": {
+            "type": "img",
+            "dimensions": {
+              "width": 100,
+              "height": 100
+            }
+          }
+        },
+        {
+          "component_type": "categories",
+          "props": {
+            "max_items": 3
+          }
+        }
+      ]
+    },
+    {
+      "section_type": "content",
+      "components": [
+        {
+          "component_type": "text",
+          "props": {
+            "type": "p"
+          }
+        },
+        {
+          "component_type": "slider_images",
+          "props": {
+            "max_items": 3,
+            "dimensions": {
+              "width": 100,
+              "height": 100
+            }
+          }
+        },
+        {
+          "component_type": "slider_articles",
+          "props": {
+            "max_items": 3
+          }
+        },
+        {
+          "component_type": "products",
+          "props": {
+            "max_items": 3
+          }
+        }
+      ]
+    }
+  ]
+}

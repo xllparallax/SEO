@@ -1,0 +1,194 @@
+{
+  "components": [
+    {
+      "id": "id",
+      "name": "hero",
+      "props": {
+        "type": "section",
+        "description": ""
+      }
+    },
+    {
+      "id": "id",
+      "name": "content",
+      "props": {
+        "type": "section",
+        "description": ""
+      }
+    },
+
+    {
+      "id": "id",
+      "name": "text",
+      "props": {
+        "type": "h1 | h2 | h3 | h4 | h5 | h6 | p",
+        "content": ""
+      }
+    },
+    {
+      "id": "id",
+      "name": "image",
+      "props": {
+        "type": "img",
+        "src": "",
+        "link": "",
+        "alt": "",
+        "dimensions": {
+          "width": 0,
+          "height": 0
+        }
+      }
+    },
+    {
+      "id": "id",
+      "name": "cta",
+      "props": {
+        "content": "",
+        "link": ""
+      }
+    },
+    {
+      "id": "id",
+      "name": "product",
+      "props": {
+        "filter": {
+          "category_id": "",
+          "product_id": "",
+          "best_sellers": false,
+          "price_range": {
+            "min": 0,
+            "max": 0
+          },
+          "brand": "",
+          "seller": ""
+        }
+      }
+    },
+    {
+      "id": "id",
+      "name": "image_slider",
+      "props": {
+        "max_items": 0,
+        "dimensions": {
+          "width": 0,
+          "height": 0
+        },
+        "content": [
+          {
+            "image": "",
+            "link": "",
+            "alt": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "id",
+      "name": "list_articles",
+      "props": {
+        "max_items": 0,
+        "items": [
+          {
+            "positions": [1],
+            "filter_by": "manual | most_recent | most_viewed | most_liked | most_searched | best_sellers | promotional",
+            "article_ids": ["a987-xyz"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "id",
+      "name": "categories"
+    },
+    {
+      "id": "id",
+      "name": "list_products",
+      "props": {
+        "max_items": 1,
+        "items": [
+          {
+            "position": 1,
+            "filter_by": "manual | most_recent | most_viewed | most_liked | most_searched | best_sellers | promotional",
+            "product_id": "a987-xyz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "id",
+      "name": "smart_recommender_products",
+      "props": {
+        "title": "You might also like...",
+        "modes": [
+          {
+            "type": "most_popular_alternatives",
+            "label": "Most popular alternatives"
+          },
+          {
+            "type": "frequently_bought_together",
+            "label": "Frequently bought together"
+          },
+          {
+            "type": "personalized_recommendations",
+            "label": "Personalized recommendations"
+          },
+          {
+            "type": "most_popular_alternatives",
+            "label": "Most popular alternatives"
+          }
+        ]
+      }
+    },
+    {
+      "id": "id",
+      "name": "category_smart_display",
+      "props": {
+        "modes": [
+          {
+            "type": "best_sellers",
+            "label": "Best sellers"
+          },
+          {
+            "type": "new_arrivals",
+            "label": "New arrivals"
+          },
+          {
+            "type": "top_performing_subcategories",
+            "label": "Top performing subcategories"
+          },
+          {
+            "type": "personalized_sort",
+            "label": "Personalized sort"
+          }
+        ]
+      }
+    },
+    {
+      "id": "id",
+      "name": "banner",
+      "props": {
+        "max_items": 0,
+        "dimensions": {
+          "width": 0,
+          "height": 0
+        },
+        "items": [
+          {
+            "position": 1,
+            "src": "",
+            "link": "",
+            "alt": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "id",
+      "name": "posts_social_media",
+      "props": {
+        "max_items": 0,
+        "source": "instagram | facebook | twitter | youtube"
+      }
+    }
+  ]
+}

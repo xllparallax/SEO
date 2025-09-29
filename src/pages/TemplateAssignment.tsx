@@ -1,149 +1,162 @@
-import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Search, Filter, Star, Bot, CheckCircle } from "lucide-react";
-import { useTemplates } from "../hooks/useTemplates";
-import { useOrganizations } from "../hooks/useOrganizations";
 import { useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { useSearchParams, Link } from "react-router-dom";
+import { ArrowLeft, Building2, FileText, Package, Folder } from "lucide-react";
+import { TemplatesService } from "../services/template";
+
+interface Topology {
+  type: string;
+  name: string;
+  items: any[];
+  assignedTemplates: Record<string, string>;
+}
 
 export default function TemplateAssignment() {
-  const { orgId, pageType } = useParams();
-  const { templates, loading } = useTemplates();
-  const { getOrganizationById, assignTemplateToPage } = useOrganizations();
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchParams] = useSearchParams();
+  const organizationId = searchParams.get("organizationId");
+  const [selectedTopology, setSelectedTopology] = useState<string | null>(null);
 
-  const organization = orgId ? getOrganizationById(orgId) : null;
-  const currentPage = organization?.pages.find(p => p.type === pageType);
+  const { data: topologiesData, isLoading } = useQuery({
+    queryKey: ["topologies", organizationId],
+    queryFn: () => TemplatesService.getTopologies(organizationId!),
+    enabled: !!organizationId,
+  });
 
-  const pageTypeNames = {
-    "business-categories": "Categorías de Negocio",
-    products: "Productos",
-    "content-categories": "Categorías de Contenido",
-    content: "Contenido",
+  const assignTemplateMutation = useMutation({
+    mutationFn: (data: {
+      templateId: string;
+      entityType: string;
+      entityId: string;
+    }) => TemplatesService.assignTemplate(data),
+  });
+
+  const handleAssignTemplate = (entityId: string, templateId: string) => {
+    if (!selectedTopology) return;
+
+    assignTemplateMutation.mutate({
+      templateId,
+      entityType: selectedTopology,
+      entityId,
+    });
   };
 
-  const filteredTemplates = templates.filter(template =>
-    template.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    template.description.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
-  const handleAssignTemplate = (templateId: string) => {
-    if (orgId && currentPage) {
-      assignTemplateToPage(orgId, currentPage.id, templateId);
-    }
-  };
+  if (isLoading) {
+    return <div>Cargando topologías...</div>;
+  }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center space-x-4">
-        <Link
-          to={`/organization/${orgId}/pages`}
-          className="p-2 text-gray-400 hover:text-gray-600"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">
-            {pageTypeNames[pageType as keyof typeof pageTypeNames]}
-          </h1>
-          <p className="text-gray-600">
-            {currentPage?.templateName 
-              ? `Plantilla actual: ${currentPage.templateName}` 
-              : "Selecciona una plantilla para asignar"
-            }
-          </p>
-        </div>
-      </div>
-
-      {/* Filtros y búsqueda */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
-        <div className="flex items-center space-x-4">
-          <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-            <input
-              type="text"
-              placeholder="Buscar plantillas..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            />
+    <div className="min-h-screen bg-gray-50/50">
+      <div>
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center space-x-4">
+            <Link
+              to={`/templates?organizationId=${organizationId}`}
+              className="p-2 text-gray-400 hover:text-gray-600"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </Link>
+            <div>
+              <h1 className="text-2xl font-semibold text-gray-900 mb-2">
+                Asignar Plantillas
+              </h1>
+              <p className="text-gray-500 text-sm">
+                Asigna plantillas a las topologías de página
+              </p>
+            </div>
           </div>
-          <button className="flex items-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-            <Filter className="h-4 w-4 mr-2" />
-            Filtros
-          </button>
-        </div>
-      </div>
-
-      {/* Lista de plantillas */}
-      <div className="bg-white rounded-lg border border-gray-200">
-        <div className="p-6 border-b border-gray-200">
-          <h2 className="text-lg font-semibold text-gray-900">
-            Plantillas Disponibles
-          </h2>
         </div>
 
-        {loading ? (
-          <div className="p-6 text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="mt-2 text-gray-600">Cargando plantillas...</p>
-          </div>
-        ) : (
-          <div className="p-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredTemplates.map((template) => {
-                const isAssigned = currentPage?.templateId === template.id;
-                
-                return (
-                  <div
-                    key={template.id}
-                    className={`border rounded-lg p-4 hover:shadow-md transition-shadow ${
-                      isAssigned ? 'border-green-500 bg-green-50' : 'border-gray-200'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between mb-3">
-                      <h3 className="font-semibold text-gray-900">{template.name}</h3>
-                      <div className="flex items-center space-x-1">
-                        {template.isStarred && (
-                          <Star className="h-4 w-4 text-yellow-500" />
-                        )}
-                        {template.hasAI && (
-                          <Bot className="h-4 w-4 text-blue-500" />
-                        )}
-                        {isAssigned && (
-                          <CheckCircle className="h-4 w-4 text-green-500" />
-                        )}
+        {/* Lista de topologías */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {topologiesData?.topologies?.map((topology: Topology) => (
+            <div
+              key={topology.type}
+              className={`bg-white rounded-lg border-2 p-6 cursor-pointer transition-all ${
+                selectedTopology === topology.type
+                  ? "border-blue-500 bg-blue-50"
+                  : "border-gray-200 hover:border-gray-300"
+              }`}
+              onClick={() => setSelectedTopology(topology.type)}
+            >
+              <div className="flex items-center mb-4">
+                {getTopologyIcon(topology.type)}
+                <h3 className="text-lg font-semibold text-gray-900 ml-3">
+                  {topology.name}
+                </h3>
+              </div>
+              <p className="text-sm text-gray-500 mb-2">
+                {topology.items.length} elementos
+              </p>
+              <p className="text-sm text-gray-500">
+                {Object.keys(topology.assignedTemplates).length} con plantilla
+                asignada
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Detalle de la topología seleccionada */}
+        {selectedTopology && (
+          <div className="mt-8">
+            <h2 className="text-xl font-semibold text-gray-900 mb-6">
+              {
+                topologiesData?.topologies?.find(
+                  (t) => t.type === selectedTopology
+                )?.name
+              }
+            </h2>
+
+            <div className="bg-white rounded-lg border border-gray-200 p-6">
+              <div className="space-y-4">
+                {topologiesData?.topologies
+                  ?.find((t) => t.type === selectedTopology)
+                  ?.items?.map((item: any) => (
+                    <div
+                      key={item.id}
+                      className="flex items-center justify-between p-4 border border-gray-200 rounded-lg"
+                    >
+                      <div>
+                        <h4 className="font-medium text-gray-900">
+                          {item.name}
+                        </h4>
+                        <p className="text-sm text-gray-500">
+                          {item.description}
+                        </p>
                       </div>
-                    </div>
-                    <p className="text-sm text-gray-600 mb-4">{template.description}</p>
-
-                    <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
-                      <span>Uso: {template.usage}</span>
-                      <span>Conversión: {template.conversionRate}</span>
-                    </div>
-
-                    <div className="flex space-x-2">
-                      {isAssigned ? (
-                        <div className="flex-1 bg-green-600 text-white py-2 px-4 rounded-lg text-sm text-center">
-                          ✓ Asignada
-                        </div>
-                      ) : (
-                        <button
-                          onClick={() => handleAssignTemplate(template.id)}
-                          className="flex-1 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 text-sm"
-                        >
+                      <div className="flex items-center space-x-3">
+                        <span className="text-sm text-gray-500">
+                          {topologiesData?.topologies?.find(
+                            (t) => t.type === selectedTopology
+                          )?.assignedTemplates?.[item.id]
+                            ? "Plantilla asignada"
+                            : "Sin plantilla"}
+                        </span>
+                        <button className="px-3 py-1 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700">
                           Asignar
                         </button>
-                      )}
-                      <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
-                        Vista previa
-                      </button>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  ))}
+              </div>
             </div>
           </div>
         )}
       </div>
     </div>
   );
+}
+
+function getTopologyIcon(type: string) {
+  switch (type) {
+    case "businessCategories":
+      return <Building2 className="h-6 w-6 text-blue-600" />;
+    case "contentCategories":
+      return <Folder className="h-6 w-6 text-green-600" />;
+    case "contents":
+      return <FileText className="h-6 w-6 text-purple-600" />;
+    case "products":
+      return <Package className="h-6 w-6 text-orange-600" />;
+    default:
+      return <FileText className="h-6 w-6 text-gray-600" />;
+  }
 }

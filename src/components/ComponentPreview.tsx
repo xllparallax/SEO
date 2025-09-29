@@ -1,4 +1,4 @@
-import type { TemplateComponent } from "../hooks/useTemplateComponents";
+import type { TemplateComponent } from "../types";
 
 interface ComponentPreviewProps {
   component: TemplateComponent;
@@ -11,10 +11,30 @@ export default function ComponentPreview({
   isSelected = false,
   onClick,
 }: ComponentPreviewProps) {
+  // Función para renderizar variables de template
+  const renderTemplateVariable = (value: any, fallback: string) => {
+    if (
+      typeof value === "string" &&
+      value.startsWith("{{") &&
+      value.endsWith("}}")
+    ) {
+      // Extraer el nombre de la variable sin las llaves
+      const variableName = value.slice(2, -2);
+
+      return (
+        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800 border border-blue-200">
+          <span className="w-2 h-2 bg-blue-400 rounded-full mr-2"></span>
+          {variableName}
+        </span>
+      );
+    }
+    return value || fallback;
+  };
+
   const renderComponent = () => {
     switch (component.type) {
       case "text":
-        const Tag = component.props.type || "h1";
+        const Tag = component.props.tag || "h1";
         const textSizes = {
           h1: "text-2xl font-bold",
           h2: "text-xl font-semibold",
@@ -24,16 +44,18 @@ export default function ComponentPreview({
           h6: "text-xs font-semibold",
           p: "text-base",
         };
+
         return (
           <div className="p-4 bg-white rounded">
             <Tag
               className={`text-gray-900 ${
-                textSizes[component.props.type as keyof typeof textSizes] ||
-                textSizes.h1
+                textSizes[Tag as keyof typeof textSizes] || textSizes.h1
               }`}
             >
-              {component.props.content ||
-                `Texto de ejemplo (${component.props.type || "h1"})`}
+              {renderTemplateVariable(
+                component.props.content,
+                `Texto de ejemplo (${Tag})`
+              )}
             </Tag>
           </div>
         );
@@ -42,63 +64,101 @@ export default function ComponentPreview({
         return (
           <div className="p-4 bg-white rounded">
             <div className="relative">
-              {component.props.src ? (
-                <img
-                  src={component.props.src}
-                  alt={component.props.alt || "Imagen"}
-                  className="w-full h-32 object-cover rounded border"
-                />
-              ) : (
-                <div className="w-full h-32 bg-gray-100 border-2 border-dashed border-gray-300 rounded flex flex-col items-center justify-center">
-                  <span className="text-4xl mb-2">🖼️</span>
-                  <span className="text-gray-500 text-sm">Imagen</span>
-                  <span className="text-gray-400 text-xs">
-                    {component.props.dimensions?.width}x
-                    {component.props.dimensions?.height}
-                  </span>
-                </div>
-              )}
-              {component.props.link && (
-                <div className="absolute top-2 right-2 bg-blue-500 text-white px-2 py-1 rounded text-xs">
-                  🔗 Enlace
-                </div>
-              )}
+              <div className="w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center">
+                {component.props.src ? (
+                  <img
+                    src={component.props.src}
+                    alt={component.props.alt || ""}
+                    className="max-w-full max-h-full object-cover rounded"
+                  />
+                ) : (
+                  <div className="text-center text-gray-500">
+                    <div className="text-2xl mb-2">🖼️</div>
+                    <div className="text-sm">
+                      {renderTemplateVariable(component.props.src, "Imagen")}
+                    </div>
+                    {component.props.alt && (
+                      <div className="text-xs mt-1">
+                        Alt: {renderTemplateVariable(component.props.alt, "")}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         );
 
-      case "cta":
+      case "hero":
         return (
-          <div className="p-4 bg-white rounded text-center">
-            <button className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-medium">
-              {component.props.content || "Call to Action"}
-            </button>
-            {component.props.link && (
-              <p className="text-xs text-gray-500 mt-2">
-                → {component.props.link}
+          <div className="p-4 bg-white rounded">
+            <div className="text-center py-8 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg">
+              <h1 className="text-2xl font-bold text-gray-900 mb-2">
+                {renderTemplateVariable(component.props.title, "Título Hero")}
+              </h1>
+              <h2 className="text-lg text-gray-600 mb-4">
+                {renderTemplateVariable(
+                  component.props.subtitle,
+                  "Subtítulo Hero"
+                )}
+              </h2>
+              <p className="text-gray-500 mb-6">
+                {renderTemplateVariable(
+                  component.props.description,
+                  "Descripción del hero section"
+                )}
               </p>
-            )}
+              <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                {renderTemplateVariable(
+                  component.props.cta_text,
+                  "Call to Action"
+                )}
+              </button>
+            </div>
           </div>
         );
 
-      case "product":
+      case "content":
         return (
           <div className="p-4 bg-white rounded">
-            <div className="border border-gray-200 rounded-lg p-3">
-              <div className="w-full h-20 bg-gray-100 rounded mb-3 flex items-center justify-center">
-                <span className="text-2xl">🛍️</span>
+            <div className="space-y-4">
+              <h2 className="text-xl font-semibold text-gray-900">
+                {renderTemplateVariable(
+                  component.props.title,
+                  "Título de Contenido"
+                )}
+              </h2>
+              <p className="text-gray-600">
+                {renderTemplateVariable(
+                  component.props.description,
+                  "Descripción del contenido"
+                )}
+              </p>
+              <div className="text-gray-500 text-sm">
+                {renderTemplateVariable(
+                  component.props.body,
+                  "Cuerpo del contenido..."
+                )}
               </div>
-              <div className="space-y-2">
-                <div className="h-2 bg-gray-200 rounded"></div>
-                <div className="h-2 bg-gray-200 rounded w-3/4"></div>
-                <div className="flex justify-between items-center">
-                  <div className="h-2 bg-green-200 rounded w-1/3"></div>
-                  <div className="h-2 bg-blue-200 rounded w-1/4"></div>
-                </div>
-              </div>
-              <div className="mt-2 text-xs text-gray-500">
-                Filtros: {Object.keys(component.props.filter || {}).length}{" "}
-                configurados
+            </div>
+          </div>
+        );
+
+      case "product_grid":
+        return (
+          <div className="p-4 bg-white rounded">
+            <div className="space-y-4">
+              <h2 className="text-xl font-semibold text-gray-900">
+                {renderTemplateVariable(component.props.title, "Productos")}
+              </h2>
+              <div className="grid grid-cols-3 gap-4">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="border rounded-lg p-3 bg-gray-50">
+                    <div className="w-full h-20 bg-gray-200 rounded mb-2"></div>
+                    <div className="text-sm font-medium">Producto {i}</div>
+                    <div className="text-xs text-gray-500">$99.99</div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -107,219 +167,135 @@ export default function ComponentPreview({
       case "image_slider":
         return (
           <div className="p-4 bg-white rounded">
-            <div className="relative">
-              <div className="w-full h-28 bg-gradient-to-r from-blue-100 via-purple-100 to-pink-100 rounded flex items-center justify-center border">
-                <div className="text-center">
-                  <span className="text-2xl mb-1 block">🎠</span>
-                  <span className="text-gray-600 text-sm font-medium">
-                    Slider de Imágenes
-                  </span>
-                  <span className="text-gray-400 text-xs block">
-                    Max: {component.props.max_items || 0} items
-                  </span>
-                </div>
-              </div>
-              <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-1">
-                <div className="w-2 h-2 bg-white rounded-full shadow"></div>
-                <div className="w-2 h-2 bg-white rounded-full shadow opacity-60"></div>
-                <div className="w-2 h-2 bg-white rounded-full shadow opacity-60"></div>
-              </div>
-              <div className="absolute top-2 right-2 left-2 flex justify-between">
-                <div className="w-6 h-6 bg-white rounded-full shadow flex items-center justify-center text-xs">
-                  ‹
-                </div>
-                <div className="w-6 h-6 bg-white rounded-full shadow flex items-center justify-center text-xs">
-                  ›
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-
-      case "list_articles":
-        return (
-          <div className="p-4 bg-white rounded">
             <div className="space-y-2">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-sm font-medium text-gray-700">
-                  📰 Lista de Artículos
-                </span>
-                <span className="text-xs text-gray-500">
-                  Max: {component.props.max_items || 0}
-                </span>
+              <div className="text-sm font-medium text-gray-900">
+                {renderTemplateVariable(
+                  component.props.title,
+                  "Slider de Imágenes"
+                )}
               </div>
-              {[1, 2, 3].map((item) => (
-                <div
-                  key={item}
-                  className="flex space-x-3 p-2 border border-gray-100 rounded"
-                >
-                  <div className="w-12 h-12 bg-gray-200 rounded"></div>
-                  <div className="flex-1 space-y-1">
-                    <div className="h-2 bg-gray-200 rounded"></div>
-                    <div className="h-2 bg-gray-200 rounded w-2/3"></div>
-                    <div className="h-1 bg-gray-100 rounded w-1/2"></div>
+              <div className="relative">
+                <div className="w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center">
+                  <div className="text-center text-gray-500">
+                    <div className="text-2xl mb-1">🖼️</div>
+                    <div className="text-xs">Slider</div>
                   </div>
                 </div>
-              ))}
+                <div className="absolute bottom-2 left-2 right-2 flex justify-center space-x-1">
+                  <div className="w-2 h-2 bg-white rounded-full"></div>
+                  <div className="w-2 h-2 bg-white bg-opacity-50 rounded-full"></div>
+                  <div className="w-2 h-2 bg-white bg-opacity-50 rounded-full"></div>
+                </div>
+              </div>
             </div>
           </div>
         );
 
-      case "categories":
+      case "banner_section":
         return (
           <div className="p-4 bg-white rounded">
-            <div className="text-center mb-3">
-              <span className="text-2xl">📂</span>
-              <p className="text-sm font-medium text-gray-700">Categorías</p>
+            <div className="bg-gradient-to-r from-orange-100 to-red-100 rounded-lg p-4 text-center">
+              <h3 className="font-semibold text-gray-900 mb-2">
+                {renderTemplateVariable(
+                  component.props.title,
+                  "Banner Promocional"
+                )}
+              </h3>
+              <p className="text-sm text-gray-600 mb-3">
+                {renderTemplateVariable(
+                  component.props.description,
+                  "Descripción del banner"
+                )}
+              </p>
+              <button className="bg-orange-600 text-white px-4 py-2 rounded text-sm hover:bg-orange-700 transition-colors">
+                {renderTemplateVariable(component.props.cta_text, "Ver más")}
+              </button>
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              {["Categoría 1", "Categoría 2", "Categoría 3", "Categoría 4"].map(
-                (cat, index) => (
+          </div>
+        );
+
+      case "cta_button":
+        return (
+          <div className="p-4 bg-white rounded">
+            <div className="text-center">
+              <button className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                {renderTemplateVariable(component.props.text, "Botón CTA")}
+              </button>
+            </div>
+          </div>
+        );
+
+      case "smart_recommender":
+        return (
+          <div className="p-4 bg-white rounded">
+            <div className="space-y-3">
+              <h3 className="font-semibold text-gray-900">
+                {renderTemplateVariable(
+                  component.props.title,
+                  "Recomendaciones Inteligentes"
+                )}
+              </h3>
+              <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-3">
+                <div className="text-sm text-gray-600 mb-2">
+                  Tipo:{" "}
+                  {renderTemplateVariable(
+                    component.props.type,
+                    "productos_relacionados"
+                  )}
+                </div>
+                <div className="text-xs text-gray-500">
+                  Max items:{" "}
+                  {renderTemplateVariable(component.props.max_items, "5")}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case "articles_list":
+        return (
+          <div className="p-4 bg-white rounded">
+            <div className="space-y-3">
+              <h3 className="font-semibold text-gray-900">
+                {renderTemplateVariable(
+                  component.props.title,
+                  "Lista de Artículos"
+                )}
+              </h3>
+              <div className="space-y-2">
+                {[1, 2, 3].map((i) => (
                   <div
-                    key={index}
-                    className="p-2 bg-gray-50 rounded text-center text-xs text-gray-600 border"
+                    key={i}
+                    className="border-l-4 border-blue-200 pl-3 py-2 bg-gray-50 rounded-r"
                   >
-                    {cat}
+                    <div className="text-sm font-medium">Artículo {i}</div>
+                    <div className="text-xs text-gray-500">
+                      Resumen del artículo...
+                    </div>
                   </div>
-                )
-              )}
+                ))}
+              </div>
             </div>
           </div>
         );
 
-      case "list_products":
-        const maxItems = component.props.max_items || 3;
-        const displayItems = Math.min(maxItems, 6); // Máximo 6 para la preview
-
+      case "categories_section":
         return (
           <div className="p-4 bg-white rounded">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-medium text-gray-700">
-                🛒 Lista de Productos
-              </span>
-              <span className="text-xs text-gray-500">
-                Max: {maxItems} productos
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {Array.from({ length: displayItems }, (_, index) => (
-                <div key={index} className="border border-gray-200 rounded p-2">
-                  <div className="w-full h-16 bg-gray-100 rounded mb-1"></div>
-                  <div className="space-y-1">
-                    <div className="h-1 bg-gray-200 rounded"></div>
-                    <div className="h-1 bg-gray-200 rounded w-2/3"></div>
-                    <div className="h-1 bg-green-200 rounded w-1/3"></div>
-                  </div>
-                </div>
-              ))}
-              {maxItems > 6 && (
-                <div className="col-span-2 text-center py-2 text-xs text-gray-400 border-2 border-dashed border-gray-200 rounded">
-                  +{maxItems - 6} productos más...
-                </div>
-              )}
-            </div>
-          </div>
-        );
-
-      case "smart_recommender_products":
-        return (
-          <div className="p-4 bg-white rounded">
-            <div className="text-center mb-3">
-              <span className="text-2xl">🤖</span>
-              <p className="text-sm font-medium text-gray-700">
-                Recomendador Inteligente
-              </p>
-              <p className="text-xs text-gray-500">
-                {component.props.title || "You might also like..."}
-              </p>
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              {[1, 2, 3].map((item) => (
-                <div
-                  key={item}
-                  className="border border-gray-200 rounded p-2 bg-gradient-to-br from-blue-50 to-purple-50"
-                >
-                  <div className="w-full h-12 bg-gradient-to-br from-blue-100 to-purple-100 rounded mb-1"></div>
-                  <div className="space-y-1">
-                    <div className="h-1 bg-blue-200 rounded"></div>
-                    <div className="h-1 bg-purple-200 rounded w-2/3"></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-
-      case "category_smart_display":
-        return (
-          <div className="p-4 bg-white rounded">
-            <div className="text-center mb-3">
-              <span className="text-2xl">🧠</span>
-              <p className="text-sm font-medium text-gray-700">
-                Display Inteligente
-              </p>
-              <p className="text-xs text-gray-500">Categorías dinámicas</p>
-            </div>
-            <div className="space-y-2">
-              {["Best Sellers", "New Arrivals", "Top Categories"].map(
-                (mode, index) => (
+            <div className="space-y-3">
+              <h3 className="font-semibold text-gray-900">
+                {renderTemplateVariable(component.props.title, "Categorías")}
+              </h3>
+              <div className="grid grid-cols-2 gap-2">
+                {[1, 2, 3, 4].map((i) => (
                   <div
-                    key={index}
-                    className="flex items-center justify-between p-2 bg-gradient-to-r from-green-50 to-blue-50 rounded border"
+                    key={i}
+                    className="bg-gray-100 rounded p-2 text-center text-sm"
                   >
-                    <span className="text-xs font-medium">{mode}</span>
-                    <div className="w-4 h-4 bg-gradient-to-r from-green-200 to-blue-200 rounded"></div>
+                    Categoría {i}
                   </div>
-                )
-              )}
-            </div>
-          </div>
-        );
-
-      case "banner":
-        return (
-          <div className="p-4 bg-white rounded">
-            <div className="relative">
-              <div className="w-full h-24 bg-gradient-to-r from-yellow-200 via-red-200 to-pink-200 rounded flex items-center justify-center border-2 border-dashed border-gray-300">
-                <div className="text-center">
-                  <span className="text-2xl mb-1 block">🎯</span>
-                  <span className="text-gray-700 text-sm font-medium">
-                    Banner Promocional
-                  </span>
-                  <span className="text-gray-500 text-xs block">
-                    {component.props.dimensions?.width}x
-                    {component.props.dimensions?.height}
-                  </span>
-                </div>
+                ))}
               </div>
-              <div className="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded text-xs">
-                {component.props.max_items || 1} items
-              </div>
-            </div>
-          </div>
-        );
-
-      case "posts_social_media":
-        return (
-          <div className="p-4 bg-white rounded">
-            <div className="text-center mb-3">
-              <span className="text-2xl">📱</span>
-              <p className="text-sm font-medium text-gray-700">
-                Posts Redes Sociales
-              </p>
-              <p className="text-xs text-gray-500 capitalize">
-                {component.props.source || "instagram"}
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {[1, 2, 3, 4].map((item) => (
-                <div
-                  key={item}
-                  className="aspect-square bg-gradient-to-br from-pink-100 to-purple-100 rounded border flex items-center justify-center"
-                >
-                  <span className="text-lg">📸</span>
-                </div>
-              ))}
             </div>
           </div>
         );
@@ -327,10 +303,13 @@ export default function ComponentPreview({
       default:
         return (
           <div className="p-4 bg-white rounded">
-            <div className="w-full h-20 bg-gray-100 border-2 border-dashed border-gray-300 rounded flex items-center justify-center">
-              <span className="text-gray-500 text-sm">
-                Componente: {component.type}
-              </span>
+            <div className="text-center text-gray-500">
+              <div className="text-lg mb-2">❓</div>
+              <div className="text-sm font-medium">{component.name}</div>
+              <div className="text-xs">Tipo: {component.type}</div>
+              <div className="text-xs mt-1">
+                {Object.keys(component.props).length} propiedades
+              </div>
             </div>
           </div>
         );
@@ -339,12 +318,10 @@ export default function ComponentPreview({
 
   return (
     <div
-      className={`border rounded-lg cursor-pointer transition-all ${
-        isSelected
-          ? "border-blue-500 bg-blue-50 shadow-md"
-          : "border-gray-200 hover:border-gray-300 hover:shadow-sm"
-      }`}
       onClick={onClick}
+      className={`transition-all ${
+        isSelected ? "ring-2 ring-blue-500 ring-opacity-50" : ""
+      }`}
     >
       {renderComponent()}
     </div>

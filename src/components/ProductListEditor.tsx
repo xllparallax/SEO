@@ -3,15 +3,15 @@ import { Save, GripVertical } from "lucide-react";
 import { DndContext, type DragEndEvent, closestCenter } from "@dnd-kit/core";
 import {
   SortableContext,
-  rectSortingStrategy, // Cambio: para grillas
+  rectSortingStrategy,
   arrayMove,
 } from "@dnd-kit/sortable";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import FilterDropdown from "./FilterDropdown";
-import ProductSelectionModal from "./ProductSelectionModal";
 import ProductPreview from "./ProductPreview";
 import { transformTempToFinal } from "../utils/transformItems";
+import ProductSelectionModal from "./ProductSelectionModal";
 
 interface ProductListEditorProps {
   maxItems: number;

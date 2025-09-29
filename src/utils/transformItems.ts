@@ -15,11 +15,11 @@ export function transformTempToFinal(tempItems: TempItem[]): FinalItem[] {
 
   // Agrupar items por configuración similar
   const groups: { [key: string]: TempItem[] } = {};
-  
-  tempItems.forEach(item => {
+
+  tempItems.forEach((item) => {
     // Crear una clave única basada en la configuración (excluyendo posición)
     const configKey = `${item.filter_by}-${item.product_id}`;
-    
+
     if (!groups[configKey]) {
       groups[configKey] = [];
     }
@@ -28,11 +28,11 @@ export function transformTempToFinal(tempItems: TempItem[]): FinalItem[] {
 
   // Crear items finales agrupados
   const finalItems: FinalItem[] = [];
-  
-  Object.values(groups).forEach(group => {
+
+  Object.values(groups).forEach((group) => {
     const firstItem = group[0];
-    const positions = group.map(item => item.position).sort((a, b) => a - b);
-    
+    const positions = group.map((item) => item.position).sort((a, b) => a - b);
+
     finalItems.push({
       positions: positions,
       filter_by: firstItem.filter_by,
@@ -45,9 +45,9 @@ export function transformTempToFinal(tempItems: TempItem[]): FinalItem[] {
 
 export function transformFinalToTemp(finalItems: FinalItem[]): TempItem[] {
   const tempItems: TempItem[] = [];
-  
-  finalItems.forEach(item => {
-    item.positions.forEach(position => {
+
+  finalItems.forEach((item) => {
+    item.positions.forEach((position) => {
       tempItems.push({
         position: position,
         filter_by: item.filter_by,

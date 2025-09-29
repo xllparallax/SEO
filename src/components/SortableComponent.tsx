@@ -1,8 +1,8 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { GripVertical, Edit3, Trash2 } from "lucide-react";
+import { GripVertical, Edit3, Trash2, Move } from "lucide-react";
 import ComponentPreview from "./ComponentPreview";
-import type { TemplateComponent } from "../hooks/useTemplateComponents";
+import type { TemplateComponent } from "../types";
 
 interface SortableComponentProps {
   component: TemplateComponent;
@@ -39,66 +39,65 @@ export default function SortableComponent({
       style={style}
       className={`relative group ${isDragging ? "opacity-50" : ""}`}
     >
-      <ComponentPreview
-        component={component}
-        isSelected={isSelected}
-        onClick={() => onClick(component.id)}
-      />
+      <div
+        className={`border rounded-lg transition-all ${
+          isSelected
+            ? "border-blue-500 bg-blue-50"
+            : "border-gray-200 bg-white hover:border-gray-300"
+        }`}
+      >
+        {/* Header del componente */}
+        <div className="flex items-center justify-between p-3 border-b border-gray-200">
+          <div className="flex items-center space-x-3">
+            <button
+              {...attributes}
+              {...listeners}
+              className="p-1 text-gray-400 hover:text-gray-600 cursor-move"
+            >
+              <GripVertical className="h-4 w-4" />
+            </button>
+            <div className="flex items-center space-x-2">
+              <span className="text-lg">{component.icon}</span>
+              <div>
+                <div className="text-sm font-medium text-gray-900">
+                  {component.name}
+                </div>
+                <div className="text-xs text-gray-500">
+                  {component.component_type === "section"
+                    ? "Sección"
+                    : "Componente"}{" "}
+                  • {component.category}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center space-x-1">
+            <button
+              onClick={() => onEdit(component)}
+              className="p-1 text-gray-400 hover:text-blue-600 transition-colors"
+              title="Editar componente"
+            >
+              <Edit3 className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => onRemove(component.id)}
+              className="p-1 text-gray-400 hover:text-red-600 transition-colors"
+              title="Eliminar componente"
+            >
+              <Trash2 className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
 
-      {/* Controles del componente */}
-      <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity flex items-center space-x-1 bg-white rounded shadow-lg p-1">
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onEdit(component);
-          }}
-          className="p-1 text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded"
-          title="Editar componente"
-        >
-          <Edit3 className="h-3 w-3" />
-        </button>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onRemove(component.id);
-          }}
-          className="p-1 text-red-600 hover:text-red-700 hover:bg-red-50 rounded"
-          title="Eliminar componente"
-        >
-          <Trash2 className="h-3 w-3" />
-        </button>
-        <div className="w-px h-4 bg-gray-300"></div>
-        <div
-          className="p-1 text-gray-400 cursor-move hover:bg-gray-100 rounded"
-          title="Arrastrar para reordenar"
-          {...attributes}
-          {...listeners}
-        >
-          <GripVertical className="h-3 w-3" />
+        {/* Preview del componente */}
+        <div onClick={() => onClick(component.id)} className="cursor-pointer">
+          <ComponentPreview
+            component={component}
+            isSelected={isSelected}
+            onClick={() => onClick(component.id)}
+          />
         </div>
       </div>
-
-      {/* Información del componente seleccionado */}
-      {isSelected && (
-        <div className="mt-2 p-3 bg-blue-50 rounded border border-blue-200">
-          <div className="flex items-center justify-between mb-2">
-            <h5 className="font-medium text-blue-900">{component.name}</h5>
-            <span className="text-xs text-blue-700 bg-blue-100 px-2 py-1 rounded">
-              {component.type}
-            </span>
-          </div>
-          <div className="grid grid-cols-2 gap-2 text-xs text-blue-800">
-            {Object.entries(component.props)
-              .slice(0, 4)
-              .map(([key, value]) => (
-                <div key={key}>
-                  <span className="font-medium">{key}:</span>{" "}
-                  <span className="text-blue-600">{String(value)}</span>
-                </div>
-              ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Save, Grid, Plus, Trash2, Tag } from "lucide-react";
+import { Save, Grid, Plus, Trash2 } from "lucide-react";
 
 interface CategorySmartDisplayEditorProps {
   modes: Array<{

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Save, Type, AlignLeft, AlignCenter, AlignRight } from "lucide-react";
+import { Save, Type, AlignLeft } from "lucide-react";
 
 interface TextEditorProps {
   content: string;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Save, ExternalLink, Link, MousePointer } from "lucide-react";
+import { Save, ExternalLink, MousePointer } from "lucide-react";
 
 interface CTAEditorProps {
   content: string;

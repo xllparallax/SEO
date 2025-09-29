@@ -1,4 +1,4 @@
-import { Building2, Bell, User } from 'lucide-react';
+import { Building2, Bell, User } from "lucide-react";
 
 export default function Header() {
   return (
@@ -10,7 +10,7 @@ export default function Header() {
             Nebula Template Manager
           </h1>
         </div>
-        
+
         <div className="flex items-center space-x-4">
           <button className="p-2 text-gray-400 hover:text-gray-600">
             <Bell className="h-5 w-5" />

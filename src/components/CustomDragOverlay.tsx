@@ -1,35 +1,37 @@
 import { DragOverlay } from "@dnd-kit/core";
-import { availableComponents } from "../hooks/useTemplateComponents";
 import ComponentPreview from "./ComponentPreview";
-import type { TemplateComponent } from "../hooks/useTemplateComponents";
+import type { TemplateComponent } from "../types";
+import { v4 as uuidv4 } from "uuid";
 
 interface CustomDragOverlayProps {
   activeId: string | null;
   activeComponent?: TemplateComponent;
+  availableComponents: TemplateComponent[];
 }
 
 export default function CustomDragOverlay({
   activeId,
   activeComponent,
+  availableComponents,
 }: CustomDragOverlayProps) {
   if (!activeId) return null;
 
-  // Si es un componente desde la barra lateral
   if (activeId.startsWith("draggable-")) {
     const componentType = activeId.replace("draggable-", "");
-    const componentConfig = availableComponents.find(
+    const componentConfig = availableComponents?.find(
       (c) => c.type === componentType
     );
 
     if (!componentConfig) return null;
 
-    const mockComponent: TemplateComponent = {
+    const mockComponent: Omit<TemplateComponent, "icon"> = {
       id: "drag-preview",
       type: componentType,
+      description: componentConfig.description,
       name: componentConfig.name,
-      props: componentConfig.defaultProps,
+      props: componentConfig.props,
       order: 0,
-      sectionId: "",
+      sectionId: uuidv4(),
     };
 
     return (
@@ -45,7 +47,6 @@ export default function CustomDragOverlay({
     );
   }
 
-  // Si es un componente existente
   if (activeComponent) {
     return (
       <DragOverlay>

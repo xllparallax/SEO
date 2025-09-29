@@ -1,13 +1,5 @@
 import { useState, useEffect } from "react";
-import {
-  Save,
-  Upload,
-  Trash2,
-  ExternalLink,
-  Plus,
-  Image as ImageIcon,
-  GripVertical,
-} from "lucide-react";
+import { Save, Upload, Trash2, ExternalLink, GripVertical } from "lucide-react";
 import { DndContext, type DragEndEvent, closestCenter } from "@dnd-kit/core";
 import {
   SortableContext,

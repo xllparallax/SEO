@@ -1,25 +1,65 @@
 import { useState } from "react";
-import { MoreVertical, ShoppingCart, TrendingUp, Search, Heart, Star, Tag } from "lucide-react";
+import {
+  MoreVertical,
+  ShoppingCart,
+  TrendingUp,
+  Search,
+  Heart,
+  Star,
+  Tag,
+} from "lucide-react";
 
 interface FilterDropdownProps {
   currentFilter: string;
   onFilterChange: (filter: string) => void;
 }
 
-export default function FilterDropdown({ currentFilter, onFilterChange }: FilterDropdownProps) {
+export default function FilterDropdown({
+  currentFilter,
+  onFilterChange,
+}: FilterDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const filters = [
-    { value: "manual", label: "Manual", icon: <ShoppingCart className="h-3 w-3" /> },
-    { value: "most_recent", label: "Recientes", icon: <TrendingUp className="h-3 w-3" /> },
-    { value: "most_viewed", label: "Vistos", icon: <Search className="h-3 w-3" /> },
-    { value: "most_liked", label: "Gustados", icon: <Heart className="h-3 w-3" /> },
-    { value: "most_searched", label: "Buscados", icon: <Search className="h-3 w-3" /> },
-    { value: "best_sellers", label: "Vendidos", icon: <Star className="h-3 w-3" /> },
-    { value: "promotional", label: "Promos", icon: <Tag className="h-3 w-3" /> }
+    {
+      value: "manual",
+      label: "Manual",
+      icon: <ShoppingCart className="h-3 w-3" />,
+    },
+    {
+      value: "most_recent",
+      label: "Recientes",
+      icon: <TrendingUp className="h-3 w-3" />,
+    },
+    {
+      value: "most_viewed",
+      label: "Vistos",
+      icon: <Search className="h-3 w-3" />,
+    },
+    {
+      value: "most_liked",
+      label: "Gustados",
+      icon: <Heart className="h-3 w-3" />,
+    },
+    {
+      value: "most_searched",
+      label: "Buscados",
+      icon: <Search className="h-3 w-3" />,
+    },
+    {
+      value: "best_sellers",
+      label: "Vendidos",
+      icon: <Star className="h-3 w-3" />,
+    },
+    {
+      value: "promotional",
+      label: "Promos",
+      icon: <Tag className="h-3 w-3" />,
+    },
   ];
 
-  const currentFilterData = filters.find(f => f.value === currentFilter) || filters[0];
+  const currentFilterData =
+    filters.find((f) => f.value === currentFilter) || filters[0];
 
   return (
     <div className="relative">
@@ -34,8 +74,8 @@ export default function FilterDropdown({ currentFilter, onFilterChange }: Filter
 
       {isOpen && (
         <>
-          <div 
-            className="fixed inset-0 z-10" 
+          <div
+            className="fixed inset-0 z-10"
             onClick={() => setIsOpen(false)}
           />
           <div className="absolute right-0 top-full mt-1 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-20">
@@ -48,7 +88,9 @@ export default function FilterDropdown({ currentFilter, onFilterChange }: Filter
                     setIsOpen(false);
                   }}
                   className={`w-full flex items-center space-x-2 px-3 py-2 text-xs hover:bg-gray-50 ${
-                    currentFilter === filter.value ? 'bg-blue-50 text-blue-700' : 'text-gray-700'
+                    currentFilter === filter.value
+                      ? "bg-blue-50 text-blue-700"
+                      : "text-gray-700"
                   }`}
                 >
                   {filter.icon}

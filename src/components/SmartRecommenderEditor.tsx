@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Save, Brain, Plus, Trash2, Settings } from "lucide-react";
+import { Save, Brain, Plus, Trash2 } from "lucide-react";
 
 interface SmartRecommenderEditorProps {
   title: string;

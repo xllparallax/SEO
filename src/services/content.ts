@@ -335,6 +335,7 @@ export class ContentService {
         parentId?: string;
       }
     > = {
+      // Cocina
       "categoria-electrodomesticos": {
         name: "Electrodomésticos",
         title: "Electrodomésticos de Cocina",
@@ -355,6 +356,36 @@ export class ContentService {
         description: "Ingredientes de la más alta calidad para tus recetas",
         level: 1,
         parentId: "cocina-home",
+      },
+      // Deportes
+      "categoria-fitness": {
+        name: "Fitness",
+        title: "Equipamiento de Fitness",
+        description: "Todo lo necesario para tu rutina de ejercicios",
+        level: 1,
+        parentId: "deportes-home",
+      },
+      "categoria-running": {
+        name: "Running",
+        title: "Equipamiento para Running",
+        description: "Ropa y accesorios para corredores",
+        level: 1,
+        parentId: "deportes-home",
+      },
+      // Tecnología
+      "categoria-smartphones": {
+        name: "Smartphones",
+        title: "Teléfonos Inteligentes",
+        description: "Los últimos smartphones del mercado",
+        level: 1,
+        parentId: "tecnologia-home",
+      },
+      "categoria-laptops": {
+        name: "Laptops",
+        title: "Computadoras Portátiles",
+        description: "Laptops para trabajo y entretenimiento",
+        level: 1,
+        parentId: "tecnologia-home",
       },
     };
 
@@ -392,19 +423,123 @@ export class ContentService {
   private static getProductContent(pageId: string): ResolvedContent {
     const productData: Record<
       string,
-      { name: string; description: string; keywordId: string }
+      {
+        name: string;
+        description: string;
+        keywordId: string;
+        categoryId: string;
+      }
     > = {
+      // Electrodomésticos
       "producto-licuadora-vitamix": {
         name: "Licuadora Vitamix Professional",
         description:
           "Licuadora de alta potencia para smoothies y preparaciones profesionales",
         keywordId: "keyword-cocina-001",
+        categoryId: "categoria-electrodomesticos",
       },
+      "producto-horno-conveccion": {
+        name: "Horno de Convección Digital",
+        description:
+          "Horno de convección con tecnología digital para cocción uniforme",
+        keywordId: "keyword-cocina-001",
+        categoryId: "categoria-electrodomesticos",
+      },
+      "producto-batidora-kitchenaid": {
+        name: "Batidora KitchenAid Artisan",
+        description: "Batidora de pie profesional con múltiples accesorios",
+        keywordId: "keyword-cocina-001",
+        categoryId: "categoria-electrodomesticos",
+      },
+      // Utensilios de Cocina
       "producto-sarten-antiadherente": {
         name: "Sartén Antiadherente Premium",
         description:
           "Sartén antiadherente de alta calidad para cocinar sin aceite",
         keywordId: "keyword-cocina-001",
+        categoryId: "categoria-utensilios-cocina",
+      },
+      "producto-cuchillo-chef": {
+        name: "Set de Cuchillos Profesionales",
+        description: "Set completo de cuchillos de acero inoxidable para chef",
+        keywordId: "keyword-cocina-001",
+        categoryId: "categoria-utensilios-cocina",
+      },
+      "producto-tabla-cortar": {
+        name: "Tabla de Cortar de Bambú",
+        description: "Tabla de cortar ecológica de bambú con diseño ergonómico",
+        keywordId: "keyword-cocina-001",
+        categoryId: "categoria-utensilios-cocina",
+      },
+      // Ingredientes Premium
+      "producto-aceite-oliva": {
+        name: "Aceite de Oliva Extra Virgen",
+        description: "Aceite de oliva premium de primera prensada en frío",
+        keywordId: "keyword-cocina-001",
+        categoryId: "categoria-ingredientes-premium",
+      },
+      "producto-especias-gourmet": {
+        name: "Set de Especias Gourmet",
+        description: "Colección de especias premium para cocina gourmet",
+        keywordId: "keyword-cocina-001",
+        categoryId: "categoria-ingredientes-premium",
+      },
+      // Fitness
+      "producto-mancuernas": {
+        name: "Mancuernas Ajustables",
+        description:
+          "Mancuernas ajustables de 5-25kg con sistema de cambio rápido",
+        keywordId: "keyword-deportes-001",
+        categoryId: "categoria-fitness",
+      },
+      "producto-banco-pesas": {
+        name: "Banco de Pesas Multifuncional",
+        description: "Banco de pesas ajustable para ejercicios completos",
+        keywordId: "keyword-deportes-001",
+        categoryId: "categoria-fitness",
+      },
+      // Running
+      "producto-tenis-running": {
+        name: "Tenis Running Nike Air Max",
+        description:
+          "Tenis para running con tecnología Air Max y amortiguación premium",
+        keywordId: "keyword-deportes-001",
+        categoryId: "categoria-running",
+      },
+      "producto-reloj-gps": {
+        name: "Reloj GPS Deportivo",
+        description:
+          "Reloj GPS con monitoreo cardíaco y análisis de rendimiento",
+        keywordId: "keyword-deportes-001",
+        categoryId: "categoria-running",
+      },
+      // Smartphones
+      "producto-iphone-15": {
+        name: "iPhone 15 Pro Max",
+        description: "Smartphone Apple con chip A17 Pro y cámara profesional",
+        keywordId: "keyword-tecnologia-001",
+        categoryId: "categoria-smartphones",
+      },
+      "producto-samsung-s24": {
+        name: "Samsung Galaxy S24 Ultra",
+        description: "Smartphone Android premium con S Pen y cámara de 200MP",
+        keywordId: "keyword-tecnologia-001",
+        categoryId: "categoria-smartphones",
+      },
+      // Laptops
+      "producto-macbook-pro": {
+        name: "MacBook Pro M3",
+        description:
+          "Laptop Apple con chip M3 Pro y pantalla Liquid Retina XDR",
+        keywordId: "keyword-tecnologia-001",
+        categoryId: "categoria-laptops",
+      },
+      "producto-dell-xps": {
+        name: "Dell XPS 15",
+        description:
+          "Laptop premium con pantalla 4K OLED y procesador Intel i7",
+        keywordId: "keyword-tecnologia-001",
+        categoryId: "categoria-laptops",
       },
     };
 
@@ -425,6 +560,7 @@ export class ContentService {
         description: data.description,
         metaDescription: `${data.name} - ${data.description}`,
         pageTopology: "product",
+        categoryId: data.categoryId,
         status: "generated",
         views: 320,
         clicks: 15,
@@ -1348,17 +1484,61 @@ Descubre looks para cada momento de tu vida
     pages.push(this.getPostContent("post-pancakes-americanos"));
 
     // Business Categories (categorías de e-commerce)
-    pages.push(this.getBusinessCategoryContent("categoria-electrodomesticos"));
-    pages.push(this.getBusinessCategoryContent("categoria-utensilios-cocina"));
-    pages.push(
-      this.getBusinessCategoryContent("categoria-ingredientes-premium")
-    );
+    const businessCategories = [
+      this.getBusinessCategoryContent("categoria-electrodomesticos"),
+      this.getBusinessCategoryContent("categoria-utensilios-cocina"),
+      this.getBusinessCategoryContent("categoria-ingredientes-premium"),
+      this.getBusinessCategoryContent("categoria-fitness"),
+      this.getBusinessCategoryContent("categoria-running"),
+      this.getBusinessCategoryContent("categoria-smartphones"),
+      this.getBusinessCategoryContent("categoria-laptops"),
+    ];
 
-    // Products
+    pages.push(...businessCategories);
+
+    // Products - Electrodomésticos
     pages.push(this.getProductContent("producto-licuadora-vitamix"));
+    pages.push(this.getProductContent("producto-horno-conveccion"));
+    pages.push(this.getProductContent("producto-batidora-kitchenaid"));
+
+    // Products - Utensilios de Cocina
     pages.push(this.getProductContent("producto-sarten-antiadherente"));
+    pages.push(this.getProductContent("producto-cuchillo-chef"));
+    pages.push(this.getProductContent("producto-tabla-cortar"));
+
+    // Products - Ingredientes Premium
+    pages.push(this.getProductContent("producto-aceite-oliva"));
+    pages.push(this.getProductContent("producto-especias-gourmet"));
+
+    // Products - Fitness
+    pages.push(this.getProductContent("producto-mancuernas"));
+    pages.push(this.getProductContent("producto-banco-pesas"));
+
+    // Products - Running
+    pages.push(this.getProductContent("producto-tenis-running"));
+    pages.push(this.getProductContent("producto-reloj-gps"));
+
+    // Products - Smartphones
+    pages.push(this.getProductContent("producto-iphone-15"));
+    pages.push(this.getProductContent("producto-samsung-s24"));
+
+    // Products - Laptops
+    pages.push(this.getProductContent("producto-macbook-pro"));
+    pages.push(this.getProductContent("producto-dell-xps"));
 
     return pages;
+  }
+
+  // Método para obtener productos por categoría
+  static async getProductsByCategory(
+    categoryId: string
+  ): Promise<ResolvedContent[]> {
+    const allPages = await this.getPagesWithContent();
+    const productPages = allPages.filter((page) => page.pageType === "product");
+
+    return productPages.filter(
+      (page) => page.metadata?.categoryId === categoryId
+    );
   }
 
   // Método legacy para obtener todas las páginas con contenido (mantener para compatibilidad)

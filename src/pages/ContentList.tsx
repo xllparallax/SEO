@@ -8,16 +8,31 @@ import {
   Building,
   Edit,
   Eye,
-  Play,
   Settings,
   MoreVertical,
+  TrendingUp,
+  TrendingDown,
+  Minus,
+  Users,
+  MousePointer,
+  Target,
+  BarChart3,
+  Award,
 } from "lucide-react";
 import { ContentService } from "../services/content";
+import type { ResolvedContent } from "../types/content";
+import ProductCard from "../components/ProductCard";
+import { KeywordDisplayOption11 } from "../components/KeywordDesignOptions";
 
 interface ContentPage {
   id: string;
   name: string;
-  type: "category" | "product" | "post" | "business_category";
+  type:
+    | "product"
+    | "post"
+    | "home_post"
+    | "post_category"
+    | "business_category";
   description: string;
   icon: React.ReactNode;
   route: string;
@@ -26,7 +41,31 @@ interface ContentPage {
   parentCategory?: string; // Para mostrar jerarquía
   itemCount?: number; // Cantidad de elementos dentro de esta categoría
   isMainHome?: boolean; // Identificador para homes principales
+  keywordId?: string; // Para mostrar keywords
+  keywordText?: string; // Texto de la keyword principal
+  keywordVolume?: number; // Volumen de búsqueda de la keyword
+  organizationId?: string; // Para multi-tenancy
+  // KPIs esenciales
+  kpis: {
+    views: number;
+    clicks: number;
+    ctr: number; // Click-through rate
+    engagement?: number; // Para posts
+    conversion?: number; // Para productos
+    ranking?: number; // Posición en rankings
+    trend?: "up" | "down" | "stable"; // Tendencia
+  };
 }
+
+// Función para formatear números
+const formatNumber = (num: number): string => {
+  if (num >= 1000000) {
+    return (num / 1000000).toFixed(1) + "M";
+  } else if (num >= 1000) {
+    return (num / 1000).toFixed(1) + "K";
+  }
+  return num.toString();
+};
 
 export default function ContentList() {
   const [pages, setPages] = useState<ContentPage[]>([]);
@@ -41,146 +80,146 @@ export default function ContentList() {
     try {
       setLoading(true);
 
-      // Obtener páginas con contenido
-      await ContentService.getPagesWithContent();
+      // Mock data de keywords para mapear con las páginas
+      const keywordMap: { [key: string]: { text: string; volume: number } } = {
+        "keyword-recetas-001": { text: "recetas saludables", volume: 45000 },
+        "keyword-moda-001": { text: "moda sostenible", volume: 18000 },
+        "keyword-tecnologia-001": {
+          text: "tecnología innovación",
+          volume: 35000,
+        },
+        "keyword-saludables-001": {
+          text: "desayunos saludables",
+          volume: 32000,
+        },
+        "keyword-desayunos-001": { text: "desayunos rápidos", volume: 28000 },
+        "keyword-platos-fuertes-001": {
+          text: "platos principales",
+          volume: 25000,
+        },
+        "keyword-bebidas-001": { text: "bebidas saludables", volume: 22000 },
+        "keyword-pasta-001": { text: "pasta italiana", volume: 15000 },
+        "keyword-smoothie-001": { text: "smoothie verde", volume: 12000 },
+        "keyword-pancakes-001": { text: "pancakes americanos", volume: 16000 },
+        "keyword-electrodomesticos-001": {
+          text: "comprar electrodomésticos",
+          volume: 38000,
+        },
+        "keyword-utensilios-001": { text: "utensilios cocina", volume: 29000 },
+        "keyword-ingredientes-001": {
+          text: "ingredientes premium",
+          volume: 24000,
+        },
+        "keyword-fitness-001": { text: "equipo fitness", volume: 42000 },
+        "keyword-running-001": { text: "equipamiento running", volume: 36000 },
+        "keyword-smartphones-001": { text: "smartphone 2024", volume: 85000 },
+        "keyword-laptops-001": { text: "laptop gaming", volume: 55000 },
+        "keyword-licuadora-001": { text: "licuadora vitamix", volume: 15000 },
+        "keyword-horno-001": { text: "horno convección", volume: 18000 },
+        "keyword-batidora-001": { text: "batidora kitchenaid", volume: 17000 },
+        "keyword-sarten-001": { text: "sartén antiadherente", volume: 14000 },
+        "keyword-cuchillo-001": { text: "cuchillo chef", volume: 13000 },
+        "keyword-tabla-001": { text: "tabla cortar", volume: 11000 },
+        "keyword-aceite-001": { text: "aceite oliva premium", volume: 20000 },
+        "keyword-especias-001": { text: "especias gourmet", volume: 16000 },
+        "keyword-mancuernas-001": {
+          text: "mancuernas ajustables",
+          volume: 22000,
+        },
+        "keyword-banco-001": { text: "banco pesas", volume: 19000 },
+        "keyword-tenis-001": { text: "tenis running", volume: 31000 },
+        "keyword-reloj-001": { text: "reloj gps running", volume: 26000 },
+        "keyword-iphone-001": { text: "iphone 15", volume: 75000 },
+        "keyword-samsung-001": { text: "samsung s24", volume: 68000 },
+        "keyword-macbook-001": { text: "macbook pro", volume: 62000 },
+        "keyword-dell-001": { text: "dell xps", volume: 48000 },
+      };
 
-      // Mapear a la estructura de ContentPage organizada por tipo
-      const mappedPages: ContentPage[] = [
-        // HOMES DE POSTS (Solo los principales)
-        {
-          id: "recetas-home",
-          name: "Mundo de Recetas",
-          type: "category",
-          description: "Home principal de recetas con todas las categorías",
-          icon: <Home className="h-5 w-5" />,
-          route: "/content/recetas-home",
-          lastModified: "2024-01-15",
-          componentCount: 6,
-          itemCount: 29, // Total de posts en todas las subcategorías
-          isMainHome: true, // Identificador para homes principales
-        },
-        {
-          id: "moda-home",
-          name: "Mundo de Moda",
-          type: "category",
-          description: "Home principal de moda y tendencias",
-          icon: <Home className="h-5 w-5" />,
-          route: "/content/moda-home",
-          lastModified: "2024-01-14",
-          componentCount: 5,
-          itemCount: 24,
-          isMainHome: true,
-        },
-        {
-          id: "tecnologia-home",
-          name: "Mundo de Tecnología",
-          type: "category",
-          description: "Home principal de tecnología e innovación",
-          icon: <Home className="h-5 w-5" />,
-          route: "/content/tecnologia-home",
-          lastModified: "2024-01-13",
-          componentCount: 5,
-          itemCount: 18,
-          isMainHome: true,
-        },
+      // Obtener páginas con contenido usando la nueva estructura del schema
+      const resolvedPages = await ContentService.getPagesWithContent();
 
-        // POSTS INDIVIDUALES (Individual Posts) - Solo para referencia
-        {
-          id: "post-pasta-carbonara",
-          name: "Pasta Carbonara Tradicional",
-          type: "post",
-          description: "Receta tradicional italiana de pasta carbonara",
-          icon: <FileText className="h-5 w-5" />,
-          route: "/content/post-pasta-carbonara",
-          lastModified: "2024-01-10",
-          componentCount: 3,
-          parentCategory: "recetas-platos-fuertes",
-        },
-        {
-          id: "post-smoothie-verde",
-          name: "Smoothie Verde Energético",
-          type: "post",
-          description: "Smoothie saludable con espinacas y frutas",
-          icon: <FileText className="h-5 w-5" />,
-          route: "/content/post-smoothie-verde",
-          lastModified: "2024-01-09",
-          componentCount: 3,
-          parentCategory: "recetas-saludables",
-        },
-        {
-          id: "post-pancakes-americanos",
-          name: "Pancakes Americanos Perfectos",
-          type: "post",
-          description: "Cómo hacer pancakes esponjosos estilo americano",
-          icon: <FileText className="h-5 w-5" />,
-          route: "/content/post-pancakes-americanos",
-          lastModified: "2024-01-08",
-          componentCount: 3,
-          parentCategory: "recetas-desayunos",
-        },
+      // Mapear ResolvedContent a ContentPage usando la nueva estructura
+      const mappedPages: ContentPage[] = resolvedPages.map(
+        (page: ResolvedContent) => {
+          // Determinar el icono basado en el tipo de página
+          const getIcon = (pageType: string) => {
+            switch (pageType) {
+              case "home_post":
+                return <Home className="h-5 w-5 text-blue-600" />;
+              case "post_category":
+                return <Tag className="h-5 w-5 text-purple-600" />;
+              case "post":
+                return <FileText className="h-5 w-5 text-green-600" />;
+              case "business_category":
+                return <Tag className="h-5 w-5 text-blue-600" />;
+              case "product":
+                return <ShoppingBag className="h-5 w-5 text-red-600" />;
+              default:
+                return <FileText className="h-5 w-5 text-gray-600" />;
+            }
+          };
 
-        // PRODUCTOS (Individual Products)
-        {
-          id: "producto-licuadora-vitamix",
-          name: "Licuadora Vitamix Pro 750",
-          type: "product",
-          description: "Licuadora profesional de alta velocidad",
-          icon: <ShoppingBag className="h-5 w-5" />,
-          route: "/content/producto-licuadora-vitamix",
-          lastModified: "2024-01-07",
-          componentCount: 4,
-          parentCategory: "categoria-electrodomesticos",
-        },
-        {
-          id: "producto-sarten-antiadherente",
-          name: "Sartén Antiadherente Cerámica",
-          type: "product",
-          description: "Sartén de cerámica antiadherente de 24cm",
-          icon: <ShoppingBag className="h-5 w-5" />,
-          route: "/content/producto-sarten-antiadherente",
-          lastModified: "2024-01-06",
-          componentCount: 4,
-        },
+          // Determinar si es un home principal
+          const isMainHome =
+            page.pageType === "home_post" &&
+            (page.pageId === "recetas-home" ||
+              page.pageId === "moda-home" ||
+              page.pageId === "tecnologia-home");
 
-        // HOMES DE E-COMMERCE (Solo los principales)
-        {
-          id: "cocina-home",
-          name: "Mundo de Cocina",
-          type: "business_category",
-          description: "Home principal de productos de cocina y gastronomía",
-          icon: <Building className="h-5 w-5" />,
-          route: "/content/cocina-home",
-          lastModified: "2024-01-05",
-          componentCount: 5,
-          itemCount: 35, // Total de productos en todas las subcategorías
-          isMainHome: true,
-        },
-        {
-          id: "deportes-home",
-          name: "Mundo de Deportes",
-          type: "business_category",
-          description: "Home principal de productos deportivos y fitness",
-          icon: <Building className="h-5 w-5" />,
-          route: "/content/deportes-home",
-          lastModified: "2024-01-04",
-          componentCount: 5,
-          itemCount: 28,
-          isMainHome: true,
-        },
-        {
-          id: "tecnologia-home-ecommerce",
-          name: "Mundo de Tecnología",
-          type: "business_category",
-          description:
-            "Home principal de productos tecnológicos y electrónicos",
-          icon: <Building className="h-5 w-5" />,
-          route: "/content/tecnologia-home-ecommerce",
-          lastModified: "2024-01-03",
-          componentCount: 5,
-          itemCount: 42,
-          isMainHome: true,
-        },
-      ];
+          // Calcular KPIs
+          const views = page.metadata?.views || 0;
+          const clicks = page.metadata?.clicks || 0;
+          const ctr = views > 0 ? (clicks / views) * 100 : 0;
+
+          // KPIs específicos por tipo
+          let additionalKpis: any = {};
+          if (page.pageType === "post") {
+            additionalKpis.engagement = Math.random() * 15 + 5; // 5-20% engagement
+          } else if (page.pageType === "product") {
+            additionalKpis.conversion = Math.random() * 8 + 2; // 2-10% conversion
+          }
+
+          // Tendencia aleatoria
+          const trends: ("up" | "down" | "stable")[] = ["up", "down", "stable"];
+          const trend = trends[Math.floor(Math.random() * trends.length)];
+
+          // Ranking simulado
+          const ranking = Math.floor(Math.random() * 50) + 1;
+
+          // Obtener información de la keyword
+          const keywordInfo = page.keywordId
+            ? keywordMap[page.keywordId]
+            : null;
+
+          return {
+            id: page.pageId,
+            name: page.metadata?.name || page.pageId,
+            type: page.pageType,
+            description: page.metadata?.description || "Sin descripción",
+            icon: getIcon(page.pageType),
+            route: `/content/${page.pageId}`,
+            lastModified: page.metadata?.updatedAt
+              ? new Date(page.metadata.updatedAt).toLocaleDateString()
+              : undefined,
+            componentCount: Object.keys(page.resolvedData).length,
+            parentCategory: page.metadata?.parentId,
+            itemCount: views,
+            isMainHome,
+            keywordId: page.keywordId,
+            keywordText: keywordInfo?.text,
+            keywordVolume: keywordInfo?.volume,
+            organizationId: page.organizationId,
+            kpis: {
+              views,
+              clicks,
+              ctr: Math.round(ctr * 100) / 100, // Redondear a 2 decimales
+              ranking,
+              trend,
+              ...additionalKpis,
+            },
+          };
+        }
+      );
 
       setPages(mappedPages);
     } catch (error) {
@@ -192,14 +231,16 @@ export default function ContentList() {
 
   const getTypeColor = (type: string) => {
     switch (type) {
-      case "category":
+      case "home_post":
         return "bg-blue-100 text-blue-800 border-blue-200";
-      case "product":
-        return "bg-green-100 text-green-800 border-green-200";
-      case "post":
+      case "post_category":
         return "bg-purple-100 text-purple-800 border-purple-200";
+      case "post":
+        return "bg-green-100 text-green-800 border-green-200";
       case "business_category":
         return "bg-orange-100 text-orange-800 border-orange-200";
+      case "product":
+        return "bg-red-100 text-red-800 border-red-200";
       default:
         return "bg-gray-100 text-gray-800 border-gray-200";
     }
@@ -207,14 +248,16 @@ export default function ContentList() {
 
   const getTypeLabel = (type: string) => {
     switch (type) {
-      case "category":
-        return "Categoría";
-      case "product":
-        return "Producto";
+      case "home_post":
+        return "Home Principal";
+      case "post_category":
+        return "Categoría de Posts";
       case "post":
         return "Post";
       case "business_category":
-        return "Negocio";
+        return "Categoría de Negocio";
+      case "product":
+        return "Producto";
       default:
         return "Otro";
     }
@@ -274,7 +317,7 @@ export default function ContentList() {
                   {
                     pages.filter(
                       (p) =>
-                        (p.type === "category" && p.isMainHome) ||
+                        (p.type === "home_post" && p.isMainHome) ||
                         p.type === "post"
                     ).length
                   }
@@ -326,9 +369,9 @@ export default function ContentList() {
         </div>
 
         {/* Tabs Navigation */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-white">
           <div className="border-b border-gray-200">
-            <nav className="flex space-x-8 px-6" aria-label="Tabs">
+            <nav className="flex space-x-8" aria-label="Tabs">
               <button
                 onClick={() => setActiveTab("content")}
                 className={`py-4 px-1 border-b-2 font-medium text-sm flex items-center space-x-2 ${
@@ -343,7 +386,7 @@ export default function ContentList() {
                   {
                     pages.filter(
                       (p) =>
-                        (p.type === "category" && p.isMainHome) ||
+                        (p.type === "home_post" && p.isMainHome) ||
                         p.type === "post"
                     ).length
                   }
@@ -374,7 +417,7 @@ export default function ContentList() {
           </div>
 
           {/* Tab Content */}
-          <div className="p-6">
+          <div className="py-6">
             {activeTab === "content" && (
               <div className="space-y-8">
                 {/* Sección: Homes de Posts */}
@@ -389,7 +432,7 @@ export default function ContentList() {
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {pages
                       .filter(
-                        (page) => page.type === "category" && page.isMainHome
+                        (page) => page.type === "home_post" && page.isMainHome
                       )
                       .map((page) => (
                         <PageCard
@@ -402,18 +445,28 @@ export default function ContentList() {
                   </div>
                 </div>
 
-                {/* Sección: Posts Individuales (Opcional - para referencia) */}
+                {/* Sección: Posts Individuales - Top 3 por Performance */}
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
                     <FileText className="h-5 w-5 mr-2 text-purple-600" />
                     Posts Individuales
+                    <span className="ml-2 text-sm font-normal text-gray-500">
+                      (Top 3 por performance)
+                    </span>
                   </h3>
                   <p className="text-gray-600 mb-6">
-                    Posts individuales para edición directa
+                    Los 3 posts con mejor rendimiento para edición directa
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {pages
                       .filter((page) => page.type === "post")
+                      .sort(
+                        (a, b) =>
+                          b.kpis.views +
+                          b.kpis.clicks -
+                          (a.kpis.views + a.kpis.clicks)
+                      )
+                      .slice(0, 3)
                       .map((page) => (
                         <PageCard
                           key={page.id}
@@ -429,25 +482,25 @@ export default function ContentList() {
 
             {activeTab === "ecommerce" && (
               <div className="space-y-8">
-                {/* Sección: Homes de E-commerce */}
+                {/* Sección: Categorías de Negocio */}
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
-                    <Building className="h-5 w-5 mr-2 text-orange-600" />
-                    Homes de E-commerce
+                    <Tag className="h-5 w-5 mr-2 text-blue-600" />
+                    Categorías de Negocio
                   </h3>
                   <p className="text-gray-600 mb-6">
-                    Accede a los homes principales de cada dominio de productos
+                    Gestiona las categorías de productos y sus contenidos
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {pages
-                      .filter(
-                        (page) =>
-                          page.type === "business_category" && page.isMainHome
-                      )
+                      .filter((page) => page.type === "business_category")
                       .map((page) => (
                         <PageCard
                           key={page.id}
-                          page={page}
+                          page={{
+                            ...page,
+                            route: `/category-view/${page.id}`, // Cambiar ruta para business categories
+                          }}
                           getTypeColor={getTypeColor}
                           getTypeLabel={getTypeLabel}
                         />
@@ -455,25 +508,30 @@ export default function ContentList() {
                   </div>
                 </div>
 
-                {/* Sección: Productos (Opcional - para referencia) */}
+                {/* Sección: Productos - Top 3 por Performance */}
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
                     <ShoppingBag className="h-5 w-5 mr-2 text-green-600" />
                     Productos
+                    <span className="ml-2 text-sm font-normal text-gray-500">
+                      (Top 3 por performance)
+                    </span>
                   </h3>
                   <p className="text-gray-600 mb-6">
-                    Productos individuales para edición directa
+                    Los 3 productos con mejor rendimiento para edición directa
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {pages
                       .filter((page) => page.type === "product")
+                      .sort(
+                        (a, b) =>
+                          b.kpis.views +
+                          b.kpis.clicks -
+                          (a.kpis.views + a.kpis.clicks)
+                      )
+                      .slice(0, 3)
                       .map((page) => (
-                        <PageCard
-                          key={page.id}
-                          page={page}
-                          getTypeColor={getTypeColor}
-                          getTypeLabel={getTypeLabel}
-                        />
+                        <ProductCard key={page.id} product={page} />
                       ))}
                   </div>
                 </div>
@@ -484,7 +542,7 @@ export default function ContentList() {
             {((activeTab === "content" &&
               pages.filter(
                 (p) =>
-                  (p.type === "category" && p.isMainHome) || p.type === "post"
+                  (p.type === "home_post" && p.isMainHome) || p.type === "post"
               ).length === 0) ||
               (activeTab === "ecommerce" &&
                 pages.filter(
@@ -612,7 +670,7 @@ function PageCard({
                       Editar Contenido
                     </Link>
 
-                    {page.type === "category" && (
+                    {page.type === "home_post" && (
                       <Link
                         to={`/category/${page.id}`}
                         className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
@@ -642,19 +700,121 @@ function PageCard({
             {page.description}
           </p>
 
-          {/* Stats - Simplified */}
-          <div className="flex items-center justify-between mb-3 text-xs text-gray-500">
-            <div className="flex items-center space-x-2">
-              {page.componentCount !== undefined && (
-                <span>{page.componentCount} componentes</span>
-              )}
-              {page.itemCount !== undefined && (
-                <span className="bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">
-                  {page.itemCount}
-                </span>
-              )}
+          {/* Sección Unificada de Métricas */}
+          <div className="space-y-3">
+            {/* Keyword Display */}
+            {page.keywordText && (
+              <KeywordDisplayOption11
+                keywordText={page.keywordText}
+                keywordVolume={page.keywordVolume}
+              />
+            )}
+
+            {/* Métricas Principales */}
+            <div className="bg-gray-50 rounded-lg p-3 space-y-3">
+              {/* Header con itemCount y fecha */}
+              <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center space-x-2">
+                  {page.itemCount !== undefined && (
+                    <span className="bg-white text-gray-700 px-2 py-1 rounded-md border border-gray-200 font-medium">
+                      {page.itemCount} items
+                    </span>
+                  )}
+                </div>
+                {page.lastModified && (
+                  <span className="text-gray-500">{page.lastModified}</span>
+                )}
+              </div>
+
+              {/* KPIs Organizados */}
+              <div className="space-y-2">
+                {/* KPIs principales - Views y CTR */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <Users className="h-4 w-4 text-blue-500" />
+                    <span className="text-xs text-gray-600">Views</span>
+                    <span className="text-xs font-semibold text-gray-900">
+                      {formatNumber(page.kpis.views)}
+                    </span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <MousePointer className="h-4 w-4 text-purple-500" />
+                    <span className="text-xs text-gray-600">CTR</span>
+                    <span className="text-xs font-semibold text-gray-900">
+                      {page.kpis.ctr}%
+                    </span>
+                  </div>
+                </div>
+
+                {/* KPIs específicos por tipo */}
+                {page.type === "post" && page.kpis.engagement && (
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2">
+                      <Target className="h-4 w-4 text-green-500" />
+                      <span className="text-xs text-gray-600">Engagement</span>
+                      <span className="text-xs font-semibold text-gray-900">
+                        {page.kpis.engagement?.toFixed(1)}%
+                      </span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Award className="h-4 w-4 text-yellow-500" />
+                      <span className="text-xs text-gray-600">Ranking</span>
+                      <span className="text-xs font-semibold text-gray-900">
+                        #{page.kpis.ranking}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {page.type === "product" && page.kpis.conversion && (
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2">
+                      <BarChart3 className="h-4 w-4 text-green-500" />
+                      <span className="text-xs text-gray-600">Conversion</span>
+                      <span className="text-xs font-semibold text-gray-900">
+                        {page.kpis.conversion?.toFixed(1)}%
+                      </span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Award className="h-4 w-4 text-yellow-500" />
+                      <span className="text-xs text-gray-600">Ranking</span>
+                      <span className="text-xs font-semibold text-gray-900">
+                        #{page.kpis.ranking}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Tendencia */}
+                <div className="flex items-center justify-between pt-2 border-t border-gray-200">
+                  <div className="flex items-center space-x-2">
+                    {page.kpis.trend === "up" ? (
+                      <TrendingUp className="h-4 w-4 text-green-500" />
+                    ) : page.kpis.trend === "down" ? (
+                      <TrendingDown className="h-4 w-4 text-red-500" />
+                    ) : (
+                      <Minus className="h-4 w-4 text-gray-500" />
+                    )}
+                    <span
+                      className={`text-xs font-medium ${
+                        page.kpis.trend === "up"
+                          ? "text-green-600"
+                          : page.kpis.trend === "down"
+                          ? "text-red-600"
+                          : "text-gray-600"
+                      }`}
+                    >
+                      {page.kpis.trend === "up"
+                        ? "Subiendo"
+                        : page.kpis.trend === "down"
+                        ? "Bajando"
+                        : "Estable"}
+                    </span>
+                  </div>
+                  <span className="text-xs text-gray-500">Últimos 7 días</span>
+                </div>
+              </div>
             </div>
-            {page.lastModified && <span>{page.lastModified}</span>}
           </div>
         </div>
       </div>

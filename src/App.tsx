@@ -1,9 +1,17 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import TemplateEditor from "./pages/TemplateEditor";
 import ContentEditor from "./pages/ContentEditor";
-import ContentList from "./pages/ContentList";
+import ContentList from "./pages/ContentListNew";
 import CategoryManager from "./pages/CategoryManager";
+import CategoryView from "./pages/CategoryView";
+import HomeContentView from "./pages/HomeContentView";
+import CategoryContentView from "./pages/CategoryContentView";
+import KeywordsPanel from "./pages/KeywordsPanel";
+import KeywordDetail from "./pages/KeywordDetail";
+import AssetsLibrary from "./pages/AssetsLibrary";
+import KeywordDesignDemo from "./pages/KeywordDesignDemo";
 import SiteSimulation from "./pages/SiteSimulation";
+import Analytics from "./pages/Analytics";
 
 import Layout from "./components/Layout";
 import Templates from "./pages/Templates";
@@ -14,13 +22,27 @@ function App() {
     <BrowserRouter>
       <Layout>
         <Routes>
+          {/* Dashboard Route */}
+          <Route path="/" element={<Analytics />} />
+
+          {/* Template Routes */}
           <Route path="/templates" element={<Templates />} />
           <Route path="/template/editor" element={<Template />} />
           <Route path="/template/editor/create" element={<TemplateEditor />} />
 
           {/* Content Management Routes */}
           <Route path="/content" element={<ContentList />} />
+          <Route path="/home-content/:homeId" element={<HomeContentView />} />
+          <Route
+            path="/category-content/:categoryId"
+            element={<CategoryContentView />}
+          />
+          <Route path="/keywords" element={<KeywordsPanel />} />
+          <Route path="/keywords/:keywordId" element={<KeywordDetail />} />
+          <Route path="/assets" element={<AssetsLibrary />} />
+          <Route path="/keyword-design-demo" element={<KeywordDesignDemo />} />
           <Route path="/category/:categoryId" element={<CategoryManager />} />
+          <Route path="/category-view/:categoryId" element={<CategoryView />} />
           <Route path="/content/products/:id" element={<ContentEditor />} />
           <Route path="/content/categories/:id" element={<ContentEditor />} />
           <Route path="/content/posts/:id" element={<ContentEditor />} />

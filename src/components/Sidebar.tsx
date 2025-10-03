@@ -1,10 +1,13 @@
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, FileText } from "lucide-react";
+import { LayoutDashboard, FileText, Tag, HardDrive, Home } from "lucide-react";
 
 export default function Sidebar() {
   const navigation = [
-    { name: "Plantillas", href: "/templates", icon: LayoutDashboard },
+    { name: "Dashboard", href: "/", icon: Home },
     { name: "Contenido", href: "/content", icon: FileText },
+    { name: "Plantillas", href: "/templates", icon: LayoutDashboard },
+    { name: "Keywords", href: "/keywords", icon: Tag },
+    { name: "Assets", href: "/assets", icon: HardDrive },
   ];
 
   return (

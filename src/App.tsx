@@ -14,6 +14,7 @@ import SiteSimulation from "./pages/SiteSimulation";
 import Analytics from "./pages/Analytics";
 import Ecommerce from "./pages/Ecommerce";
 import Architecture from "./pages/Architecture";
+import Events from "./pages/Events";
 
 import Layout from "./components/Layout";
 import Templates from "./pages/Templates";
@@ -29,6 +30,9 @@ function App() {
 
           {/* E-commerce Route */}
           <Route path="/ecommerce" element={<Ecommerce />} />
+
+          {/* Events Route */}
+          <Route path="/events" element={<Events />} />
 
           {/* Template Routes */}
           <Route path="/templates" element={<Templates />} />

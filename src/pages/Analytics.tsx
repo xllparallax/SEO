@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   MousePointer,
   Eye,
@@ -6,33 +5,16 @@ import {
   Award,
   Download,
   BarChart3,
-  ShoppingCart,
-  FileText,
 } from "lucide-react";
-import type { AnalyticsView } from "../types/analytics";
 import { useAnalytics } from "../hooks/useAnalytics";
 import SEOMetricsCard from "../components/analytics/SEOMetricsCard";
 import TrendChart from "../components/analytics/TrendChart";
 import TopPagesTable from "../components/analytics/TopPagesTable";
 import QueriesAnalysisTable from "../components/analytics/QueriesAnalysisTable";
-import TopThreeCard from "../components/analytics/TopThreeCard";
 
 export default function Analytics() {
-  const [currentView, setCurrentView] =
-    useState<AnalyticsView["view"]>("overview");
-  const {
-    analyticsData,
-    loading,
-    error,
-    filters,
-    updateFilters,
-    loadAnalytics,
-  } = useAnalytics();
-
-  const handleViewChange = (view: AnalyticsView["view"]) => {
-    setCurrentView(view);
-    loadAnalytics(view);
-  };
+  const { analyticsData, loading, error, filters, updateFilters } =
+    useAnalytics();
 
   const handleSort = (field: "clicks" | "impressions" | "ctr" | "position") => {
     if (filters.sortBy === field) {
@@ -142,49 +124,8 @@ export default function Analytics() {
       </div>
 
       <div className="px-6 py-6">
-        {/* Navegación entre vistas */}
-        <div className="bg-white rounded-lg border border-gray-200 mb-6">
-          <div className="border-b border-gray-200">
-            <nav className="flex space-x-8 px-6" aria-label="Tabs">
-              <button
-                onClick={() => handleViewChange("overview")}
-                className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
-                  currentView === "overview"
-                    ? "border-blue-500 text-blue-600"
-                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-                }`}
-              >
-                <BarChart3 className="h-4 w-4 inline mr-2" />
-                Dashboard General
-              </button>
-              <button
-                onClick={() => handleViewChange("content")}
-                className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
-                  currentView === "content"
-                    ? "border-blue-500 text-blue-600"
-                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-                }`}
-              >
-                <FileText className="h-4 w-4 inline mr-2" />
-                Analíticas de Contenido
-              </button>
-              <button
-                onClick={() => handleViewChange("ecommerce")}
-                className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
-                  currentView === "ecommerce"
-                    ? "border-blue-500 text-blue-600"
-                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-                }`}
-              >
-                <ShoppingCart className="h-4 w-4 inline mr-2" />
-                Analíticas de E-commerce
-              </button>
-            </nav>
-          </div>
-        </div>
-
-        {/* Contenido según la vista seleccionada */}
-        {currentView === "overview" && analyticsData.overviewData && (
+        {/* Dashboard General */}
+        {analyticsData.overviewData && (
           <>
             {/* Stats Overview */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -251,138 +192,6 @@ export default function Analytics() {
               />
             </div>
           </>
-        )}
-
-        {/* Vista de Analíticas de Contenido */}
-        {currentView === "content" && (
-          <div className="space-y-6">
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">
-                Analíticas de Contenido
-              </h2>
-              <p className="text-sm text-gray-600 mb-6">
-                Análisis del rendimiento SEO de Home Posts, Categories Posts y
-                Posts individuales
-              </p>
-            </div>
-
-            {/* Top 3 destacados */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <TopThreeCard
-                title="🏆 Top 3 Páginas de Contenido"
-                type="pages"
-                data={
-                  analyticsData.overviewData?.topPages.filter((p) =>
-                    ["home_post", "post_category", "post"].includes(p.pageType)
-                  ) || []
-                }
-              />
-              <TopThreeCard
-                title="🔍 Top 3 Consultas de Contenido"
-                type="queries"
-                data={
-                  analyticsData.overviewData?.topQueries.filter(
-                    (q) => q.pageType === "content"
-                  ) || []
-                }
-              />
-            </div>
-
-            {/* Tablas completas */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <TopPagesTable
-                pages={
-                  (
-                    analyticsData.overviewData?.topPages.filter((p) =>
-                      ["home_post", "post_category", "post"].includes(
-                        p.pageType
-                      )
-                    ) || []
-                  ).slice(3) // Mostrar desde el 4to en adelante
-                }
-                title="Resto de Páginas de Contenido"
-                sortBy={filters.sortBy}
-                sortOrder={filters.sortOrder}
-                onSort={handleSort}
-              />
-              <QueriesAnalysisTable
-                queries={
-                  (
-                    analyticsData.overviewData?.topQueries.filter(
-                      (q) => q.pageType === "content"
-                    ) || []
-                  ).slice(3) // Mostrar desde el 4to en adelante
-                }
-                title="Resto de Consultas de Contenido"
-                showIntent={false}
-              />
-            </div>
-          </div>
-        )}
-
-        {/* Vista de Analíticas de E-commerce */}
-        {currentView === "ecommerce" && (
-          <div className="space-y-6">
-            <div className="bg-white rounded-lg border border-gray-200 p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4">
-                Analíticas de E-commerce
-              </h2>
-              <p className="text-sm text-gray-600 mb-6">
-                Análisis del rendimiento SEO de Categorías de Negocio y
-                Productos
-              </p>
-            </div>
-
-            {/* Top 3 destacados */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <TopThreeCard
-                title="🏆 Top 3 Páginas de E-commerce"
-                type="pages"
-                data={
-                  analyticsData.overviewData?.topPages.filter((p) =>
-                    ["business_category", "product"].includes(p.pageType)
-                  ) || []
-                }
-              />
-              <TopThreeCard
-                title="💰 Top 3 Consultas de Compra"
-                type="queries"
-                data={
-                  analyticsData.overviewData?.topQueries.filter(
-                    (q) => q.pageType === "ecommerce"
-                  ) || []
-                }
-              />
-            </div>
-
-            {/* Tablas completas */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <TopPagesTable
-                pages={
-                  (
-                    analyticsData.overviewData?.topPages.filter((p) =>
-                      ["business_category", "product"].includes(p.pageType)
-                    ) || []
-                  ).slice(3) // Mostrar desde el 4to en adelante
-                }
-                title="Resto de Páginas de E-commerce"
-                sortBy={filters.sortBy}
-                sortOrder={filters.sortOrder}
-                onSort={handleSort}
-              />
-              <QueriesAnalysisTable
-                queries={
-                  (
-                    analyticsData.overviewData?.topQueries.filter(
-                      (q) => q.pageType === "ecommerce"
-                    ) || []
-                  ).slice(3) // Mostrar desde el 4to en adelante
-                }
-                title="Resto de Consultas de Compra"
-                showIntent={true}
-              />
-            </div>
-          </div>
         )}
       </div>
     </div>

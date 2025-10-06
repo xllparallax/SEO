@@ -12,6 +12,8 @@ import AssetsLibrary from "./pages/AssetsLibrary";
 import KeywordDesignDemo from "./pages/KeywordDesignDemo";
 import SiteSimulation from "./pages/SiteSimulation";
 import Analytics from "./pages/Analytics";
+import Ecommerce from "./pages/Ecommerce";
+import Architecture from "./pages/Architecture";
 
 import Layout from "./components/Layout";
 import Templates from "./pages/Templates";
@@ -24,6 +26,9 @@ function App() {
         <Routes>
           {/* Dashboard Route */}
           <Route path="/" element={<Analytics />} />
+
+          {/* E-commerce Route */}
+          <Route path="/ecommerce" element={<Ecommerce />} />
 
           {/* Template Routes */}
           <Route path="/templates" element={<Templates />} />
@@ -109,6 +114,9 @@ function App() {
 
           {/* Site Simulation Routes */}
           <Route path="/simulation/:pageId" element={<SiteSimulation />} />
+
+          {/* Architecture Routes */}
+          <Route path="/architecture" element={<Architecture />} />
         </Routes>
       </Layout>
     </BrowserRouter>

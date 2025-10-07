@@ -1,4 +1,3 @@
-// import { client } from "../client";
 import type { ResolvedContent, Keyword, Cluster } from "../types/content";
 
 export class ContentService {

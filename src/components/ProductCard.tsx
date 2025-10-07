@@ -8,7 +8,6 @@ import {
   Star,
   Users,
   MousePointer,
-  Award,
   TrendingUp,
   TrendingDown,
   Minus,

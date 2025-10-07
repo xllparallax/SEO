@@ -1,52 +1,43 @@
-import { useState, useEffect } from "react";
-import type { AnalyticsView, AnalyticsFilters } from "../types/analytics";
-import { analyticsService } from "../services/analytics";
+import { useState } from "react";
+import type { AnalyticsFilters } from "../types/analytics";
+import {
+  useAnalyticsOverview,
+  useInvalidateAnalytics,
+} from "./useAnalyticsQuery";
 
 export const useAnalytics = () => {
-  const [analyticsData, setAnalyticsData] = useState<AnalyticsView | null>(
-    null
-  );
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [filters, setFilters] = useState<AnalyticsFilters>({
     dateRange: "30",
     sortBy: "clicks",
     sortOrder: "desc",
   });
 
-  const loadAnalytics = async (view: AnalyticsView["view"] = "overview") => {
-    setLoading(true);
-    setError(null);
+  // Usar React Query para obtener los datos
+  const {
+    data: analyticsData,
+    isLoading: loading,
+    error: queryError,
+    refetch,
+  } = useAnalyticsOverview(filters);
 
-    try {
-      const data = await analyticsService.getAnalyticsData(
-        view,
-        filters.dateRange
-      );
-      setAnalyticsData(data);
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Error al cargar las analíticas"
-      );
-      console.error("Error loading analytics:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const { invalidateOverview } = useInvalidateAnalytics();
 
   const updateFilters = (newFilters: Partial<AnalyticsFilters>) => {
     setFilters((prev) => ({ ...prev, ...newFilters }));
   };
 
-  const refreshData = () => {
-    if (analyticsData) {
-      loadAnalytics(analyticsData.view);
-    }
+  const refreshData = async () => {
+    // Invalidar la query actual y refetch
+    await invalidateOverview(filters);
+    await refetch();
   };
 
-  useEffect(() => {
-    loadAnalytics("overview");
-  }, [filters.dateRange]);
+  // Convertir el error de React Query a string
+  const error = queryError
+    ? queryError instanceof Error
+      ? queryError.message
+      : "Error al cargar las analíticas"
+    : null;
 
   return {
     analyticsData,
@@ -54,7 +45,6 @@ export const useAnalytics = () => {
     error,
     filters,
     updateFilters,
-    loadAnalytics,
     refreshData,
   };
 };

@@ -1,47 +1,190 @@
 import { NavLink } from "react-router-dom";
-import {
-  LayoutDashboard,
-  FileText,
-  Tag,
-  HardDrive,
-  Home,
-  Network,
-  ShoppingCart,
-} from "lucide-react";
+import { BarChart, Settings, Package, Tag, FileText } from "lucide-react";
 
-export default function Sidebar() {
-  const navigation = [
-    { name: "Dashboard", href: "/", icon: Home },
-    { name: "Contenido", href: "/content", icon: FileText },
-    { name: "E-commerce", href: "/ecommerce", icon: ShoppingCart },
-    { name: "Plantillas", href: "/templates", icon: LayoutDashboard },
-    { name: "Keywords", href: "/keywords", icon: Tag },
-    { name: "Assets", href: "/assets", icon: HardDrive },
-    { name: "Arquitectura", href: "/architecture", icon: Network },
-  ];
-
+export function Sidebar() {
   return (
-    <div className="w-64 bg-white border-r border-gray-200 min-h-screen">
-      <nav className="mt-6 px-3">
-        <div className="space-y-1">
-          {navigation.map((item) => (
+    <div className="py-4">
+      <div className="px-3 mb-6">
+        <div className="text-xs uppercase text-gray-dark font-medium py-2 pl-3">
+          Principal
+        </div>
+        <nav>
+          <NavLink
+            to="/"
+            className={({ isActive }) =>
+              `flex items-center px-3 py-2 rounded-md text-sm mb-1
+               ${
+                 isActive
+                   ? "bg-primary/10 text-primary font-medium"
+                   : "text-gray-700 hover:bg-gray-light"
+               }`
+            }
+          >
+            <BarChart size={16} className="mr-3" />
+            Analíticas
+          </NavLink>
+        </nav>
+      </div>
+
+      <div className="px-3 mb-6">
+        <div className="text-xs uppercase text-gray-dark font-medium py-2 pl-3">
+          Gestión de Posts
+        </div>
+        <nav>
+          <NavLink
+            to="/posts"
+            className={({ isActive }) =>
+              `flex items-center px-3 py-2 rounded-md text-sm mb-1
+               ${
+                 isActive
+                   ? "bg-primary/10 text-primary font-medium"
+                   : "text-gray-700 hover:bg-gray-light"
+               }`
+            }
+          >
+            <FileText size={16} className="mr-3" />
+            Posts
+          </NavLink>
+        </nav>
+      </div>
+
+      <div className="px-3 mb-6">
+        <div className="text-xs uppercase text-gray-dark font-medium py-2 pl-3">
+          E-commerce
+        </div>
+        <nav>
+          <NavLink
+            to="/categorias"
+            className={({ isActive }) =>
+              `flex items-center px-3 py-2 rounded-md text-sm mb-1
+               ${
+                 isActive
+                   ? "bg-primary/10 text-primary font-medium"
+                   : "text-gray-700 hover:bg-gray-light"
+               }`
+            }
+          >
+            <Tag size={16} className="mr-3" />
+            Categorías
+          </NavLink>
+          <NavLink
+            to="/productos"
+            className={({ isActive }) =>
+              `flex items-center px-3 py-2 rounded-md text-sm mb-1
+               ${
+                 isActive
+                   ? "bg-primary/10 text-primary font-medium"
+                   : "text-gray-700 hover:bg-gray-light"
+               }`
+            }
+          >
+            <Package size={16} className="mr-3" />
+            Productos
+          </NavLink>
+        </nav>
+      </div>
+
+      {/* <div className="px-3 mb-6">
+        <div className="text-xs uppercase text-gray-dark font-medium py-2 pl-3">
+          Servicios
+        </div>
+        <nav>
+          <div className="border-l-2 border-primary/20 ml-3 pl-2">
             <NavLink
-              key={item.name}
-              to={item.href}
+              to="/posts"
               className={({ isActive }) =>
-                `group flex items-center px-2 py-2 text-sm font-medium rounded-md ${
+                `flex items-center px-3 py-2 rounded-md text-sm mb-1
+                ${
                   isActive
-                    ? "bg-blue-100 text-blue-700"
-                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                    ? "bg-primary/10 text-primary font-medium"
+                    : "text-gray-700 hover:bg-gray-light"
                 }`
               }
             >
-              <item.icon className="mr-3 h-5 w-5" />
-              {item.name}
+              <FileText size={16} className="mr-3" />
+              Contenido Enriquecido
             </NavLink>
-          ))}
+            <NavLink
+              to="/generador"
+              className={({ isActive }) =>
+                `flex items-center px-3 py-2 rounded-md text-sm mb-1
+                ${
+                  isActive
+                    ? "bg-primary/10 text-primary font-medium"
+                    : "text-gray-700 hover:bg-gray-light"
+                }`
+              }
+            >
+              <Layers size={16} className="mr-3" />
+              Generar Contenido
+            </NavLink>
+            <NavLink
+              to="/plantillas"
+              className={({ isActive }) =>
+                `flex items-center px-3 py-2 rounded-md text-sm mb-1
+                ${
+                  isActive
+                    ? "bg-primary/10 text-primary font-medium"
+                    : "text-gray-700 hover:bg-gray-light"
+                }`
+              }
+            >
+              <Edit3 size={16} className="mr-3" />
+              Gestión Plantillas
+            </NavLink>
+            <NavLink
+              to="/biblioteca"
+              className={({ isActive }) =>
+                `flex items-center px-3 py-2 rounded-md text-sm mb-1
+                ${
+                  isActive
+                    ? "bg-primary/10 text-primary font-medium"
+                    : "text-gray-700 hover:bg-gray-light"
+                }`
+              }
+            >
+              <Library size={16} className="mr-3" />
+              Biblioteca Plantillas
+            </NavLink>
+          </div>
+          <NavLink
+            to="/integraciones"
+            className={({ isActive }) =>
+              `flex items-center px-3 py-2 rounded-md text-sm mb-1
+              ${
+                isActive
+                  ? "bg-primary/10 text-primary font-medium"
+                  : "text-gray-700 hover:bg-gray-light"
+              }`
+            }
+          >
+            <Code size={16} className="mr-3" />
+            Integraciones API
+          </NavLink>
+        </nav>
+      </div> */}
+
+      <div className="px-3">
+        <div className="text-xs uppercase text-gray-dark font-medium py-2 pl-3">
+          Sistema
         </div>
-      </nav>
+        <nav>
+          <NavLink
+            to="/configuracion"
+            className={({ isActive }) =>
+              `flex items-center px-3 py-2 rounded-md text-sm mb-1
+              ${
+                isActive
+                  ? "bg-primary/10 text-primary font-medium"
+                  : "text-gray-700 hover:bg-gray-light"
+              }`
+            }
+          >
+            <Settings size={16} className="mr-3" />
+            Configuración
+          </NavLink>
+        </nav>
+      </div>
     </div>
   );
 }

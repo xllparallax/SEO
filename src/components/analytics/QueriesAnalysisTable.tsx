@@ -1,4 +1,4 @@
-import type { QueryAnalysis } from "../../types";
+import type { QueryAnalysis } from "../../types/analytics";
 
 interface QueriesAnalysisTableProps {
   queries: QueryAnalysis[];
@@ -22,11 +22,11 @@ export default function QueriesAnalysisTable({
   };
 
   const formatCtr = (ctr: number): string => {
-    return `${ctr.toFixed(1)}%`;
+    return `${Number(ctr).toFixed(1)}%`;
   };
 
   const formatPosition = (position: number): string => {
-    return position.toFixed(1);
+    return Number(position).toFixed(1);
   };
 
   const getIntentLabel = (intent?: string) => {

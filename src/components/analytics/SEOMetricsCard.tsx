@@ -21,6 +21,8 @@ export default function SEOMetricsCard({
     red: "text-red-500",
   };
 
+  console.log(value);
+
   return (
     <div className="bg-white rounded-lg border border-gray-200 p-6">
       <div className="flex items-center">

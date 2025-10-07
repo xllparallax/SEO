@@ -1,20 +1,30 @@
+import SEOMetricsCard from "../components/analytics/SEOMetricsCard";
+import QueriesAnalysisTable from "../components/analytics/QueriesAnalysisTable";
+import TopPagesTable from "../components/analytics/TopPagesTable";
+import TrendChart from "../components/analytics/TrendChart";
+import ErrorBoundary from "../components/analytics/ErrorBoundary";
+import {
+  MetricsCardSkeleton,
+  TableSkeleton,
+} from "../components/analytics/Skeleton";
+import { useAnalytics } from "../hooks/useAnalytics";
+import { useAnalyticsExport } from "../hooks/useAnalyticsExport";
 import {
   MousePointer,
   Eye,
   Target,
   Award,
-  Download,
   BarChart3,
+  Download,
+  Loader2,
 } from "lucide-react";
-import { useAnalytics } from "../hooks/useAnalytics";
-import SEOMetricsCard from "../components/analytics/SEOMetricsCard";
-import TrendChart from "../components/analytics/TrendChart";
-import TopPagesTable from "../components/analytics/TopPagesTable";
-import QueriesAnalysisTable from "../components/analytics/QueriesAnalysisTable";
+import { useState } from "react";
 
 export default function Analytics() {
-  const { analyticsData, loading, error, filters, updateFilters } =
+  const { analyticsData, loading, error, filters, updateFilters, refreshData } =
     useAnalytics();
+  const exportMutation = useAnalyticsExport();
+  const [activeTab, setActiveTab] = useState<"pages" | "keywords">("pages");
 
   const handleSort = (field: "clicks" | "impressions" | "ctr" | "position") => {
     if (filters.sortBy === field) {
@@ -22,129 +32,118 @@ export default function Analytics() {
         sortOrder: filters.sortOrder === "asc" ? "desc" : "asc",
       });
     } else {
-      updateFilters({
-        sortBy: field,
-        sortOrder: "desc",
-      });
+      updateFilters({ sortBy: field, sortOrder: "desc" });
     }
   };
 
   const formatNumber = (num: number): string => {
-    if (num >= 1000000) {
-      return (num / 1000000).toFixed(1) + "M";
-    }
-    if (num >= 1000) {
-      return (num / 1000).toFixed(1) + "K";
-    }
-    return num.toString();
+    return num.toLocaleString();
   };
 
   const formatCtr = (ctr: number): string => {
-    return `${ctr.toFixed(1)}%`;
+    return `${Number(ctr).toFixed(1)}%`;
   };
 
   const formatPosition = (position: number): string => {
-    return position.toFixed(1);
+    return Number(position).toFixed(1);
   };
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-2"></div>
-          <p className="text-gray-500">Cargando analíticas...</p>
-        </div>
-      </div>
-    );
-  }
+  const handleExport = async () => {
+    exportMutation.mutate({ filters });
+  };
+
+  const handleExportPages = () => {
+    exportMutation.mutate({ filters, exportType: "pages" });
+  };
+
+  const handleExportQueries = () => {
+    exportMutation.mutate({ filters, exportType: "queries" });
+  };
 
   if (error) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="text-center">
-          <div className="text-red-500 mb-4">
-            <BarChart3 className="h-12 w-12 mx-auto" />
-          </div>
-          <p className="text-gray-500 mb-4">Error al cargar las analíticas</p>
-          <p className="text-sm text-gray-400">{error}</p>
-        </div>
-      </div>
-    );
+    return <ErrorBoundary error={error} onRetry={refreshData} />;
   }
 
-  if (!analyticsData) {
+  if (!analyticsData?.overviewData && !loading) {
     return (
-      <div className="flex items-center justify-center h-64">
+      <div className="h-full flex items-center justify-center">
         <div className="text-center">
-          <div className="text-gray-400 mb-4">
-            <BarChart3 className="h-12 w-12 mx-auto" />
-          </div>
-          <p className="text-gray-500">No hay datos disponibles</p>
+          <BarChart3 className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+          <h3 className="text-lg font-medium text-gray-900 mb-2">
+            No hay datos de analytics disponibles
+          </h3>
+          <p className="text-gray-500">
+            Conecta Google Search Console o espera a que se sincronicen los
+            datos de rendimiento SEO.
+          </p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200">
-        <div className="px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-xl font-semibold text-gray-900">
-                Analíticas SEO
-              </h1>
-              <p className="text-sm text-gray-500 mt-1">
-                Rendimiento y análisis de contenido con datos de Google Search
-                Console
-              </p>
-            </div>
-            <div className="flex items-center space-x-3">
-              <select
-                value={filters.dateRange}
-                onChange={(e) =>
-                  updateFilters({
-                    dateRange: e.target.value as "30" | "90" | "180",
-                  })
-                }
-                className="px-3 py-2 text-sm text-gray-600 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
-              >
-                <option value="30">Últimos 30 días</option>
-                <option value="90">Últimos 90 días</option>
-                <option value="180">Últimos 180 días</option>
-              </select>
-              <button className="flex items-center px-3 py-2 text-sm text-white bg-blue-600 rounded-md hover:bg-blue-700">
-                <Download className="h-4 w-4 mr-2" />
-                Exportar
-              </button>
-            </div>
+    <div className="h-full p-6 space-y-6 overflow-y-auto">
+      <section className="bg-white rounded-lg shadow-sm p-6">
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <h2 className="text-lg font-semibold text-gray-900">
+              Resumen Ejecutivo
+            </h2>
+            <p className="text-sm text-gray-600 mt-1">
+              Métricas consolidadas de rendimiento SEO y tráfico orgánico
+            </p>
           </div>
-        </div>
-      </div>
 
-      <div className="px-6 py-6">
-        {/* Dashboard General */}
-        {analyticsData.overviewData && (
-          <>
-            {/* Stats Overview */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <button
+            onClick={handleExport}
+            disabled={exportMutation.isPending || loading}
+            className={`flex items-center px-3 py-1.5 text-xs rounded-md transition-colors ${
+              exportMutation.isPending
+                ? "text-gray-400 cursor-not-allowed"
+                : "text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+            }`}
+          >
+            {exportMutation.isPending && (
+              <span className="absolute inset-0 flex items-center justify-center">
+                <Loader2 className="animate-spin w-4 h-4" />
+              </span>
+            )}
+            <span
+              className={`flex items-center gap-2 ${
+                exportMutation.isPending ? "invisible" : ""
+              }`}
+            >
+              <Download className="h-3 w-3" />
+              Exportar
+            </span>
+          </button>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {loading ? (
+            <>
+              <MetricsCardSkeleton />
+              <MetricsCardSkeleton />
+              <MetricsCardSkeleton />
+              <MetricsCardSkeleton />
+            </>
+          ) : analyticsData?.overviewData ? (
+            <>
               <SEOMetricsCard
                 icon={<MousePointer className="h-8 w-8" />}
                 title="Clics Totales"
                 value={formatNumber(
-                  analyticsData.overviewData.overview.totalClicks
+                  Number(analyticsData.overviewData.overview.totalClicks)
                 )}
-                subtitle={analyticsData.overviewData.overview.period}
+                subtitle="Interacciones del usuario"
                 color="green"
               />
               <SEOMetricsCard
                 icon={<Eye className="h-8 w-8" />}
                 title="Impresiones Totales"
                 value={formatNumber(
-                  analyticsData.overviewData.overview.totalImpressions
+                  Number(analyticsData.overviewData.overview.totalImpressions)
                 )}
-                subtitle={analyticsData.overviewData.overview.period}
+                subtitle="Visibilidad en búsquedas"
                 color="blue"
               />
               <SEOMetricsCard
@@ -153,7 +152,7 @@ export default function Analytics() {
                 value={formatCtr(
                   analyticsData.overviewData.overview.averageCTR
                 )}
-                subtitle={analyticsData.overviewData.overview.period}
+                subtitle="Tasa de conversión"
                 color="purple"
               />
               <SEOMetricsCard
@@ -162,38 +161,107 @@ export default function Analytics() {
                 value={`#${formatPosition(
                   analyticsData.overviewData.overview.averagePosition
                 )}`}
-                subtitle={analyticsData.overviewData.overview.period}
+                subtitle="Ranking en buscadores"
                 color="yellow"
               />
-            </div>
+            </>
+          ) : null}
+        </div>
+      </section>
 
-            {/* Gráfico de Tendencia */}
-            <div className="mb-8">
-              <TrendChart
-                data={analyticsData.overviewData.trends}
-                title="Gráfico de Tendencia"
-                subtitle="Evolución de clics e impresiones en el tiempo"
-              />
-            </div>
+      {/* Análisis de Tendencias */}
+      <section className="bg-white rounded-lg shadow-sm p-6">
+        <div className="mb-4">
+          <h2 className="text-lg font-semibold text-gray-900">
+            Análisis de Tendencias
+          </h2>
+          <p className="text-sm text-gray-600 mt-1">
+            Evolución del rendimiento de clics e impresiones durante el período
+            seleccionado
+          </p>
+        </div>
+        <TrendChart
+          data={analyticsData?.overviewData?.trends || []}
+          title="Gráfico de Tendencia"
+          subtitle="Evolución de clics e impresiones en el tiempo"
+          loading={loading}
+        />
+      </section>
 
-            {/* Top Pages y Queries */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* Sección con tabs */}
+      <section className="bg-white rounded-lg shadow-sm p-6">
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex border-b border-gray-200">
+            <button
+              onClick={() => setActiveTab("pages")}
+              className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+                activeTab === "pages"
+                  ? "border-blue-600 text-blue-600"
+                  : "border-transparent text-gray-500 hover:text-gray-700"
+              }`}
+            >
+              Páginas con Mejor Rendimiento
+            </button>
+            <button
+              onClick={() => setActiveTab("keywords")}
+              className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+                activeTab === "keywords"
+                  ? "border-blue-600 text-blue-600"
+                  : "border-transparent text-gray-500 hover:text-gray-700"
+              }`}
+            >
+              Keywords Estratégicas
+            </button>
+          </div>
+
+          {/* Botón de exportar según el tab activo */}
+          {!loading && (
+            <button
+              onClick={
+                activeTab === "pages" ? handleExportPages : handleExportQueries
+              }
+              disabled={exportMutation.isPending}
+              className={`flex items-center text-sm transition-colors ${
+                exportMutation.isPending
+                  ? "text-gray-400 cursor-not-allowed"
+                  : "text-gray-600 hover:text-gray-900"
+              }`}
+            >
+              <Download className="h-4 w-4 mr-2" />
+              {exportMutation.isPending ? "Exportando..." : "Exportar"}
+            </button>
+          )}
+        </div>
+
+        {/* Contenido de los tabs */}
+        {activeTab === "pages" ? (
+          <div>
+            {loading ? (
+              <TableSkeleton rows={5} columns={4} />
+            ) : analyticsData?.overviewData ? (
               <TopPagesTable
                 pages={analyticsData.overviewData.topPages}
-                title="Páginas Principales"
+                title=""
                 sortBy={filters.sortBy}
                 sortOrder={filters.sortOrder}
                 onSort={handleSort}
               />
+            ) : null}
+          </div>
+        ) : (
+          <div>
+            {loading ? (
+              <TableSkeleton rows={5} columns={4} />
+            ) : analyticsData?.overviewData ? (
               <QueriesAnalysisTable
                 queries={analyticsData.overviewData.topQueries}
-                title="Top Keywords"
+                title=""
                 showIntent={false}
               />
-            </div>
-          </>
+            ) : null}
+          </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }

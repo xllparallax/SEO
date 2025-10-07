@@ -1,5 +1,5 @@
 import { ArrowUpDown, TrendingUp, TrendingDown } from "lucide-react";
-import type { PagePerformance } from "../../types";
+import type { PagePerformance } from "../../types/analytics";
 
 interface TopPagesTableProps {
   pages: PagePerformance[];
@@ -27,11 +27,11 @@ export default function TopPagesTable({
   };
 
   const formatCtr = (ctr: number): string => {
-    return `${ctr.toFixed(1)}%`;
+    return `${Number(ctr).toFixed(1)}%`;
   };
 
   const formatPosition = (position: number): string => {
-    return position.toFixed(1);
+    return Number(position).toFixed(1);
   };
 
   const getSortIcon = (field: string) => {
